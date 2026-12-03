@@ -1,0 +1,36 @@
+# 📒 Interview Prep — Baljeet Singh
+
+Personal technical interview preparation notes for **Senior Software Engineer / Full Stack Developer** positions.
+
+Handwritten-style notebook design with 4-level learning system, interactive Q&A, progress tracking, and coding problems.
+
+---
+
+## 📚 Skills
+
+| Skill | Levels | Questions | Coding | Preview |
+|-------|--------|-----------|--------|---------|
+| 🟡 JavaScript | L1 → L4 | 32 | 10 | [Open →](https://baljeetgunghas.github.io/Interview-prep/javascript.html) |
+
+---
+
+## 🎯 Level System
+
+| Level | Focus |
+|-------|-------|
+| 🌱 Level 1 – Beginner | Definitions, fundamentals, basic syntax |
+| ⚙️ Level 2 – Intermediate | Closures, event loop, async, prototypes |
+| 🔥 Level 3 – Advanced | Memory, currying, design patterns, generators |
+| 🏆 Level 4 – Expert | V8 internals, security, Web Workers, architecture |
+
+---
+
+## ✨ Features
+
+- Expand / collapse Q&A
+- ★ Mark important questions
+- ✅ Track completed questions (localStorage)
+- 🔖 Bookmark questions
+- 🔍 Live search
+- 📊 Progress bar per skill
+- 🖨️ Print-friendly layout

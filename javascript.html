@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#faf8f0;--paper2:#f0ede0;--line:#c8d8e8;
+  --ink:#1a1a4e;--ink2:#3a3a7e;
+  --red:#c0392b;--green:#1a7a4a;--blue:#2980b9;--gold:#f39c12;
+  --l1:#27ae60;--l2:#2980b9;--l3:#e67e22;--l4:#e74c3c;
+  --sb:#1e2a38;--code:#1e2733;
+}
+body{font-family:'Patrick Hand',cursive;background:var(--paper);color:var(--ink);display:flex;min-height:100vh;font-size:16px;line-height:1.75}
+
+/* ── SIDEBAR ── */
+#sb{width:255px;min-width:255px;background:var(--sb);color:#ecf0f1;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+#sb h2{font-family:'Caveat',cursive;font-size:21px;padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.12);color:var(--gold)}
+.sb-sec{padding:12px 16px 4px}
+.sb-sec label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);display:block;margin-bottom:6px}
+.lbtn{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;background:none;border:none;border-radius:6px;color:#ecf0f1;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:background .2s}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.1)}
+.badge{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1);color:#fff}.b2{background:var(--l2);color:#fff}.b3{background:var(--l3);color:#fff}.b4{background:var(--l4);color:#fff}
+.prog-wrap{padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);margin-top:auto}
+.prog-wrap label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);display:block;margin-bottom:6px}
+.pbar-bg{background:rgba(255,255,255,.1);border-radius:10px;height:7px;margin-bottom:5px}
+.pbar{height:100%;background:var(--gold);border-radius:10px;transition:width .3s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.55)}
+.reset-btn{margin-top:8px;background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);padding:3px 10px;border-radius:10px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive}
+
+/* ── MAIN ── */
+#main{margin-left:255px;flex:1;min-height:100vh;background-image:repeating-linear-gradient(transparent,transparent 31px,var(--line) 31px,var(--line) 32px);background-size:100% 32px}
+
+/* ── HEADER ── */
+#hdr{background:var(--paper2);border-bottom:2px solid var(--ink);padding:16px 36px;position:sticky;top:0;z-index:50}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+#hdr h1{font-family:'Caveat',cursive;font-size:30px;color:var(--ink)}
+#hdr h1 span{color:var(--red);text-decoration:underline wavy var(--red)}
+.hdr-right{display:flex;gap:10px;align-items:center}
+.search-wrap{position:relative}
+#srch{width:260px;padding:7px 34px 7px 12px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);font-family:'Patrick Hand',cursive;font-size:14px;color:var(--ink);outline:none}
+.si{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+.prt-btn{background:var(--ink);color:#fff;border:none;padding:7px 16px;border-radius:20px;font-family:'Caveat',cursive;font-size:16px;cursor:pointer}
+.lvl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ltab{padding:5px 18px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);font-family:'Caveat',cursive;font-size:17px;cursor:pointer;transition:all .2s}
+.ltab.on{color:#fff;border-color:transparent}
+.ltab[data-l="1"].on{background:var(--l1)}.ltab[data-l="2"].on{background:var(--l2)}.ltab[data-l="3"].on{background:var(--l3)}.ltab[data-l="4"].on{background:var(--l4)}
+
+/* ── CONTENT ── */
+#cont{padding:28px 36px;max-width:920px}
+.lc{display:none}.lc.on{display:block}
+
+.lvl-banner{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:8px;border:2px solid;margin-bottom:22px}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:rgba(39,174,96,.08)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:rgba(41,128,185,.08)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:rgba(230,126,34,.08)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:rgba(231,76,60,.08)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner[data-l="1"] h2{color:var(--l1)}.lvl-banner[data-l="2"] h2{color:var(--l2)}.lvl-banner[data-l="3"] h2{color:var(--l3)}.lvl-banner[data-l="4"] h2{color:var(--l4)}
+.lvl-banner p{font-size:13px;color:var(--ink2)}
+
+.sec-hdr{display:flex;align-items:center;gap:8px;margin:26px 0 12px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:24px;border-bottom:3px solid var(--ink);padding-bottom:1px}
+
+/* Theory block */
+.th{background:rgba(255,255,255,.65);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:14px;position:relative}
+.th::before{content:attr(data-lbl);position:absolute;top:-11px;left:12px;background:var(--blue);color:#fff;padding:1px 10px;border-radius:10px;font-family:'Caveat',cursive;font-size:13px}
+.th h3{font-family:'Caveat',cursive;font-size:19px;margin-bottom:8px}
+.th p{margin-bottom:8px}.th ul,.th ol{padding-left:18px;margin-bottom:8px}.th li{margin-bottom:4px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}.hy{background:rgba(255,235,59,.4);padding:1px 3px;border-radius:3px}
+
+/* Q&A card */
+.qc{border:2px solid var(--ink);border-radius:8px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.55);transition:transform .15s}
+.qc:hover{transform:translateX(2px)}
+.qc.bkd{border-color:var(--gold)}
+.qc.done .qq{text-decoration:line-through;opacity:.65}
+.qh{display:flex;align-items:center;gap:9px;padding:12px 16px;cursor:pointer;user-select:none}
+.qn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1}
+.qacts{display:flex;gap:6px;align-items:center}
+.imp{background:var(--red);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px;font-family:'Patrick Hand',cursive}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:17px;padding:1px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.25)}
+.arr{font-size:12px;color:var(--ink2);transition:transform .3s}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:0 16px 16px;border-top:1px solid rgba(26,26,78,.12)}
+.qc.open .qb{display:block}
+.al{font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 4px;display:block}
+.ans{margin-bottom:8px}
+.fu{margin-top:10px;padding:8px 14px;background:rgba(26,26,78,.05);border-left:3px solid var(--blue);border-radius:0 6px 6px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--ink2)}
+
+/* Code block */
+.cb{background:var(--code);border-radius:8px;padding:14px 16px;margin:10px 0;overflow-x:auto;position:relative}
+.cb pre{font-family:'Courier New',monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.6}
+.cbl{position:absolute;top:7px;right:9px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-size:11px;padding:1px 8px;border-radius:8px;font-family:'Patrick Hand',cursive}
+.kw{color:#c678dd}.fn{color:#61afef}.str{color:#98c379}.num{color:#d19a66}.cmt{color:#5c6370;font-style:italic}.vr{color:#e06c75}
+
+/* Coding problem */
+.cp{border:2px solid var(--ink);border-radius:8px;margin-bottom:16px;overflow:hidden;background:rgba(255,255,255,.55)}
+.cph{padding:12px 16px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff{font-size:11px;padding:2px 9px;border-radius:10px;font-family:'Patrick Hand',cursive}
+.easy{background:#27ae60}.med{background:var(--gold)}.hard{background:var(--red)}
+.cpb{display:none;padding:16px}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(26,26,78,.07);border-radius:4px;padding:3px 9px;font-size:13px;margin:4px 3px 4px 0}
+
+/* Tricky */
+.trk{border-left:4px solid #9b59b6;padding:10px 14px;margin-bottom:10px;background:rgba(155,89,182,.05);border-radius:0 6px 6px 0}
+.trk .tq{font-family:'Caveat',cursive;font-size:16px;color:#9b59b6;margin-bottom:5px}
+/* Remember */
+.rem{background:rgba(26,122,74,.07);border:2px solid var(--green);border-radius:8px;padding:14px 18px;margin:14px 0}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:8px}
+.rem li{margin-bottom:5px}
+/* Mistakes */
+.mst{background:rgba(192,57,43,.05);border:2px dashed var(--red);border-radius:8px;padding:14px 18px;margin:14px 0}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:8px}
+.mst li{margin-bottom:5px}
+/* Tip */
+.tip{background:rgba(243,156,18,.08);border:2px solid var(--gold);border-radius:8px;padding:14px 18px;margin:14px 0}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+
+/* Stats row */
+.stats{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sc{background:rgba(255,255,255,.65);border:2px solid var(--ink);border-radius:8px;padding:8px 16px;text-align:center;min-width:85px}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--ink);display:block}
+.sl{font-size:12px;color:var(--ink2)}
+
+.hidden{display:none!important}
+#nores{text-align:center;padding:36px;font-family:'Caveat',cursive;font-size:22px;color:var(--ink2);display:none}
+
+/* Mobile */
+@media(max-width:768px){
+  #sb{transform:translateX(-255px);transition:transform .3s}
+  #sb.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #mob-toggle{display:flex!important}
+  #cont{padding:16px}
+  #hdr{padding:12px 16px}
+  #srch{width:180px}
+}
+#mob-toggle{display:none;position:fixed;bottom:18px;left:18px;z-index:200;background:var(--ink);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+
+/* Print */
+@media print{
+  #sb,#mob-toggle,.qacts,.arr,.lvl-tabs,.search-wrap,.prt-btn{display:none!important}
+  #main{margin-left:0}
+  .qb,.cpb{display:block!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<nav id="sb">
+  <h2>📒 Interview Prep</h2>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <button class="lbtn on">🟡 JavaScript</button>
+  </div>
+  <div class="sb-sec">
+    <label>Level</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner</button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate</button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced</button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert</button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">Reset Progress</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="hdr">
+    <div class="hdr-row">
+      <h1>🟡 <span>JavaScript</span> — Interview Notes</h1>
+      <div class="hdr-right">
+        <div class="search-wrap">
+          <input id="srch" type="text" placeholder="Search questions…" oninput="doSearch(this.value)">
+          <span class="si">🔍</span>
+        </div>
+        <button class="prt-btn" onclick="window.print()">🖨️ Print</button>
+      </div>
+    </div>
+    <div class="lvl-tabs">
+      <button class="ltab on" data-l="1" onclick="go(1)">Level 1 · Beginner</button>
+      <button class="ltab" data-l="2" onclick="go(2)">Level 2 · Intermediate</button>
+      <button class="ltab" data-l="3" onclick="go(3)">Level 3 · Advanced</button>
+      <button class="ltab" data-l="4" onclick="go(4)">Level 4 · Expert</button>
+    </div>
+  </div>
+
+  <div id="cont">
+    <!-- L1 -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:26px">🌱</span><div><h2>Level 1 – Beginner</h2><p>Definitions, fundamentals, basic syntax &amp; theory</p></div></div>
+      <div class="stats" id="st1"></div>
+
+      <div class="sec-hdr"><span>📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="Core Concept">
+        <h3>What is JavaScript?</h3>
+        <p>A <span class="hy">high-level, interpreted, single-threaded</span> scripting language created by Brendan Eich in 1995. Key traits:</p>
+        <ul>
+          <li><span class="r">Dynamically typed</span> – types resolved at runtime</li>
+          <li><span class="r">Interpreted / JIT compiled</span> – V8 (Chrome/Node), SpiderMonkey (Firefox)</li>
+          <li><span class="r">Single-threaded</span> – one call stack; async via event loop</li>
+          <li><span class="r">Multi-paradigm</span> – OOP, functional, procedural</li>
+          <li><span class="r">First-class functions</span> – functions are values, can be passed &amp; returned</li>
+          <li><span class="r">Prototype-based OOP</span> – inheritance via prototype chain, not classes</li>
+        </ul>
+        <p>Runs in <span class="g">browsers</span> and on <span class="g">Node.js</span> (server-side).</p>
+      </div>
+
+      <div class="th" data-lbl="Data Types">
+        <h3>7 Primitive + 1 Reference Type</h3>
+        <p><b>Primitives</b> (stored by <span class="hy">value</span>, immutable):</p>
+        <ul>
+          <li><span class="b">string</span> — "hello", 'world', `template`</li>
+          <li><span class="b">number</span> — 42, 3.14, NaN, Infinity</li>
+          <li><span class="b">boolean</span> — true / false</li>
+          <li><span class="b">undefined</span> — declared but not assigned</li>
+          <li><span class="b">null</span> — intentional absence of value</li>
+          <li><span class="b">bigint</span> — 9007199254740991n</li>
+          <li><span class="b">symbol</span> — Symbol('id') — unique, immutable</li>
+        </ul>
+        <p><b>Reference</b> (stored by <span class="hy">reference</span>, mutable): <span class="r">Object</span> (Array, Function, Date, Map, Set, RegExp…)</p>
+      </div>
+
+      <div class="th" data-lbl="var / let / const">
+        <h3>Variable Declarations</h3>
+        <ul>
+          <li><span class="r">var</span> — function scoped, hoisted &amp; initialized to <code>undefined</code>, can re-declare</li>
+          <li><span class="g">let</span> — block scoped, hoisted but <span class="hy">TDZ</span>, cannot re-declare</li>
+          <li><span class="g">const</span> — block scoped, must initialize, cannot reassign (but object props can change)</li>
+        </ul>
+        <p><b>TDZ (Temporal Dead Zone)</b>: accessing <code>let</code>/<code>const</code> before declaration → <span class="r">ReferenceError</span>.</p>
+      </div>
+
+      <div class="th" data-lbl="Hoisting">
+        <h3>Hoisting</h3>
+        <p>JS moves declarations to the top of their scope <i>before</i> execution.</p>
+        <ul>
+          <li><span class="b">var</span> → hoisted + initialized to <code>undefined</code></li>
+          <li><span class="b">let / const</span> → hoisted but NOT initialized (TDZ)</li>
+          <li><span class="b">function declaration</span> → fully hoisted (callable before line)</li>
+          <li><span class="b">function expression / arrow</span> → NOT hoisted (variable is undefined)</li>
+        </ul>
+      </div>
+
+      <div class="sec-hdr"><span>❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+
+      <div class="sec-hdr"><span>💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Using <code>==</code> instead of <code>===</code> (type coercion surprises)</li>
+          <li>Assuming <code>typeof null === 'null'</code> — it's <span class="r">'object'</span> (JS bug)</li>
+          <li>Using <code>var</code> inside loops — all callbacks share the same variable</li>
+          <li>Mutating function arguments that are objects (reference pitfall)</li>
+          <li>Forgetting NaN !== NaN; use <code>Number.isNaN()</code></li>
+        </ul>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li><span class="hy">7 primitives</span>: string, number, boolean, undefined, null, bigint, symbol</li>
+          <li><code>typeof null === 'object'</code> is a known language bug</li>
+          <li><code>===</code> checks both value AND type</li>
+          <li><code>NaN</code> is the only value not equal to itself</li>
+          <li><code>const</code> prevents rebinding, not mutation</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- L2 -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:26px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Closures, event loop, prototypes, async, higher-order functions</p></div></div>
+      <div class="stats" id="st2"></div>
+
+      <div class="sec-hdr"><span>📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="Closures">
+        <h3>Closures</h3>
+        <p>A closure is a function that <span class="hy">retains access to its lexical scope</span> even after the outer function has returned.</p>
+        <p>Every function in JS forms a closure over the scope in which it was created.</p>
+        <p><b>Use cases:</b> data privacy, partial application, memoization, event handlers, module pattern.</p>
+      </div>
+
+      <div class="th" data-lbl="Event Loop">
+        <h3>Event Loop</h3>
+        <p>JS is single-threaded but non-blocking. The runtime has:</p>
+        <ul>
+          <li><span class="r">Call Stack</span> — executes synchronous code (LIFO)</li>
+          <li><span class="b">Web APIs</span> — handle async ops (setTimeout, fetch, DOM events)</li>
+          <li><span class="g">Microtask Queue</span> — Promise callbacks, queueMicrotask (higher priority)</li>
+          <li><span class="b">Macrotask Queue</span> — setTimeout, setInterval, I/O callbacks</li>
+        </ul>
+        <p><b>Order:</b> <span class="hy">sync → microtasks (all) → one macrotask → microtasks → …</span></p>
+      </div>
+
+      <div class="th" data-lbl="this keyword">
+        <h3>How `this` Works</h3>
+        <ul>
+          <li><b>Global scope:</b> <code>window</code> (browser) / <code>global</code> (Node) / <code>undefined</code> (strict mode)</li>
+          <li><b>Method call:</b> the object before the dot</li>
+          <li><b>Constructor (new):</b> the newly created object</li>
+          <li><b>Arrow function:</b> <span class="hy">lexical this</span> — inherited from enclosing scope, NOT its own</li>
+          <li><b>Explicit:</b> <code>call()</code>, <code>apply()</code>, <code>bind()</code></li>
+        </ul>
+      </div>
+
+      <div class="sec-hdr"><span>❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+
+      <div class="sec-hdr"><span>💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Losing <code>this</code> when passing methods as callbacks — arrow functions fix this</li>
+          <li>Thinking Promises execute synchronously — the .then callback is always async</li>
+          <li>Not catching Promise rejections (unhandledPromiseRejection)</li>
+          <li>Using <code>var</code> in closures inside loops</li>
+          <li>Confusing <code>event.target</code> vs <code>event.currentTarget</code> in delegation</li>
+        </ul>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Arrow functions do <span class="r">NOT</span> have their own <code>this</code>, <code>arguments</code>, or <code>prototype</code></li>
+          <li>Microtasks (Promises) always run before macrotasks (setTimeout)</li>
+          <li><code>bind()</code> returns a new function; <code>call()</code>/<code>apply()</code> invoke immediately</li>
+          <li>Closure = function + its lexical environment</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- L3 -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:26px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Memory, currying, design patterns, generators, Proxy, async internals</p></div></div>
+      <div class="stats" id="st3"></div>
+
+      <div class="sec-hdr"><span>📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="Memory Management">
+        <h3>Garbage Collection &amp; Memory Leaks</h3>
+        <p>JS uses <span class="hy">mark-and-sweep</span> GC. Objects not reachable from roots are collected.</p>
+        <p><b>Common memory leak causes:</b></p>
+        <ul>
+          <li>Uncleared <span class="r">timers/intervals</span> holding references</li>
+          <li><span class="r">Global variables</span> that accumulate</li>
+          <li><span class="r">Detached DOM nodes</span> still referenced in JS</li>
+          <li><span class="r">Closures</span> retaining large outer scope unintentionally</li>
+          <li><span class="r">Event listeners</span> never removed</li>
+        </ul>
+      </div>
+
+      <div class="th" data-lbl="Microtask vs Macrotask">
+        <h3>Microtask vs Macrotask — Deep Dive</h3>
+        <p><b>Microtasks:</b> Promise .then/.catch/.finally, queueMicrotask(), MutationObserver</p>
+        <p><b>Macrotasks:</b> setTimeout, setInterval, setImmediate (Node), I/O, UI rendering</p>
+        <p>After each macrotask, <span class="hy">ALL pending microtasks are flushed</span> before the next macrotask runs.</p>
+        <div class="cb"><div class="cbl">JS</div><pre><span class="cmt">// Execution order demo</span>
+<span class="fn">console</span>.log(<span class="str">'1 sync'</span>);
+<span class="fn">setTimeout</span>(() =&gt; <span class="fn">console</span>.log(<span class="str">'4 macro'</span>), <span class="num">0</span>);
+<span class="kw">Promise</span>.resolve().then(() =&gt; <span class="fn">console</span>.log(<span class="str">'3 micro'</span>));
+<span class="fn">console</span>.log(<span class="str">'2 sync'</span>);
+<span class="cmt">// Output: 1 sync → 2 sync → 3 micro → 4 macro</span></pre></div>
+      </div>
+
+      <div class="th" data-lbl="Design Patterns">
+        <h3>Key JavaScript Design Patterns</h3>
+        <ul>
+          <li><span class="r">Module Pattern</span> — IIFE + closure for private state</li>
+          <li><span class="r">Observer/PubSub</span> — subscribe/publish events</li>
+          <li><span class="r">Singleton</span> — one instance (useful for config, store)</li>
+          <li><span class="r">Factory</span> — creates objects without <code>new</code></li>
+          <li><span class="r">Decorator</span> — wrap function to add behaviour</li>
+          <li><span class="r">Proxy</span> — intercept object operations</li>
+        </ul>
+      </div>
+
+      <div class="sec-hdr"><span>❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+
+      <div class="sec-hdr"><span>💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+
+      <div class="sec-hdr"><span>🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Memoization trades memory for speed — cache function results</li>
+          <li>Generators pause with <code>yield</code>; control flow is external</li>
+          <li>WeakMap keys must be objects; they don't prevent GC</li>
+          <li>Currying: f(a,b,c) → f(a)(b)(c)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- L4 -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:26px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>V8 internals, JIT, security, Web Workers, advanced architecture</p></div></div>
+      <div class="stats" id="st4"></div>
+
+      <div class="sec-hdr"><span>📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="V8 Engine">
+        <h3>V8 Engine — How JS Gets Fast</h3>
+        <p>V8 (Google) compiles JS to machine code using <span class="hy">JIT (Just-In-Time) compilation</span>:</p>
+        <ol>
+          <li><span class="b">Parser</span> → AST (Abstract Syntax Tree)</li>
+          <li><span class="b">Ignition</span> (interpreter) → bytecode (fast startup)</li>
+          <li><span class="b">TurboFan</span> (optimizing compiler) → machine code for hot functions</li>
+        </ol>
+        <p><b>Hidden Classes:</b> V8 creates internal C++ classes to speed up property access. If you add properties in different orders, V8 creates different hidden classes → <span class="r">performance hit</span>.</p>
+        <p><b>Inline Caches (IC):</b> V8 caches the type of object seen at a call site. Monomorphic (1 type) → fast. Polymorphic (2–4 types) → OK. Megamorphic (5+ types) → slow.</p>
+      </div>
+
+      <div class="th" data-lbl="Security">
+        <h3>JavaScript Security Essentials</h3>
+        <ul>
+          <li><span class="r">XSS (Cross-Site Scripting)</span> — attacker injects malicious scripts. Prevent: sanitize input, CSP headers, avoid <code>innerHTML</code>, use <code>textContent</code></li>
+          <li><span class="r">CSRF (Cross-Site Request Forgery)</span> — tricks user into unintended actions. Prevent: CSRF tokens, SameSite cookie, check Origin/Referer headers</li>
+          <li><span class="r">Prototype Pollution</span> — attacker modifies <code>Object.prototype</code>. Prevent: <code>Object.create(null)</code>, <code>Object.freeze</code></li>
+          <li><span class="r">eval()</span> — never use with user input (code injection)</li>
+        </ul>
+      </div>
+
+      <div class="th" data-lbl="ES Modules">
+        <h3>Module Systems Comparison</h3>
+        <ul>
+          <li><span class="b">CommonJS</span> (<code>require</code>/<code>module.exports</code>) — synchronous, Node.js default, runtime resolution</li>
+          <li><span class="b">ESM</span> (<code>import</code>/<code>export</code>) — static analysis, async, tree-shakeable, browser native</li>
+          <li><span class="b">UMD</span> — universal (browser + Node), legacy use</li>
+        </ul>
+        <p><b>Tree shaking</b>: bundlers (Webpack/Rollup) eliminate dead code using ESM static imports. Not possible with CommonJS dynamic <code>require()</code>.</p>
+      </div>
+
+      <div class="sec-hdr"><span>❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+
+      <div class="sec-hdr"><span>💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+
+      <div class="sec-hdr"><span>🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+
+      <div class="tip">
+        <h3>💡 Senior Interview Tip</h3>
+        <p>When asked about performance: mention <b>profiling first</b> (Chrome DevTools, Lighthouse), then identify bottleneck, then apply targeted optimisation. Never guess blindly.</p>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>V8 optimises via hidden classes — initialise all object properties in the same order</li>
+          <li>Web Workers run in a separate thread — no DOM access, communicate via <code>postMessage</code></li>
+          <li>ESM enables tree shaking; CommonJS does not</li>
+          <li>Microtask queue is drained completely between each macrotask</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+
+<button id="mob-toggle" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const QA = {
+  1: [
+    {
+      id:'j1_1', imp:true,
+      q:'What is JavaScript and what makes it unique?',
+      a:`JavaScript is a <b>high-level, interpreted, dynamically-typed, single-threaded</b> programming language. Created by Brendan Eich in 10 days at Netscape (1995).<br><br>
+      What makes it unique:<br>
+      • Only language that runs natively in browsers<br>
+      • Runs client-side AND server-side (Node.js)<br>
+      • Single-threaded but handles async via <b>event loop</b><br>
+      • <b>Prototype-based OOP</b> (not classical class-based)<br>
+      • First-class functions — functions are objects<br>
+      • Dynamic typing — no type declarations needed`,
+      followup:['What is the difference between JavaScript and ECMAScript?','Why is JavaScript single-threaded? What are the implications?','How does JavaScript run in a browser?']
+    },
+    {
+      id:'j1_2', imp:true,
+      q:'What are the data types in JavaScript? What is the difference between primitive and reference types?',
+      a:`<b>7 Primitive types</b> (stored by value, immutable):<br>
+      string, number, boolean, undefined, null, bigint, symbol<br><br>
+      <b>1 Reference type:</b> Object (Array, Function, Date, Map, Set all are objects)<br><br>
+      Key difference: primitives are <b>copied by value</b>; objects are <b>copied by reference</b>.`,
+      code:`let a = 5;
+let b = a;   // copy of VALUE
+b = 10;
+console.log(a); // 5 — unchanged
+
+let obj1 = { x: 1 };
+let obj2 = obj1; // copy of REFERENCE
+obj2.x = 99;
+console.log(obj1.x); // 99 — CHANGED! same object`,
+      followup:['How do you check the type of a value?','What does typeof null return and why?','How is an array different from an object in JS?']
+    },
+    {
+      id:'j1_3', imp:true,
+      q:'What is the difference between var, let, and const?',
+      a:`<table style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0">
+      <tr style="background:rgba(26,26,78,.08)"><th style="padding:6px;text-align:left;border:1px solid rgba(26,26,78,.2)">Feature</th><th style="padding:6px;border:1px solid rgba(26,26,78,.2)">var</th><th style="padding:6px;border:1px solid rgba(26,26,78,.2)">let</th><th style="padding:6px;border:1px solid rgba(26,26,78,.2)">const</th></tr>
+      <tr><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Scope</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Function</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Block</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Block</td></tr>
+      <tr><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Hoisting</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Yes (undefined)</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Yes (TDZ)</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Yes (TDZ)</td></tr>
+      <tr><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Re-declare</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">✅</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">❌</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">❌</td></tr>
+      <tr><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">Re-assign</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">✅</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">✅</td><td style="padding:6px;border:1px solid rgba(26,26,78,.2)">❌</td></tr>
+      </table>
+      <b>const with objects:</b> the binding is constant, but the object's properties can still mutate.`,
+      code:`const user = { name: 'Baljeet' };
+user.name = 'Singh'; // ✅ allowed — mutating property
+user = {};           // ❌ TypeError — reassigning const`,
+      followup:['When would you use var in modern JS?','Can you freeze a const object?','What is the temporal dead zone?']
+    },
+    {
+      id:'j1_4', imp:true,
+      q:'What is hoisting in JavaScript?',
+      a:`Hoisting is JS's behaviour of <b>moving declarations to the top of their scope</b> before execution.<br><br>
+      • <b>var</b> → hoisted + initialized to <code>undefined</code><br>
+      • <b>let / const</b> → hoisted but NOT initialized → <b>TDZ</b> (ReferenceError if accessed early)<br>
+      • <b>Function declaration</b> → fully hoisted (callable before its line)<br>
+      • <b>Function expression / arrow</b> → NOT hoisted (variable is undefined)`,
+      code:`console.log(x);  // undefined (var hoisted)
+var x = 5;
+
+console.log(y);  // ReferenceError (TDZ)
+let y = 5;
+
+greet(); // ✅ works — function declaration fully hoisted
+function greet() { return 'hi'; }
+
+sayHi(); // ❌ TypeError — sayHi is undefined at this point
+var sayHi = () => 'hi';`,
+      followup:['Is function hoisting always safe to rely on?','What happens when a var and function share the same name?']
+    },
+    {
+      id:'j1_5',
+      q:'What is type coercion? Give examples of implicit coercion pitfalls.',
+      a:`Type coercion is <b>automatic conversion of one type to another</b>.<br><br>
+      <b>Implicit</b> (JS does it automatically):<br>
+      • <code>"5" + 1</code> → "51" (number coerced to string)<br>
+      • <code>"5" - 1</code> → 4 (string coerced to number)<br>
+      • <code>null + 1</code> → 1<br>
+      • <code>undefined + 1</code> → NaN<br>
+      • <code>[] + {}</code> → "[object Object]"<br><br>
+      <b>Explicit:</b> Number(), String(), Boolean(), parseInt(), parseFloat()<br><br>
+      Falsy values: <code>false, 0, "", null, undefined, NaN, 0n</code>`,
+      code:`// Famous JS quirks
+console.log(0 == false);    // true (coercion)
+console.log("" == false);   // true (coercion)
+console.log(null == undefined); // true
+console.log(null === undefined); // false
+
+// Always use ===
+console.log(0 === false);   // false (correct)`,
+      followup:['What is the Abstract Equality Comparison algorithm?','Why is NaN !== NaN?','How do you check for NaN safely?']
+    },
+    {
+      id:'j1_6',
+      q:'What is the difference between null and undefined?',
+      a:`<b>undefined</b>: variable was declared but never assigned a value. Also the return value of functions without a return statement, and missing arguments.<br><br>
+      <b>null</b>: explicitly set by a developer to represent "no value" / intentional emptiness.<br><br>
+      <code>typeof undefined === 'undefined'</code><br>
+      <code>typeof null === 'object'</code> ← historical bug in JS<br><br>
+      <code>null == undefined</code> → <b>true</b> (loose)<br>
+      <code>null === undefined</code> → <b>false</b> (strict)`,
+      followup:['How do you check if a variable is null or undefined?','Why does typeof null return "object"?']
+    },
+    {
+      id:'j1_7', imp:true,
+      q:'What is the difference between == and ===?',
+      a:`<b>== (loose equality)</b>: performs <b>type coercion</b> before comparison.<br>
+      <b>=== (strict equality)</b>: NO coercion — both value AND type must match.<br><br>
+      Always use <code>===</code> in production code unless you specifically need coercion.<br><br>
+      Only valid use of <code>==</code>: <code>x == null</code> checks for both null AND undefined at once.`,
+      code:`1 == '1'   // true  (coercion: string → number)
+1 === '1'  // false (different types)
+
+null == undefined  // true
+null === undefined // false
+
+NaN == NaN   // false (NaN is never equal to anything)
+NaN === NaN  // false`,
+      followup:['What is Object.is() and how does it differ from ===?','How does == handle objects?']
+    },
+    {
+      id:'j1_8',
+      q:'What is the difference between a function declaration and a function expression?',
+      a:`<b>Function Declaration:</b> starts with <code>function</code> keyword. <b>Fully hoisted</b> — callable anywhere in scope.<br><br>
+      <b>Function Expression:</b> assigned to a variable. NOT hoisted (variable is undefined). Can be named or anonymous.<br><br>
+      <b>Arrow Function</b>: compact syntax, no own <code>this</code>, <code>arguments</code>, or <code>prototype</code>. Cannot be used as constructor.`,
+      code:`// Declaration — hoisted
+function add(a, b) { return a + b; }
+
+// Anonymous expression
+const multiply = function(a, b) { return a * b; };
+
+// Named expression (useful for recursion/stack traces)
+const factorial = function fact(n) {
+  return n <= 1 ? 1 : n * fact(n - 1);
+};
+
+// Arrow function
+const square = (n) => n * n;
+
+// Arrow: no own `this`
+const obj = {
+  val: 42,
+  getVal: function() { return this.val; }, // ✅ 42
+  getValArrow: () => this.val,             // ❌ undefined
+};`,
+      followup:['When should you use arrow functions vs regular functions?','Can you use `arguments` in an arrow function?']
+    }
+  ],
+
+  2: [
+    {
+      id:'j2_1', imp:true,
+      q:'What is a closure? Explain with a real-world use case.',
+      a:`A closure is a function that <b>remembers the variables from its lexical scope</b> even when the function is executed outside that scope.<br><br>
+      Every function in JS forms a closure over the scope in which it was created.<br><br>
+      <b>Real-world use cases:</b><br>
+      • Data privacy / encapsulation (module pattern)<br>
+      • Factory functions / partial application<br>
+      • Maintaining state in event handlers<br>
+      • Memoization / caching`,
+      code:`// Use case 1: Private state
+function makeCounter(initial = 0) {
+  let count = initial; // private variable
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    reset: () => { count = initial; },
+    value: () => count
+  };
+}
+const c = makeCounter();
+c.increment(); // 1
+c.increment(); // 2
+c.value();     // 2 — count is NOT accessible directly
+
+// Use case 2: Loop closure trap — CLASSIC INTERVIEW QUESTION
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0); // prints 3,3,3 ❌
+}
+// Fix with let (block scope)
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0); // prints 0,1,2 ✅
+}`,
+      followup:['What is the difference between closure and scope?','Can closures cause memory leaks? How?','What is the closure over a closure?']
+    },
+    {
+      id:'j2_2', imp:true,
+      q:'Explain the JavaScript prototype chain.',
+      a:`Every JS object has a hidden <b>[[Prototype]]</b> property pointing to another object (its prototype). When you access a property, JS looks up the chain until it finds it or reaches <code>null</code>.<br><br>
+      <code>obj → Object.prototype → null</code><br><br>
+      <b>__proto__</b> is the accessor; <b>prototype</b> is a property on constructor functions.`,
+      code:`function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.speak = function() {
+  return this.name + ' speaks';
+};
+
+const a = new Animal('Cat');
+a.speak();         // 'Cat speaks' — found on prototype
+a.hasOwnProperty('name'); // true — own property
+a.hasOwnProperty('speak'); // false — on prototype
+
+// ES6 class is syntactic sugar over prototypes
+class Dog extends Animal {
+  bark() { return 'Woof!'; }
+}
+const d = new Dog('Rex');
+// d → Dog.prototype → Animal.prototype → Object.prototype → null`,
+      followup:['What is the difference between __proto__ and prototype?','How does Object.create() work?','How is prototypal inheritance different from classical?']
+    },
+    {
+      id:'j2_3', imp:true,
+      q:'Explain the JavaScript event loop. How does async code execute?',
+      a:`JS is <b>single-threaded</b> but handles async via the <b>event loop</b>.<br><br>
+      <b>Components:</b><br>
+      1. <b>Call Stack</b> — executes sync code, LIFO<br>
+      2. <b>Web APIs</b> — browser/Node handles timers, fetch, events<br>
+      3. <b>Microtask Queue</b> — Promise .then, queueMicrotask (HIGH priority)<br>
+      4. <b>Macrotask Queue</b> — setTimeout, setInterval, I/O<br><br>
+      <b>Loop:</b> run all sync → drain ALL microtasks → run ONE macrotask → repeat`,
+      code:`console.log('1');
+
+setTimeout(() => console.log('4'), 0); // macrotask
+
+Promise.resolve()
+  .then(() => console.log('3'));       // microtask
+
+console.log('2');
+
+// Output: 1 → 2 → 3 → 4`,
+      followup:['What happens if the microtask queue never empties?','How does async/await interact with the event loop?','What is starvation in event loop context?']
+    },
+    {
+      id:'j2_4', imp:true,
+      q:'How does the `this` keyword behave in different contexts?',
+      a:`<b>this</b> refers to the execution context — determined by HOW the function is called, not where it is defined (except arrow functions).<br><br>
+      • <b>Global</b>: window / global / undefined (strict)<br>
+      • <b>Method call</b>: the object before the dot<br>
+      • <b>Constructor</b>: the new instance<br>
+      • <b>Arrow function</b>: lexical — inherits from enclosing scope<br>
+      • <b>call/apply/bind</b>: explicitly set`,
+      code:`const user = {
+  name: 'Baljeet',
+  greet() { return 'Hi, ' + this.name; },            // ✅ 'Hi, Baljeet'
+  greetArrow: () => 'Hi, ' + this.name,              // ❌ undefined
+  greetDelayed() {
+    setTimeout(function() { console.log(this.name); }, 100); // ❌ undefined/window
+    setTimeout(() => { console.log(this.name); }, 100);      // ✅ 'Baljeet'
+  }
+};
+
+// Explicit binding
+function introduce(greeting) { return greeting + ', ' + this.name; }
+introduce.call(user, 'Hello');   // 'Hello, Baljeet'
+introduce.apply(user, ['Hey']);  // 'Hey, Baljeet'
+const bound = introduce.bind(user);
+bound('Hi');                     // 'Hi, Baljeet'`,
+      followup:['What does `new` do internally?','Can you change this in an arrow function?','What is implicit vs explicit binding?']
+    },
+    {
+      id:'j2_5', imp:true,
+      q:'What is the difference between callbacks, Promises, and async/await?',
+      a:`<b>Callback:</b> a function passed to another function to call when async work completes. Problem: <b>callback hell</b> (nested callbacks → hard to read/handle errors).<br><br>
+      <b>Promise:</b> object representing a future value. States: <b>pending → fulfilled / rejected</b>. Chainable with .then/.catch/.finally. Solves callback hell.<br><br>
+      <b>async/await:</b> syntactic sugar over Promises. Makes async code look synchronous. <code>await</code> pauses execution of the async function (not the thread).`,
+      code:`// Callback hell ❌
+getUser(id, (user) => {
+  getPosts(user.id, (posts) => {
+    getComments(posts[0].id, (comments) => {
+      // pyramid of doom
+    });
+  });
+});
+
+// Promise chain ✅
+getUser(id)
+  .then(user => getPosts(user.id))
+  .then(posts => getComments(posts[0].id))
+  .then(comments => console.log(comments))
+  .catch(err => console.error(err));
+
+// async/await ✅✅
+async function loadData(id) {
+  try {
+    const user = await getUser(id);
+    const posts = await getPosts(user.id);
+    const comments = await getComments(posts[0].id);
+    return comments;
+  } catch (err) {
+    console.error(err);
+  }
+}`,
+      followup:['What happens if you forget await?','How do you run async calls in parallel?','What is Promise.allSettled vs Promise.all?']
+    },
+    {
+      id:'j2_6',
+      q:'What is event delegation and why is it useful?',
+      a:`Event delegation attaches <b>one event listener on a parent</b> instead of multiple listeners on each child. Uses <b>event bubbling</b> — events bubble up the DOM tree.<br><br>
+      <b>Benefits:</b><br>
+      • Memory efficient — fewer listeners<br>
+      • Works for <b>dynamically added</b> elements<br>
+      • Easier cleanup`,
+      code:`// Without delegation — 1000 listeners ❌
+document.querySelectorAll('.item').forEach(el => {
+  el.addEventListener('click', handleClick);
+});
+
+// With delegation — 1 listener ✅
+document.getElementById('list').addEventListener('click', (e) => {
+  if (e.target.classList.contains('item')) {
+    handleClick(e.target);
+  }
+});
+// Works even for items added after the listener is set up!`,
+      followup:['What is event bubbling vs capturing?','How do you stop event propagation?','When would delegation NOT work?']
+    },
+    {
+      id:'j2_7', imp:true,
+      q:'What is the difference between debounce and throttle?',
+      a:`<b>Debounce:</b> waits until the user STOPS calling for N ms before executing. Last call wins.<br>
+      → Use for: search input, form validation on typing, resize handlers<br><br>
+      <b>Throttle:</b> guarantees the function runs at MOST once per N ms, no matter how often called. Rate limiting.<br>
+      → Use for: scroll events, mouse move, game loop, API rate limiting`,
+      code:`// Debounce
+function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+const handleSearch = debounce((val) => fetchResults(val), 300);
+input.addEventListener('input', e => handleSearch(e.target.value));
+
+// Throttle
+function throttle(fn, limit) {
+  let lastCall = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - lastCall >= limit) {
+      lastCall = now;
+      return fn.apply(this, args);
+    }
+  };
+}
+window.addEventListener('scroll', throttle(updateScroll, 200));`,
+      followup:['How would you implement a leading-edge debounce?','What are real-world differences in UX?','Can you combine both?']
+    },
+    {
+      id:'j2_8',
+      q:'Explain call(), apply(), and bind() with examples.',
+      a:`All three let you <b>explicitly set `this`</b> for a function.<br><br>
+      • <b>call(ctx, a, b)</b> — invokes immediately, args one by one<br>
+      • <b>apply(ctx, [a, b])</b> — invokes immediately, args as array<br>
+      • <b>bind(ctx, a)</b> — returns a NEW function with <code>this</code> bound, doesn't invoke`,
+      code:`function greet(greeting, punct) {
+  return greeting + ', ' + this.name + punct;
+}
+const user = { name: 'Baljeet' };
+
+greet.call(user, 'Hello', '!');       // 'Hello, Baljeet!'
+greet.apply(user, ['Hello', '!']);    // 'Hello, Baljeet!'
+const boundGreet = greet.bind(user);
+boundGreet('Hello', '!');            // 'Hello, Baljeet!'
+
+// Practical: borrowing array methods
+const arrayLike = { 0:'a', 1:'b', length: 2 };
+Array.prototype.slice.call(arrayLike); // ['a','b']
+
+// Partial application with bind
+function multiply(a, b) { return a * b; }
+const double = multiply.bind(null, 2);
+double(5); // 10`,
+      followup:['What is partial application?','How does Function.prototype.bind work internally?']
+    },
+    {
+      id:'j2_9',
+      q:'What are higher-order functions? Name the common array HOFs.',
+      a:`A <b>higher-order function</b> takes a function as an argument or returns a function (or both).<br><br>
+      <b>Common array methods:</b><br>
+      • <code>map(fn)</code> — transforms each element, returns new array<br>
+      • <code>filter(fn)</code> — keeps elements where fn returns truthy<br>
+      • <code>reduce(fn, init)</code> — accumulates to single value<br>
+      • <code>forEach(fn)</code> — side effects only, returns undefined<br>
+      • <code>find(fn)</code> — first match or undefined<br>
+      • <code>every(fn)</code> — true if ALL match<br>
+      • <code>some(fn)</code> — true if ANY match<br>
+      • <code>flatMap(fn)</code> — map + flatten 1 level`,
+      code:`const nums = [1, 2, 3, 4, 5];
+
+nums.map(n => n * 2);          // [2,4,6,8,10]
+nums.filter(n => n % 2 === 0); // [2,4]
+nums.reduce((acc, n) => acc + n, 0); // 15
+
+// Chaining
+const result = nums
+  .filter(n => n > 2)   // [3,4,5]
+  .map(n => n ** 2)      // [9,16,25]
+  .reduce((a, b) => a + b, 0); // 50`,
+      followup:['What is the difference between map and forEach?','When would you use reduce over a loop?','What does flatMap do?']
+    },
+    {
+      id:'j2_10',
+      q:'What is the difference between shallow copy and deep copy?',
+      a:`<b>Shallow copy:</b> copies top-level properties. Nested objects/arrays are still <b>shared references</b>.<br>
+      Methods: <code>Object.assign({}, obj)</code>, spread <code>{...obj}</code>, <code>[...arr]</code><br><br>
+      <b>Deep copy:</b> copies ALL levels. No shared references.<br>
+      Methods: <code>structuredClone(obj)</code> (modern ✅), <code>JSON.parse(JSON.stringify(obj))</code> (loses functions/dates/undefined), <code>lodash.cloneDeep()</code>`,
+      code:`const original = { a: 1, nested: { b: 2 } };
+
+// Shallow copy
+const shallow = { ...original };
+shallow.nested.b = 99;
+console.log(original.nested.b); // 99 — MUTATED! same reference
+
+// Deep copy
+const deep = structuredClone(original);
+deep.nested.b = 999;
+console.log(original.nested.b); // 99 — unchanged ✅
+
+// JSON method (limitations)
+const json = JSON.parse(JSON.stringify(original));
+// ❌ loses: functions, undefined, Date, Symbol, circular refs`,
+      followup:['How would you implement a deep clone from scratch?','What are the limitations of JSON.parse/stringify?','When does structuredClone fail?']
+    }
+  ],
+
+  3: [
+    {
+      id:'j3_1', imp:true,
+      q:'How does JavaScript garbage collection work? What causes memory leaks?',
+      a:`JS uses <b>mark-and-sweep</b> garbage collection. The GC starts from "roots" (global variables, call stack) and marks all reachable objects. Unreachable objects are swept (freed).<br><br>
+      <b>Common memory leak causes:</b><br>
+      • <b>Global variables</b> that keep growing<br>
+      • <b>Setinterval/setTimeout</b> never cleared, holding closures<br>
+      • <b>Detached DOM nodes</b> referenced in JS variables<br>
+      • <b>Event listeners</b> never removed when elements are destroyed<br>
+      • <b>Closures</b> accidentally retaining large outer scopes<br>
+      • <b>Caches without eviction</b> policy`,
+      code:`// Memory leak — event listener never removed
+class Component {
+  mount() {
+    this.handler = () => this.update();
+    window.addEventListener('resize', this.handler);
+  }
+  unmount() {
+    window.removeEventListener('resize', this.handler); // must do this!
+  }
+}
+
+// Memory leak — never-cleared interval
+const id = setInterval(() => {
+  heavyObject.doWork();
+}, 100);
+// Fix: clearInterval(id) when no longer needed
+
+// Use WeakMap to avoid leak — GC can collect keys
+const cache = new WeakMap();
+function process(el) {
+  if (!cache.has(el)) cache.set(el, computeExpensive(el));
+  return cache.get(el);
+}`,
+      followup:['How do you detect memory leaks in Chrome DevTools?','What is the difference between WeakMap and Map regarding GC?','How does reference counting differ from mark-and-sweep?']
+    },
+    {
+      id:'j3_2', imp:true,
+      q:'What is function currying? Implement a universal curry function.',
+      a:`<b>Currying</b> transforms a function with multiple arguments into a sequence of functions each taking one argument: <code>f(a, b, c)</code> → <code>f(a)(b)(c)</code>.<br><br>
+      Benefits: partial application, reusable specialised functions, functional composition.`,
+      code:`// Manual curry
+function add(a) {
+  return function(b) {
+    return function(c) {
+      return a + b + c;
+    };
+  };
+}
+add(1)(2)(3); // 6
+
+// Universal curry function
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn.apply(this, args);
+    }
+    return function(...more) {
+      return curried.apply(this, args.concat(more));
+    };
+  };
+}
+
+const multiply = curry((a, b, c) => a * b * c);
+multiply(2)(3)(4);   // 24
+multiply(2, 3)(4);   // 24
+multiply(2)(3, 4);   // 24
+
+// Real-world: partial application
+const double = multiply(2);
+const triple = multiply(3);
+double(5);  // 10
+triple(5);  // 15`,
+      followup:['What is the difference between currying and partial application?','How does currying relate to functional composition?','Why is fn.length used in curry?']
+    },
+    {
+      id:'j3_3', imp:true,
+      q:'What is memoization? Implement a memoize function.',
+      a:`Memoization is an optimization technique that <b>caches the results of expensive function calls</b> and returns the cached result when called again with the same inputs.<br><br>
+      Trade-off: <b>time complexity</b> improves at the cost of <b>space complexity</b>.<br><br>
+      Best for: pure functions (same input → same output) with expensive computation.`,
+      code:`function memoize(fn) {
+  const cache = new Map();
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) {
+      console.log('cache hit');
+      return cache.get(key);
+    }
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+
+// Without memoize — O(2^n)
+function fib(n) {
+  if (n <= 1) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+// With memoize — O(n)
+const fastFib = memoize(function(n) {
+  if (n <= 1) return n;
+  return fastFib(n - 1) + fastFib(n - 2);
+});
+
+fastFib(40); // very fast vs ~1 second without`,
+      followup:['What are the limitations of JSON.stringify as a cache key?','How would you add a max cache size (LRU)?','When should you NOT use memoization?']
+    },
+    {
+      id:'j3_4', imp:true,
+      q:'What is the difference between microtask and macrotask queues?',
+      a:`<b>Microtask queue</b>: Promise .then/.catch/.finally, <code>queueMicrotask()</code>, MutationObserver<br>
+      <b>Macrotask queue</b>: setTimeout, setInterval, setImmediate, I/O callbacks, UI events<br><br>
+      <b>Critical rule:</b> after the current synchronous code finishes, the event loop <b>drains ALL microtasks</b> before picking up the next macrotask.<br><br>
+      If microtasks keep adding more microtasks → <b>starvation</b> (macrotasks never run).`,
+      code:`console.log('sync 1');
+
+setTimeout(() => console.log('macro 1'), 0);
+setTimeout(() => console.log('macro 2'), 0);
+
+Promise.resolve().then(() => {
+  console.log('micro 1');
+  Promise.resolve().then(() => console.log('micro 2')); // nested micro
+});
+
+console.log('sync 2');
+
+// Output:
+// sync 1
+// sync 2
+// micro 1
+// micro 2   ← nested micro runs BEFORE any macro!
+// macro 1
+// macro 2`,
+      followup:['What is queueMicrotask()?','What is the difference between Promise.resolve().then() and setTimeout(fn, 0)?','In Node.js, where does process.nextTick fit?']
+    },
+    {
+      id:'j3_5',
+      q:'What are generator functions and when are they useful?',
+      a:`Generator functions (<code>function*</code>) can <b>pause execution at <code>yield</code></b> and resume later. They return an iterator.<br><br>
+      Use cases:<br>
+      • Lazy / infinite sequences<br>
+      • Async flow control (before async/await)<br>
+      • Custom iterators<br>
+      • Pagination / streaming data`,
+      code:`function* range(start, end, step = 1) {
+  for (let i = start; i < end; i += step) {
+    yield i;
+  }
+}
+const nums = range(0, 10, 2);
+nums.next(); // { value: 0, done: false }
+nums.next(); // { value: 2, done: false }
+[...range(0, 5)]; // [0,1,2,3,4]
+
+// Infinite sequence (no stack overflow!)
+function* fibonacci() {
+  let [a, b] = [0, 1];
+  while (true) {
+    yield a;
+    [a, b] = [b, a + b];
+  }
+}
+const fib = fibonacci();
+Array.from({ length: 8 }, () => fib.next().value);
+// [0,1,1,2,3,5,8,13]`,
+      followup:['What is the difference between return and yield in a generator?','What is yield*?','How do generators relate to async/await internally?']
+    },
+    {
+      id:'j3_6',
+      q:'What is a JavaScript Proxy and what are its use cases?',
+      a:`A <b>Proxy</b> wraps an object and intercepts fundamental operations (get, set, delete, has, apply, etc.) via <b>traps</b>.<br><br>
+      Use cases: validation, logging, computed properties, reactive systems (Vue 3 uses Proxy!), API mocking.`,
+      code:`const handler = {
+  get(target, key) {
+    console.log('Getting:', key);
+    return key in target ? target[key] : 'Property not found';
+  },
+  set(target, key, value) {
+    if (typeof value !== 'number') throw new TypeError('Must be number!');
+    target[key] = value;
+    return true; // must return true for strict mode
+  }
+};
+
+const data = new Proxy({}, handler);
+data.score = 95;      // ✅
+data.score = 'high';  // ❌ TypeError
+data.score;           // logs "Getting: score" → 95
+data.missing;         // 'Property not found'
+
+// Validation proxy
+function createValidator(target, rules) {
+  return new Proxy(target, {
+    set(obj, prop, value) {
+      if (rules[prop] && !rules[prop](value)) {
+        throw new Error('Validation failed for ' + prop);
+      }
+      obj[prop] = value;
+      return true;
+    }
+  });
+}`,
+      followup:['What is the difference between Proxy and Object.defineProperty?','How does Vue 3 use Proxy for reactivity?','What are the performance implications of Proxy?']
+    },
+    {
+      id:'j3_7',
+      q:'What are WeakMap and WeakSet? How do they differ from Map and Set?',
+      a:`<b>WeakMap</b>: keys must be <b>objects</b>; if the key object has no other references, it can be <b>garbage collected</b> (not held by WeakMap).<br>
+      <b>WeakSet</b>: stores objects weakly; not iterable.<br><br>
+      <b>Key difference from Map/Set:</b><br>
+      • WeakMap/WeakSet are <b>not iterable</b> (no size, no forEach)<br>
+      • Keys/values can be GC'd — prevents memory leaks<br>
+      • Ideal for <b>private data</b> and <b>caching DOM nodes</b>`,
+      code:`// WeakMap: private class data
+const _private = new WeakMap();
+
+class Person {
+  constructor(name, age) {
+    _private.set(this, { age }); // private!
+    this.name = name;
+  }
+  getAge() { return _private.get(this).age; }
+}
+
+const p = new Person('Baljeet', 28);
+p.getAge(); // 28
+p.age;      // undefined — truly private
+
+// WeakSet: tracking processed items
+const processed = new WeakSet();
+function processItem(item) {
+  if (processed.has(item)) return; // already done
+  doWork(item);
+  processed.add(item);
+}
+// When item is removed elsewhere → auto-removed from WeakSet`,
+      followup:['Why can\'t you iterate a WeakMap?','When would you use WeakMap over a closure for privacy?']
+    },
+    {
+      id:'j3_8', imp:true,
+      q:'How do you implement inheritance in JavaScript — pre-ES6 and ES6+?',
+      a:`<b>Pre-ES6 (prototype chain):</b> manually set up prototype chain using <code>Object.create</code>.<br>
+      <b>ES6+ (class syntax):</b> syntactic sugar over prototype chain — cleaner, same mechanism under the hood.`,
+      code:`// Pre-ES6 — Prototypal inheritance
+function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.speak = function() {
+  return this.name + ' speaks';
+};
+
+function Dog(name, breed) {
+  Animal.call(this, name); // call parent constructor
+  this.breed = breed;
+}
+Dog.prototype = Object.create(Animal.prototype);
+Dog.prototype.constructor = Dog;
+Dog.prototype.bark = function() { return 'Woof!'; };
+
+// ES6 Class (same thing, cleaner)
+class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return this.name + ' speaks'; }
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name); // MUST call super first
+    this.breed = breed;
+  }
+  bark() { return 'Woof!'; }
+}
+
+const d = new Dog('Rex', 'Labrador');
+d.speak(); // 'Rex speaks'
+d instanceof Dog;    // true
+d instanceof Animal; // true`,
+      followup:['What does super() do internally?','Can you extend built-in classes like Array?','What is the difference between class and function constructor?']
+    }
+  ],
+
+  4: [
+    {
+      id:'j4_1', imp:true,
+      q:'How does the V8 engine optimize JavaScript? What are hidden classes?',
+      a:`V8 optimizes via <b>JIT (Just-In-Time) compilation</b>:<br>
+      1. <b>Parser</b> → AST<br>
+      2. <b>Ignition</b> (interpreter) → bytecode (fast startup, low memory)<br>
+      3. <b>TurboFan</b> (optimizing compiler) → machine code for "hot" functions<br>
+      4. If assumptions fail (deoptimization) → falls back to bytecode<br><br>
+      <b>Hidden Classes:</b> V8 creates internal C++ classes (shapes) to speed up property lookup. Objects with same properties in same order share a hidden class → fast. Different order → different hidden class → slower.`,
+      code:`// SLOW — different hidden classes
+function Point(x, y) {
+  if (Math.random() > 0.5) {
+    this.x = x;
+    this.y = y;
+  } else {
+    this.y = y; // different order!
+    this.x = x;
+  }
+}
+
+// FAST — always same order, same hidden class
+function Point(x, y) {
+  this.x = x;
+  this.y = y;
+}
+
+// SLOW — adding properties after construction
+const obj = {};
+obj.x = 1; // hidden class 1 → 2 (transition)
+obj.y = 2; // hidden class 2 → 3 (another transition)
+
+// FAST — declare all properties in constructor
+function Point(x, y) {
+  this.x = x; // V8 knows the shape upfront
+  this.y = y;
+}`,
+      followup:['What is deoptimization in V8?','What are inline caches?','How does V8 handle polymorphic vs monomorphic call sites?']
+    },
+    {
+      id:'j4_2', imp:true,
+      q:'What is the execution order of process.nextTick, Promise, setTimeout, setImmediate in Node.js?',
+      a:`Node.js event loop order:<br><br>
+      1. <b>Synchronous code</b><br>
+      2. <b>process.nextTick()</b> — runs before ALL other async (even before Promises!)<br>
+      3. <b>Promise microtasks</b> (.then callbacks)<br>
+      4. <b>setTimeout / setInterval</b> (timers phase)<br>
+      5. <b>setImmediate</b> (check phase — after I/O)<br><br>
+      <b>process.nextTick</b> → NOT actually the event loop; runs at end of current operation before returning to event loop.`,
+      code:`console.log('1 sync');
+
+setTimeout(() => console.log('5 setTimeout'), 0);
+setImmediate(() => console.log('6 setImmediate'));
+
+Promise.resolve().then(() => console.log('3 Promise'));
+
+process.nextTick(() => console.log('2 nextTick'));
+
+console.log('1b sync');
+
+// Output:
+// 1 sync
+// 1b sync
+// 2 nextTick    ← before Promise!
+// 3 Promise
+// 5 setTimeout  ← or 6 first (I/O context dependent)
+// 6 setImmediate`,
+      followup:['When would you use process.nextTick?','What is the danger of recursive process.nextTick?','How is Node.js event loop different from browser event loop?']
+    },
+    {
+      id:'j4_3', imp:true,
+      q:'How do you prevent XSS and other JavaScript security vulnerabilities?',
+      a:`<b>XSS (Cross-Site Scripting)</b> — attacker injects malicious scripts.<br>
+      Prevention:<br>
+      • Never use <code>innerHTML</code> with user input — use <code>textContent</code> or <code>innerText</code><br>
+      • Sanitize with DOMPurify or similar library<br>
+      • Set <b>Content Security Policy (CSP)</b> headers<br>
+      • <code>HttpOnly</code> cookies — JS can't access them<br><br>
+      <b>Prototype Pollution</b>:<br>
+      • Validate keys — reject <code>__proto__</code>, <code>constructor</code>, <code>prototype</code><br>
+      • Use <code>Object.create(null)</code> for maps<br>
+      • <code>Object.freeze(Object.prototype)</code>`,
+      code:`// XSS vulnerable ❌
+div.innerHTML = userInput; // attacker sends "<script>steal()</script>"
+
+// Safe ✅
+div.textContent = userInput; // treated as text, not HTML
+
+// Or sanitize HTML if you need to render it
+import DOMPurify from 'dompurify';
+div.innerHTML = DOMPurify.sanitize(userInput);
+
+// CSP Header (set by server)
+// Content-Security-Policy: default-src 'self'; script-src 'self'
+
+// Prototype pollution prevention
+function safeSet(obj, key, value) {
+  if (['__proto__', 'constructor', 'prototype'].includes(key)) {
+    throw new Error('Dangerous key: ' + key);
+  }
+  obj[key] = value;
+}`,
+      followup:['What is CSRF and how do you prevent it?','How does HttpOnly prevent XSS cookie theft?','What is a nonce in CSP?']
+    },
+    {
+      id:'j4_4', imp:true,
+      q:'When and how should you use Web Workers in JavaScript?',
+      a:`Web Workers run scripts in a <b>background thread</b>, separate from the main UI thread.<br><br>
+      <b>Use when:</b><br>
+      • Heavy computation (image processing, encryption, large data sorting)<br>
+      • Parsing large JSON<br>
+      • Running WASM<br><br>
+      <b>Limitations:</b> no DOM access, no window object. Communicate via <code>postMessage</code> (structured clone).`,
+      code:`// main.js
+const worker = new Worker('worker.js');
+
+worker.postMessage({ data: largeArray }); // send data
+
+worker.onmessage = (e) => {
+  console.log('Result:', e.data.result);
+};
+
+worker.onerror = (err) => {
+  console.error('Worker error:', err);
+};
+
+// Terminate when done
+// worker.terminate();
+
+// worker.js (separate file)
+self.onmessage = (e) => {
+  const { data } = e.data;
+  // heavy computation here — won't block UI
+  const result = data.sort((a, b) => a - b);
+  self.postMessage({ result });
+};
+
+// SharedArrayBuffer for zero-copy transfer (advanced)
+const buffer = new SharedArrayBuffer(1024);
+worker.postMessage({ buffer }, [buffer]); // transferable`,
+      followup:['What is the difference between SharedWorker and Web Worker?','How do you share memory between worker and main thread?','What is an OffscreenCanvas?']
+    },
+    {
+      id:'j4_5',
+      q:'How do ES Modules differ from CommonJS? How does tree shaking work?',
+      a:`<b>CommonJS</b> (Node legacy):<br>
+      • <code>require()</code> / <code>module.exports</code><br>
+      • <b>Synchronous</b>, resolved at <b>runtime</b><br>
+      • Dynamic — <code>require(variable)</code> possible<br>
+      • Cannot be statically analysed<br><br>
+      <b>ES Modules</b> (modern standard):<br>
+      • <code>import</code> / <code>export</code><br>
+      • <b>Static</b> — resolved at parse time<br>
+      • <b>Async</b> (native in browser)<br>
+      • <b>Tree-shakeable</b> — bundlers can remove unused exports<br><br>
+      <b>Tree shaking:</b> bundler (Rollup/Webpack) statically analyses imports and <b>eliminates unused exports</b>. Only works with ESM because CJS dynamic require can't be statically determined.`,
+      code:`// CommonJS — cannot tree shake
+const { readFile } = require('fs'); // imports entire module at runtime
+
+// ESM — tree shakeable
+import { readFile } from 'fs';     // bundler knows exactly what's needed
+
+// Named exports — tree shakeable
+export function add(a, b) { return a + b; }
+export function subtract(a, b) { return a - b; }
+
+// If consumer only uses add, subtract is removed in bundle
+import { add } from './math.js';   // subtract is dead code → tree shaken`,
+      followup:['How do you use ESM in Node.js?','What is the difference between static and dynamic import()?','Why do some libraries ship both CJS and ESM builds?']
+    },
+    {
+      id:'j4_6',
+      q:'How would you design a JavaScript caching/memoization system for a large-scale app?',
+      a:`For large-scale, a simple Map won't do — you need an <b>LRU (Least Recently Used) cache</b> with size limits.<br><br>
+      Design: <b>Map + doubly linked list</b> for O(1) get and set.<br>
+      Or use Map with insertion order (JS Maps maintain insertion order) for a simpler version.`,
+      code:`class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.cache = new Map(); // maintains insertion order
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+    // Move to end (most recently used)
+    const val = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, val);
+    return val;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+    } else if (this.cache.size >= this.capacity) {
+      // Delete first (least recently used)
+      this.cache.delete(this.cache.keys().next().value);
+    }
+    this.cache.set(key, value);
+  }
+}
+
+const cache = new LRUCache(3);
+cache.put('a', 1);
+cache.put('b', 2);
+cache.put('c', 3);
+cache.get('a');      // 1 — now most recent
+cache.put('d', 4);  // evicts 'b' (LRU)
+cache.get('b');     // -1`,
+      followup:['How would you add TTL (time-to-live) expiry?','How would you make it thread-safe (if using SharedWorker)?','What are the time complexities?']
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      id:'c1_1', title:'Reverse a String (without .reverse())', diff:'easy',
+      desc:'Write a function to reverse a string without using the built-in reverse() method.',
+      code:`function reverseString(str) {
+  let result = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+
+// Alternative 1: spread + reduce
+const rev1 = str => [...str].reduce((acc, ch) => ch + acc, '');
+
+// Alternative 2: recursion
+const rev2 = str => str.length <= 1 ? str : rev2(str.slice(1)) + str[0];
+
+console.log(reverseString('hello')); // 'olleh'`,
+      complexity:'Time: O(n) | Space: O(n)'
+    },
+    {
+      id:'c1_2', title:'Find Duplicates in an Array', diff:'easy',
+      desc:'Return all duplicate values from an array.',
+      code:`function findDuplicates(arr) {
+  const seen = new Set();
+  const dups = new Set();
+  for (const item of arr) {
+    if (seen.has(item)) dups.add(item);
+    else seen.add(item);
+  }
+  return [...dups];
+}
+
+console.log(findDuplicates([1,2,3,2,4,3,5])); // [2, 3]
+console.log(findDuplicates(['a','b','a','c'])); // ['a']`,
+      complexity:'Time: O(n) | Space: O(n)'
+    },
+    {
+      id:'c1_3', title:'FizzBuzz', diff:'easy',
+      desc:'Classic: for 1–n, print "Fizz" for multiples of 3, "Buzz" for 5, "FizzBuzz" for both.',
+      code:`function fizzBuzz(n) {
+  for (let i = 1; i <= n; i++) {
+    if (i % 15 === 0) console.log('FizzBuzz');
+    else if (i % 3 === 0) console.log('Fizz');
+    else if (i % 5 === 0) console.log('Buzz');
+    else console.log(i);
+  }
+}
+fizzBuzz(15);`,
+      complexity:'Time: O(n) | Space: O(1)'
+    }
+  ],
+  2: [
+    {
+      id:'c2_1', title:'Implement Debounce', diff:'medium',
+      desc:'Create a debounce function that delays execution until after N ms of inactivity.',
+      code:`function debounce(fn, delay) {
+  let timerId;
+  return function(...args) {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}
+
+// Usage
+const search = debounce((query) => {
+  console.log('Searching:', query);
+}, 300);
+
+// Typing fast — only last call executes
+search('h');
+search('he');
+search('hel');
+search('hell');
+search('hello'); // ← only this fires after 300ms`,
+      complexity:'Each call: O(1)'
+    },
+    {
+      id:'c2_2', title:'Flatten Nested Array', diff:'medium',
+      desc:'Write a function to deeply flatten a nested array to any depth.',
+      code:`// Recursive
+function flatten(arr) {
+  return arr.reduce((acc, item) => {
+    if (Array.isArray(item)) {
+      return acc.concat(flatten(item));
+    }
+    return [...acc, item];
+  }, []);
+}
+
+// Using flat() — built-in
+[1,[2,[3,[4]]]].flat(Infinity); // [1,2,3,4]
+
+// Stack-based (iterative, no recursion)
+function flattenIterative(arr) {
+  const stack = [...arr];
+  const result = [];
+  while (stack.length) {
+    const item = stack.pop();
+    if (Array.isArray(item)) stack.push(...item);
+    else result.unshift(item);
+  }
+  return result;
+}
+
+console.log(flatten([1,[2,[3,[4,5]]],6])); // [1,2,3,4,5,6]`,
+      complexity:'Time: O(n) | Space: O(n) where n = total elements'
+    },
+    {
+      id:'c2_3', title:'Implement Promise.all from scratch', diff:'hard',
+      desc:'Re-implement Promise.all — resolves when all resolve, rejects if any rejects.',
+      code:`function myPromiseAll(promises) {
+  return new Promise((resolve, reject) => {
+    if (!promises.length) return resolve([]);
+
+    const results = new Array(promises.length);
+    let resolved = 0;
+
+    promises.forEach((p, i) => {
+      Promise.resolve(p).then((val) => {
+        results[i] = val;
+        resolved++;
+        if (resolved === promises.length) {
+          resolve(results);
+        }
+      }).catch(reject); // first rejection → rejects all
+    });
+  });
+}
+
+// Test
+myPromiseAll([
+  Promise.resolve(1),
+  Promise.resolve(2),
+  Promise.resolve(3)
+]).then(console.log); // [1, 2, 3]
+
+myPromiseAll([
+  Promise.resolve(1),
+  Promise.reject('error'),
+]).catch(console.error); // 'error'`,
+      complexity:'Time: O(n) | Runs all in parallel'
+    },
+    {
+      id:'c2_4', title:'Group Array by Key', diff:'medium',
+      desc:'Group an array of objects by a specific key.',
+      code:`function groupBy(arr, key) {
+  return arr.reduce((groups, item) => {
+    const val = typeof key === 'function' ? key(item) : item[key];
+    if (!groups[val]) groups[val] = [];
+    groups[val].push(item);
+    return groups;
+  }, {});
+}
+
+const users = [
+  { name: 'Alice', role: 'admin' },
+  { name: 'Bob', role: 'user' },
+  { name: 'Charlie', role: 'admin' },
+];
+
+groupBy(users, 'role');
+// { admin: [{Alice},{Charlie}], user: [{Bob}] }
+
+// Also works with function key
+groupBy([1,2,3,4,5,6], n => n % 2 === 0 ? 'even' : 'odd');
+// { odd: [1,3,5], even: [2,4,6] }`,
+      complexity:'Time: O(n) | Space: O(n)'
+    }
+  ],
+  3: [
+    {
+      id:'c3_1', title:'Implement Memoize with WeakMap', diff:'medium',
+      desc:'Build a memoize function that handles object arguments efficiently using WeakMap.',
+      code:`function memoize(fn) {
+  const primitiveCache = new Map();
+  const objectCache = new WeakMap();
+
+  return function(...args) {
+    // For single object arg — use WeakMap (GC friendly)
+    if (args.length === 1 && typeof args[0] === 'object' && args[0] !== null) {
+      if (objectCache.has(args[0])) return objectCache.get(args[0]);
+      const result = fn.apply(this, args);
+      objectCache.set(args[0], result);
+      return result;
+    }
+    // For primitives — use Map
+    const key = JSON.stringify(args);
+    if (primitiveCache.has(key)) return primitiveCache.get(key);
+    const result = fn.apply(this, args);
+    primitiveCache.set(key, result);
+    return result;
+  };
+}
+
+// LRU Memoize (bounded cache)
+function memoizeWithLimit(fn, maxSize = 100) {
+  const cache = new Map();
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) {
+      const val = cache.get(key);
+      cache.delete(key); cache.set(key, val); // LRU move to end
+      return val;
+    }
+    if (cache.size >= maxSize) {
+      cache.delete(cache.keys().next().value); // evict oldest
+    }
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}`,
+      complexity:'Get/Set: O(1) amortized'
+    },
+    {
+      id:'c3_2', title:'Implement EventEmitter Class', diff:'medium',
+      desc:'Build a pub/sub EventEmitter class with on, off, once, and emit methods.',
+      code:`class EventEmitter {
+  constructor() {
+    this._events = {};
+  }
+
+  on(event, listener) {
+    if (!this._events[event]) this._events[event] = [];
+    this._events[event].push(listener);
+    return this; // chainable
+  }
+
+  off(event, listener) {
+    if (!this._events[event]) return this;
+    this._events[event] = this._events[event].filter(l => l !== listener);
+    return this;
+  }
+
+  once(event, listener) {
+    const wrapper = (...args) => {
+      listener.apply(this, args);
+      this.off(event, wrapper);
+    };
+    wrapper._original = listener; // for off() to find it
+    return this.on(event, wrapper);
+  }
+
+  emit(event, ...args) {
+    if (!this._events[event]) return false;
+    this._events[event].forEach(l => l.apply(this, args));
+    return true;
+  }
+
+  listenerCount(event) {
+    return (this._events[event] || []).length;
+  }
+}
+
+// Usage
+const emitter = new EventEmitter();
+emitter.on('data', data => console.log('received:', data));
+emitter.once('connect', () => console.log('connected!'));
+emitter.emit('data', { id: 1 }); // received: { id: 1 }
+emitter.emit('connect');         // connected!
+emitter.emit('connect');         // (nothing — once removed)`,
+      complexity:'on/off: O(1)/O(n) | emit: O(listeners)'
+    },
+    {
+      id:'c3_3', title:'Deep Equal Comparison', diff:'hard',
+      desc:'Implement a function that deeply compares two values for equality.',
+      code:`function deepEqual(a, b) {
+  // Same reference or primitive equality
+  if (a === b) return true;
+
+  // Both must be non-null objects
+  if (typeof a !== 'object' || typeof b !== 'object') return false;
+  if (a === null || b === null) return false;
+
+  // Handle Arrays
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) {
+    if (a.length !== b.length) return false;
+    return a.every((item, i) => deepEqual(item, b[i]));
+  }
+
+  // Plain objects
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every(key =>
+    Object.prototype.hasOwnProperty.call(b, key) && deepEqual(a[key], b[key])
+  );
+}
+
+deepEqual({ a: 1, b: [2, 3] }, { a: 1, b: [2, 3] }); // true
+deepEqual({ a: 1 }, { a: 1, b: 2 }); // false
+deepEqual([1, [2, 3]], [1, [2, 3]]); // true`,
+      complexity:'Time: O(n) where n = total nodes | Space: O(d) depth'
+    }
+  ],
+  4: [
+    {
+      id:'c4_1', title:'LRU Cache — O(1) get/put', diff:'hard',
+      desc:'Implement an LRU Cache using Map (insertion-order maintained in JS).',
+      code:`class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.cache = new Map();
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+    // Refresh: delete + re-insert = move to end
+    const val = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, val);
+    return val;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key); // remove old position
+    } else if (this.cache.size >= this.capacity) {
+      // Evict LRU (first key = oldest = least recently used)
+      this.cache.delete(this.cache.keys().next().value);
+    }
+    this.cache.set(key, value); // insert at end (most recent)
+  }
+
+  // Bonus: show current state
+  snapshot() { return [...this.cache.entries()]; }
+}
+
+const lru = new LRUCache(3);
+lru.put('a', 1);
+lru.put('b', 2);
+lru.put('c', 3);
+lru.get('a');      // 1 → 'a' moves to end
+lru.put('d', 4);  // evicts 'b' (LRU)
+lru.get('b');     // -1`,
+      complexity:'get: O(1) | put: O(1) | Space: O(capacity)'
+    },
+    {
+      id:'c4_2', title:'Promise Concurrency Limiter', diff:'hard',
+      desc:'Run N async tasks but only K at a time (like Promise.all with concurrency limit).',
+      code:`async function runWithConcurrency(tasks, limit) {
+  const results = [];
+  const executing = [];
+
+  for (const [i, task] of tasks.entries()) {
+    const p = Promise.resolve().then(() => task()).then(res => {
+      results[i] = res;
+      executing.splice(executing.indexOf(p), 1);
+    });
+    executing.push(p);
+
+    if (executing.length >= limit) {
+      await Promise.race(executing); // wait for one slot to free
+    }
+  }
+
+  await Promise.all(executing); // wait for remaining
+  return results;
+}
+
+// Usage: 10 tasks, max 3 concurrent
+const tasks = Array.from({ length: 10 }, (_, i) => () =>
+  new Promise(res => setTimeout(() => {
+    console.log('Task', i, 'done');
+    res(i);
+  }, Math.random() * 1000))
+);
+
+runWithConcurrency(tasks, 3).then(console.log);`,
+      complexity:'Space: O(limit) concurrent promises'
+    },
+    {
+      id:'c4_3', title:'Mini Reactive State System', diff:'hard',
+      desc:'Build a simplified Vue-like reactive system using Proxy and dependency tracking.',
+      code:`// Dependency tracker
+let activeEffect = null;
+
+class Dep {
+  constructor() { this.subscribers = new Set(); }
+  depend() { if (activeEffect) this.subscribers.add(activeEffect); }
+  notify() { this.subscribers.forEach(e => e()); }
+}
+
+function reactive(obj) {
+  const deps = {};
+  return new Proxy(obj, {
+    get(target, key) {
+      if (!deps[key]) deps[key] = new Dep();
+      deps[key].depend();           // track dependency
+      return target[key];
+    },
+    set(target, key, value) {
+      target[key] = value;
+      if (deps[key]) deps[key].notify(); // re-run effects
+      return true;
+    }
+  });
+}
+
+function watchEffect(fn) {
+  activeEffect = fn;
+  fn();              // run once to track dependencies
+  activeEffect = null;
+}
+
+// Demo
+const state = reactive({ count: 0, name: 'Baljeet' });
+
+watchEffect(() => {
+  console.log('Count is:', state.count);
+});
+// Logs: "Count is: 0"
+
+state.count = 1; // Logs: "Count is: 1" ← auto!
+state.count = 2; // Logs: "Count is: 2" ← auto!`,
+      complexity:'get/set: O(subscribers) | Space: O(deps × subscribers)'
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    { q:'What is the output?\n`[1,2,3].map(parseInt)`', a:'[1, NaN, NaN] — because map passes (value, index, arr) to parseInt; parseInt(1,0)=1, parseInt(2,1)=NaN, parseInt(3,2)=NaN.' },
+    { q:'What does `0.1 + 0.2 === 0.3` return?', a:'false — floating point precision issue. 0.1+0.2 = 0.30000000000000004. Use: Math.abs(0.1+0.2 - 0.3) < Number.EPSILON' },
+    { q:'What is the value of `typeof typeof 42`?', a:'"string" — typeof 42 = "number", typeof "number" = "string"' },
+  ],
+  4: [
+    { q:'Can you have async constructor() in a class?', a:'No. Constructors must be synchronous. Pattern: static async create() factory method that calls new + await init.' },
+    { q:'What is the difference between task microtask and animation frame?', a:'requestAnimationFrame fires before paint (~16ms), after all microtasks. Use for visual updates to sync with browser render cycle.' },
+    { q:'What happens when you delete a property accessed via a Proxy?', a:'The deleteProperty trap fires. If not defined, default behavior applies. Must return true to indicate success.' },
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const LS_DONE = 'js_prep_done';
+const LS_BKD  = 'js_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderQA(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = QA[level].map((q, i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')" title="Bookmark">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')" title="Mark done">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">JavaScript</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoding(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">Solution</div><pre>${esc(p.code)}</pre></div>
+        ${p.complexity?`<p style="margin-top:8px"><span class="cx">⏱ ${esc(p.complexity)}</span></p>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTricky(containerId, level) {
+  const el = document.getElementById(containerId);
+  if (!TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div class="ans">${esc(t.a)}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  const qs = QA[level] || [];
+  const doneCount = qs.filter(q => done.has(q.id)).length;
+  const bkdCount  = qs.filter(q => bkd.has(q.id)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${impCount}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${doneCount}</span><div class="sl">Completed</div></div>
+    <div class="sc"><span class="sn">${bkdCount}</span><div class="sl">Bookmarked</div></div>
+  `;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const doneCount = all.filter(q => done.has(q.id)).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done (${pct}%)`;
+  // Re-render current level stats
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+// ═══════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════
+function toggleQ(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleCP(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (done.has(id)) {
+    done.delete(id);
+    el.classList.remove('done');
+    el.querySelector('.dnbtn').textContent = '⬜';
+  } else {
+    done.add(id);
+    el.classList.add('done');
+    el.querySelector('.dnbtn').textContent = '✅';
+  }
+  saveDone();
+  updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (bkd.has(id)) {
+    bkd.delete(id);
+    el.classList.remove('bkd');
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  } else {
+    bkd.add(id);
+    el.classList.add('bkd');
+    el.querySelector('.bkbtn').textContent = '🔖';
+  }
+  saveBkd();
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  // Level content
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  // Tabs
+  document.querySelectorAll('.ltab').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll(`.ltab[data-l="${level}"]`).forEach(el => el.classList.add('on'));
+  // Sidebar
+  document.querySelectorAll('.lbtn[onclick]').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll(`.lbtn[onclick*="go(${level})"]`).forEach(el => el.classList.add('on'));
+
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSearch(val) {
+  const q = val.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.qc').forEach(el => {
+    const text = el.querySelector('.qq').textContent.toLowerCase();
+    if (!q || text.includes(q)) {
+      el.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      el.classList.add('hidden');
+    }
+  });
+  document.getElementById('nores').style.display = (q && visibleCount === 0) ? 'block' : 'none';
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(LS_DONE);
+  localStorage.removeItem(LS_BKD);
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent = '⬜';
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+(function init() {
+  for (let l = 1; l <= 4; l++) {
+    renderQA('qa' + l, l);
+    renderCoding('cp' + l, l);
+    renderTricky('trk' + l, l);
+    renderStats('st' + l, l);
+  }
+  // Apply saved state to cards
+  [...done].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('done'); el.querySelector('.dnbtn').textContent = '✅'; }
+  });
+  [...bkd].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('bkd'); el.querySelector('.bkbtn').textContent = '🔖'; }
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
