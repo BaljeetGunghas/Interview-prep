@@ -11,6 +11,7 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | Skill | Levels | Questions | Coding | Preview |
 |-------|--------|-----------|--------|---------|
 | 🟡 JavaScript | L1 → L4 | 32 | 10 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/javascript.html) |
+| ⚛️ React | L1 → L4 | 30 | 10 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/react.html) |
 
 ---
 

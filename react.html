@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f5f9fc;
+  --surface:#ffffff;
+  --border:#ddeaf2;
+  --text:#1a2e3b;
+  --text2:#5a7a8a;
+  --l1:#0f9d58;--l1s:#d4f5e9;
+  --l2:#087ea4;--l2s:#d0edf7;
+  --l3:#e67e22;--l3s:#fde9d0;
+  --l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;
+  --red:#c0392b;--green:#0f9d58;--blue:#087ea4;
+  --code:#1a1f2e;
+  --sb:#0d2137;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Patrick Hand','Comic Sans MS',cursive;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  font-size:16px;
+  line-height:1.78;
+}
+
+/* ─── SIDEBAR ─── */
+#sb{
+  width:260px;min-width:260px;
+  background:var(--sb);
+  color:#e2e8f0;
+  position:fixed;top:0;left:0;
+  height:100vh;overflow-y:auto;
+  z-index:200;
+  display:flex;flex-direction:column;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+.sb-logo{
+  padding:20px 20px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.sb-logo h2{
+  font-family:'Caveat',cursive;
+  font-size:22px;color:#61dafb;
+  display:flex;align-items:center;gap:8px;
+}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:1.2px;color:rgba(255,255,255,.3);
+  display:block;margin-bottom:8px;font-weight:600;
+}
+
+.skill-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;
+  background:rgba(97,218,251,.12);
+  border:1px solid rgba(97,218,251,.25);
+  border-radius:8px;
+  font-size:14px;color:#61dafb;
+  font-family:'Patrick Hand',cursive;
+  margin-bottom:4px;
+}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+
+.lbtn{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:9px 12px;
+  background:none;border:none;border-radius:8px;
+  color:rgba(255,255,255,.65);
+  font-family:'Patrick Hand',cursive;font-size:15px;
+  cursor:pointer;margin-bottom:3px;
+  transition:all .2s;text-align:left;
+}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.lbtn.on{background:rgba(255,255,255,.1)}
+
+.badge{
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.b1{background:var(--l1)}.b2{background:var(--l2)}
+.b3{background:var(--l3)}.b4{background:var(--l4)}
+
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+
+.prog-wrap{
+  padding:16px;
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:auto;
+}
+.prog-wrap label{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:1.2px;color:rgba(255,255,255,.3);
+  display:block;margin-bottom:8px;
+}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#61dafb;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{
+  margin-top:10px;background:none;
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.35);
+  padding:4px 12px;border-radius:20px;
+  cursor:pointer;font-size:12px;
+  font-family:'Patrick Hand',cursive;transition:all .2s;
+}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+
+/* ─── MAIN ─── */
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+
+/* ─── CONTENT ─── */
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+
+.lc{display:none}.lc.on{display:block}
+
+/* Level banner */
+.lvl-banner{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;border-radius:12px;
+  margin-bottom:24px;border:1.5px solid;
+}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+
+/* Stats */
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;padding:10px 18px;
+  text-align:center;min-width:88px;
+  box-shadow:var(--shadow);
+}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+
+/* Section header */
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--text);
+  padding-bottom:3px;border-bottom:2.5px solid var(--text);
+}
+.sec-hdr .ic{font-size:20px}
+
+/* Inline highlights */
+.r{color:var(--red);font-weight:600}
+.g{color:var(--green);font-weight:600}
+.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+
+/* Q&A cards */
+.qc{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform .15s,box-shadow .15s;
+}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}
+.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}
+.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{
+  width:28px;height:28px;border-radius:7px;
+  background:var(--text);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+  font-family:'Caveat',cursive;font-weight:600;
+}
+.qc[data-level="1"] .qn{background:var(--l1)}
+.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}
+.qc[data-level="4"] .qn{background:var(--l4)}
+
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{
+  background:var(--red);color:#fff;
+  font-size:11px;padding:2px 8px;border-radius:20px;
+  font-family:'Patrick Hand',cursive;white-space:nowrap;
+}
+.bkbtn,.dnbtn{
+  background:none;border:none;cursor:pointer;
+  font-size:16px;padding:2px;line-height:1;transition:transform .2s;
+}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+
+.al{
+  display:block;font-family:'Caveat',cursive;font-size:14px;
+  color:var(--green);margin:10px 0 6px;font-weight:600;
+}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* Code block */
+.cb{
+  background:var(--code);border-radius:10px;
+  padding:16px 18px;margin:10px 0;
+  overflow-x:auto;position:relative;max-width:100%;
+}
+.cb pre{
+  font-family:'Courier New',Courier,monospace;font-size:13px;
+  color:#abb2bf;white-space:pre;line-height:1.65;
+  display:inline-block;min-width:100%;
+}
+.cbl{
+  position:absolute;top:8px;right:10px;
+  background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);
+  font-size:11px;padding:2px 9px;border-radius:8px;
+  font-family:'Patrick Hand',cursive;pointer-events:none;
+}
+
+/* Follow-up */
+.fu{
+  margin-top:10px;padding:10px 14px;
+  background:rgba(8,126,164,.05);
+  border-left:3px solid var(--l2);border-radius:0 8px 8px 0;
+}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+
+/* Coding problem */
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+
+/* Tricky */
+.trk{
+  background:var(--surface);
+  border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+
+/* Remember */
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* Mistakes */
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* Tip */
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+
+@media(max-width:768px){
+  #sb{transform:translateX(-260px);transition:transform .3s}
+  #sb.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #mob{display:flex!important}
+  #cont{padding:16px 16px 60px}
+}
+#mob{
+  display:none;position:fixed;bottom:20px;left:20px;
+  z-index:300;background:var(--text);color:#fff;
+  border:none;border-radius:50%;width:46px;height:46px;
+  font-size:20px;cursor:pointer;
+  align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+@media print{
+  #sb,#mob,.qacts,.arr{display:none!important}
+  #main{margin-left:0}
+  .qb,.cpb{display:block!important}
+  body{background:#fff}
+  .qc{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<nav id="sb">
+  <div class="sb-logo">
+    <h2>⚛️ Interview Prep</h2>
+    <p>Baljeet Singh · Senior Engineer</p>
+  </div>
+
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">
+      ⚛️ React
+      <a href="javascript.html">← JS</a>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)">
+      <span class="badge b1">1</span>Beginner
+      <span class="lbtn-pct" id="pct1"></span>
+    </button>
+    <button class="lbtn" onclick="go(2)">
+      <span class="badge b2">2</span>Intermediate
+      <span class="lbtn-pct" id="pct2"></span>
+    </button>
+    <button class="lbtn" onclick="go(3)">
+      <span class="badge b3">3</span>Advanced
+      <span class="lbtn-pct" id="pct3"></span>
+    </button>
+    <button class="lbtn" onclick="go(4)">
+      <span class="badge b4">4</span>Expert
+      <span class="lbtn-pct" id="pct4"></span>
+    </button>
+  </div>
+
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="cont">
+
+    <!-- ── LEVEL 1 ── -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1">
+        <span style="font-size:28px">🌱</span>
+        <div><h2>Level 1 – Beginner</h2><p>JSX, components, props, state, hooks intro, event handling</p></div>
+      </div>
+      <div class="stats" id="st1"></div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Mutating state directly — always use the setter: <code>setState(newVal)</code></li>
+          <li>Forgetting <code>key</code> prop in lists — causes wrong re-renders</li>
+          <li>Using array index as key when list order can change</li>
+          <li>Calling hooks conditionally or inside loops (breaks Rules of Hooks)</li>
+          <li>Not understanding that <code>useState</code> updates are <span class="r">asynchronous</span></li>
+        </ul>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>React re-renders a component when its <b>state</b> or <b>props</b> change</li>
+          <li>JSX is syntactic sugar — compiles to <code>React.createElement()</code></li>
+          <li>Props flow <b>down</b> (parent → child), events flow <b>up</b></li>
+          <li><code>key</code> must be <b>unique and stable</b> — use IDs, not indexes</li>
+          <li>Hooks must be called at the <b>top level</b> of a function component</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 2 ── -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2">
+        <span style="font-size:28px">⚙️</span>
+        <div><h2>Level 2 – Intermediate</h2><p>useEffect, useRef, useContext, custom hooks, controlled forms, prop drilling</p></div>
+      </div>
+      <div class="stats" id="st2"></div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Missing dependency in <code>useEffect</code> deps array → stale closure bugs</li>
+          <li>Adding objects/arrays/functions to deps without memoization → infinite loops</li>
+          <li>Not cleaning up <code>useEffect</code> (timers, subscriptions, event listeners)</li>
+          <li>Using <code>useRef</code> to store derived state instead of <code>useMemo</code></li>
+          <li>Overusing <code>useContext</code> causing too many re-renders</li>
+        </ul>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li><code>useEffect</code> with <code>[]</code> = run once on mount</li>
+          <li><code>useEffect</code> with no array = run on every render</li>
+          <li><code>useRef</code> does NOT cause re-renders when its value changes</li>
+          <li>Return a cleanup function from <code>useEffect</code> to avoid leaks</li>
+          <li>Custom hooks must start with <code>use</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 3 ── -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3">
+        <span style="font-size:28px">🔥</span>
+        <div><h2>Level 3 – Advanced</h2><p>Performance, HOC, render props, portals, error boundaries, reconciliation</p></div>
+      </div>
+      <div class="stats" id="st3"></div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li><code>React.memo</code> prevents re-render when props haven't changed (shallow comparison)</li>
+          <li><code>useMemo</code> = memoize <b>values</b>, <code>useCallback</code> = memoize <b>functions</b></li>
+          <li>Error boundaries only catch errors in render/lifecycle, not async or event handlers</li>
+          <li>Portals render outside parent DOM but events still bubble through React tree</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 4 ── -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4">
+        <span style="font-size:28px">🏆</span>
+        <div><h2>Level 4 – Expert / Senior Engineer</h2><p>Fiber, Concurrent Mode, Suspense, Server Components, SSR, state management</p></div>
+      </div>
+      <div class="stats" id="st4"></div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+
+      <div class="tip">
+        <h3>💡 Senior Interview Tip</h3>
+        <p>When discussing performance: mention <b>measure first</b> (React DevTools Profiler, Lighthouse), then identify bottleneck (unnecessary renders, large bundles, slow data), then apply the right tool. Never optimise blindly.</p>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>React Fiber = new reconciler (React 16+). Enables interruption and prioritization</li>
+          <li>Concurrent Mode: React can prepare multiple UI states simultaneously</li>
+          <li>Server Components run only on the server — zero JS bundle impact</li>
+          <li>Hydration = attaching React event listeners to server-rendered HTML</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+const QA = {
+  1: [
+    {
+      id:'r1_1', imp:true,
+      q:'What is React? What problem does it solve?',
+      a:`React is a <b>JavaScript library for building user interfaces</b>, developed by Facebook (2013). It solves the problem of efficiently updating the DOM when application state changes.<br><br>
+      <b>Key ideas:</b><br>
+      • <b>Component-based</b> — UI split into reusable, self-contained pieces<br>
+      • <b>Declarative</b> — describe WHAT the UI should look like; React figures out HOW to update<br>
+      • <b>Virtual DOM</b> — lightweight copy of real DOM; React diffs and updates only changed parts<br>
+      • <b>Unidirectional data flow</b> — data flows top-down (parent → child)`,
+      followup:['What is the difference between React and a framework like Angular?','What is the Virtual DOM and how does diffing work?','Why is React declarative and why does that matter?']
+    },
+    {
+      id:'r1_2', imp:true,
+      q:'What is the Virtual DOM? How does React use it?',
+      a:`The Virtual DOM is a <b>lightweight JavaScript object tree</b> that mirrors the real DOM. React keeps a virtual copy in memory.<br><br>
+      <b>Process (Reconciliation):</b><br>
+      1. State/props change → React creates a new Virtual DOM tree<br>
+      2. <b>Diffing</b> — React compares new tree with previous tree (O(n) algorithm)<br>
+      3. <b>Patching</b> — only the changed nodes are updated in the real DOM<br><br>
+      <b>Why it's fast:</b> Real DOM operations are expensive. Batching updates to the real DOM via the Virtual DOM minimises reflows and repaints.`,
+      followup:['What are the assumptions React makes in its diffing algorithm?','Is Virtual DOM always faster than direct DOM manipulation?','What is the difference between Virtual DOM and Shadow DOM?']
+    },
+    {
+      id:'r1_3', imp:true,
+      q:'What is JSX? How does it work under the hood?',
+      a:`JSX (JavaScript XML) is a <b>syntax extension</b> that lets you write HTML-like code in JavaScript. It is <b>NOT HTML</b> — it compiles to <code>React.createElement()</code> calls.<br><br>
+      JSX must have a <b>single root element</b> (or use <code>&lt;Fragment&gt;</code> / <code>&lt;&gt;&lt;/&gt;</code>).<br>
+      Use <code>className</code> instead of <code>class</code>, <code>htmlFor</code> instead of <code>for</code>.`,
+      code:`// JSX
+const el = <h1 className="title">Hello, {name}!</h1>;
+
+// Compiles to:
+const el = React.createElement(
+  'h1',
+  { className: 'title' },
+  'Hello, ', name, '!'
+);
+
+// Fragment — no extra DOM node
+return (
+  <>
+    <Header />
+    <Main />
+  </>
+);`,
+      followup:['Why do you need to import React in older versions when using JSX?','Can you use JSX without React?','What are the JSX limitations?']
+    },
+    {
+      id:'r1_4', imp:true,
+      q:'What is the difference between functional and class components?',
+      a:`<b>Functional components</b> (modern, recommended):<br>
+      • Plain JS functions returning JSX<br>
+      • Use <b>hooks</b> for state and lifecycle<br>
+      • Simpler, less boilerplate<br>
+      • Easier to test<br><br>
+      <b>Class components</b> (legacy):<br>
+      • Extend <code>React.Component</code><br>
+      • Use <code>this.state</code> and lifecycle methods<br>
+      • More verbose, harder to reuse logic`,
+      code:`// Functional component (modern)
+function Greeting({ name }) {
+  const [count, setCount] = React.useState(0);
+  return <h1>Hello, {name}! Clicked: {count}</h1>;
+}
+
+// Class component (legacy)
+class Greeting extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { count: 0 };
+  }
+  render() {
+    return <h1>Hello, {this.props.name}! Clicked: {this.state.count}</h1>;
+  }
+}`,
+      followup:['Can class components be replaced entirely by functional components?','What do hooks not cover that class components can do?']
+    },
+    {
+      id:'r1_5', imp:true,
+      q:'What are props? How do you pass data between components?',
+      a:`<b>Props</b> (properties) are <b>read-only inputs</b> passed from parent to child. They make components reusable and configurable.<br><br>
+      • Props flow <b>downward</b> only (unidirectional)<br>
+      • To pass data <b>up</b>, pass a callback function as a prop<br>
+      • <code>children</code> is a special prop for nested JSX`,
+      code:`// Parent → Child (passing data down)
+function Parent() {
+  const [msg, setMsg] = React.useState('');
+  return (
+    <Child
+      message="Hello!"
+      onReply={(text) => setMsg(text)} // callback to lift state up
+    />
+  );
+}
+
+// Child → Parent (lifting state up)
+function Child({ message, onReply }) {
+  return (
+    <div>
+      <p>{message}</p>
+      <button onClick={() => onReply('Hi back!')}>Reply</button>
+    </div>
+  );
+}
+
+// children prop
+function Card({ children, title }) {
+  return <div className="card"><h2>{title}</h2>{children}</div>;
+}
+// Usage: <Card title="Info">Some content here</Card>`,
+      followup:['What is prop drilling and when does it become a problem?','What is the difference between props and state?','Can you mutate props?']
+    },
+    {
+      id:'r1_6', imp:true,
+      q:'What is useState? How does React handle state updates?',
+      a:`<code>useState</code> is a hook that adds <b>local state</b> to a functional component. When state updates, React <b>re-renders</b> the component.<br><br>
+      <b>Important behaviours:</b><br>
+      • State updates are <b>asynchronous</b> (batched in React 18)<br>
+      • Use functional updater <code>setState(prev => prev + 1)</code> when new state depends on old<br>
+      • Each <code>useState</code> call is independent<br>
+      • Setting the same value does NOT trigger a re-render (Object.is comparison)`,
+      code:`function Counter() {
+  const [count, setCount] = React.useState(0);
+  const [user, setUser] = React.useState({ name: 'Baljeet', age: 28 });
+
+  const increment = () => {
+    // Functional updater — safe when relying on previous value
+    setCount(prev => prev + 1);
+  };
+
+  const updateAge = () => {
+    // Spread to avoid mutating state
+    setUser(prev => ({ ...prev, age: prev.age + 1 }));
+  };
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={increment}>+1</button>
+      <p>User: {user.name}, {user.age}</p>
+      <button onClick={updateAge}>Birthday!</button>
+    </div>
+  );
+}`,
+      followup:['What happens if you call setState multiple times synchronously?','What is the difference between useState and useReducer?','How do you initialise state lazily?']
+    },
+    {
+      id:'r1_7', imp:true,
+      q:'What are React hooks? What are the rules of hooks?',
+      a:`Hooks are <b>functions that let you use React features (state, lifecycle, context) in functional components</b>. Introduced in React 16.8.<br><br>
+      <b>Built-in hooks:</b> useState, useEffect, useContext, useRef, useMemo, useCallback, useReducer, useId, useTransition…<br><br>
+      <b>Rules of Hooks (must follow):</b><br>
+      1. <span class="r">Only call hooks at the top level</span> — not inside loops, conditions, or nested functions<br>
+      2. <span class="r">Only call hooks inside React functions</span> — not regular JS functions<br><br>
+      Why: React relies on the <b>call order</b> of hooks to track state between renders.`,
+      code:`// ❌ Wrong — conditional hook
+function Bad({ show }) {
+  if (show) {
+    const [x, setX] = useState(0); // breaks hook ordering!
+  }
+}
+
+// ✅ Correct — condition inside hook
+function Good({ show }) {
+  const [x, setX] = useState(0);
+  if (!show) return null;
+  return <p>{x}</p>;
+}`,
+      followup:['Why does hook call order matter?','What would happen if you called a hook conditionally?','Can you call hooks inside a callback?']
+    },
+    {
+      id:'r1_8',
+      q:'What are keys in React? Why are they important in lists?',
+      a:`Keys are <b>special string attributes</b> that help React identify which items in a list have changed, been added, or removed.<br><br>
+      Without keys, React re-renders ALL list items on any change. With stable unique keys, React only updates the changed items.<br><br>
+      <b>Rules:</b><br>
+      • Must be <span class="hy">unique among siblings</span><br>
+      • Must be <span class="hy">stable</span> — don't change between renders<br>
+      • <span class="r">Don't use array index as key</span> if list order can change`,
+      code:`// ❌ Avoid index as key — breaks state if list reorders
+{items.map((item, index) => (
+  <Item key={index} {...item} />
+))}
+
+// ✅ Use stable unique ID
+{items.map(item => (
+  <Item key={item.id} {...item} />
+))}
+
+// ✅ Crypto-generated if no ID
+import { useId } from 'react';
+const id = useId(); // stable unique ID per component`,
+      followup:['What happens internally when React finds the same key?','Can you use Math.random() as a key?','What is the key reconciliation algorithm?']
+    }
+  ],
+
+  2: [
+    {
+      id:'r2_1', imp:true,
+      q:'Explain useEffect and its dependency array in detail.',
+      a:`<code>useEffect</code> lets you <b>synchronize a component with an external system</b> (API, DOM, timer, subscription).<br><br>
+      <b>Dependency array controls when it runs:</b><br>
+      • <code>useEffect(fn)</code> — runs after <b>every</b> render<br>
+      • <code>useEffect(fn, [])</code> — runs only <b>once</b> on mount<br>
+      • <code>useEffect(fn, [a, b])</code> — runs when <code>a</code> or <code>b</code> changes<br><br>
+      <b>Cleanup:</b> return a function to clean up before next effect or unmount.`,
+      code:`function Timer() {
+  const [seconds, setSeconds] = React.useState(0);
+
+  React.useEffect(() => {
+    const id = setInterval(() => setSeconds(s => s + 1), 1000);
+
+    // Cleanup — clears timer when component unmounts or effect re-runs
+    return () => clearInterval(id);
+  }, []); // empty deps = run once on mount
+
+  return <p>Time: {seconds}s</p>;
+}
+
+// Data fetching with cleanup
+function UserProfile({ userId }) {
+  const [user, setUser] = React.useState(null);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    fetchUser(userId).then(data => {
+      if (!cancelled) setUser(data);
+    });
+    return () => { cancelled = true; }; // prevent state update on unmounted component
+  }, [userId]); // re-run when userId changes
+
+  return user ? <p>{user.name}</p> : <p>Loading...</p>;
+}`,
+      followup:['What is the problem with async functions inside useEffect?','What happens when you put a function in the deps array?','What is useLayoutEffect and when do you use it?']
+    },
+    {
+      id:'r2_2', imp:true,
+      q:'What is useContext? When should you use it vs prop drilling?',
+      a:`<code>useContext</code> lets you read a value from a <b>React Context</b> without prop drilling through every intermediate component.<br><br>
+      <b>Use Context for:</b> theme, locale, authenticated user, app-level settings.<br>
+      <b>Don't overuse:</b> every context consumer re-renders when context value changes. Split contexts by update frequency.`,
+      code:`// 1. Create context
+const ThemeContext = React.createContext('light');
+
+// 2. Provide value
+function App() {
+  const [theme, setTheme] = React.useState('light');
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <Layout />
+    </ThemeContext.Provider>
+  );
+}
+
+// 3. Consume anywhere in the tree — no prop drilling
+function Button() {
+  const { theme, setTheme } = React.useContext(ThemeContext);
+  return (
+    <button
+      style={{ background: theme === 'dark' ? '#333' : '#fff' }}
+      onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
+    >
+      Toggle Theme
+    </button>
+  );
+}`,
+      followup:['Why does every consumer re-render when context changes?','How do you optimise Context to prevent unnecessary re-renders?','When would you choose Context over Redux/Zustand?']
+    },
+    {
+      id:'r2_3', imp:true,
+      q:'What is useRef? List its use cases.',
+      a:`<code>useRef</code> returns a mutable object <code>{ current: value }</code> that <b>persists across renders without causing re-renders</b>.<br><br>
+      <b>Use cases:</b><br>
+      1. <b>DOM access</b> — focus, measure, animate<br>
+      2. <b>Store mutable values</b> — previous value, timer ID, interval — anything that shouldn't trigger re-render<br>
+      3. <b>Escape hatch</b> — access latest value inside callbacks (stale closure fix)`,
+      code:`function SearchInput() {
+  // Use case 1: DOM access
+  const inputRef = React.useRef(null);
+  const focusInput = () => inputRef.current.focus();
+
+  // Use case 2: Store timer (no re-render needed)
+  const timerRef = React.useRef(null);
+  const start = () => { timerRef.current = setInterval(tick, 1000); };
+  const stop = () => clearInterval(timerRef.current);
+
+  // Use case 3: Previous value
+  const [count, setCount] = React.useState(0);
+  const prevCount = React.useRef(count);
+  React.useEffect(() => { prevCount.current = count; });
+  // Now prevCount.current holds the previous render's count
+
+  return (
+    <div>
+      <input ref={inputRef} />
+      <button onClick={focusInput}>Focus</button>
+      <p>Now: {count} | Before: {prevCount.current}</p>
+    </div>
+  );
+}`,
+      followup:['What is the difference between useRef and createRef?','When would you use a callback ref instead of useRef?','What is forwardRef and when do you need it?']
+    },
+    {
+      id:'r2_4', imp:true,
+      q:'What is prop drilling? How do you solve it?',
+      a:`Prop drilling is passing props through <b>multiple intermediate components</b> that don't need the data, just to get it to a deeply nested child.<br><br>
+      <b>Solutions:</b><br>
+      1. <b>React Context</b> — for global/shared state (theme, auth)<br>
+      2. <b>Component composition</b> — pass components as children/props<br>
+      3. <b>State management</b> — Redux, Zustand, Jotai for large apps<br>
+      4. <b>Custom hooks</b> — encapsulate shared logic`,
+      code:`// ❌ Prop drilling — user passed through 3 levels unnecessarily
+<App user={user}>
+  <Layout user={user}>
+    <Sidebar user={user}>
+      <UserMenu user={user} /> // ← only this needs it!
+    </Sidebar>
+  </Layout>
+</App>
+
+// ✅ Fix 1: Context
+const UserContext = React.createContext(null);
+function App() {
+  return (
+    <UserContext.Provider value={user}>
+      <Layout /> {/* no prop needed */}
+    </UserContext.Provider>
+  );
+}
+function UserMenu() {
+  const user = React.useContext(UserContext); // direct access
+}
+
+// ✅ Fix 2: Component composition
+function Layout({ children }) {
+  return <div>{children}</div>; // just passes children, doesn't care about user
+}
+<Layout><Sidebar><UserMenu user={user} /></Sidebar></Layout>`,
+      followup:['When is prop drilling acceptable?','What are the downsides of using Context everywhere?']
+    },
+    {
+      id:'r2_5', imp:true,
+      q:'What is the React component lifecycle? How do hooks map to lifecycle methods?',
+      a:`<b>Class component lifecycle:</b><br>
+      • <b>Mount:</b> constructor → render → componentDidMount<br>
+      • <b>Update:</b> render → componentDidUpdate<br>
+      • <b>Unmount:</b> componentWillUnmount<br><br>
+      <b>Hook equivalents:</b>`,
+      code:`// componentDidMount (run once after mount)
+useEffect(() => { fetchData(); }, []);
+
+// componentDidUpdate (run when dep changes)
+useEffect(() => { document.title = title; }, [title]);
+
+// componentWillUnmount (cleanup)
+useEffect(() => {
+  const sub = subscribe();
+  return () => sub.unsubscribe(); // cleanup = willUnmount
+}, []);
+
+// getDerivedStateFromProps — rarely needed
+// Just compute from props directly in render instead
+
+// shouldComponentUpdate → React.memo
+const MyComp = React.memo(({ value }) => <p>{value}</p>);
+
+// getSnapshotBeforeUpdate → useLayoutEffect
+useLayoutEffect(() => {
+  // runs synchronously after DOM mutations, before paint
+}, [dep]);`,
+      followup:['Why is componentWillMount deprecated?','What replaced componentWillReceiveProps?','Is there a hook equivalent for getSnapshotBeforeUpdate?']
+    },
+    {
+      id:'r2_6', imp:true,
+      q:'What is the difference between controlled and uncontrolled components?',
+      a:`<b>Controlled component:</b> form value is <b>controlled by React state</b>. Single source of truth.<br>
+      <b>Uncontrolled component:</b> form value is <b>managed by the DOM</b>. Access via <code>ref</code>.<br><br>
+      Always prefer controlled components for validation, conditional disabling, and dynamic forms.`,
+      code:`// Controlled — React owns the value
+function ControlledForm() {
+  const [name, setName] = React.useState('');
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+    />
+  );
+}
+
+// Uncontrolled — DOM owns the value
+function UncontrolledForm() {
+  const inputRef = React.useRef(null);
+  const handleSubmit = () => {
+    console.log(inputRef.current.value); // read on demand
+  };
+  return <input ref={inputRef} defaultValue="initial" />;
+}`,
+      followup:['When would you prefer an uncontrolled component?','How does React Hook Form use uncontrolled inputs to improve performance?']
+    },
+    {
+      id:'r2_7', imp:true,
+      q:'What are custom hooks? Create a practical example.',
+      a:`Custom hooks are <b>functions starting with <code>use</code></b> that encapsulate and reuse stateful logic across components. They can call other hooks.<br><br>
+      Benefits: DRY logic, easier testing, cleaner components.`,
+      code:`// useFetch — reusable data fetching hook
+function useFetch(url) {
+  const [data, setData] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fetch(url)
+      .then(r => r.json())
+      .then(d => { if (!cancelled) { setData(d); setLoading(false); } })
+      .catch(e => { if (!cancelled) { setError(e); setLoading(false); } });
+    return () => { cancelled = true; };
+  }, [url]);
+
+  return { data, loading, error };
+}
+
+// Usage — clean component
+function UserCard({ id }) {
+  const { data: user, loading, error } = useFetch('/api/users/' + id);
+  if (loading) return <Spinner />;
+  if (error) return <Error msg={error.message} />;
+  return <p>{user.name}</p>;
+}`,
+      followup:['How is a custom hook different from a utility function?','Can custom hooks share state between components?','How do you test a custom hook?']
+    },
+    {
+      id:'r2_8',
+      q:'What is useReducer? When would you use it over useState?',
+      a:`<code>useReducer</code> manages <b>complex state logic</b> with a reducer function (like Redux). Takes <code>(reducer, initialState)</code>, returns <code>[state, dispatch]</code>.<br><br>
+      <b>Use useReducer when:</b><br>
+      • State has multiple sub-values that change together<br>
+      • Next state depends on previous state in complex ways<br>
+      • State transitions are complex (form wizard, shopping cart)`,
+      code:`const initialState = { count: 0, step: 1 };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment': return { ...state, count: state.count + state.step };
+    case 'decrement': return { ...state, count: state.count - state.step };
+    case 'setStep':   return { ...state, step: action.payload };
+    case 'reset':     return initialState;
+    default: throw new Error('Unknown action: ' + action.type);
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = React.useReducer(reducer, initialState);
+  return (
+    <div>
+      <p>Count: {state.count} | Step: {state.step}</p>
+      <button onClick={() => dispatch({ type: 'increment' })}>+</button>
+      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>
+      <input
+        type="number"
+        value={state.step}
+        onChange={e => dispatch({ type: 'setStep', payload: +e.target.value })}
+      />
+      <button onClick={() => dispatch({ type: 'reset' })}>Reset</button>
+    </div>
+  );
+}`,
+      followup:['How is useReducer similar to Redux?','Can you combine useReducer with useContext for global state?','What is the immer library and how does it help with reducers?']
+    }
+  ],
+
+  3: [
+    {
+      id:'r3_1', imp:true,
+      q:'How does React reconciliation work? What is the diffing algorithm?',
+      a:`<b>Reconciliation</b> is React's process of comparing the new Virtual DOM tree with the previous one and deciding the minimal set of real DOM changes.<br><br>
+      <b>React's O(n) diffing heuristics:</b><br>
+      1. <b>Different types</b> → destroy old tree, build new from scratch<br>
+      2. <b>Same type, different element</b> → update attributes only<br>
+      3. <b>Lists</b> → use <code>key</code> to match items; without keys, all items below the change re-render<br><br>
+      <b>React Fiber</b> (React 16+) made reconciliation <b>incremental</b> — work can be paused, aborted, and restarted.`,
+      code:`// Scenario: type change → full rebuild
+// Before: <Counter />  After: <Timer />
+// React unmounts Counter and mounts Timer from scratch
+
+// Scenario: same type → only attributes updated
+// Before: <div className="old">  After: <div className="new">
+// React updates className only — does NOT recreate the div
+
+// Scenario: list without keys — React diffs positionally
+// Before: [A, B, C]  After: [X, A, B, C]
+// Without keys: all 4 updated ❌
+// With keys: only X inserted, A/B/C unchanged ✅`,
+      followup:['What is React Fiber and how does it improve reconciliation?','What is Concurrent Mode?','Why should you avoid changing component keys unnecessarily?']
+    },
+    {
+      id:'r3_2', imp:true,
+      q:'What are useMemo and useCallback? When should you use them?',
+      a:`<b>useMemo</b> memoizes the <b>result of a computation</b> — only recomputes when deps change.<br>
+      <b>useCallback</b> memoizes a <b>function reference</b> — only creates a new function when deps change.<br><br>
+      <b>When to use:</b><br>
+      • <code>useMemo</code> — expensive computations (sorting 10k items, complex derivations)<br>
+      • <code>useCallback</code> — functions passed to <code>React.memo</code> children, or in deps of <code>useEffect</code><br><br>
+      <b>⚠️ Don't over-optimise</b> — both have overhead. Profile first.`,
+      code:`function ProductList({ products, category }) {
+  // useMemo — only refilter when products or category changes
+  const filtered = React.useMemo(() =>
+    products.filter(p => p.category === category),
+    [products, category]
+  );
+
+  // useCallback — stable reference for memoized child
+  const handleSelect = React.useCallback((id) => {
+    console.log('Selected:', id);
+  }, []); // no deps — function never changes
+
+  return (
+    <ul>
+      {filtered.map(p => (
+        <ProductItem key={p.id} product={p} onSelect={handleSelect} />
+      ))}
+    </ul>
+  );
+}
+
+// React.memo — only re-renders if props change
+const ProductItem = React.memo(({ product, onSelect }) => {
+  console.log('render', product.id);
+  return <li onClick={() => onSelect(product.id)}>{product.name}</li>;
+});`,
+      followup:['What is referential equality and why does it matter here?','What is the difference between useMemo and useEffect?','How do you decide what goes in the deps array for useMemo?']
+    },
+    {
+      id:'r3_3', imp:true,
+      q:'What is React.memo? How does it differ from useMemo?',
+      a:`<code>React.memo</code> is a <b>Higher Order Component</b> that wraps a component and <b>skips re-rendering if props haven't changed</b> (shallow comparison).<br><br>
+      • <code>React.memo</code> → prevents component re-render<br>
+      • <code>useMemo</code> → memoizes a computed value inside a component<br><br>
+      <b>Custom comparison:</b> pass a second argument function to React.memo for deep comparison.`,
+      code:`// Basic React.memo
+const Avatar = React.memo(({ user }) => {
+  console.log('Avatar rendered');
+  return <img src={user.avatar} alt={user.name} />;
+});
+
+// With custom comparison
+const Chart = React.memo(
+  ({ data }) => <svg>{/* render chart */}</svg>,
+  (prevProps, nextProps) => {
+    // Return true to SKIP re-render (they're equal)
+    return prevProps.data.length === nextProps.data.length &&
+           prevProps.data[0].value === nextProps.data[0].value;
+  }
+);
+
+// When React.memo won't help:
+// If the parent passes new object/array/function literals every render,
+// shallow comparison always fails → still re-renders
+// Fix: useMemo / useCallback in parent`,
+      followup:['What is "referential equality" and why do object props break React.memo?','Is React.memo always beneficial?','How does PureComponent compare to React.memo?']
+    },
+    {
+      id:'r3_4', imp:true,
+      q:'What are Higher Order Components (HOC)? Give a practical example.',
+      a:`A <b>HOC</b> is a function that <b>takes a component and returns a new enhanced component</b>. Used to share cross-cutting concerns (auth, logging, theming) without modifying the original.<br><br>
+      Modern alternatives: <b>custom hooks</b> (preferred in most cases), render props.`,
+      code:`// HOC: withAuth — redirects if not logged in
+function withAuth(WrappedComponent) {
+  return function AuthenticatedComponent(props) {
+    const { isLoggedIn } = useAuth();
+
+    if (!isLoggedIn) {
+      return <Redirect to="/login" />;
+    }
+
+    return <WrappedComponent {...props} />;
+  };
+}
+
+// Usage
+const ProtectedDashboard = withAuth(Dashboard);
+// <ProtectedDashboard /> — auto-redirects if not logged in
+
+// HOC: withLogger — logs render times
+function withLogger(WrappedComponent) {
+  return function LoggedComponent(props) {
+    React.useEffect(() => {
+      console.log(WrappedComponent.name + ' mounted');
+      return () => console.log(WrappedComponent.name + ' unmounted');
+    }, []);
+    return <WrappedComponent {...props} />;
+  };
+}`,
+      followup:['What are the downsides of HOCs (wrapper hell, props collision)?','When would you prefer a custom hook over a HOC?','What is the render props pattern and how does it compare to HOC?']
+    },
+    {
+      id:'r3_5', imp:true,
+      q:'What are React Portals? When would you use them?',
+      a:`Portals let you render a component <b>outside its parent DOM node</b> while keeping it in the React tree.<br><br>
+      <b>Use cases:</b> modals, tooltips, dropdowns, notifications — anywhere you need to escape CSS overflow/z-index constraints of a parent.<br><br>
+      Events still <b>bubble through the React tree</b> (not the DOM tree).`,
+      code:`import { createPortal } from 'react-dom';
+
+function Modal({ isOpen, onClose, children }) {
+  if (!isOpen) return null;
+
+  // Renders into #modal-root (outside #app), but stays in React tree
+  return createPortal(
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        {children}
+        <button onClick={onClose}>✕</button>
+      </div>
+    </div>,
+    document.getElementById('modal-root') // target DOM node
+  );
+}
+
+// HTML: <div id="app"></div>
+//       <div id="modal-root"></div>
+// Modal renders in modal-root but events bubble to parent React components`,
+      followup:['How do events bubble through a portal?','Why do portals solve z-index and overflow issues?','What is the difference between createPortal and rendering outside React?']
+    },
+    {
+      id:'r3_6', imp:true,
+      q:'What are Error Boundaries? How do you implement one?',
+      a:`Error Boundaries are <b>class components</b> that catch JavaScript errors anywhere in their child component tree, log them, and display a fallback UI instead of crashing the whole app.<br><br>
+      They catch errors in: render, lifecycle methods, constructors.<br>
+      They do <b>NOT</b> catch: event handlers, async code, server-side errors, errors thrown by the boundary itself.`,
+      code:`class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('Caught:', error, info.componentStack);
+    // logErrorToService(error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || <h2>Something went wrong.</h2>;
+    }
+    return this.props.children;
+  }
+}
+
+// Usage
+<ErrorBoundary fallback={<ErrorPage />}>
+  <UserProfile />
+</ErrorBoundary>
+
+// React 19: use() + ErrorBoundary + Suspense are the modern pattern`,
+      followup:['Why can\'t you make a functional Error Boundary?','How do you handle async errors in React?','What is react-error-boundary library?']
+    },
+    {
+      id:'r3_7', imp:true,
+      q:'How do you optimise React application performance?',
+      a:`<b>Identify first (profile!)</b> → React DevTools Profiler, Lighthouse, Chrome Performance panel.<br><br>
+      <b>Techniques:</b><br>
+      • <b>React.memo</b> — skip re-renders for unchanged components<br>
+      • <b>useMemo / useCallback</b> — stable references for props and expensive values<br>
+      • <b>Code splitting</b> — <code>React.lazy</code> + <code>Suspense</code> for route-level splitting<br>
+      • <b>Virtualisation</b> — react-window for long lists (1000s of items)<br>
+      • <b>Avoid anonymous functions in JSX</b> — creates new reference each render<br>
+      • <b>Split Context</b> — separate frequently-updated from rarely-updated context<br>
+      • <b>useTransition</b> — mark non-urgent state updates as "transitions"`,
+      code:`// Code splitting — only load when needed
+const Dashboard = React.lazy(() => import('./Dashboard'));
+
+function App() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Dashboard />
+    </Suspense>
+  );
+}
+
+// useTransition — keep UI responsive during heavy updates
+function SearchResults({ query }) {
+  const [results, setResults] = React.useState([]);
+  const [isPending, startTransition] = React.useTransition();
+
+  const handleChange = (e) => {
+    startTransition(() => {
+      setResults(expensiveSearch(e.target.value)); // non-urgent
+    });
+  };
+
+  return (
+    <div>
+      <input onChange={handleChange} />
+      {isPending ? <Spinner /> : <ResultsList results={results} />}
+    </div>
+  );
+}`,
+      followup:['What is react-window and when should you use it?','How does useTransition differ from debouncing?','What is the bundle size impact of React itself?']
+    },
+    {
+      id:'r3_8',
+      q:'What is code splitting and lazy loading in React?',
+      a:`<b>Code splitting</b> breaks the JS bundle into smaller chunks loaded on demand, improving initial load time.<br><br>
+      <code>React.lazy()</code> dynamically imports a component, combined with <code>Suspense</code> for the loading state.<br><br>
+      In Next.js: <code>next/dynamic</code> does the same with SSR support.`,
+      code:`// Route-level code splitting
+import { lazy, Suspense } from 'react';
+import { Routes, Route } from 'react-router-dom';
+
+const Home = lazy(() => import('./pages/Home'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Settings = lazy(() => import('./pages/Settings'));
+
+function App() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/settings" element={<Settings />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+// In Next.js
+import dynamic from 'next/dynamic';
+const HeavyChart = dynamic(() => import('./HeavyChart'), {
+  ssr: false,         // skip server render
+  loading: () => <Skeleton />,
+});`,
+      followup:['What is the difference between static and dynamic imports?','How do you prefetch lazy components?','What are named exports with React.lazy?']
+    }
+  ],
+
+  4: [
+    {
+      id:'r4_1', imp:true,
+      q:'What is React Fiber? How does Concurrent Mode work?',
+      a:`<b>React Fiber</b> (React 16) is a complete rewrite of React's reconciliation engine. The old reconciler was <b>synchronous and blocking</b> — once it started, it couldn't stop. Fiber makes rendering <b>interruptible</b>.<br><br>
+      <b>Key ideas:</b><br>
+      • Work is broken into small units called "fibers"<br>
+      • React can <b>pause, resume, abort</b> render work<br>
+      • <b>Priority scheduling</b> — user interactions (clicks) are higher priority than background updates<br><br>
+      <b>Concurrent Mode</b> (React 18): React can prepare <b>multiple versions of the UI simultaneously</b> without blocking the main thread.`,
+      code:`// React 18 enables Concurrent Mode by default
+import { createRoot } from 'react-dom/client';
+const root = createRoot(document.getElementById('root'));
+root.render(<App />);
+
+// useTransition — mark state updates as low priority
+const [isPending, startTransition] = useTransition();
+startTransition(() => {
+  setSearchResults(search(query)); // non-urgent — won't block typing
+});
+
+// useDeferredValue — defer updating a part of the UI
+const deferredQuery = useDeferredValue(query);
+// deferredQuery lags behind query — React shows stale results while computing
+
+// Automatic batching (React 18): all updates batched
+setTimeout(() => {
+  setA(1); // } both batched into
+  setB(2); // } ONE re-render (old React: 2 renders)
+}, 0);`,
+      followup:['What is "tearing" in concurrent React?','How does React prevent tearing with useSyncExternalStore?','What is the difference between Concurrent Mode and legacy mode?']
+    },
+    {
+      id:'r4_2', imp:true,
+      q:'What is React Suspense? How does it work with data fetching?',
+      a:`<code>Suspense</code> lets you <b>declaratively specify the loading state</b> for a part of the component tree. While a child is loading, the nearest Suspense boundary shows a fallback.<br><br>
+      <b>Works with:</b><br>
+      • <code>React.lazy</code> — code splitting<br>
+      • Data fetching libraries that support Suspense (React Query, Relay, Next.js)<br>
+      • React 19: <code>use(promise)</code> hook<br><br>
+      React reads a "pending" signal thrown by the child (promise-based protocol).`,
+      code:`// Suspense + lazy (always works)
+const Profile = lazy(() => import('./Profile'));
+<Suspense fallback={<Skeleton />}><Profile /></Suspense>
+
+// Suspense + React Query (data fetching)
+function UserProfile({ id }) {
+  const { data: user } = useQuery({
+    queryKey: ['user', id],
+    queryFn: () => fetchUser(id),
+    suspense: true, // throws Promise when loading
+  });
+  return <p>{user.name}</p>; // only renders when data is ready
+}
+
+// Nested Suspense boundaries
+<Suspense fallback={<AppSkeleton />}>
+  <Header />
+  <Suspense fallback={<FeedSkeleton />}>
+    <Feed />
+  </Suspense>
+</Suspense>
+
+// React 19: use() hook
+function User({ id }) {
+  const user = use(fetchUser(id)); // throws promise internally
+  return <p>{user.name}</p>;
+}`,
+      followup:['What is the "fetch-on-render" vs "render-as-you-fetch" pattern?','How do you handle errors with Suspense?','What is streaming SSR with Suspense?']
+    },
+    {
+      id:'r4_3', imp:true,
+      q:'What are React Server Components (RSC)? How do they differ from SSR?',
+      a:`<b>Server Components</b> run <b>only on the server</b>. They render to HTML/RSC format, have zero JS bundle impact, and can directly access databases/APIs.<br><br>
+      <b>RSC vs SSR:</b><br>
+      • <b>SSR</b>: components run on server AND client (hydration). JS is still sent to browser.<br>
+      • <b>RSC</b>: components run <b>only on server</b>. No JS sent. No hydration needed.<br><br>
+      <b>RSC rules:</b> No state, no hooks, no browser APIs. Can use async/await directly.`,
+      code:`// Server Component (default in Next.js App Router)
+// app/page.tsx — runs on server ONLY
+async function ProductPage({ id }) {
+  // Direct DB access — no API route needed!
+  const product = await db.products.findById(id);
+
+  return (
+    <main>
+      <h1>{product.name}</h1>
+      {/* Client component for interactivity */}
+      <AddToCartButton productId={product.id} />
+    </main>
+  );
+}
+
+// Client Component — 'use client' directive
+'use client';
+import { useState } from 'react';
+
+function AddToCartButton({ productId }) {
+  const [added, setAdded] = useState(false);
+  return (
+    <button onClick={() => setAdded(true)}>
+      {added ? 'Added ✓' : 'Add to Cart'}
+    </button>
+  );
+}`,
+      followup:['What is the React Server Component protocol?','Can Server Components use Context?','How does Next.js App Router implement RSC?']
+    },
+    {
+      id:'r4_4', imp:true,
+      q:'How does state management work in large React apps? Redux vs Zustand vs Context.',
+      a:`<b>Context API:</b> Built-in. Good for low-frequency global state (theme, auth). Every consumer re-renders on change.<br><br>
+      <b>Redux:</b> Predictable, single store, time-travel debugging, middleware (thunk/saga). Best for large apps with complex state. Boilerplate heavy (use Redux Toolkit).<br><br>
+      <b>Zustand:</b> Minimal, flexible, no boilerplate. Component subscribes to only the slice it needs. Modern choice for most apps.<br><br>
+      <b>Jotai/Recoil:</b> Atomic state model — components subscribe to individual atoms.`,
+      code:`// Zustand — minimal global store
+import { create } from 'zustand';
+
+const useCartStore = create((set, get) => ({
+  items: [],
+  total: 0,
+
+  addItem: (item) => set(state => {
+    const items = [...state.items, item];
+    return { items, total: items.reduce((sum, i) => sum + i.price, 0) };
+  }),
+
+  removeItem: (id) => set(state => ({
+    items: state.items.filter(i => i.id !== id)
+  })),
+}));
+
+// Component only subscribes to what it needs → minimal re-renders
+function CartCount() {
+  const count = useCartStore(state => state.items.length);
+  return <span>{count}</span>;
+}
+
+function CartTotal() {
+  const total = useCartStore(state => state.total);
+  return <span>£{total}</span>;
+}`,
+      followup:['What is the flux architecture?','How does Redux middleware work?','What is the difference between Zustand and Jotai?']
+    },
+    {
+      id:'r4_5', imp:true,
+      q:'What is hydration in Next.js / SSR? What are hydration errors?',
+      a:`<b>Hydration</b> is the process of React <b>attaching event listeners and making server-rendered HTML interactive</b> on the client.<br><br>
+      <b>Process:</b><br>
+      1. Server renders HTML (fast first paint)<br>
+      2. Browser downloads JS<br>
+      3. React "hydrates" the existing HTML — attaches state/events (instead of re-rendering from scratch)<br><br>
+      <b>Hydration mismatch errors:</b> server HTML doesn't match what React tries to render on client.<br>
+      Common causes: Date.now(), Math.random(), browser-only APIs, localStorage in render.`,
+      code:`// Next.js App Router — Server Component by default
+// Streaming SSR: sends HTML chunks as they're ready
+async function SlowPage() {
+  const data = await slowDatabaseQuery(); // doesn't block other parts
+  return <DataTable data={data} />;
+}
+
+// Wrapping in Suspense streams this chunk separately
+<Suspense fallback={<TableSkeleton />}>
+  <SlowPage />
+</Suspense>
+
+// Hydration mismatch fix — suppress or use client-only render
+'use client';
+function LocalTime() {
+  const [time, setTime] = React.useState('');
+  React.useEffect(() => {
+    setTime(new Date().toLocaleTimeString()); // safe — after hydration
+  }, []);
+  return <span>{time || 'Loading...'}</span>;
+}`,
+      followup:['What is partial hydration?','What is the difference between static generation and SSR in Next.js?','How does React 18 streaming improve TTFB?']
+    },
+    {
+      id:'r4_6',
+      q:'How do you test React components? What is React Testing Library\'s philosophy?',
+      a:`<b>React Testing Library (RTL)</b> philosophy: <b>"Test your software the way users use it."</b> Query by accessible roles, text, labels — not by implementation details (class names, state).<br><br>
+      <b>Test pyramid for React:</b><br>
+      • Unit: individual hooks/utils with renderHook<br>
+      • Integration: component + its children<br>
+      • E2E: Cypress/Playwright for user flows`,
+      code:`import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+// Testing a login form
+test('submits form with user credentials', async () => {
+  const mockLogin = jest.fn().mockResolvedValue({ token: 'abc' });
+  render(<LoginForm onLogin={mockLogin} />);
+
+  // Query by accessible label (not CSS class!)
+  const emailInput = screen.getByLabelText(/email/i);
+  const passwordInput = screen.getByLabelText(/password/i);
+  const submitBtn = screen.getByRole('button', { name: /sign in/i });
+
+  await userEvent.type(emailInput, 'baljeet@example.com');
+  await userEvent.type(passwordInput, 'secret123');
+  await userEvent.click(submitBtn);
+
+  await waitFor(() => {
+    expect(mockLogin).toHaveBeenCalledWith({
+      email: 'baljeet@example.com',
+      password: 'secret123',
+    });
+  });
+  expect(screen.getByText(/welcome/i)).toBeInTheDocument();
+});`,
+      followup:['What is the difference between getBy, queryBy, and findBy queries?','How do you test a custom hook?','When would you use Jest vs Vitest?']
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      id:'rc1_1', title:'Counter with useState', diff:'easy',
+      desc:'Build a counter with increment, decrement, and reset using useState.',
+      code:`function Counter({ initialValue = 0, step = 1 }) {
+  const [count, setCount] = React.useState(initialValue);
+
+  return (
+    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+      <button onClick={() => setCount(c => c - step)}>−</button>
+      <span style={{ minWidth: '40px', textAlign: 'center' }}>{count}</span>
+      <button onClick={() => setCount(c => c + step)}>+</button>
+      <button onClick={() => setCount(initialValue)}>Reset</button>
+    </div>
+  );
+}
+
+// Usage
+<Counter initialValue={0} step={5} />`,
+      complexity:'Re-renders only on count change'
+    },
+    {
+      id:'rc1_2', title:'Todo List (Add / Delete / Complete)', diff:'easy',
+      desc:'Build a simple todo list with add, delete, and toggle complete.',
+      code:`function TodoApp() {
+  const [todos, setTodos] = React.useState([]);
+  const [input, setInput] = React.useState('');
+
+  const addTodo = () => {
+    if (!input.trim()) return;
+    setTodos(prev => [...prev, { id: Date.now(), text: input.trim(), done: false }]);
+    setInput('');
+  };
+
+  const toggleTodo = (id) =>
+    setTodos(prev => prev.map(t => t.id === id ? { ...t, done: !t.done } : t));
+
+  const deleteTodo = (id) =>
+    setTodos(prev => prev.filter(t => t.id !== id));
+
+  return (
+    <div>
+      <div>
+        <input
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && addTodo()}
+          placeholder="Add a todo…"
+        />
+        <button onClick={addTodo}>Add</button>
+      </div>
+      <ul>
+        {todos.map(todo => (
+          <li key={todo.id} style={{ textDecoration: todo.done ? 'line-through' : 'none' }}>
+            <input type="checkbox" checked={todo.done} onChange={() => toggleTodo(todo.id)} />
+            {todo.text}
+            <button onClick={() => deleteTodo(todo.id)}>✕</button>
+          </li>
+        ))}
+      </ul>
+      <p>{todos.filter(t => !t.done).length} remaining</p>
+    </div>
+  );
+}`,
+      complexity:'O(n) renders per mutation'
+    },
+    {
+      id:'rc1_3', title:'Controlled Search Filter', diff:'easy',
+      desc:'Filter a list of items as the user types using controlled input.',
+      code:`const ITEMS = ['React', 'Redux', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB'];
+
+function FilteredList() {
+  const [query, setQuery] = React.useState('');
+
+  const filtered = ITEMS.filter(item =>
+    item.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div>
+      <input
+        type="search"
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        placeholder="Search skills…"
+      />
+      <p>{filtered.length} result(s)</p>
+      <ul>
+        {filtered.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    </div>
+  );
+}`,
+      complexity:'O(n) filter on each keystroke'
+    }
+  ],
+
+  2: [
+    {
+      id:'rc2_1', title:'Custom useFetch Hook', diff:'medium',
+      desc:'Build a reusable useFetch hook with loading, error, and abort support.',
+      code:`function useFetch(url) {
+  const [state, dispatch] = React.useReducer(
+    (s, a) => ({ ...s, ...a }),
+    { data: null, loading: true, error: null }
+  );
+
+  React.useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    dispatch({ loading: true, error: null });
+
+    fetch(url, { signal: controller.signal })
+      .then(r => { if (!r.ok) throw new Error(r.statusText); return r.json(); })
+      .then(data => dispatch({ data, loading: false }))
+      .catch(err => {
+        if (err.name !== 'AbortError') dispatch({ error: err.message, loading: false });
+      });
+
+    return () => controller.abort(); // cleanup on url change or unmount
+  }, [url]);
+
+  return state;
+}
+
+// Usage
+function UserCard({ userId }) {
+  const { data: user, loading, error } = useFetch(
+    userId ? '/api/users/' + userId : null
+  );
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+  if (!user) return null;
+  return <div>{user.name} · {user.email}</div>;
+}`,
+      complexity:'One fetch per url change, auto-cancelled'
+    },
+    {
+      id:'rc2_2', title:'Debounced Search with useEffect', diff:'medium',
+      desc:'Build a search component that debounces API calls while the user types.',
+      code:`function useDebounce(value, delay) {
+  const [debounced, setDebounced] = React.useState(value);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer); // reset timer on each change
+  }, [value, delay]);
+
+  return debounced;
+}
+
+function SearchBar() {
+  const [query, setQuery] = React.useState('');
+  const [results, setResults] = React.useState([]);
+  const [loading, setLoading] = React.useState(false);
+
+  const debouncedQuery = useDebounce(query, 300);
+
+  React.useEffect(() => {
+    if (!debouncedQuery) { setResults([]); return; }
+    setLoading(true);
+    searchAPI(debouncedQuery)
+      .then(data => { setResults(data); setLoading(false); });
+  }, [debouncedQuery]);
+
+  return (
+    <div>
+      <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search…" />
+      {loading && <p>Searching...</p>}
+      <ul>{results.map(r => <li key={r.id}>{r.title}</li>)}</ul>
+    </div>
+  );
+}`,
+      complexity:'API called at most once per 300ms'
+    },
+    {
+      id:'rc2_3', title:'useLocalStorage Hook', diff:'medium',
+      desc:'Build a useState-like hook that persists to localStorage.',
+      code:`function useLocalStorage(key, initialValue) {
+  const [storedValue, setStoredValue] = React.useState(() => {
+    // Lazy initializer — only runs once
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  const setValue = React.useCallback((value) => {
+    try {
+      const valueToStore = typeof value === 'function'
+        ? value(storedValue)
+        : value;
+      setStoredValue(valueToStore);
+      window.localStorage.setItem(key, JSON.stringify(valueToStore));
+    } catch (error) {
+      console.error('useLocalStorage error:', error);
+    }
+  }, [key, storedValue]);
+
+  return [storedValue, setValue];
+}
+
+// Usage — survives page reload!
+function ThemePicker() {
+  const [theme, setTheme] = useLocalStorage('theme', 'light');
+  return (
+    <button onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
+      Current: {theme}
+    </button>
+  );
+}`,
+      complexity:'O(1) read/write'
+    },
+    {
+      id:'rc2_4', title:'Context + useReducer: Global Cart', diff:'hard',
+      desc:'Build a shopping cart with Context + useReducer (mini Redux pattern).',
+      code:`// 1. Context + Reducer setup
+const CartContext = React.createContext(null);
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'ADD':
+      const exists = state.find(i => i.id === action.item.id);
+      if (exists) return state.map(i =>
+        i.id === action.item.id ? { ...i, qty: i.qty + 1 } : i
+      );
+      return [...state, { ...action.item, qty: 1 }];
+    case 'REMOVE':
+      return state.filter(i => i.id !== action.id);
+    case 'CLEAR':
+      return [];
+    default:
+      return state;
+  }
+}
+
+export function CartProvider({ children }) {
+  const [cart, dispatch] = React.useReducer(cartReducer, []);
+  return (
+    <CartContext.Provider value={{ cart, dispatch }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+export function useCart() {
+  const ctx = React.useContext(CartContext);
+  if (!ctx) throw new Error('useCart must be used inside CartProvider');
+  return ctx;
+}
+
+// 2. Usage in any component
+function ProductCard({ product }) {
+  const { dispatch } = useCart();
+  return (
+    <button onClick={() => dispatch({ type: 'ADD', item: product })}>
+      Add to Cart
+    </button>
+  );
+}
+
+function CartIcon() {
+  const { cart } = useCart();
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+  return <span>🛒 {count}</span>;
+}`,
+      complexity:'O(n) per dispatch'
+    }
+  ],
+
+  3: [
+    {
+      id:'rc3_1', title:'HOC: withErrorBoundary', diff:'medium',
+      desc:'Build a higher-order component that wraps any component with an error boundary.',
+      code:`function withErrorBoundary(WrappedComponent, FallbackComponent) {
+  class ErrorBoundary extends React.Component {
+    state = { hasError: false, error: null };
+
+    static getDerivedStateFromError(error) {
+      return { hasError: true, error };
+    }
+
+    componentDidCatch(error, info) {
+      console.error('[ErrorBoundary]', error, info);
+    }
+
+    render() {
+      if (this.state.hasError) {
+        return FallbackComponent
+          ? <FallbackComponent error={this.state.error} reset={() => this.setState({ hasError: false })} />
+          : <div>Something went wrong. <button onClick={() => this.setState({ hasError: false })}>Retry</button></div>;
+      }
+      return <WrappedComponent {...this.props} />;
+    }
+  }
+
+  ErrorBoundary.displayName = 'ErrorBoundary(' + (WrappedComponent.displayName || WrappedComponent.name) + ')';
+  return ErrorBoundary;
+}
+
+// Usage
+const SafeChart = withErrorBoundary(Chart, ErrorFallback);
+const SafeMap = withErrorBoundary(Map); // uses default fallback
+
+// Renders
+<SafeChart data={data} />
+<SafeMap coordinates={coords} />`,
+      complexity:'No performance overhead when no error'
+    },
+    {
+      id:'rc3_2', title:'Infinite Scroll with IntersectionObserver', diff:'hard',
+      desc:'Build a performant infinite scroll list using IntersectionObserver and useRef.',
+      code:`function useInfiniteScroll(fetchMore, hasMore) {
+  const loaderRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting && hasMore) fetchMore(); },
+      { threshold: 0.1 }
+    );
+
+    const node = loaderRef.current;
+    if (node) observer.observe(node);
+    return () => { if (node) observer.unobserve(node); };
+  }, [fetchMore, hasMore]);
+
+  return loaderRef;
+}
+
+function InfiniteList() {
+  const [items, setItems] = React.useState([]);
+  const [page, setPage] = React.useState(1);
+  const [hasMore, setHasMore] = React.useState(true);
+  const [loading, setLoading] = React.useState(false);
+
+  const fetchMore = React.useCallback(async () => {
+    if (loading) return;
+    setLoading(true);
+    const newItems = await fetchPage(page);
+    if (newItems.length === 0) { setHasMore(false); return; }
+    setItems(prev => [...prev, ...newItems]);
+    setPage(p => p + 1);
+    setLoading(false);
+  }, [page, loading]);
+
+  const loaderRef = useInfiniteScroll(fetchMore, hasMore);
+
+  return (
+    <ul>
+      {items.map(item => <li key={item.id}>{item.name}</li>)}
+      {hasMore && <li ref={loaderRef}>{loading ? 'Loading...' : 'Load more'}</li>}
+    </ul>
+  );
+}`,
+      complexity:'O(1) scroll event cost (no listener)'
+    },
+    {
+      id:'rc3_3', title:'Compound Component Pattern (Tabs)', diff:'hard',
+      desc:'Implement a Tabs component using the compound component pattern with Context.',
+      code:`// Compound Components — flexible, composable API
+const TabContext = React.createContext(null);
+
+function Tabs({ defaultTab, children }) {
+  const [active, setActive] = React.useState(defaultTab);
+  return (
+    <TabContext.Provider value={{ active, setActive }}>
+      <div className="tabs">{children}</div>
+    </TabContext.Provider>
+  );
+}
+
+function TabList({ children }) {
+  return <div role="tablist" className="tab-list">{children}</div>;
+}
+
+function Tab({ id, children }) {
+  const { active, setActive } = React.useContext(TabContext);
+  return (
+    <button
+      role="tab"
+      aria-selected={active === id}
+      onClick={() => setActive(id)}
+      className={active === id ? 'tab active' : 'tab'}
+    >
+      {children}
+    </button>
+  );
+}
+
+function TabPanel({ id, children }) {
+  const { active } = React.useContext(TabContext);
+  if (active !== id) return null;
+  return <div role="tabpanel">{children}</div>;
+}
+
+Tabs.List = TabList;
+Tabs.Tab = Tab;
+Tabs.Panel = TabPanel;
+
+// Usage — clean, flexible API
+<Tabs defaultTab="overview">
+  <Tabs.List>
+    <Tabs.Tab id="overview">Overview</Tabs.Tab>
+    <Tabs.Tab id="code">Code</Tabs.Tab>
+    <Tabs.Tab id="tests">Tests</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel id="overview"><OverviewContent /></Tabs.Panel>
+  <Tabs.Panel id="code"><CodeContent /></Tabs.Panel>
+  <Tabs.Panel id="tests"><TestsContent /></Tabs.Panel>
+</Tabs>`,
+      complexity:'O(1) tab switch'
+    }
+  ],
+
+  4: [
+    {
+      id:'rc4_1', title:'Mini Redux with useSyncExternalStore', diff:'hard',
+      desc:'Build a Redux-like store from scratch using useSyncExternalStore (React 18).',
+      code:`// createStore — framework-agnostic
+function createStore(reducer, initialState) {
+  let state = initialState;
+  const listeners = new Set();
+
+  return {
+    getState: () => state,
+    dispatch: (action) => {
+      state = reducer(state, action);
+      listeners.forEach(l => l());
+    },
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
+  };
+}
+
+// Hook using useSyncExternalStore (React 18 — prevents tearing)
+function useStore(store, selector) {
+  return React.useSyncExternalStore(
+    store.subscribe,
+    () => selector(store.getState()),
+    () => selector(store.getState()) // server snapshot
+  );
+}
+
+// App setup
+const store = createStore(
+  (state, action) => {
+    if (action.type === 'INCREMENT') return { ...state, count: state.count + 1 };
+    if (action.type === 'DECREMENT') return { ...state, count: state.count - 1 };
+    return state;
+  },
+  { count: 0 }
+);
+
+function Counter() {
+  const count = useStore(store, s => s.count);
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => store.dispatch({ type: 'DECREMENT' })}>-</button>
+      <button onClick={() => store.dispatch({ type: 'INCREMENT' })}>+</button>
+    </div>
+  );
+}`,
+      complexity:'O(selectors) per dispatch'
+    },
+    {
+      id:'rc4_2', title:'React.memo with Deep Comparison', diff:'medium',
+      desc:'Build a component that uses React.memo with a deep equality check for complex props.',
+      code:`// Deep equal utility
+function deepEqual(a, b) {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object') return false;
+  if (a === null || b === null) return false;
+  const keysA = Object.keys(a), keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every(k => deepEqual(a[k], b[k]));
+}
+
+// Expensive chart component — only re-render when data actually changes
+const DataChart = React.memo(
+  function DataChart({ data, config }) {
+    console.log('DataChart rendered'); // should be rare
+    return (
+      <svg width={config.width} height={config.height}>
+        {data.map((point, i) => (
+          <circle key={i} cx={point.x} cy={point.y} r={4} />
+        ))}
+      </svg>
+    );
+  },
+  (prev, next) => deepEqual(prev.data, next.data) && deepEqual(prev.config, next.config)
+);
+
+// Parent
+function Dashboard() {
+  const [ticks, setTicks] = React.useState(0);
+  const data = React.useMemo(() => generateData(), []); // stable reference
+
+  return (
+    <div>
+      <button onClick={() => setTicks(t => t + 1)}>Tick ({ticks})</button>
+      <DataChart data={data} config={{ width: 400, height: 300 }} />
+    </div>
+  );
+}`,
+      complexity:'deepEqual: O(n) but only runs on parent re-render'
+    },
+    {
+      id:'rc4_3', title:'Virtualised List (without library)', diff:'hard',
+      desc:'Implement a basic virtual list that only renders visible items.',
+      code:`const ITEM_HEIGHT = 48;
+const CONTAINER_HEIGHT = 400;
+const OVERSCAN = 3;
+
+function VirtualList({ items }) {
+  const [scrollTop, setScrollTop] = React.useState(0);
+
+  const totalHeight = items.length * ITEM_HEIGHT;
+  const startIndex = Math.max(0, Math.floor(scrollTop / ITEM_HEIGHT) - OVERSCAN);
+  const visibleCount = Math.ceil(CONTAINER_HEIGHT / ITEM_HEIGHT) + OVERSCAN * 2;
+  const endIndex = Math.min(items.length, startIndex + visibleCount);
+  const visibleItems = items.slice(startIndex, endIndex);
+
+  return (
+    <div
+      style={{ height: CONTAINER_HEIGHT, overflowY: 'auto', position: 'relative' }}
+      onScroll={e => setScrollTop(e.target.scrollTop)}
+    >
+      {/* Spacer to make total scrollable height correct */}
+      <div style={{ height: totalHeight, position: 'relative' }}>
+        {visibleItems.map((item, i) => (
+          <div
+            key={item.id}
+            style={{
+              position: 'absolute',
+              top: (startIndex + i) * ITEM_HEIGHT,
+              height: ITEM_HEIGHT,
+              width: '100%',
+              display: 'flex', alignItems: 'center', padding: '0 16px',
+              borderBottom: '1px solid #eee',
+            }}
+          >
+            {item.name}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Only renders ~12 items regardless of list size (1M items = same performance)`,
+      complexity:'Renders O(visible) items only'
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    { q:'What happens if you call setState inside useEffect with no dependency array?', a:'Infinite loop — setState triggers re-render → useEffect runs again → setState again. Always add correct deps or use [] to run once.' },
+    { q:'Why does useEffect run twice in development with React 18?', a:'React 18 Strict Mode intentionally double-invokes effects in development to detect side effects. Each effect is mounted, cleaned up, and remounted. This does NOT happen in production.' },
+    { q:'What is a stale closure in hooks?', a:'When a useEffect or useCallback captures an old value because it ran before state updated. Fix: add the value to the dependency array, or use a ref to always access the latest value.' },
+  ],
+  4: [
+    { q:'What is "tearing" in concurrent React?', a:'Tearing is when different components read different values of the same external store during a single render. React\'s concurrent mode can interrupt renders, allowing the store to change mid-render. Fix: useSyncExternalStore.' },
+    { q:'What is the difference between useEffect and useLayoutEffect?', a:'useEffect fires AFTER paint (async). useLayoutEffect fires AFTER DOM mutation but BEFORE paint (sync). Use useLayoutEffect for measuring DOM or preventing visual flicker. Avoid server-rendering with useLayoutEffect.' },
+    { q:'What happens when you return a non-null value from getDerivedStateFromError AND componentDidCatch?', a:'getDerivedStateFromError updates state to trigger fallback UI render (synchronous). componentDidCatch is for side effects like logging (called after render). They work together — GDSE for rendering, CDC for logging.' },
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const LS_DONE = 'react_prep_done';
+const LS_BKD  = 'react_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+function renderQA(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = QA[level].map((q, i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')" title="Bookmark">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')" title="Mark done">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">React / JSX</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoding(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff-badge ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px;color:#5a7a8a">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">Solution</div><pre>${esc(p.code)}</pre></div>
+        ${p.complexity?`<p style="margin-top:8px"><span class="cx">⏱ ${esc(p.complexity)}</span></p>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTricky(containerId, level) {
+  const el = document.getElementById(containerId);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div style="color:#374151;font-size:15px">${esc(t.a)}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qs = QA[level] || [];
+  const doneCount = qs.filter(q => done.has(q.id)).length;
+  const bkdCount  = qs.filter(q => bkd.has(q.id)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${impCount}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${doneCount}</span><div class="sl">Done</div></div>
+    <div class="sc"><span class="sn">${bkdCount}</span><div class="sl">Bookmarked</div></div>
+  `;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const doneCount = all.filter(q => done.has(q.id)).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done (${pct}%)`;
+  for (let l = 1; l <= 4; l++) {
+    const qs = QA[l] || [];
+    const lDone = qs.filter(q => done.has(q.id)).length;
+    const lPct = qs.length ? Math.round((lDone/qs.length)*100) : 0;
+    const el = document.getElementById('pct' + l);
+    if (el) el.textContent = lPct > 0 ? lPct + '%' : '';
+  }
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+// ═══════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════
+function toggleQ(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleCP(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (done.has(id)) {
+    done.delete(id); el.classList.remove('done');
+    el.querySelector('.dnbtn').textContent = '⬜';
+  } else {
+    done.add(id); el.classList.add('done');
+    el.querySelector('.dnbtn').textContent = '✅';
+  }
+  saveDone(); updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (bkd.has(id)) {
+    bkd.delete(id); el.classList.remove('bkd');
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  } else {
+    bkd.add(id); el.classList.add('bkd');
+    el.querySelector('.bkbtn').textContent = '🔖';
+  }
+  saveBkd(); renderStats('st' + currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('#sb .lbtn').forEach((el,i) => {
+    el.classList.toggle('on', i+1 === level);
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSearch(val) {
+  const q = val.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.qc').forEach(el => {
+    const text = el.querySelector('.qq').textContent.toLowerCase();
+    if (!q || text.includes(q)) { el.classList.remove('hidden'); visibleCount++; }
+    else el.classList.add('hidden');
+  });
+  document.getElementById('nores').style.display = (q && visibleCount === 0) ? 'block' : 'none';
+}
+
+function resetProg() {
+  if (!confirm('Reset all React progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(LS_DONE); localStorage.removeItem(LS_BKD);
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent = '⬜';
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+(function init() {
+  for (let l = 1; l <= 4; l++) {
+    renderQA('qa' + l, l);
+    renderCoding('cp' + l, l);
+    renderTricky('trk' + l, l);
+    renderStats('st' + l, l);
+  }
+  [...done].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('done'); el.querySelector('.dnbtn').textContent = '✅'; }
+  });
+  [...bkd].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('bkd'); el.querySelector('.bkbtn').textContent = '🔖'; }
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
