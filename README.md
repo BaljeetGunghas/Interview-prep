@@ -16,6 +16,11 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🟠 HTML5 | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/html5.html) |
 | 🎨 CSS3 | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/css3.html) |
 | 🗄️ SQL | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/sql.html) |
+| 🟢 Node.js | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/nodejs.html) |
+| ⚡ Express.js | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/expressjs.html) |
+| 🌐 RESTful APIs | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/restapi.html) |
+| 🔧 Microservices | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/microservices.html) |
+| 🔐 Authentication | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/authentication.html) |
 
 ---
 

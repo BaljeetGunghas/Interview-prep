@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microservices – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf5ff;--surface:#ffffff;--border:#e9d5ff;
+  --text:#3b0764;--text2:#6b21a8;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#9333ea;--l2s:#f3e8ff;
+  --l3:#ca8a04;--l3s:#fef9c3;--l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#0f9d58;--blue:#9333ea;
+  --code:#0a1628;--sb:#3b0764;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#c084fc;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(192,132,252,.1);border:1px solid rgba(192,132,252,.25);border-radius:8px;font-size:14px;color:#c084fc;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#c084fc;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(147,51,234,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:#9333ea;margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🔧 Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🔧 Microservices <a href="restapi.html">← REST API</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>What are microservices, monolith vs microservices, basic concepts</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Thinking microservices is always better than a monolith</li>
+        <li>Making services too small (nanoservices) creating distributed monolith</li>
+        <li>Ignoring network latency between services</li>
+        <li>Not considering data consistency challenges early</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Microservices = independently deployable services each owning their data</li>
+        <li>Start with a monolith, migrate to microservices when you feel the pain</li>
+        <li>Each service should be responsible for one bounded context</li>
+        <li>Communication: synchronous (HTTP/gRPC) or async (message queues)</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Service discovery, API gateway, inter-service communication, data management</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Sharing a database between services — this couples services tightly</li>
+        <li>Synchronous calls across service boundaries for everything (use async)</li>
+        <li>Not implementing circuit breakers (cascading failures)</li>
+        <li>Forgetting to handle eventual consistency in reads</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>API Gateway = single entry point (auth, routing, rate limiting, logging)</li>
+        <li>Service Registry (Consul, Eureka) = service discovery</li>
+        <li>Saga pattern solves distributed transactions without 2PC</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Event sourcing, CQRS, distributed tracing, resiliency patterns</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Event Sourcing = store events, derive state by replaying them</li>
+        <li>CQRS = separate read model from write model for scalability</li>
+        <li>Circuit Breaker states: Closed → Open → Half-Open</li>
+        <li>Distributed tracing with correlation IDs (Jaeger, Zipkin)</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>Service mesh, deployment strategies, platform design, observability</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>Demonstrate you've felt the pain of microservices: distributed tracing, debugging failures across service boundaries, handling partial failures gracefully, and balancing autonomy with organisational complexity (Conway's Law). Mention team topology and Domain-Driven Design.</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Service mesh (Istio, Linkerd) handles cross-cutting concerns: mTLS, retries, tracing</li>
+        <li>Conway's Law: system architecture mirrors communication structure of the org</li>
+        <li>Strangler Fig Pattern: gradually migrate monolith to microservices</li>
+        <li>Blue-green and canary deployments reduce deployment risk</li>
+      </ul></div>
+    </div>
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const DONE_KEY = 'micro_prep_done';
+const BKD_KEY  = 'micro_prep_bkd';
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const QA = {
+  1: [
+    {
+      q: 'What are microservices? How do they differ from a monolith?',
+      imp: true,
+      a: `<p><strong>Microservices</strong> is an architectural style where an application is built as a suite of small, independently deployable services, each running in its own process and communicating over lightweight protocols (HTTP/gRPC/messaging).</p>
+<table><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr>
+<tr><td>Deployment</td><td>Single deployable unit</td><td>Each service deploys independently</td></tr>
+<tr><td>Scaling</td><td>Scale entire app</td><td>Scale individual services</td></tr>
+<tr><td>Tech stack</td><td>Single stack</td><td>Polyglot — each service picks its own</td></tr>
+<tr><td>Data</td><td>Shared database</td><td>Database per service</td></tr>
+<tr><td>Failure blast radius</td><td>One bug can down everything</td><td>Isolated failures</td></tr>
+<tr><td>Team ownership</td><td>Shared codebase</td><td>Small teams own services end-to-end</td></tr></table>
+<p>Key rule: each microservice owns its data, its deployment pipeline, and its runtime.</p>`,
+      followup: ['What is a bounded context?', 'When would you stay with a monolith?']
+    },
+    {
+      q: 'What are the main advantages and disadvantages of microservices?',
+      imp: true,
+      a: `<p><strong class="g">Advantages</strong></p>
+<ul>
+<li><strong>Independent deployment</strong> — teams ship features without coordinating a full release</li>
+<li><strong>Technology heterogeneity</strong> — use the right tool for each service (Node for real-time, Go for throughput)</li>
+<li><strong>Fault isolation</strong> — a crashing payment service doesn't take down the product catalogue</li>
+<li><strong>Targeted scaling</strong> — scale only the bottleneck service (e.g., checkout during Black Friday)</li>
+<li><strong>Team autonomy</strong> — small teams own entire service lifecycle</li>
+</ul>
+<p><strong class="r">Disadvantages</strong></p>
+<ul>
+<li><strong>Distributed system complexity</strong> — network failures, partial failures, latency</li>
+<li><strong>Data consistency</strong> — no shared transactions across service boundaries</li>
+<li><strong>Operational overhead</strong> — need container orchestration, service discovery, tracing</li>
+<li><strong>Testing complexity</strong> — integration and contract testing across service versions</li>
+<li><strong>Latency</strong> — in-process calls become network calls</li>
+</ul>`,
+      followup: ['How do you decide service boundaries?', 'What is "distributed monolith"?']
+    },
+    {
+      q: 'What is a bounded context in Domain-Driven Design (DDD)?',
+      imp: true,
+      a: `<p>A <strong>Bounded Context</strong> is an explicit boundary within which a domain model applies consistently. Inside a bounded context, terms have precise, unambiguous meanings.</p>
+<p>Example: the word <em>Customer</em> in an <strong>Order service</strong> means someone placing an order (order history, cart). The same word in a <strong>CRM service</strong> means a contact with marketing segments and lead scoring. These are different models — different bounded contexts.</p>
+<p><strong>Why it matters for microservices:</strong> bounded contexts map 1-to-1 (or 1-to-many) with microservices. If you get the boundary wrong, services will share too much and become tightly coupled.</p>
+<div class="cb"><span class="cbl">DDD context map</span><pre>
+ ┌──────────────────────┐     ┌──────────────────────┐
+ │   Order Service      │     │   Inventory Service   │
+ │  Customer = orderer  │     │  Product = SKU/stock  │
+ │  Order, OrderItem    │     │  Warehouse, Stock     │
+ └──────────┬───────────┘     └───────────┬──────────┘
+            │  event: OrderPlaced          │
+            └──────────────────────────────┘
+              async integration at context boundary
+</pre></div>`,
+      followup: ['How do you map bounded contexts to teams?', 'What is an anti-corruption layer?']
+    },
+    {
+      q: 'How do microservices communicate with each other?',
+      imp: true,
+      a: `<p>Two broad patterns:</p>
+<table><tr><th>Style</th><th>Protocol</th><th>When to use</th></tr>
+<tr><td><strong>Synchronous</strong></td><td>REST (HTTP/JSON), gRPC (HTTP/2 + Protobuf)</td><td>Caller needs immediate response (e.g., price lookup at checkout)</td></tr>
+<tr><td><strong>Asynchronous</strong></td><td>Message queues (RabbitMQ, Kafka), events</td><td>Fire-and-forget, workflows, events (e.g., order placed → notify inventory)</td></tr></table>
+<p><strong>REST</strong> — simple, human-readable, universal. Higher latency per hop.</p>
+<p><strong>gRPC</strong> — binary, strongly typed, multiplexed. Great for internal service-to-service at high throughput.</p>
+<p><strong>Message broker</strong> — decouples producer from consumer, enables fan-out, retries, dead-letter queues.</p>
+<div class="cb"><span class="cbl">gRPC vs REST</span><pre>
+// gRPC (proto definition)
+service ProductService {
+  rpc GetProduct (ProductRequest) returns (Product);
+}
+
+// REST equivalent
+GET /products/:id
+Content-Type: application/json
+</pre></div>
+<p>Rule of thumb: use <strong>sync</strong> when you need a result to continue; use <strong>async</strong> when you can proceed without waiting.</p>`,
+      followup: ['What is service coupling?', 'How do you avoid a distributed monolith?']
+    },
+    {
+      q: 'What is an API Gateway and why do you need one?',
+      imp: true,
+      a: `<p>An <strong>API Gateway</strong> is a single entry point that sits in front of all microservices. Clients talk to the gateway, which routes, transforms, and enforces cross-cutting concerns.</p>
+<p><strong>Responsibilities:</strong></p>
+<ul>
+<li>Request routing — forward <code>/orders/*</code> to Order Service, <code>/products/*</code> to Product Service</li>
+<li>Authentication &amp; authorisation — validate JWT once at the edge</li>
+<li>Rate limiting &amp; throttling</li>
+<li>SSL termination</li>
+<li>Request/response transformation</li>
+<li>Caching, logging, tracing injection</li>
+<li>Aggregation (Backend-for-Frontend pattern)</li>
+</ul>
+<div class="cb"><span class="cbl">topology</span><pre>
+Client
+  │
+  ▼
+┌───────────────────────────────┐
+│          API Gateway          │
+│  Auth · Rate limit · Routing  │
+└───┬──────────┬──────────┬─────┘
+    ▼          ▼          ▼
+Order Svc  Product Svc  User Svc
+</pre></div>
+<p>Popular tools: <strong>Kong, AWS API Gateway, NGINX, Traefik, KrakenD</strong>.</p>`,
+      followup: ['What is Backend-for-Frontend (BFF)?', 'How do you handle auth in a gateway?']
+    },
+    {
+      q: 'What is service discovery? Name two tools.',
+      a: `<p>In a dynamic containerised environment, service instances come and go. <strong>Service discovery</strong> lets services find each other without hardcoded IPs.</p>
+<p><strong>Two models:</strong></p>
+<ul>
+<li><strong>Client-side discovery</strong> — client queries a service registry (e.g., Eureka), gets an instance list, picks one (Ribbon load balancer). The client owns the discovery logic.</li>
+<li><strong>Server-side discovery</strong> — client calls a router/load balancer (e.g., AWS ALB, Kubernetes Service), which queries the registry internally.</li>
+</ul>
+<p><strong>Tools:</strong></p>
+<ul>
+<li><strong>Consul</strong> (HashiCorp) — health-checked key-value store + DNS-based discovery. Works in any environment.</li>
+<li><strong>Eureka</strong> (Netflix/Spring Cloud) — REST-based registry, strong Spring Boot integration.</li>
+<li><strong>Kubernetes DNS</strong> — built-in; services get a DNS name <code>svc-name.namespace.svc.cluster.local</code>.</li>
+</ul>
+<div class="cb"><span class="cbl">Consul registration (curl)</span><pre>
+PUT /v1/agent/service/register
+{
+  "Name": "order-service",
+  "Address": "10.0.1.5",
+  "Port": 3000,
+  "Check": {
+    "HTTP": "http://10.0.1.5:3000/health",
+    "Interval": "10s"
+  }
+}
+</pre></div>`,
+      followup: ['What is Kubernetes Service?', 'How does DNS-based service discovery work in K8s?']
+    },
+    {
+      q: 'What is Docker and how does it relate to microservices?',
+      a: `<p><strong>Docker</strong> is a containerisation platform that packages an application and all its dependencies into a portable, lightweight <em>container</em> image.</p>
+<p><strong>Why Docker + microservices are a natural fit:</strong></p>
+<ul>
+<li>Each microservice runs in its own container — complete isolation</li>
+<li>Images are immutable — same image in dev, staging, production</li>
+<li>Containers start in milliseconds — fast scaling</li>
+<li>Language agnostic — Node, Python, Go, Java all in one cluster</li>
+</ul>
+<div class="cb"><span class="cbl">Dockerfile – Node microservice</span><pre>
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+USER node
+CMD ["node", "server.js"]
+</pre></div>
+<p><strong>Key concepts:</strong> <code>Dockerfile</code> (build instructions) → <code>docker build</code> → Image → <code>docker run</code> → Container.</p>
+<p>In production you don't run containers with docker directly — you use an orchestrator like <strong>Kubernetes</strong>.</p>`,
+      followup: ['What is the difference between a container and a VM?', 'What is a multi-stage build?']
+    },
+    {
+      q: 'What is Kubernetes and what problem does it solve?',
+      imp: true,
+      a: `<p><strong>Kubernetes (K8s)</strong> is an open-source container orchestration platform that automates deployment, scaling, and management of containerised applications.</p>
+<p><strong>Problems it solves for microservices:</strong></p>
+<ul>
+<li><strong>Scheduling</strong> — decides which node runs which container</li>
+<li><strong>Self-healing</strong> — restarts failed containers, reschedules on node failure</li>
+<li><strong>Auto-scaling</strong> — HPA scales pods based on CPU/memory/custom metrics</li>
+<li><strong>Service discovery &amp; load balancing</strong> — DNS names + kube-proxy</li>
+<li><strong>Rolling deployments</strong> — zero-downtime updates</li>
+<li><strong>Config &amp; secret management</strong> — ConfigMaps and Secrets</li>
+</ul>
+<table><tr><th>K8s Object</th><th>Purpose</th></tr>
+<tr><td>Pod</td><td>Smallest unit — one or more containers sharing network/storage</td></tr>
+<tr><td>Deployment</td><td>Declares desired replica count + rolling update strategy</td></tr>
+<tr><td>Service</td><td>Stable network endpoint for a set of pods</td></tr>
+<tr><td>Ingress</td><td>HTTP routing rules (like API Gateway at the cluster edge)</td></tr>
+<tr><td>ConfigMap/Secret</td><td>Inject config/secrets without rebuilding images</td></tr></table>`,
+      followup: ['What is the difference between a Deployment and a StatefulSet?', 'How does HPA work?']
+    }
+  ],
+  2: [
+    {
+      q: 'What is the Database per Service pattern and why is it important?',
+      imp: true,
+      a: `<p>Each microservice owns its own database — no other service can access it directly. This is the <strong>Database per Service</strong> pattern.</p>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li><strong>Loose coupling</strong> — services can change their schema without breaking others</li>
+<li><strong>Technology choice</strong> — Order Service uses PostgreSQL; Product Search uses Elasticsearch; Session Store uses Redis</li>
+<li><strong>Independent scaling</strong> — scale the DB with its service</li>
+<li><strong>Failure isolation</strong> — DB outage in Payment doesn't affect Catalogue</li>
+</ul>
+<p><strong>How services share data:</strong> they don't share tables — they publish events. Order Service emits <code>OrderPlaced</code>; Inventory Service subscribes and updates stock.</p>
+<div class="cb"><span class="cbl">data ownership</span><pre>
+ Order Service         Inventory Service
+ ┌─────────────┐       ┌───────────────────┐
+ │ orders DB   │       │  inventory DB     │
+ │ (Postgres)  │       │  (Postgres)       │
+ └──────┬──────┘       └────────┬──────────┘
+        │  event: OrderPlaced   │
+        └───────────────────────┘
+          Kafka / RabbitMQ
+</pre></div>
+<p><span class="r">Anti-pattern:</span> two services querying the same table = tight schema coupling. Schema change in one service breaks the other.</p>`,
+      followup: ['How do you query data that spans multiple services?', 'What is CQRS read model?']
+    },
+    {
+      q: 'What is the Saga pattern? Explain choreography vs orchestration.',
+      imp: true,
+      a: `<p>A <strong>Saga</strong> is a sequence of local transactions — each service does its work and publishes an event (or sends a command). If any step fails, compensating transactions roll back prior steps.</p>
+<p>Sagas replace distributed 2PC (which locks resources across services).</p>
+<p><strong>Choreography</strong> — each service reacts to events independently. No central coordinator.</p>
+<div class="cb"><span class="cbl">Choreography</span><pre>
+Order Svc → publishes OrderCreated
+  Inventory Svc listens → reserves stock → publishes StockReserved
+    Payment Svc listens → charges card → publishes PaymentProcessed
+      Order Svc listens → marks order confirmed
+
+On failure:
+  Payment fails → publishes PaymentFailed
+    Inventory Svc listens → releases stock → publishes StockReleased
+      Order Svc listens → cancels order
+</pre></div>
+<p><strong>Orchestration</strong> — a central saga orchestrator sends commands to each service and handles the state machine.</p>
+<div class="cb"><span class="cbl">Orchestration</span><pre>
+OrderSagaOrchestrator:
+  1. command → Inventory: ReserveStock
+  2. on StockReserved → command → Payment: ChargeCard
+  3. on PaymentProcessed → command → OrderSvc: ConfirmOrder
+  4. on PaymentFailed → command → Inventory: ReleaseStock
+</pre></div>
+<table><tr><th></th><th>Choreography</th><th>Orchestration</th></tr>
+<tr><td>Coupling</td><td>Loose</td><td>Orchestrator knows all services</td></tr>
+<tr><td>Visibility</td><td>Hard to track flow</td><td>Saga state is explicit</td></tr>
+<tr><td>Complexity</td><td>Grows with participants</td><td>Central place to debug</td></tr></table>`,
+      followup: ['How do you handle compensating transactions?', 'What is the outbox pattern in context of sagas?']
+    },
+    {
+      q: 'What is a circuit breaker? How does it work?',
+      imp: true,
+      a: `<p>A <strong>Circuit Breaker</strong> stops cascading failures: when a downstream service is failing, stop sending it traffic instead of piling up slow/failing requests.</p>
+<p><strong>Three states:</strong></p>
+<ul>
+<li><span class="g">Closed</span> — normal operation; requests flow through; failures counted</li>
+<li><span class="r">Open</span> — failure threshold crossed; requests fail fast (no network call); a timer starts</li>
+<li><span class="b">Half-Open</span> — after timeout, a probe request is sent; if it succeeds → Closed; if it fails → back to Open</li>
+</ul>
+<div class="cb"><span class="cbl">state machine</span><pre>
+ [Closed] ──(failures ≥ threshold)──▶ [Open]
+    ▲                                     │
+    │  success                     (timeout expires)
+    │                                     ▼
+    └────────────────────────── [Half-Open]
+                                  probe request
+</pre></div>
+<p>Libraries: <strong>Resilience4j</strong> (Java), <strong>opossum</strong> (Node.js), <strong>Polly</strong> (.NET), or built into service mesh (Istio).</p>`,
+      followup: ['What is a bulkhead pattern?', 'How do retries interact with a circuit breaker?']
+    },
+    {
+      q: 'Explain synchronous vs asynchronous communication in microservices.',
+      a: `<table><tr><th></th><th>Synchronous</th><th>Asynchronous</th></tr>
+<tr><td>Protocol</td><td>HTTP REST, gRPC</td><td>Kafka, RabbitMQ, SQS</td></tr>
+<tr><td>Caller waits?</td><td>Yes — blocks until response</td><td>No — fire and forget</td></tr>
+<tr><td>Coupling</td><td>Temporal coupling (both must be up)</td><td>Loose — producer doesn't care if consumer is down</td></tr>
+<tr><td>Failure model</td><td>Cascading failures (retry storms)</td><td>Messages queue until consumer recovers</td></tr>
+<tr><td>Consistency</td><td>Immediate</td><td>Eventual</td></tr>
+<tr><td>Use case</td><td>Price lookup, auth check, read queries</td><td>Order events, notifications, audit logs</td></tr></table>
+<p><strong>Golden rule:</strong> prefer <strong>async</strong> for state changes (commands/events that mutate data). Use <strong>sync</strong> only when the calling flow truly can't continue without the answer.</p>
+<p>Avoid chains of synchronous calls: Service A → B → C → D. Each hop adds latency and a failure point. If D fails, A gets an error 3 hops away.</p>`,
+      followup: ['What is request-reply over a message bus?', 'How do you do async request-response?']
+    },
+    {
+      q: 'What is a message broker? Compare RabbitMQ vs Kafka.',
+      imp: true,
+      a: `<p>A <strong>message broker</strong> decouples producers from consumers. The producer sends a message; the broker stores it; the consumer reads it when ready.</p>
+<table><tr><th>Feature</th><th>RabbitMQ</th><th>Kafka</th></tr>
+<tr><td>Model</td><td>Push (broker pushes to consumer)</td><td>Pull (consumers poll partitions)</td></tr>
+<tr><td>Message retention</td><td>Deleted after consumption (ACK)</td><td>Retained for configurable period (log)</td></tr>
+<tr><td>Ordering</td><td>Per queue</td><td>Per partition</td></tr>
+<tr><td>Throughput</td><td>~tens of thousands/s</td><td>Millions/s</td></tr>
+<tr><td>Replay</td><td>Not natively (need DLQ tricks)</td><td>Yes — consumers can seek to any offset</td></tr>
+<tr><td>Use case</td><td>Task queues, RPC, work distribution</td><td>Event streaming, audit log, event sourcing</td></tr>
+<tr><td>Routing</td><td>Exchanges + binding keys (flexible)</td><td>Topics + consumer groups</td></tr></table>
+<p><strong>When to pick which:</strong> Use <strong>RabbitMQ</strong> for complex routing and task queues. Use <strong>Kafka</strong> when you need high throughput, replay, or event sourcing.</p>`,
+      followup: ['What is a dead-letter queue?', 'What is a consumer group in Kafka?']
+    },
+    {
+      q: 'What is load balancing in microservices? Client-side vs server-side?',
+      a: `<p>Load balancing distributes traffic across multiple service instances to improve availability and throughput.</p>
+<p><strong>Server-side load balancing</strong> — a dedicated load balancer (e.g., AWS ALB, NGINX, HAProxy) sits between clients and services. The client doesn't know about instances.</p>
+<div class="cb"><span class="cbl">server-side</span><pre>
+Client → Load Balancer → [svc-instance-1, svc-instance-2, svc-instance-3]
+</pre></div>
+<p><strong>Client-side load balancing</strong> — the client library queries a service registry, gets all instances, and picks one (round-robin, least-connections, random). Used by Spring Cloud LoadBalancer, gRPC client, Envoy sidecar.</p>
+<div class="cb"><span class="cbl">client-side (Node)</span><pre>
+// pseudo-code
+const instances = await consul.getInstances('order-service');
+const target = roundRobin(instances);
+await fetch(\`http://\${target.address}:\${target.port}/orders\`);
+</pre></div>
+<p><strong>Kubernetes</strong> uses kube-proxy (iptables/IPVS) — this is server-side from the app's perspective, but the Service VIP is resolved inside the cluster.</p>`,
+      followup: ['What is consistent hashing?', 'How does K8s Service load balance?']
+    },
+    {
+      q: 'What is a health check endpoint and why is it critical?',
+      a: `<p>A health check endpoint (<code>GET /health</code>) lets orchestrators, load balancers, and monitoring tools determine if a service instance is fit to serve traffic.</p>
+<p><strong>Two types:</strong></p>
+<ul>
+<li><strong>Liveness</strong> — is the process alive? If not, kill and restart it. (K8s <code>livenessProbe</code>)</li>
+<li><strong>Readiness</strong> — is the service ready to serve traffic? If not, remove from load balancer rotation. (K8s <code>readinessProbe</code>)</li>
+</ul>
+<p>A good health endpoint checks <strong>dependencies</strong>: DB, cache, downstream services. Return 200 only when all critical deps are healthy.</p>
+<div class="cb"><span class="cbl">Express health check</span><pre>
+app.get('/health', async (req, res) => {
+  const checks = {
+    db: await checkDB(),      // ping postgres
+    cache: await checkRedis() // ping redis
+  };
+  const healthy = Object.values(checks).every(Boolean);
+  res.status(healthy ? 200 : 503).json({
+    status: healthy ? 'ok' : 'degraded',
+    checks,
+    uptime: process.uptime()
+  });
+});
+</pre></div>`,
+      followup: ['What is a startup probe in Kubernetes?', 'How do you gracefully handle readiness during deployment?']
+    },
+    {
+      q: 'How do you handle authentication/authorization across microservices?',
+      imp: true,
+      a: `<p>Three common patterns:</p>
+<p><strong>1. JWT at the API Gateway</strong> — Gateway validates JWT, passes claims as headers downstream. Services trust the gateway-issued headers. <span class="g">Simple, low latency.</span></p>
+<div class="cb"><span class="cbl">flow</span><pre>
+Client → API Gateway (validates JWT)
+         ↓ passes X-User-Id, X-Roles headers
+       Order Service (trusts headers, no token re-validation)
+</pre></div>
+<p><strong>2. Token introspection at each service</strong> — each service calls the auth server to validate the token. <span class="r">More secure but more latency per call.</span></p>
+<p><strong>3. Mutual TLS (mTLS) + service accounts</strong> — services authenticate each other via certificates (service mesh). Authorization uses service identity (SPIFFE/SPIRE).</p>
+<p><strong>Recommendation for most systems:</strong> Use an Identity Provider (Keycloak, Auth0, Cognito), issue JWTs, validate at gateway, inject user context as headers. Use mTLS (via service mesh) for service-to-service auth.</p>
+<div class="cb"><span class="cbl">JWT validation (Node)</span><pre>
+import jwt from 'jsonwebtoken';
+
+function authMiddleware(req, res, next) {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'Missing token' });
+  try {
+    const payload = jwt.verify(token, process.env.JWT_PUBLIC_KEY, {
+      algorithms: ['RS256']
+    });
+    req.user = payload;
+    next();
+  } catch (e) {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+}
+</pre></div>`,
+      followup: ['What is RBAC vs ABAC?', 'How does service-to-service auth differ from user auth?']
+    }
+  ],
+  3: [
+    {
+      q: 'What is Event Sourcing? What are its benefits and drawbacks?',
+      imp: true,
+      a: `<p><strong>Event Sourcing</strong> stores state changes as a sequence of immutable events rather than the current state. To get current state, replay all events from the beginning (or a snapshot).</p>
+<div class="cb"><span class="cbl">Traditional vs Event Sourcing</span><pre>
+// Traditional: store current state
+orders table: { id:1, status:'shipped', qty:2 }
+
+// Event Sourcing: store events
+events table:
+  { type:'OrderCreated',  orderId:1, qty:2,    ts:... }
+  { type:'OrderApproved', orderId:1,            ts:... }
+  { type:'OrderShipped',  orderId:1, tracking:  ts:... }
+
+// Current state = replay events
+</pre></div>
+<p><strong class="g">Benefits:</strong></p>
+<ul>
+<li>Complete audit log — every change is recorded with who/when/why</li>
+<li>Time travel — reconstruct state at any point in time</li>
+<li>Event replay — rebuild projections, fix bugs by replaying to new read model</li>
+<li>Natural fit for CQRS and async systems</li>
+</ul>
+<p><strong class="r">Drawbacks:</strong></p>
+<ul>
+<li>Query complexity — must project events to query current state</li>
+<li>Schema evolution — changing event structure is hard (use versioning)</li>
+<li>Eventual consistency — read models lag behind writes</li>
+<li>High storage volume — infinite history</li>
+<li>Learning curve — developers must shift mental model</li>
+</ul>`,
+      followup: ['How do snapshots help with event sourcing?', 'What event stores can you use?']
+    },
+    {
+      q: 'What is CQRS (Command Query Responsibility Segregation)?',
+      imp: true,
+      a: `<p><strong>CQRS</strong> separates the write model (commands) from the read model (queries). They can use different data stores, different services, and scale independently.</p>
+<div class="cb"><span class="cbl">CQRS architecture</span><pre>
+                     Command Side
+Client ──POST /orders──▶ OrderCommandService
+                              │ saves event to EventStore
+                              │ publishes OrderCreated
+                              ▼
+                       Event Bus (Kafka)
+                              │
+                              ▼
+                        Query Side Projector
+                      (builds denormalised read DB)
+                              │
+                              ▼
+Client ──GET /orders/1──▶ OrderQueryService
+                       (reads from read-optimised DB)
+</pre></div>
+<p><strong>When to use CQRS:</strong></p>
+<ul>
+<li>Read-heavy systems — scale query side independently</li>
+<li>Complex business logic — keep write model clean; derive multiple read models</li>
+<li>Different read/write performance characteristics</li>
+</ul>
+<p><strong>Trade-off:</strong> eventual consistency between write and read models. Users may read stale data for milliseconds/seconds after a write.</p>
+<p>CQRS doesn't <em>require</em> event sourcing, but they pair naturally.</p>`,
+      followup: ['How do you handle consistency in CQRS?', 'What is a projection in CQRS?']
+    },
+    {
+      q: 'What is distributed tracing and how do correlation IDs work?',
+      imp: true,
+      a: `<p><strong>Distributed tracing</strong> tracks a request as it flows across multiple microservices, showing the complete call chain, timing, and errors.</p>
+<p><strong>Correlation ID (Trace ID)</strong> — a unique ID generated at the request entry point (API Gateway or first service). Every service in the call chain passes this ID in headers and logs it. You can then search logs/traces by this ID to see the full journey.</p>
+<div class="cb"><span class="cbl">correlation ID middleware (Node)</span><pre>
+import { v4 as uuid } from 'uuid';
+
+function tracingMiddleware(req, res, next) {
+  // Accept existing trace ID or generate new one
+  const traceId = req.headers['x-trace-id'] || uuid();
+  const spanId  = uuid();
+  req.traceId = traceId;
+  // Pass downstream
+  res.setHeader('x-trace-id', traceId);
+  // Attach to logger context
+  req.log = logger.child({ traceId, spanId, service: 'order-service' });
+  next();
+}
+
+// When calling downstream service:
+await fetch('http://inventory/reserve', {
+  headers: { 'x-trace-id': req.traceId }
+});
+</pre></div>
+<p><strong>Tools:</strong></p>
+<ul>
+<li><strong>Jaeger</strong> — open-source, CNCF; visualises spans as a trace waterfall</li>
+<li><strong>Zipkin</strong> — Twitter-originated, lightweight</li>
+<li><strong>OpenTelemetry</strong> — vendor-neutral SDK; exports to Jaeger, Datadog, Honeycomb</li>
+</ul>`,
+      followup: ['What is a span vs a trace?', 'How do you instrument a Node.js app with OpenTelemetry?']
+    },
+    {
+      q: 'How do you handle distributed transactions without 2PC?',
+      imp: true,
+      a: `<p><strong>Two-Phase Commit (2PC)</strong> requires a distributed lock manager. It blocks resources across services, kills scalability, and fails badly when the coordinator crashes.</p>
+<p><strong>Alternatives:</strong></p>
+<p><strong>1. Saga pattern</strong> — sequence of local transactions with compensating actions. No global lock. Services either commit their local change or compensate if downstream fails.</p>
+<p><strong>2. Eventual consistency + idempotent consumers</strong> — accept that data will be consistent <em>eventually</em>. Design consumers to handle duplicates safely.</p>
+<p><strong>3. Outbox pattern</strong> — atomically write the domain record + event in the same DB transaction. A relay publishes the event. Guarantees no event is lost.</p>
+<div class="cb"><span class="cbl">Saga compensation example</span><pre>
+// Step 1: Reserve inventory (local tx)
+// Step 2: Charge payment
+//   → If payment fails, run compensating tx:
+//     Release inventory reservation
+
+// Compensating transaction
+async function releaseInventory(orderId) {
+  await db.query(
+    'UPDATE reservations SET status=$1 WHERE order_id=$2',
+    ['released', orderId]
+  );
+  await publishEvent('InventoryReleased', { orderId });
+}
+</pre></div>
+<p><strong>Key rule:</strong> design operations to be <strong>idempotent</strong> — running them twice has the same effect as once. Use idempotency keys on all API and event handlers.</p>`,
+      followup: ['What is TCC (Try-Confirm-Cancel)?', 'How does idempotency help with retries?']
+    },
+    {
+      q: 'What is the Outbox pattern and when do you use it?',
+      imp: true,
+      a: `<p>The <strong>Outbox pattern</strong> solves the dual-write problem: you need to save to your DB <em>and</em> publish an event atomically. If the app crashes between the two, the event is lost (or published without the DB save).</p>
+<p><strong>Solution:</strong> write the domain record AND an outbox event record in the <em>same database transaction</em>. A separate relay (Debezium CDC or a polling publisher) reads the outbox table and publishes events to Kafka/RabbitMQ, then marks them as published.</p>
+<div class="cb"><span class="cbl">Outbox pattern (Node + Postgres)</span><pre>
+// In one DB transaction:
+async function placeOrder(order) {
+  await db.transaction(async (trx) => {
+    // 1. Write domain record
+    await trx('orders').insert(order);
+
+    // 2. Write outbox event (same tx)
+    await trx('outbox').insert({
+      id: uuid(),
+      aggregate_type: 'Order',
+      aggregate_id: order.id,
+      event_type: 'OrderPlaced',
+      payload: JSON.stringify(order),
+      published: false,
+      created_at: new Date()
+    });
+  });
+}
+
+// Relay (runs separately, polling or via CDC):
+async function publishPendingEvents() {
+  const events = await db('outbox')
+    .where({ published: false })
+    .orderBy('created_at')
+    .limit(100);
+  for (const evt of events) {
+    await kafka.publish(evt.event_type, evt.payload);
+    await db('outbox').where({ id: evt.id }).update({ published: true });
+  }
+}
+</pre></div>
+<p><strong>CDC alternative:</strong> Use Debezium to watch Postgres WAL — zero polling overhead, near real-time.</p>`,
+      followup: ['What is Debezium?', 'What is Change Data Capture (CDC)?']
+    },
+    {
+      q: 'What is a service mesh? What does Istio provide?',
+      a: `<p>A <strong>service mesh</strong> is an infrastructure layer that handles service-to-service communication, moving cross-cutting concerns (retries, mTLS, tracing) out of application code into a sidecar proxy.</p>
+<p><strong>Architecture:</strong> each service pod gets a sidecar proxy (Envoy). All inbound/outbound traffic passes through the sidecar. The control plane (Istiod) configures all sidecars centrally.</p>
+<p><strong>Istio provides:</strong></p>
+<ul>
+<li><strong>mTLS</strong> — automatic mutual TLS between all services; zero app code change</li>
+<li><strong>Traffic management</strong> — canary deployments, A/B testing, weighted routing via VirtualService</li>
+<li><strong>Observability</strong> — distributed tracing (Zipkin/Jaeger), metrics (Prometheus), access logs automatically</li>
+<li><strong>Retries &amp; circuit breaking</strong> — configured via DestinationRule, no code changes</li>
+<li><strong>Fault injection</strong> — inject delays/errors for chaos testing</li>
+</ul>
+<div class="cb"><span class="cbl">Istio VirtualService (canary)</span><pre>
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: product-service
+spec:
+  hosts: [product-service]
+  http:
+  - route:
+    - destination:
+        host: product-service
+        subset: v1
+      weight: 90
+    - destination:
+        host: product-service
+        subset: v2
+      weight: 10
+</pre></div>`,
+      followup: ['How does Istio compare to Linkerd?', 'What is the sidecar injection model?']
+    },
+    {
+      q: 'How do you implement idempotency in event-driven microservices?',
+      a: `<p><strong>Idempotency</strong> means processing the same event/message multiple times produces the same result as processing it once. This is essential because brokers like Kafka guarantee <em>at-least-once</em> delivery — duplicates happen.</p>
+<p><strong>Strategies:</strong></p>
+<ul>
+<li><strong>Deduplication table</strong> — store processed event IDs; skip if already seen</li>
+<li><strong>Natural idempotency</strong> — design operations that are safe to repeat (e.g., <code>SET stock = 10</code> instead of <code>stock -= 1</code>)</li>
+<li><strong>Conditional updates</strong> — use optimistic locking or a version field; only apply if version matches</li>
+</ul>
+<div class="cb"><span class="cbl">Deduplication (Node + Postgres)</span><pre>
+async function handleOrderPlaced(event) {
+  const { eventId, orderId, items } = event;
+
+  // Check if already processed
+  const exists = await db('processed_events')
+    .where({ event_id: eventId })
+    .first();
+  if (exists) {
+    console.log(\`Duplicate event \${eventId}, skipping\`);
+    return;
+  }
+
+  await db.transaction(async (trx) => {
+    // Process the event
+    await trx('inventory').decrement('qty', items.length)
+      .where({ product_id: items[0].productId });
+
+    // Record as processed (same tx)
+    await trx('processed_events').insert({
+      event_id: eventId,
+      processed_at: new Date()
+    });
+  });
+}
+</pre></div>`,
+      followup: ['What is exactly-once semantics in Kafka?', 'How do idempotency keys work in REST APIs?']
+    },
+    {
+      q: 'What is the Strangler Fig pattern?',
+      a: `<p>The <strong>Strangler Fig pattern</strong> is a migration strategy to incrementally replace a monolith with microservices without a big-bang rewrite.</p>
+<p>Named after the strangler fig tree — it grows around the host tree, eventually replacing it.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Put a <strong>facade/proxy</strong> (API Gateway or HTTP reverse proxy) in front of the monolith</li>
+<li>Identify a bounded context to extract first (pick one with clear boundaries and low risk)</li>
+<li>Build the new microservice alongside the monolith</li>
+<li>Route that feature's traffic through the proxy to the new service</li>
+<li>Decommission the equivalent code in the monolith</li>
+<li>Repeat for the next feature</li>
+</ol>
+<div class="cb"><span class="cbl">Strangler routing (NGINX)</span><pre>
+# Start: all to monolith
+location / { proxy_pass http://monolith; }
+
+# Step 1: Extract product catalogue
+location /api/products {
+  proxy_pass http://product-service;  # new microservice
+}
+
+# Monolith still handles everything else
+location / { proxy_pass http://monolith; }
+</pre></div>
+<p><strong>Key benefit:</strong> you migrate incrementally, keeping the system live and reversible.</p>`,
+      followup: ['How do you handle the data migration in Strangler Fig?', 'What comes after Strangler Fig is complete?']
+    }
+  ],
+  4: [
+    {
+      q: 'How do you design a microservices system from scratch? Walk through your process.',
+      imp: true,
+      a: `<p>My process follows these steps:</p>
+<p><strong>1. Understand the domain (DDD)</strong> — run Event Storming or domain modelling sessions with domain experts. Identify aggregates, bounded contexts, and domain events.</p>
+<p><strong>2. Define service boundaries</strong> — map bounded contexts to services. Apply the "two pizza team" rule: a service should be ownable by a small team. Avoid services that need to be deployed together.</p>
+<p><strong>3. Define APIs and contracts</strong> — decide on communication style (REST/gRPC/events). Write OpenAPI specs or Protobuf schemas first (design-first). Use contract tests (Pact) to enforce compatibility.</p>
+<p><strong>4. Data design</strong> — database per service. Choose the right DB per access pattern (relational, document, search, time-series). Design for eventual consistency from day one.</p>
+<p><strong>5. Infrastructure decisions</strong> — Kubernetes cluster, Kafka/RabbitMQ, API Gateway, service mesh (Istio), secret management (Vault/K8s Secrets), observability stack (Prometheus, Loki, Jaeger).</p>
+<p><strong>6. Cross-cutting concerns</strong> — authentication (OIDC + JWT at gateway), distributed tracing (OpenTelemetry), structured logging with correlation IDs, health checks, circuit breakers.</p>
+<p><strong>7. CI/CD pipelines</strong> — each service has its own pipeline. Feature flags for safe rollouts. Canary or blue-green deployments.</p>
+<p><strong>8. Operational readiness</strong> — SLOs per service, runbooks, alerting on error rates/latency/saturation, on-call rotation aligned to service ownership.</p>
+<p>I always start with the most critical user journey and extract services bottom-up from there.</p>`,
+      followup: ['How do you deal with cross-service queries at design time?', 'What is team topology?']
+    },
+    {
+      q: "How does Conway's Law affect microservices architecture?",
+      imp: true,
+      a: `<p><strong>Conway's Law:</strong> <em>"Any organization that designs a system will produce a design whose structure is a copy of the organization's communication structure."</em> — Melvin Conway, 1968.</p>
+<p>In practice: if you have a frontend team, a backend team, and a DBA team, your architecture will have a frontend layer, a backend layer, and a database layer — a 3-tier monolith.</p>
+<p><strong>Reverse Conway Manoeuvre:</strong> Design your team structure first, then let the architecture emerge. If you want a Product Service and an Order Service to be independent, give each its own team with full-stack ownership.</p>
+<p><strong>Implications for microservices:</strong></p>
+<ul>
+<li>Service boundaries should align with team boundaries — otherwise two teams own one service and you get coordination overhead</li>
+<li>Shared services (auth, payments) need platform teams — not feature teams</li>
+<li>Large organisations should use <strong>Team Topologies</strong> model: stream-aligned teams, platform teams, enabling teams, complicated-subsystem teams</li>
+</ul>
+<p>A microservices architecture maintained by a team structured as a monolith will drift back toward a monolith (or become a distributed monolith).</p>`,
+      followup: ["What is Inverse Conway Manoeuvre?", 'What are the four team types in Team Topologies?']
+    },
+    {
+      q: 'What is the difference between orchestration and choreography at scale?',
+      a: `<p>Both are valid approaches to coordinating microservices workflows. At scale, the trade-offs become more pronounced.</p>
+<table><tr><th></th><th>Choreography</th><th>Orchestration</th></tr>
+<tr><td>Control</td><td>Decentralised — each service reacts to events</td><td>Centralised — one process drives the flow</td></tr>
+<tr><td>Visibility</td><td>Flow is implicit — hard to debug</td><td>Flow is explicit — single state machine to inspect</td></tr>
+<tr><td>Coupling</td><td>Services coupled to event schemas only</td><td>Orchestrator knows all participant services</td></tr>
+<tr><td>Change blast radius</td><td>Adding a step = new subscriber; no change to others</td><td>Change flow = redeploy orchestrator</td></tr>
+<tr><td>Error handling</td><td>Compensations are themselves events — hard to track</td><td>Compensations are explicit in orchestrator logic</td></tr>
+<tr><td>At scale</td><td>Can create "event storms"; hard to trace end-to-end</td><td>Orchestrator becomes a bottleneck / SPOF if not designed carefully</td></tr></table>
+<p><strong>At scale recommendation:</strong> Use a durable workflow engine (Temporal, Conductor, AWS Step Functions) for orchestration. This gives you: state persistence, retries with backoff, human-in-the-loop steps, versioning, and built-in observability — without building a bespoke orchestrator.</p>`,
+      followup: ['What is Temporal.io?', 'How do you version a saga orchestrator?']
+    },
+    {
+      q: 'How do you manage schema evolution in event-driven microservices?',
+      imp: true,
+      a: `<p>Schema evolution is one of the hardest problems in event-driven systems. You can't redeploy all consumers at once.</p>
+<p><strong>Rules for safe evolution:</strong></p>
+<ul>
+<li><strong>Backward compatibility</strong> — new producers publish events consumers can still parse (add fields, never remove/rename required ones)</li>
+<li><strong>Forward compatibility</strong> — consumers can parse new fields they don't know about (ignore unknown fields)</li>
+<li><strong>Schema registry</strong> — use Confluent Schema Registry (Avro/Protobuf) to enforce compatibility rules at publish time</li>
+</ul>
+<div class="cb"><span class="cbl">Versioning strategy</span><pre>
+// Version in event type name
+{ "type": "OrderPlaced.v1", ... }
+{ "type": "OrderPlaced.v2", ... }  // added shippingAddress field
+
+// Or in payload:
+{
+  "eventType": "OrderPlaced",
+  "schemaVersion": 2,
+  "orderId": "...",
+  "shippingAddress": { ... }  // new field in v2
+}
+
+// Consumer handles multiple versions:
+function handleOrderPlaced(event) {
+  const v = event.schemaVersion ?? 1;
+  if (v === 1) return handleV1(event);
+  if (v === 2) return handleV2(event);
+}
+</pre></div>
+<p><strong>Protobuf advantage:</strong> fields are numbered, not named — adding a new field number is always backward compatible. Removing requires deprecation policy.</p>`,
+      followup: ['What is Confluent Schema Registry?', 'What is the double-publish pattern for schema migration?']
+    },
+    {
+      q: 'What observability pillars are needed in a microservices system?',
+      imp: true,
+      a: `<p>The <strong>three pillars of observability</strong>:</p>
+<p><strong>1. Logs</strong> — structured JSON logs with correlation IDs, service name, severity. Aggregated in Elasticsearch/Loki. Logs tell you <em>what happened</em>.</p>
+<p><strong>2. Metrics</strong> — time-series numerical data. Instrument with OpenTelemetry or Prometheus client. Key metrics per service:</p>
+<ul>
+<li>Request rate (RPS)</li>
+<li>Error rate (5xx %)</li>
+<li>Latency (p50, p95, p99)</li>
+<li>Saturation (CPU, memory, DB connections)</li>
+</ul>
+<p>These are the <strong>RED</strong> (Rate, Errors, Duration) and <strong>USE</strong> (Utilisation, Saturation, Errors) methods.</p>
+<p><strong>3. Traces</strong> — distributed traces spanning multiple services. Tells you the full call path and where time was spent. Tools: Jaeger, Zipkin, Datadog APM.</p>
+<p><strong>Plus:</strong></p>
+<ul>
+<li><strong>Alerting</strong> — SLO-based alerts (error budget burn rate), not noisy threshold alerts</li>
+<li><strong>Dashboards</strong> — Grafana with per-service golden signals</li>
+<li><strong>Synthetic monitoring</strong> — probe critical user journeys end-to-end from outside</li>
+</ul>
+<p><strong>Stack example:</strong> OpenTelemetry SDK → Prometheus (metrics) + Jaeger (traces) + Loki (logs) → Grafana (dashboards).</p>`,
+      followup: ['What are SLOs, SLAs, and SLIs?', 'How do you alert on error budgets?']
+    },
+    {
+      q: 'How do you handle secrets management across microservices?',
+      a: `<p>Hardcoding secrets (DB passwords, API keys) in code or environment variables in plain text is a security risk. At scale, rotating secrets manually across 50+ services is unmanageable.</p>
+<p><strong>Best practices:</strong></p>
+<p><strong>1. HashiCorp Vault</strong> — central secrets store. Services authenticate (via Kubernetes ServiceAccount or AppRole) and fetch secrets at startup or via a sidecar. Vault handles dynamic credentials (Postgres passwords auto-rotated), audit logs, and fine-grained access policies.</p>
+<p><strong>2. Kubernetes Secrets + External Secrets Operator</strong> — sync secrets from Vault/AWS Secrets Manager/GCP Secret Manager into Kubernetes Secrets. Services read from K8s Secrets (env vars or mounted volumes). ESO handles sync and rotation.</p>
+<p><strong>3. AWS Secrets Manager / GCP Secret Manager</strong> — cloud-native solution, IAM-based access control, automatic rotation support.</p>
+<div class="cb"><span class="cbl">External Secrets Operator</span><pre>
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: db-credentials
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: vault-backend
+    kind: ClusterSecretStore
+  target:
+    name: db-credentials   # K8s Secret name
+  data:
+  - secretKey: DB_PASSWORD
+    remoteRef:
+      key: secret/order-service/db
+      property: password
+</pre></div>
+<p><strong>Never:</strong> commit secrets to git, store in Docker images, or log them.</p>`,
+      followup: ['How do you rotate secrets without downtime?', 'What is SPIFFE/SPIRE for service identity?']
+    }
+  ]
+};
+
+const CODING = {
+  1: [
+    {
+      title: 'Simple Node.js/Express Microservice',
+      diff: 'easy',
+      tags: ['Node.js', 'Express', 'REST'],
+      desc: 'Build a minimal product microservice with health and products endpoints.',
+      code: `// product-service/server.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+const products = [
+  { id: 1, name: 'Widget Pro', price: 29.99, stock: 100 },
+  { id: 2, name: 'Gadget X',   price: 49.99, stock: 50  },
+];
+
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', service: 'product-service', uptime: process.uptime() });
+});
+
+// List products
+app.get('/products', (req, res) => {
+  res.json({ data: products, count: products.length });
+});
+
+// Get product by id
+app.get('/products/:id', (req, res) => {
+  const product = products.find(p => p.id === Number(req.params.id));
+  if (!product) return res.status(404).json({ error: 'Not found' });
+  res.json({ data: product });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(\`product-service listening on \${PORT}\`));`,
+      lang: 'javascript'
+    },
+    {
+      title: 'Docker Compose — Two Microservices',
+      diff: 'easy',
+      tags: ['Docker', 'Docker Compose'],
+      desc: 'Compose file connecting a product service and an order service with shared network.',
+      code: `# docker-compose.yml
+version: '3.9'
+
+services:
+  product-service:
+    build: ./product-service
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    networks:
+      - ms-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - PRODUCT_SERVICE_URL=http://product-service:3000
+    networks:
+      - ms-network
+    depends_on:
+      product-service:
+        condition: service_healthy
+
+networks:
+  ms-network:
+    driver: bridge`,
+      lang: 'yaml'
+    },
+    {
+      title: 'Basic API Gateway Routing Config (NGINX)',
+      diff: 'easy',
+      tags: ['NGINX', 'API Gateway', 'Routing'],
+      desc: 'NGINX config acting as an API gateway routing to multiple microservices.',
+      code: `# nginx.conf — API Gateway routing
+upstream product_service {
+  server product-service:3000;
+}
+
+upstream order_service {
+  server order-service:3000;
+}
+
+upstream user_service {
+  server user-service:3000;
+}
+
+server {
+  listen 80;
+  server_name api.example.com;
+
+  # Rate limiting zone
+  limit_req_zone $binary_remote_addr zone=api_limit:10m rate=100r/s;
+
+  # Route /api/products → product-service
+  location /api/products {
+    limit_req zone=api_limit burst=20 nodelay;
+    proxy_pass http://product_service;
+    proxy_set_header X-Request-ID $request_id;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Route /api/orders → order-service
+  location /api/orders {
+    limit_req zone=api_limit burst=20 nodelay;
+    proxy_pass http://order_service;
+    proxy_set_header X-Request-ID $request_id;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # Route /api/users → user-service
+  location /api/users {
+    proxy_pass http://user_service;
+    proxy_set_header X-Request-ID $request_id;
+  }
+
+  # Health check for the gateway itself
+  location /health {
+    return 200 'gateway ok';
+    add_header Content-Type text/plain;
+  }
+}`,
+      lang: 'nginx'
+    }
+  ],
+  2: [
+    {
+      title: 'Circuit Breaker (Closed / Open / Half-Open)',
+      diff: 'med',
+      tags: ['Resiliency', 'Circuit Breaker', 'Node.js'],
+      desc: 'Implement a circuit breaker class with all three state transitions.',
+      code: `// circuitBreaker.js
+class CircuitBreaker {
+  constructor(fn, {
+    failureThreshold = 3,
+    successThreshold = 2,
+    timeout = 10000   // ms to wait before half-open
+  } = {}) {
+    this.fn               = fn;
+    this.failureThreshold = failureThreshold;
+    this.successThreshold = successThreshold;
+    this.timeout          = timeout;
+    this.state            = 'CLOSED';
+    this.failureCount     = 0;
+    this.successCount     = 0;
+    this.nextAttempt      = Date.now();
+  }
+
+  async call(...args) {
+    if (this.state === 'OPEN') {
+      if (Date.now() < this.nextAttempt) {
+        throw new Error(\`Circuit OPEN — retry after \${new Date(this.nextAttempt).toISOString()}\`);
+      }
+      this.state = 'HALF_OPEN';
+      console.log('Circuit → HALF_OPEN (probe)');
+    }
+
+    try {
+      const result = await this.fn(...args);
+      this.onSuccess();
+      return result;
+    } catch (err) {
+      this.onFailure();
+      throw err;
+    }
+  }
+
+  onSuccess() {
+    this.failureCount = 0;
+    if (this.state === 'HALF_OPEN') {
+      this.successCount++;
+      if (this.successCount >= this.successThreshold) {
+        this.successCount = 0;
+        this.state = 'CLOSED';
+        console.log('Circuit → CLOSED');
+      }
+    }
+  }
+
+  onFailure() {
+    this.failureCount++;
+    if (this.state === 'HALF_OPEN') {
+      this.state = 'OPEN';
+      this.nextAttempt = Date.now() + this.timeout;
+      console.log('Circuit → OPEN (probe failed)');
+      return;
+    }
+    if (this.failureCount >= this.failureThreshold) {
+      this.state = 'OPEN';
+      this.nextAttempt = Date.now() + this.timeout;
+      console.log(\`Circuit → OPEN (failures: \${this.failureCount})\`);
+    }
+  }
+}
+
+// Usage
+const breaker = new CircuitBreaker(
+  async (orderId) => {
+    const res = await fetch(\`http://inventory/reserve/\${orderId}\`);
+    if (!res.ok) throw new Error('Inventory error');
+    return res.json();
+  },
+  { failureThreshold: 3, timeout: 10000 }
+);
+
+// Wrapping calls
+try {
+  const result = await breaker.call('order-123');
+} catch (e) {
+  // Return fallback or cached data
+  return { reserved: false, reason: e.message };
+}`,
+      lang: 'javascript'
+    },
+    {
+      title: 'Simple Saga Orchestrator (Order Flow)',
+      diff: 'med',
+      tags: ['Saga', 'Orchestration', 'Node.js'],
+      desc: 'Choreograph an order saga: reserve inventory → charge payment → confirm order.',
+      code: `// orderSaga.js — Orchestration style
+class OrderSaga {
+  constructor(inventoryClient, paymentClient, orderClient) {
+    this.inventory = inventoryClient;
+    this.payment   = paymentClient;
+    this.order     = orderClient;
+  }
+
+  async execute(order) {
+    const ctx = { orderId: order.id, steps: [] };
+
+    // Step 1: Reserve inventory
+    try {
+      ctx.reservationId = await this.inventory.reserve(order);
+      ctx.steps.push('inventory_reserved');
+      console.log(\`[Saga] Step 1 OK: inventory reserved \${ctx.reservationId}\`);
+    } catch (err) {
+      console.error('[Saga] Step 1 FAILED:', err.message);
+      await this.order.cancel(order.id, 'inventory_failed');
+      return { success: false, reason: 'inventory_unavailable' };
+    }
+
+    // Step 2: Charge payment
+    try {
+      ctx.paymentId = await this.payment.charge(order);
+      ctx.steps.push('payment_charged');
+      console.log(\`[Saga] Step 2 OK: payment charged \${ctx.paymentId}\`);
+    } catch (err) {
+      console.error('[Saga] Step 2 FAILED — compensating:', err.message);
+      // Compensating transaction
+      await this.inventory.release(ctx.reservationId);
+      await this.order.cancel(order.id, 'payment_failed');
+      return { success: false, reason: 'payment_declined' };
+    }
+
+    // Step 3: Confirm order
+    try {
+      await this.order.confirm(order.id, {
+        reservationId: ctx.reservationId,
+        paymentId: ctx.paymentId
+      });
+      ctx.steps.push('order_confirmed');
+      console.log('[Saga] Step 3 OK: order confirmed');
+      return { success: true, orderId: order.id };
+    } catch (err) {
+      // Both inventory and payment succeeded — log and alert for manual resolution
+      console.error('[Saga] Step 3 FAILED — requires manual fix:', err.message);
+      return { success: false, reason: 'confirmation_failed', requiresManualReview: true };
+    }
+  }
+}`,
+      lang: 'javascript'
+    },
+    {
+      title: 'Health Check Endpoint with Dependency Checks',
+      diff: 'easy',
+      tags: ['Health Check', 'Express', 'Kubernetes'],
+      desc: 'Full health endpoint checking DB, Redis, and downstream service.',
+      code: `// healthRouter.js
+import { Router } from 'express';
+import { pool } from './db.js';        // pg Pool
+import { redis } from './cache.js';    // ioredis
+
+const router = Router();
+
+async function checkPostgres() {
+  try {
+    await pool.query('SELECT 1');
+    return { status: 'ok' };
+  } catch (e) {
+    return { status: 'error', message: e.message };
+  }
+}
+
+async function checkRedis() {
+  try {
+    await redis.ping();
+    return { status: 'ok' };
+  } catch (e) {
+    return { status: 'error', message: e.message };
+  }
+}
+
+async function checkInventoryService() {
+  try {
+    const res = await fetch('http://inventory-service/health', {
+      signal: AbortSignal.timeout(2000)  // 2s timeout
+    });
+    return { status: res.ok ? 'ok' : 'error', httpStatus: res.status };
+  } catch (e) {
+    return { status: 'error', message: e.message };
+  }
+}
+
+// Liveness probe — is the process alive?
+router.get('/health/live', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
+// Readiness probe — is the service ready to accept traffic?
+router.get('/health/ready', async (req, res) => {
+  const [db, cache, inventory] = await Promise.allSettled([
+    checkPostgres(),
+    checkRedis(),
+    checkInventoryService()
+  ]);
+
+  const checks = {
+    postgres:  db.value        ?? { status: 'error' },
+    redis:     cache.value     ?? { status: 'error' },
+    inventory: inventory.value ?? { status: 'error' }
+  };
+
+  const allHealthy = Object.values(checks).every(c => c.status === 'ok');
+
+  res.status(allHealthy ? 200 : 503).json({
+    status:  allHealthy ? 'ready' : 'not_ready',
+    service: 'order-service',
+    checks,
+    uptime:  process.uptime(),
+    ts:      new Date().toISOString()
+  });
+});
+
+export default router;`,
+      lang: 'javascript'
+    }
+  ],
+  3: [
+    {
+      title: 'Outbox Pattern (Atomic Write + Event)',
+      diff: 'hard',
+      tags: ['Outbox', 'Postgres', 'Kafka', 'Node.js'],
+      desc: 'Write domain record and outbox event in one transaction; relay publishes to Kafka.',
+      code: `// outbox.js — Outbox pattern with Postgres + Kafka
+import { pool } from './db.js';
+import { kafka } from './kafka.js';
+
+// === WRITER (in your domain service) ===
+export async function placeOrder(orderData) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+
+    // 1. Write domain record
+    const { rows } = await client.query(
+      \`INSERT INTO orders (id, user_id, total, status)
+       VALUES ($1, $2, $3, 'pending') RETURNING id\`,
+      [orderData.id, orderData.userId, orderData.total]
+    );
+
+    // 2. Write outbox event in SAME transaction
+    await client.query(
+      \`INSERT INTO outbox (id, aggregate_type, aggregate_id, event_type, payload, published)
+       VALUES ($1, $2, $3, $4, $5, false)\`,
+      [
+        crypto.randomUUID(),
+        'Order',
+        rows[0].id,
+        'OrderPlaced',
+        JSON.stringify({ orderId: rows[0].id, ...orderData })
+      ]
+    );
+
+    await client.query('COMMIT');
+    return rows[0];
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+// === RELAY (runs as a separate process / cron) ===
+const producer = kafka.producer();
+
+export async function relayOutboxEvents() {
+  await producer.connect();
+
+  const { rows: events } = await pool.query(
+    \`SELECT * FROM outbox WHERE published = false
+     ORDER BY created_at LIMIT 100\`
+  );
+
+  for (const event of events) {
+    try {
+      await producer.send({
+        topic: event.event_type,          // e.g. 'OrderPlaced'
+        messages: [{ key: event.aggregate_id, value: event.payload }]
+      });
+
+      await pool.query(
+        'UPDATE outbox SET published = true, published_at = NOW() WHERE id = $1',
+        [event.id]
+      );
+      console.log(\`Published: \${event.event_type} [\${event.aggregate_id}]\`);
+    } catch (err) {
+      console.error(\`Failed to publish event \${event.id}: \`, err.message);
+    }
+  }
+
+  await producer.disconnect();
+}
+
+// Run relay every 5 seconds
+setInterval(relayOutboxEvents, 5000);`,
+      lang: 'javascript'
+    },
+    {
+      title: 'Idempotent Event Consumer',
+      diff: 'hard',
+      tags: ['Idempotency', 'Kafka', 'Postgres'],
+      desc: 'Consumer that tracks processed event IDs to safely handle duplicate messages.',
+      code: `// idempotentConsumer.js
+import { kafka } from './kafka.js';
+import { pool } from './db.js';
+
+const consumer = kafka.consumer({ groupId: 'inventory-service' });
+
+async function isAlreadyProcessed(eventId) {
+  const { rows } = await pool.query(
+    'SELECT 1 FROM processed_events WHERE event_id = $1',
+    [eventId]
+  );
+  return rows.length > 0;
+}
+
+async function handleOrderPlaced(event) {
+  const { eventId, orderId, items } = event;
+
+  // Idempotency guard
+  if (await isAlreadyProcessed(eventId)) {
+    console.log(\`[skip] Duplicate event \${eventId}\`);
+    return;
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+
+    // Business logic: decrement stock
+    for (const item of items) {
+      const { rowCount } = await client.query(
+        \`UPDATE inventory
+           SET qty = qty - $1
+         WHERE product_id = $2 AND qty >= $1\`,
+        [item.quantity, item.productId]
+      );
+      if (rowCount === 0) {
+        throw new Error(\`Insufficient stock for product \${item.productId}\`);
+      }
+    }
+
+    // Mark event as processed (same transaction)
+    await client.query(
+      \`INSERT INTO processed_events (event_id, event_type, processed_at)
+       VALUES ($1, 'OrderPlaced', NOW())\`,
+      [eventId]
+    );
+
+    await client.query('COMMIT');
+    console.log(\`[ok] Processed OrderPlaced for order \${orderId}\`);
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;   // let Kafka retry
+  } finally {
+    client.release();
+  }
+}
+
+async function run() {
+  await consumer.connect();
+  await consumer.subscribe({ topic: 'OrderPlaced', fromBeginning: false });
+
+  await consumer.run({
+    eachMessage: async ({ message }) => {
+      const event = JSON.parse(message.value.toString());
+      await handleOrderPlaced(event);
+    }
+  });
+}
+
+run().catch(console.error);`,
+      lang: 'javascript'
+    },
+    {
+      title: 'Distributed Tracing Middleware (Correlation IDs)',
+      diff: 'med',
+      tags: ['Tracing', 'OpenTelemetry', 'Express'],
+      desc: 'Express middleware that generates/propagates trace IDs and enriches every log line.',
+      code: `// tracing.js — Express distributed tracing middleware
+import { v4 as uuid } from 'uuid';
+import pino from 'pino';
+
+const baseLogger = pino({ level: 'info' });
+
+// W3C TraceContext headers
+const TRACE_HEADER = 'traceparent';   // W3C standard
+const TRACE_ID_HEADER = 'x-trace-id'; // legacy fallback
+
+export function tracingMiddleware(req, res, next) {
+  // Try W3C traceparent first: 00-traceId-spanId-flags
+  let traceId, parentSpanId;
+  const traceparent = req.headers[TRACE_HEADER];
+  if (traceparent) {
+    const parts = traceparent.split('-');
+    traceId     = parts[1];
+    parentSpanId = parts[2];
+  } else {
+    traceId = req.headers[TRACE_ID_HEADER] || uuid().replace(/-/g, '');
+  }
+
+  const spanId = uuid().replace(/-/g, '').slice(0, 16);
+
+  // Attach trace context to request
+  req.traceContext = { traceId, spanId, parentSpanId };
+
+  // Build child logger with trace context
+  req.log = baseLogger.child({
+    traceId,
+    spanId,
+    service: process.env.SERVICE_NAME || 'unknown-service',
+    env: process.env.NODE_ENV
+  });
+
+  // Propagate to response headers
+  res.setHeader(TRACE_ID_HEADER, traceId);
+  res.setHeader(TRACE_HEADER, \`00-\${traceId}-\${spanId}-01\`);
+
+  // Log incoming request
+  req.log.info({
+    type: 'request',
+    method: req.method,
+    path: req.path
+  }, 'Incoming request');
+
+  const start = Date.now();
+  res.on('finish', () => {
+    req.log.info({
+      type: 'response',
+      method: req.method,
+      path: req.path,
+      status: res.statusCode,
+      durationMs: Date.now() - start
+    }, 'Request completed');
+  });
+
+  next();
+}
+
+// Helper: forward trace context to downstream calls
+export function forwardTrace(req) {
+  return {
+    [TRACE_ID_HEADER]: req.traceContext.traceId,
+    [TRACE_HEADER]: \`00-\${req.traceContext.traceId}-\${req.traceContext.spanId}-01\`
+  };
+}
+
+// Usage in a route:
+// const data = await fetch('http://inventory/check', {
+//   headers: forwardTrace(req)
+// });`,
+      lang: 'javascript'
+    }
+  ],
+  4: [
+    {
+      title: 'Istio VirtualService + DestinationRule (Service Mesh)',
+      diff: 'hard',
+      tags: ['Istio', 'Service Mesh', 'Kubernetes'],
+      desc: 'Istio config for circuit breaking, retries, and mTLS between services.',
+      code: `# DestinationRule — circuit breaking + mTLS + subsets
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: order-service
+  namespace: production
+spec:
+  host: order-service
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL     # automatic mTLS
+    connectionPool:
+      tcp:
+        maxConnections: 100
+      http:
+        http1MaxPendingRequests: 50
+        maxRequestsPerConnection: 10
+    outlierDetection:        # circuit breaker
+      consecutiveGatewayErrors: 5
+      interval: 30s
+      baseEjectionTime: 1m
+      maxEjectionPercent: 50
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+
+---
+# VirtualService — retries + timeout + weighted routing
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: order-service
+  namespace: production
+spec:
+  hosts:
+  - order-service
+  http:
+  - match:
+    - headers:
+        x-canary:
+          exact: "true"
+    route:
+    - destination:
+        host: order-service
+        subset: v2    # canary gets v2
+      weight: 100
+  - route:
+    - destination:
+        host: order-service
+        subset: v1
+      weight: 95
+    - destination:
+        host: order-service
+        subset: v2
+      weight: 5
+    timeout: 5s
+    retries:
+      attempts: 3
+      perTryTimeout: 2s
+      retryOn: gateway-error,connect-failure,retriable-4xx`,
+      lang: 'yaml'
+    },
+    {
+      title: 'Canary Deployment (90/10 Traffic Split)',
+      diff: 'hard',
+      tags: ['Kubernetes', 'Canary', 'Deployment'],
+      desc: 'K8s Deployment + Service setup for a 90/10 canary rollout without Istio.',
+      code: `# Stable deployment (v1) — 9 replicas
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service-stable
+  labels:
+    app: product-service
+    track: stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: product-service
+      track: stable
+  template:
+    metadata:
+      labels:
+        app: product-service
+        track: stable
+        version: v1.4.2
+    spec:
+      containers:
+      - name: product-service
+        image: myrepo/product-service:v1.4.2
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet: { path: /health/ready, port: 3000 }
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+---
+# Canary deployment (v2) — 1 replica = ~10% traffic
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service-canary
+  labels:
+    app: product-service
+    track: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: product-service
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: product-service
+        track: canary
+        version: v1.5.0
+    spec:
+      containers:
+      - name: product-service
+        image: myrepo/product-service:v1.5.0
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet: { path: /health/ready, port: 3000 }
+
+---
+# Single Service selects BOTH deployments by shared label
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service
+spec:
+  selector:
+    app: product-service    # matches both stable + canary pods
+  ports:
+  - port: 80
+    targetPort: 3000
+
+# kube-proxy distributes traffic proportional to ready pod count:
+# 9 stable + 1 canary = 90%/10% split automatically`,
+      lang: 'yaml'
+    },
+    {
+      title: 'Event Schema Versioning Strategy',
+      diff: 'hard',
+      tags: ['Schema Evolution', 'Kafka', 'Versioning'],
+      desc: 'Implement versioned event publishing and a backward-compatible consumer.',
+      code: `// eventSchema.js — versioned event publishing and consumption
+
+// ── PUBLISHER ──────────────────────────────────────────────────
+export function createOrderPlacedEvent(order) {
+  return {
+    eventId:       crypto.randomUUID(),
+    eventType:     'OrderPlaced',
+    schemaVersion: 2,            // bump when shape changes
+    producedAt:    new Date().toISOString(),
+    // v2 added shippingAddress and couponCode
+    payload: {
+      orderId:         order.id,
+      userId:          order.userId,
+      items:           order.items,
+      totalAmount:     order.total,
+      currency:        order.currency ?? 'USD',
+      shippingAddress: order.shippingAddress,  // new in v2
+      couponCode:      order.couponCode ?? null // new in v2
+    }
+  };
+}
+
+// ── CONSUMER ───────────────────────────────────────────────────
+// Must handle BOTH v1 and v2 events (old messages in Kafka topic)
+
+function normaliseOrderPlaced(rawEvent) {
+  const v = rawEvent.schemaVersion ?? 1;
+
+  if (v === 1) {
+    // v1 had no shippingAddress or couponCode
+    return {
+      ...rawEvent.payload,
+      shippingAddress: null,   // default for v1 events
+      couponCode:      null
+    };
+  }
+
+  if (v === 2) {
+    return rawEvent.payload;   // already in correct shape
+  }
+
+  // Unknown future version — log and handle gracefully
+  console.warn(\`Unknown schema version \${v} for OrderPlaced — skipping enrichment\`);
+  return rawEvent.payload;
+}
+
+export async function handleOrderPlaced(rawMessage) {
+  const rawEvent = JSON.parse(rawMessage.value.toString());
+  const event    = normaliseOrderPlaced(rawEvent);
+
+  // Now safe to process with a stable interface
+  await notifyFulfillment(event.orderId, event.shippingAddress);
+  await applyDiscount(event.orderId, event.couponCode);
+}
+
+// ── SCHEMA REGISTRY (Confluent) ────────────────────────────────
+// Register schema to enforce backward compatibility at publish time:
+//
+// curl -X POST http://schema-registry:8081/subjects/OrderPlaced-value/versions \\
+//   -H 'Content-Type: application/vnd.schemaregistry.v1+json' \\
+//   -d '{"schema": "{\\"type\\":\\"record\\",...}"}'
+//
+// If the new schema breaks compatibility → HTTP 409 Conflict`,
+      lang: 'javascript'
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    {
+      q: 'Can two microservices share the same database table?',
+      a: `<p><strong class="r">No</strong> — this is one of the most common and damaging microservices mistakes.</p>
+<p><strong>Why not:</strong></p>
+<ul>
+<li>Schema coupling — if Service A changes a column, Service B breaks on deploy</li>
+<li>No independent deployability — both services must be deployed together for schema migrations</li>
+<li>Hidden dependency — the "interface" between services is a mutable database schema instead of a versioned API</li>
+<li>Scaling mismatch — both services now share the same DB performance bottleneck</li>
+</ul>
+<p><strong>What to do instead:</strong> each service owns its own schema (or entire DB). Services share data via events or APIs, not tables. If you absolutely need data from another service's domain, subscribe to its events and project a local read copy.</p>
+<p>Sharing a database across services is called a <em>shared database anti-pattern</em> — it creates a distributed monolith: distributed deployment pain + monolith coupling pain, the worst of both worlds.</p>`
+    },
+    {
+      q: 'If Kafka goes down, do your microservices fail?',
+      a: `<p><strong>It depends on how the system is designed</strong> — and this is the right answer to give.</p>
+<p><strong>Producer side:</strong> If a service tries to publish a Kafka event synchronously in the request path and Kafka is unavailable, the write fails. <em>Solution:</em> use the <strong>Outbox pattern</strong> — write the event to the outbox table atomically with the domain record. The relay publishes to Kafka eventually. If Kafka is down, events queue in the DB. No request failure.</p>
+<p><strong>Consumer side:</strong> Kafka consumers simply lag. When Kafka recovers, consumers process from where they left off (committed offset). With enough disk on the Kafka brokers, consumers can be hours behind without data loss.</p>
+<p><strong>Synchronous paths:</strong> if a service is synchronously waiting on a Kafka response (request-reply pattern), it will fail. Avoid this — it misuses Kafka. Use gRPC/REST for synchronous query patterns.</p>
+<p><strong>Answer to give in an interview:</strong> "With Outbox pattern and proper offset management, producers don't fail on Kafka outage, and consumers just lag and catch up. The system degrades gracefully rather than failing hard."</p>`
+    },
+    {
+      q: "What's wrong with using distributed transactions (2PC) in microservices?",
+      a: `<p><strong>Two-Phase Commit (2PC)</strong> is a distributed transaction protocol that coordinates multiple services to either all commit or all rollback.</p>
+<p><strong>Problems in microservices:</strong></p>
+<ul>
+<li><strong>Blocking protocol</strong> — the coordinator holds locks on all participants until all respond. If a participant crashes mid-way, locks are held indefinitely (until coordinator timeout or manual intervention).</li>
+<li><strong>Tight coupling</strong> — all participating services must be reachable at commit time. This creates availability coupling: if one service is down, the transaction fails.</li>
+<li><strong>Scalability killer</strong> — locks held across service boundaries destroy throughput. Under high load, services queue behind locked rows.</li>
+<li><strong>Not microservices-compatible</strong> — microservices are meant to be independently deployable and fault-tolerant. 2PC's coordinator is a single point of failure.</li>
+<li><strong>CAP theorem</strong> — 2PC sacrifices availability for consistency. In microservices you usually want availability + eventual consistency.</li>
+</ul>
+<p><strong>Use instead:</strong> Saga pattern (compensating transactions) + idempotent event handlers + Outbox pattern. Accept eventual consistency as the trade-off for availability and scalability.</p>`
+    }
+  ],
+  4: [
+    {
+      q: 'How would you migrate a monolith to microservices without downtime?',
+      a: `<p>Use the <strong>Strangler Fig pattern</strong> — incremental extraction, never a big bang.</p>
+<p><strong>Step-by-step process:</strong></p>
+<ol>
+<li><strong>Put a proxy in front</strong> — deploy an API Gateway or reverse proxy (NGINX, Kong) in front of the monolith. All traffic still hits the monolith but now flows through the proxy.</li>
+<li><strong>Identify the first bounded context to extract</strong> — pick one with clear boundaries and low coupling: usually Product Catalogue, User Authentication, or Notifications.</li>
+<li><strong>Shadow the traffic</strong> — build the new service. Run it in shadow mode (mirror traffic, compare responses) before switching. Zero user impact.</li>
+<li><strong>Route by feature flag or URL pattern</strong> — redirect <code>/api/products/*</code> to the new service. Run A/B at the proxy layer. The monolith still handles everything else.</li>
+<li><strong>Migrate data</strong> — use Dual Write (write to both old and new DB) or Change Data Capture (Debezium) to sync until the cutover is stable. Then cut the read path.</li>
+<li><strong>Remove the dead code</strong> from the monolith. Celebrate. Repeat for the next bounded context.</li>
+</ol>
+<p><strong>Key principle:</strong> at every step the system is live, testable, and rollback-able. Never have a "migration branch" that diverges for months.</p>`
+    },
+    {
+      q: "What does 'independently deployable' actually mean in practice?",
+      a: `<p><em>Independently deployable</em> is the <strong>core property</strong> of a microservice — but it's often misunderstood as just "it has its own pipeline." In practice it means much more:</p>
+<ul>
+<li><strong>No coordinated deploys</strong> — deploying Service A must not require deploying Service B at the same time. This requires backward-compatible API changes and versioned event schemas.</li>
+<li><strong>Consumer-driven contract tests</strong> — before deploying, verify your service's interface still satisfies all consumer contracts (Pact, Spring Cloud Contract).</li>
+<li><strong>API versioning</strong> — run <code>/v1</code> and <code>/v2</code> simultaneously. Consumers migrate to v2 at their own pace before v1 is decommissioned.</li>
+<li><strong>Backward-compatible event schemas</strong> — adding fields is safe; removing or renaming is not. Use a schema registry to enforce this at CI time.</li>
+<li><strong>Feature flags</strong> — deploy code that isn't activated yet. Dark launch, then enable gradually.</li>
+<li><strong>No shared libraries that version-lock services</strong> — shared libraries become coupling vectors. If upgrading a shared auth library requires redeploying 30 services, you've lost independence.</li>
+</ul>
+<p>A service that requires "coordinating deploy with 3 other teams" is not independently deployable — it's a distributed monolith.</p>`
+    },
+    {
+      q: 'Is microservices without a service mesh production-ready?',
+      a: `<p><strong>Yes</strong> — many production microservices systems run without a service mesh and are perfectly operational. A service mesh adds significant operational complexity.</p>
+<p><strong>What you lose without a service mesh:</strong></p>
+<ul>
+<li>Automatic mTLS (service-to-service encryption/auth)</li>
+<li>Declarative traffic management (canary, retries, circuit breaking) without code changes</li>
+<li>Automatic distributed tracing without instrumentation</li>
+<li>L7 observability on every service-to-service call</li>
+</ul>
+<p><strong>What you can do instead (without service mesh):</strong></p>
+<ul>
+<li>mTLS → JWT service tokens + TLS at ingress + network policies in K8s</li>
+<li>Circuit breaking → library-level (Resilience4j, opossum) or at the API Gateway</li>
+<li>Tracing → OpenTelemetry SDK in each service</li>
+<li>Retries → library or middleware in each service</li>
+</ul>
+<p><strong>When to adopt a service mesh:</strong> when you have 20+ services, need zero-code-change mTLS between all pods, and have an SRE/platform team who will own it. Istio's control plane is a significant operational investment. For smaller teams, start with Linkerd (lighter) or skip the mesh entirely.</p>`
+    }
+  ]
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+function loadSet(key) {
+  try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
+  catch { return new Set(); }
+}
+function saveSet(key, set) {
+  localStorage.setItem(key, JSON.stringify([...set]));
+}
+
+let done = loadSet(DONE_KEY);
+let bkd  = loadSet(BKD_KEY);
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+
+function renderQA(level) {
+  const container = document.getElementById('qa' + level);
+  container.innerHTML = '';
+  (QA[level] || []).forEach((item, i) => {
+    const id = 'qa-' + level + '-' + i;
+    const isDone = done.has(id);
+    const isBkd  = bkd.has(id);
+    const div = document.createElement('div');
+    div.className = 'qc' + (isDone ? ' done' : '') + (isBkd ? ' bkd' : '');
+    div.dataset.level = level;
+    div.id = id;
+
+    const followupHtml = item.followup
+      ? '<div class="fu"><p>Follow-up questions:</p><ul>' +
+        item.followup.map(f => '<li>' + f + '</li>').join('') +
+        '</ul></div>'
+      : '';
+
+    div.innerHTML =
+      '<div class="qh" onclick="toggleQ(\'' + id + '\')">' +
+        '<div class="qn">' + (i + 1) + '</div>' +
+        '<div class="qq">' + item.q + '</div>' +
+        '<div class="qacts">' +
+          (item.imp ? '<span class="imp-tag">★ Important</span>' : '') +
+          '<button class="bkbtn" title="Bookmark" onclick="event.stopPropagation();toggleBkd(\'' + id + '\')">' + (isBkd ? '🔖' : '📌') + '</button>' +
+          '<button class="dnbtn" title="Mark done" onclick="event.stopPropagation();toggleDone(\'' + id + '\')">' + (isDone ? '✅' : '⬜') + '</button>' +
+        '</div>' +
+        '<span class="arr">▶</span>' +
+      '</div>' +
+      '<div class="qb">' +
+        '<span class="al">✦ Answer</span>' +
+        '<div class="ans">' + item.a + '</div>' +
+        followupHtml +
+      '</div>';
+
+    container.appendChild(div);
+  });
+}
+
+function renderCoding(level) {
+  const container = document.getElementById('cp' + level);
+  container.innerHTML = '';
+  (CODING[level] || []).forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'cp';
+
+    const tagsHtml = item.tags.map(t => '<span class="cx">' + t + '</span>').join('');
+    const diffClass = item.diff === 'easy' ? 'easy' : item.diff === 'med' ? 'med' : 'hard';
+
+    div.innerHTML =
+      '<div class="cph" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<h3>' + item.title + '</h3>' +
+        '<span class="diff-badge ' + diffClass + '">' + item.diff.charAt(0).toUpperCase() + item.diff.slice(1) + '</span>' +
+      '</div>' +
+      '<div class="cpb">' +
+        '<p style="font-size:14px;margin-bottom:8px;color:var(--text2)">' + item.desc + '</p>' +
+        tagsHtml +
+        '<div class="cb"><span class="cbl">' + (item.lang || 'code') + '</span><pre>' + escHtml(item.code) + '</pre></div>' +
+      '</div>';
+
+    container.appendChild(div);
+  });
+}
+
+function renderTricky(level) {
+  const container = document.getElementById('trk' + level);
+  if (!container) return;
+  container.innerHTML = '';
+  (TRICKY[level] || []).forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'trk';
+    div.innerHTML = '<div class="tq">🎯 ' + item.q + '</div><div>' + item.a + '</div>';
+    container.appendChild(div);
+  });
+}
+
+function renderStats(level) {
+  const qs = QA[level] || [];
+  const total = qs.length;
+  const doneCount = qs.filter((_, i) => done.has('qa-' + level + '-' + i)).length;
+  const bkdCount  = qs.filter((_, i) => bkd.has('qa-' + level + '-' + i)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+
+  document.getElementById('st' + level).innerHTML =
+    stat(doneCount + '/' + total, 'Completed') +
+    stat(bkdCount, 'Bookmarked') +
+    stat(impCount, 'Important') +
+    stat((CODING[level] || []).length, 'Coding Qs');
+}
+
+function stat(n, l) {
+  return '<div class="sc"><span class="sn">' + n + '</span><span class="sl">' + l + '</span></div>';
+}
+
+function escHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function updateProgress() {
+  let total = 0, doneTotal = 0;
+  [1, 2, 3, 4].forEach(lvl => {
+    const qs = QA[lvl] || [];
+    total += qs.length;
+    const d = qs.filter((_, i) => done.has('qa-' + lvl + '-' + i)).length;
+    doneTotal += d;
+    const pct = qs.length ? Math.round(d / qs.length * 100) : 0;
+    const el = document.getElementById('pct' + lvl);
+    if (el) el.textContent = pct + '%';
+    renderStats(lvl);
+  });
+  const pct = total ? Math.round(doneTotal / total * 100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = doneTotal + ' / ' + total + ' done';
+}
+
+// ── INTERACTIONS ──────────────────────────────────────────────────────────────
+
+function toggleQ(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function toggleDone(id) {
+  if (done.has(id)) done.delete(id);
+  else done.add(id);
+  saveSet(DONE_KEY, done);
+  const el = document.getElementById(id);
+  el.classList.toggle('done', done.has(id));
+  const btn = el.querySelector('.dnbtn');
+  btn.textContent = done.has(id) ? '✅' : '⬜';
+  updateProgress();
+}
+
+function toggleBkd(id) {
+  if (bkd.has(id)) bkd.delete(id);
+  else bkd.add(id);
+  saveSet(BKD_KEY, bkd);
+  const el = document.getElementById(id);
+  el.classList.toggle('bkd', bkd.has(id));
+  const btn = el.querySelector('.bkbtn');
+  btn.textContent = bkd.has(id) ? '🔖' : '📌';
+}
+
+function go(level) {
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('.lbtn').forEach((b, i) => b.classList.toggle('on', i + 1 === level));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  saveSet(DONE_KEY, done);
+  saveSet(BKD_KEY, bkd);
+  [1, 2, 3, 4].forEach(renderQA);
+  updateProgress();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+[1, 2, 3, 4].forEach(lvl => {
+  renderQA(lvl);
+  renderCoding(lvl);
+  renderTricky(lvl);
+});
+updateProgress();
+</script>
+</body>
+</html>

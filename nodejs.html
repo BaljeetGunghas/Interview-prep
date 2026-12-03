@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node.js – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0fdf4;--surface:#ffffff;--border:#bbf7d0;
+  --text:#14532d;--text2:#166534;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#16a34a;--l2s:#dcfce7;
+  --l3:#ca8a04;--l3s:#fef9c3;--l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#16a34a;--blue:#0369a1;
+  --code:#1a2e1a;--sb:#14532d;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#4ade80;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);border-radius:8px;font-size:14px;color:#4ade80;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#4ade80;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(22,163,74,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🟢 Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🟢 Node.js <a href="sql.html">← SQL</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+    <!-- L1 -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>What is Node.js, event loop, modules, npm, fs, path, http</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Blocking the event loop with synchronous file/CPU operations</li>
+        <li>Not handling errors in callbacks (always check the first argument)</li>
+        <li>Forgetting that require() is synchronous and cached</li>
+        <li>Using __dirname vs process.cwd() incorrectly</li>
+        <li>Ignoring unhandledRejection and uncaughtException events</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Node.js is single-threaded but non-blocking via the event loop + libuv</li>
+        <li>CommonJS: <code>require()</code> / <code>module.exports</code>; ESM: <code>import</code> / <code>export</code></li>
+        <li>Use <code>path.join()</code> not string concatenation for file paths</li>
+        <li><code>process.env</code> for environment variables, never hardcode secrets</li>
+      </ul></div>
+    </div>
+    <!-- L2 -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Streams, EventEmitter, cluster, child_process, Buffer, crypto</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Not using backpressure with streams (pipe handles it automatically)</li>
+        <li>Emitting errors without an error listener (causes uncaughtException)</li>
+        <li>Spawning too many child processes without limiting concurrency</li>
+        <li>Not cleaning up event listeners → memory leaks</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Streams: Readable, Writable, Duplex, Transform — use <code>pipe()</code></li>
+        <li>EventEmitter: <code>on</code> (persist), <code>once</code> (auto-remove), <code>emit</code>, <code>off</code></li>
+        <li>Cluster forks worker processes to use all CPU cores</li>
+        <li>Buffer is Node's way to handle binary data before TextEncoder was available</li>
+      </ul></div>
+    </div>
+    <!-- L3 -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Worker threads, async patterns, memory management, debugging, security</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Worker threads share memory via SharedArrayBuffer + Atomics</li>
+        <li>Use <code>--inspect</code> flag + Chrome DevTools for Node debugging</li>
+        <li>V8 heap: new space (young gen) + old space. Use heap snapshots to find leaks</li>
+      </ul></div>
+    </div>
+    <!-- L4 -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>Event loop internals, libuv, V8, performance, microservices</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>Demonstrate understanding of the full event loop phases: timers → pending callbacks → idle/prepare → poll → check → close. Know that <code>setImmediate</code> fires in check phase, <code>process.nextTick</code> fires between phases (microtask queue).</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>libuv manages the thread pool (default 4 threads) for fs, crypto, dns</li>
+        <li>V8 JIT: Ignition (interpreter) → TurboFan (optimizing compiler)</li>
+        <li>Use <code>clinic.js</code>, <code>0x</code>, or <code>autocannon</code> for profiling Node apps</li>
+      </ul></div>
+    </div>
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const QA = {
+  1: [
+    {
+      q: "What is Node.js and how does it differ from browser JS?",
+      imp: true,
+      a: `<div class="ans"><p>Node.js is a <span class="g">server-side JavaScript runtime</span> built on Chrome's V8 engine. It executes JS outside the browser.</p>
+<table><tr><th>Feature</th><th>Browser JS</th><th>Node.js</th></tr>
+<tr><td>Environment</td><td>Browser (Chrome, FF)</td><td>Server / CLI</td></tr>
+<tr><td>APIs</td><td>DOM, fetch, window</td><td>fs, http, process, os</td></tr>
+<tr><td>Module system</td><td>ESM (native)</td><td>CommonJS + ESM</td></tr>
+<tr><td>Global object</td><td><code>window</code></td><td><code>global</code> / <code>globalThis</code></td></tr>
+<tr><td>Security</td><td>Sandboxed</td><td>Full OS access</td></tr>
+</table></div>`,
+      fu: ["Node adds modules: fs, path, http, crypto, cluster, worker_threads", "No DOM or browser APIs in Node", "Same V8 engine means same JS syntax/semantics"]
+    },
+    {
+      q: "What is the event loop in Node.js?",
+      imp: true,
+      a: `<div class="ans"><p>The event loop is what allows Node.js to perform <span class="g">non-blocking I/O</span> despite being single-threaded. It delegates I/O to the OS/libuv thread pool and processes callbacks when done.</p></div>
+<div class="cb"><span class="cbl">concept</span><pre>// Simplified event loop cycle:
+// 1. Execute current sync code
+// 2. Process nextTick queue (microtasks)
+// 3. Process Promise callbacks (microtasks)
+// 4. timers phase: run setTimeout/setInterval callbacks
+// 5. poll phase: wait for I/O events
+// 6. check phase: run setImmediate callbacks
+// 7. close phase: run close event callbacks
+// Repeat forever until no more work</pre></div>`,
+      fu: ["libuv implements the event loop in C", "JS is single-threaded; event loop enables concurrency", "process.nextTick fires before I/O, before setImmediate"]
+    },
+    {
+      q: "What is CommonJS vs ES Modules?",
+      imp: true,
+      a: `<div class="ans"><table><tr><th>Feature</th><th>CommonJS</th><th>ESM</th></tr>
+<tr><td>Syntax</td><td><code>require() / module.exports</code></td><td><code>import / export</code></td></tr>
+<tr><td>Loading</td><td>Synchronous</td><td>Asynchronous</td></tr>
+<tr><td>File ext</td><td>.js (default)</td><td>.mjs or type:module</td></tr>
+<tr><td>Tree shaking</td><td>No</td><td>Yes (static analysis)</td></tr>
+<tr><td>Top-level await</td><td>No</td><td>Yes</td></tr>
+</table></div>`,
+      fu: ["Set \"type\": \"module\" in package.json to use ESM everywhere", "ESM imports are hoisted and statically resolved", "CJS require() is cached after first load"]
+    },
+    {
+      q: "What is npm and package.json?",
+      a: `<div class="ans"><p><span class="g">npm</span> (Node Package Manager) manages dependencies. <code>package.json</code> is the manifest for your project.</p></div>
+<div class="cb"><span class="cbl">json</span><pre>{
+  "name": "my-app",
+  "version": "1.0.0",
+  "scripts": { "start": "node index.js", "test": "jest" },
+  "dependencies": { "express": "^4.18.0" },
+  "devDependencies": { "jest": "^29.0.0" }
+}</pre></div>`,
+      fu: ["package-lock.json locks exact versions for reproducible installs", "npm ci installs exact versions from lock file (CI use)", "npx runs a package without global install"]
+    },
+    {
+      q: "What is the difference between require() and import?",
+      a: `<div class="ans"><p><code>require()</code> is CJS — synchronous, dynamic, runs at call time. <code>import</code> is ESM — static, resolved at parse time, enables tree shaking.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>// CommonJS — dynamic, can be conditional
+const mod = require('./mod');
+if (condition) { const x = require('./x'); }
+
+// ESM — static, must be top-level
+import mod from './mod.mjs';
+// Dynamic import() returns a Promise:
+const { fn } = await import('./mod.mjs');</pre></div>`,
+      fu: ["Cannot use require() in .mjs files", "Can use dynamic import() in both CJS and ESM", "ESM named exports are live bindings; CJS exports are copies"]
+    },
+    {
+      q: "How does Node handle async operations (callbacks, promises, async/await)?",
+      imp: true,
+      a: `<div class="ans"><p>Three patterns, each building on the last:</p></div>
+<div class="cb"><span class="cbl">js</span><pre>// 1. Callbacks (Node convention: error-first)
+fs.readFile('file.txt', (err, data) => {
+  if (err) throw err;
+  console.log(data);
+});
+
+// 2. Promises
+fs.promises.readFile('file.txt')
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+
+// 3. Async/Await (syntactic sugar over Promises)
+async function read() {
+  const data = await fs.promises.readFile('file.txt');
+  return data;
+}</pre></div>`,
+      fu: ["util.promisify() converts callback-style functions to Promises", "async/await makes async code read like sync code", "Always handle rejected promises to avoid UnhandledPromiseRejection"]
+    },
+    {
+      q: "What is the fs module? Sync vs async methods?",
+      a: `<div class="ans"><p>The <span class="g">fs</span> module provides file system operations. Sync methods block the event loop; async methods don't.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const fs = require('fs');
+// Sync — blocks event loop (avoid in production servers)
+const data = fs.readFileSync('file.txt', 'utf8');
+
+// Async callback
+fs.readFile('file.txt', 'utf8', (err, data) => { ... });
+
+// Promise-based (preferred)
+const data2 = await fs.promises.readFile('file.txt', 'utf8');
+await fs.promises.writeFile('out.txt', 'hello');
+await fs.promises.unlink('out.txt');</pre></div>`,
+      fu: ["Sync methods are OK in startup scripts, not in request handlers", "fs.watch() watches for file changes", "fs/promises module available in Node 14+"]
+    },
+    {
+      q: "What is the http module? How do you create a basic server?",
+      a: `<div class="ans"><p>The built-in <code>http</code> module creates HTTP servers without any framework.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const http = require('http');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'text/json' });
+    res.end(JSON.stringify({ ok: true }));
+  } else {
+    res.writeHead(404);
+    res.end('Not found');
+  }
+});
+
+server.listen(3000, () => console.log('Server on :3000'));</pre></div>`,
+      fu: ["req is a Readable stream; res is a Writable stream", "Use https module for TLS; or put Node behind nginx/ALB", "Express/Fastify wrap this for routing convenience"]
+    }
+  ],
+  2: [
+    {
+      q: "What are Node.js streams and their types?",
+      imp: true,
+      a: `<div class="ans"><p>Streams process data piece-by-piece (chunks) instead of loading everything into memory.</p>
+<table><tr><th>Type</th><th>Example</th><th>Methods</th></tr>
+<tr><td>Readable</td><td>fs.createReadStream</td><td>read(), pipe()</td></tr>
+<tr><td>Writable</td><td>fs.createWriteStream</td><td>write(), end()</td></tr>
+<tr><td>Duplex</td><td>net.Socket</td><td>Both read + write</td></tr>
+<tr><td>Transform</td><td>zlib.createGzip()</td><td>Modify data in-flight</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>const { pipeline } = require('stream/promises');
+await pipeline(
+  fs.createReadStream('big.csv'),
+  zlib.createGzip(),
+  fs.createWriteStream('big.csv.gz')
+); // Memory-efficient: processes chunk by chunk</pre></div>`,
+      fu: ["pipe() automatically handles backpressure", "Use pipeline() (promise version) for error handling", "stream.Readable.from(iterable) creates readable from async generator"]
+    },
+    {
+      q: "What is EventEmitter? How does it work?",
+      imp: true,
+      a: `<div class="ans"><p>EventEmitter is Node's implementation of the <span class="g">Observer pattern</span>. Almost everything in Node inherits from it.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const { EventEmitter } = require('events');
+class MyEmitter extends EventEmitter {}
+const ee = new MyEmitter();
+
+ee.on('data', (chunk) => console.log('got:', chunk)); // persistent
+ee.once('connect', () => console.log('connected!'));  // fires once
+
+ee.emit('data', 'hello');  // triggers all 'data' listeners
+ee.emit('connect');        // fires, then auto-removed
+ee.off('data', handler);   // remove specific listener</pre></div>`,
+      fu: ["Always attach 'error' listener — unhandled error events crash the process", "setMaxListeners(n) to suppress memory leak warnings (default: 10)", "emitter.eventNames() returns all registered event names"]
+    },
+    {
+      q: "What is the difference between process.nextTick, setImmediate, setTimeout?",
+      imp: true,
+      a: `<div class="ans"><table><tr><th>API</th><th>When fires</th><th>Use case</th></tr>
+<tr><td><code>process.nextTick</code></td><td>End of current operation, before I/O</td><td>Defer but high priority</td></tr>
+<tr><td><code>Promise.resolve()</code></td><td>After nextTick queue</td><td>Microtask queue</td></tr>
+<tr><td><code>setImmediate</code></td><td>After I/O events (check phase)</td><td>Defer after I/O</td></tr>
+<tr><td><code>setTimeout(fn,0)</code></td><td>Timers phase (min ~1ms delay)</td><td>Deferred execution</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>setTimeout(() => console.log('timeout'), 0);
+setImmediate(() => console.log('immediate'));
+process.nextTick(() => console.log('nextTick'));
+Promise.resolve().then(() => console.log('promise'));
+// Output: nextTick → promise → timeout/immediate (order varies)</pre></div>`,
+      fu: ["nextTick fires before any I/O, even before Promises — use sparingly", "setImmediate is preferred over setTimeout(fn,0) for post-I/O work", "Excessive nextTick calls can starve the event loop"]
+    },
+    {
+      q: "What is the cluster module? Why use it?",
+      a: `<div class="ans"><p>Cluster allows spawning multiple Node processes (workers) that share the same port, using all CPU cores.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const cluster = require('cluster');
+const os = require('os');
+if (cluster.isPrimary) {
+  os.cpus().forEach(() => cluster.fork());
+  cluster.on('exit', (w) => {
+    console.log('Worker died, restarting...');
+    cluster.fork();
+  });
+} else {
+  require('./server'); // each worker runs the server
+}</pre></div>`,
+      fu: ["Workers share server port via IPC — OS load-balances connections", "Better approach today: use PM2 or Docker with multiple containers", "Workers don't share memory — use Redis/DB for shared state"]
+    },
+    {
+      q: "What are child processes (spawn/exec/fork)?",
+      a: `<div class="ans"><table><tr><th>Method</th><th>Returns</th><th>Use case</th></tr>
+<tr><td><code>exec(cmd)</code></td><td>Buffered output</td><td>Shell commands, small output</td></tr>
+<tr><td><code>spawn(cmd)</code></td><td>Streams</td><td>Large output, real-time data</td></tr>
+<tr><td><code>fork(module)</code></td><td>ChildProcess + IPC</td><td>Node.js modules, messaging</td></tr>
+<tr><td><code>execFile</code></td><td>Buffered output</td><td>Binary executables (safer)</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>const { exec, spawn } = require('child_process');
+// exec: buffered, good for small output
+exec('ls -la', (err, stdout) => console.log(stdout));
+// spawn: streaming, good for large/real-time output
+const ls = spawn('ls', ['-la']);
+ls.stdout.on('data', chunk => process.stdout.write(chunk));</pre></div>`,
+      fu: ["exec runs in a shell (security risk with user input)", "spawn does NOT use a shell by default — safer", "fork creates a full Node process with IPC channel for messaging"]
+    },
+    {
+      q: "What is Buffer in Node.js?",
+      a: `<div class="ans"><p>Buffer is a fixed-size chunk of memory outside the V8 heap for handling <span class="g">binary data</span> (files, network, crypto).</p></div>
+<div class="cb"><span class="cbl">js</span><pre>// Create buffers
+const buf1 = Buffer.from('hello', 'utf8');
+const buf2 = Buffer.alloc(10);       // zero-filled
+const buf3 = Buffer.allocUnsafe(10); // faster, uninitialized!
+
+console.log(buf1.toString('hex'));   // 68656c6c6f
+console.log(buf1.toString('base64'));// aGVsbG8=
+console.log(buf1.length);           // 5 bytes
+
+// Copy / slice
+const slice = buf1.slice(0, 3);     // hel</pre></div>`,
+      fu: ["Buffer.allocUnsafe is faster but may contain old memory — zero it if security matters", "Buffers are Uint8Array — compatible with TypedArray APIs", "TextEncoder/TextDecoder now preferred for string encoding"]
+    },
+    {
+      q: "What is the crypto module? How to hash passwords?",
+      imp: true,
+      a: `<div class="ans"><p>The <code>crypto</code> module provides cryptographic functionality. <span class="r">Never use MD5/SHA1 for passwords</span> — use bcrypt/argon2 instead.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const crypto = require('crypto');
+
+// Hashing (for data integrity, NOT passwords)
+const hash = crypto.createHash('sha256')
+  .update('data').digest('hex');
+
+// HMAC (for message authentication)
+const hmac = crypto.createHmac('sha256', 'secret')
+  .update('data').digest('hex');
+
+// Random bytes (tokens, salts)
+const token = crypto.randomBytes(32).toString('hex');
+
+// For passwords: use bcrypt (npm install bcrypt)
+// await bcrypt.hash(password, 12);</pre></div>`,
+      fu: ["crypto.randomBytes() is cryptographically secure (use for tokens)", "Use scrypt/bcrypt/argon2 for password hashing — they are slow by design", "AES-256-GCM for symmetric encryption (authenticated)"]
+    },
+    {
+      q: "What is middleware pattern in Node.js?",
+      imp: true,
+      a: `<div class="ans"><p>Middleware is a function that receives <code>(req, res, next)</code> and either handles the request or passes it to the next middleware. Forms a pipeline.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>// Pure Node middleware pattern (no framework)
+function logger(req, res, next) {
+  console.log(req.method, req.url);
+  next(); // pass to next
+}
+function auth(req, res, next) {
+  if (!req.headers.authorization) {
+    res.writeHead(401); return res.end('Unauthorized');
+  }
+  next();
+}
+// In Express:
+app.use(logger);
+app.use('/api', auth);
+app.get('/api/data', (req, res) => res.json({ ok: true }));</pre></div>`,
+      fu: ["Error middleware takes (err, req, res, next) — 4 params", "Order matters — middleware executes in registration order", "Common middleware: body-parser, cors, helmet, morgan, compression"]
+    }
+  ],
+  3: [
+    {
+      q: "What are Worker Threads? How do they differ from child_process?",
+      imp: true,
+      a: `<div class="ans"><table><tr><th>Feature</th><th>Worker Threads</th><th>child_process</th></tr>
+<tr><td>Memory</td><td>Shared (SharedArrayBuffer)</td><td>Separate processes</td></tr>
+<tr><td>Overhead</td><td>Low (same process)</td><td>High (new OS process)</td></tr>
+<tr><td>Use case</td><td>CPU-intensive JS tasks</td><td>Shell cmds, non-Node programs</td></tr>
+<tr><td>Crash isolation</td><td>Can crash main thread</td><td>Isolated (crash = one process)</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>const { Worker, isMainThread, parentPort } = require('worker_threads');
+if (isMainThread) {
+  const w = new Worker(__filename);
+  w.on('message', result => console.log('Result:', result));
+  w.postMessage({ data: [1,2,3,4,5] });
+} else {
+  parentPort.on('message', ({ data }) => {
+    const result = data.reduce((a, b) => a + b, 0);
+    parentPort.postMessage(result);
+  });
+}</pre></div>`,
+      fu: ["Worker threads are ideal for CPU-bound work: image processing, compression, ML inference", "Use workerData to pass initial data at creation", "SharedArrayBuffer + Atomics for shared mutable state between threads"]
+    },
+    {
+      q: "How to prevent memory leaks in Node.js?",
+      imp: true,
+      a: `<div class="ans"><p>Common leak sources and fixes:</p>
+<table><tr><th>Source</th><th>Fix</th></tr>
+<tr><td>Uncleaned event listeners</td><td>Use <code>removeListener</code> / <code>once</code></td></tr>
+<tr><td>Growing arrays/maps</td><td>Use WeakMap, limit size, prune old entries</td></tr>
+<tr><td>Closures holding refs</td><td>Null out refs when done</td></tr>
+<tr><td>Global variables</td><td>Use local scope, avoid implicit globals</td></tr>
+<tr><td>Timers not cleared</td><td>Always clearTimeout/clearInterval</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>// Detect leaks: heap snapshot
+const v8 = require('v8');
+const snap = v8.writeHeapSnapshot(); // writes heapsnap file
+
+// Or use --inspect + Chrome DevTools Memory tab
+// Or: node --expose-gc + global.gc() to force GC in tests
+
+// WeakMap: keys GC'd when no other references
+const cache = new WeakMap(); // won't prevent GC of keys</pre></div>`,
+      fu: ["node --max-old-space-size=512 to cap heap", "clinic.js heapProfiler detects leaks over time", "process.memoryUsage() shows rss, heapTotal, heapUsed, external"]
+    },
+    {
+      q: "What is backpressure in streams?",
+      a: `<div class="ans"><p>Backpressure occurs when a <span class="g">Writable stream</span> can't process data as fast as the Readable produces it. If ignored, memory spikes.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const readable = fs.createReadStream('huge.file');
+const writable = fs.createWriteStream('out.file');
+
+// pipe() handles backpressure automatically:
+readable.pipe(writable);
+
+// Manual backpressure handling:
+readable.on('data', (chunk) => {
+  const ok = writable.write(chunk);
+  if (!ok) {
+    readable.pause(); // stop reading
+    writable.once('drain', () => readable.resume());
+  }
+});</pre></div>`,
+      fu: ["pipe() pauses readable when writable buffer is full", "highWaterMark sets the buffer size (default 16KB for buffers, 16 objects for objectMode)", "Transform streams automatically handle backpressure in both directions"]
+    },
+    {
+      q: "How to debug a Node.js application?",
+      a: `<div class="ans"><p>Multiple debugging approaches:</p></div>
+<div class="cb"><span class="cbl">bash</span><pre># 1. Built-in inspector (Chrome DevTools)
+node --inspect server.js         # attach debugger
+node --inspect-brk server.js     # break on first line
+
+# 2. VS Code: add launch.json
+# { "type": "node", "request": "launch", "program": "server.js" }
+
+# 3. Profiling
+node --prof server.js            # generates V8 profile log
+node --prof-process isolate-*.log > profile.txt</pre></div>
+<div class="cb"><span class="cbl">js</span><pre>// 4. Async stack traces (Node 12+)
+Error.stackTraceLimit = 50;
+// 5. Diagnostic reports
+process.report.writeReport(); // writes JSON diagnostic report</pre></div>`,
+      fu: ["Chrome DevTools: open chrome://inspect and click your Node process", "clinic.js doctor gives an overview of event loop, memory, CPU", "NODE_DEBUG=http,fs node app.js enables module-level debug logs"]
+    },
+    {
+      q: "What is async_hooks? What problem does it solve?",
+      a: `<div class="ans"><p><code>async_hooks</code> tracks async resource lifecycle (init, before, after, destroy). Enables <span class="g">continuation-local storage</span> (request context without passing it everywhere).</p></div>
+<div class="cb"><span class="cbl">js</span><pre>const { AsyncLocalStorage } = require('async_hooks');
+const store = new AsyncLocalStorage();
+
+// In request handler:
+store.run({ requestId: uuid() }, async () => {
+  await processRequest(); // all code here sees the store
+});
+
+// Deep in call stack — no need to pass context:
+function logSomething() {
+  const ctx = store.getStore();
+  console.log('Request:', ctx?.requestId); // just works!
+}</pre></div>`,
+      fu: ["AsyncLocalStorage is the high-level API (prefer over raw async_hooks)", "Used by OpenTelemetry, logging frameworks for trace context propagation", "Slight performance overhead — benchmark before using in hot paths"]
+    },
+    {
+      q: "What is the difference between AbortController and timeout in fetch?",
+      a: `<div class="ans"><p><code>AbortController</code> gives programmatic cancellation of any async operation. <code>timeout</code> option (Node 18 fetch) is a shortcut for time-based abort.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>// AbortController: flexible cancellation
+const ac = new AbortController();
+setTimeout(() => ac.abort(new Error('Timeout')), 5000);
+
+try {
+  const res = await fetch(url, { signal: ac.signal });
+} catch (e) {
+  if (e.name === 'AbortError') console.log('Cancelled');
+}
+
+// Node 18+ fetch timeout shorthand:
+const res = await fetch(url, {
+  signal: AbortSignal.timeout(5000) // throws TimeoutError
+});</pre></div>`,
+      fu: ["One AbortController can cancel multiple fetch requests simultaneously", "AbortSignal.any([sig1, sig2]) aborts when any signal fires (Node 20+)", "Also works with streams, EventTarget, and fs.readFile"]
+    },
+    {
+      q: "How does Node.js handle uncaught exceptions?",
+      imp: true,
+      a: `<div class="ans"><p>Uncaught exceptions and unhandled promise rejections terminate the process by default. You can intercept them, but <span class="r">the process should still exit after cleanup</span>.</p></div>
+<div class="cb"><span class="cbl">js</span><pre>process.on('uncaughtException', (err, origin) => {
+  // Log, flush buffers, then EXIT
+  console.error('Uncaught:', err);
+  process.exit(1); // must exit — state is unreliable
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled rejection:', reason);
+  // In Node 15+, this crashes automatically unless handled
+});
+
+// SIGTERM for graceful shutdown (Kubernetes, Docker)
+process.on('SIGTERM', () => {
+  server.close(() => process.exit(0));
+});</pre></div>`,
+      fu: ["Never swallow uncaughtException without exiting — process state is corrupt", "Use domains (deprecated) or Zone.js for per-request error handling", "PM2 / Kubernetes will restart the process — make restarts fast"]
+    },
+    {
+      q: "What are Node.js security best practices?",
+      imp: true,
+      a: `<div class="ans"><table><tr><th>Threat</th><th>Mitigation</th></tr>
+<tr><td>Injection attacks</td><td>Validate/sanitize all input; use parameterized queries</td></tr>
+<tr><td>Prototype pollution</td><td>Use Object.create(null), validate deep merges</td></tr>
+<tr><td>ReDoS</td><td>Avoid catastrophic regexes; use safe-regex</td></tr>
+<tr><td>Path traversal</td><td>Use path.resolve() and check against allowed dirs</td></tr>
+<tr><td>Secrets in code</td><td>Use env vars + dotenv or secrets manager</td></tr>
+<tr><td>Outdated deps</td><td>npm audit; Snyk; dependabot</td></tr>
+</table></div>`,
+      fu: ["helmet middleware sets secure HTTP headers", "Rate limiting: express-rate-limit or nginx upstream", "NODE_ENV=production disables stack traces in Express errors", "Run Node with --permission flag (Node 20+) to restrict fs/net access"]
+    }
+  ],
+  4: [
+    {
+      q: "Explain all 6 phases of the event loop in detail",
+      imp: true,
+      a: `<div class="ans"><table><tr><th>Phase</th><th>What runs</th><th>libuv queue</th></tr>
+<tr><td>1. Timers</td><td>setTimeout, setInterval callbacks (if threshold met)</td><td>uv__run_timers</td></tr>
+<tr><td>2. Pending callbacks</td><td>I/O error callbacks deferred from previous loop</td><td>pending_queue</td></tr>
+<tr><td>3. Idle / Prepare</td><td>Internal libuv use only</td><td>idle_handles</td></tr>
+<tr><td>4. Poll</td><td>Retrieve new I/O events; execute I/O callbacks. Blocks if no timers pending</td><td>uv__io_poll</td></tr>
+<tr><td>5. Check</td><td>setImmediate callbacks</td><td>check_handles</td></tr>
+<tr><td>6. Close callbacks</td><td>socket.on('close'), server.close() callbacks</td><td>closing_handles</td></tr>
+</table>
+<p style="margin-top:8px"><span class="g">Between each phase</span>: process.nextTick queue runs first, then Promise microtask queue.</p></div>`,
+      fu: ["Poll phase blocks if no timers/immediates pending — OS-level blocking I/O wait", "process.nextTick starves phases if called recursively", "setImmediate always fires after I/O in the same iteration; setTimeout(0) may fire in next iteration"]
+    },
+    {
+      q: "What is libuv and what does the thread pool do?",
+      imp: true,
+      a: `<div class="ans"><p><span class="g">libuv</span> is the C library that provides Node's event loop, async I/O, and thread pool. It abstracts platform differences (epoll/kqueue/IOCP).</p>
+<table><tr><th>Category</th><th>How handled</th></tr>
+<tr><td>Network I/O</td><td>OS async APIs (non-blocking, no thread pool)</td></tr>
+<tr><td>File system</td><td>libuv thread pool (4 threads default)</td></tr>
+<tr><td>DNS lookups (getaddrinfo)</td><td>libuv thread pool</td></tr>
+<tr><td>crypto (some ops)</td><td>libuv thread pool</td></tr>
+<tr><td>Child processes</td><td>Separate OS processes</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">bash</span><pre># Increase thread pool size (up to 1024)
+UV_THREADPOOL_SIZE=16 node server.js
+# Useful when doing lots of parallel fs or crypto ops</pre></div>`,
+      fu: ["Thread pool default is 4 — concurrent fs.readFile > 4 will queue", "Network sockets use OS async (epoll/kqueue) — not the thread pool", "libuv also handles signals, timers, child processes, pipes"]
+    },
+    {
+      q: "How does V8 optimize JavaScript (JIT, hidden classes, inline caching)?",
+      imp: true,
+      a: `<div class="ans"><p>V8 uses a two-tier JIT compilation pipeline:</p>
+<table><tr><th>Stage</th><th>Role</th></tr>
+<tr><td>Ignition</td><td>Bytecode interpreter — fast startup, low memory</td></tr>
+<tr><td>TurboFan</td><td>Optimizing JIT compiler — hot functions become native code</td></tr>
+<tr><td>Hidden classes</td><td>V8 tracks object shapes; same-shape objects share fast lookup maps</td></tr>
+<tr><td>Inline caching (IC)</td><td>Caches property lookup results at call sites — O(1) access</td></tr>
+<tr><td>Deoptimization</td><td>TurboFan bails out if assumptions violated (e.g. type changes)</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>// Good: consistent shape → one hidden class → V8 optimizes
+function Point(x, y) { this.x = x; this.y = y; }
+// Bad: different property order = different hidden classes
+const a = { x: 1, y: 2 }; // shape A
+const b = { y: 2, x: 1 }; // shape B — different hidden class!</pre></div>`,
+      fu: ["Avoid adding properties after object creation (breaks hidden class)", "Monomorphic call sites (always same type) → maximally optimized", "node --print-opt-code shows TurboFan output for a function"]
+    },
+    {
+      q: "How to profile and diagnose Node.js performance issues?",
+      a: `<div class="ans"><table><tr><th>Tool</th><th>Use case</th></tr>
+<tr><td><code>clinic.js doctor</code></td><td>High-level overview: event loop, GC, CPU</td></tr>
+<tr><td><code>0x</code></td><td>Flame graphs — find hot CPU paths</td></tr>
+<tr><td><code>autocannon</code></td><td>HTTP load testing / RPS benchmarks</td></tr>
+<tr><td><code>node --prof</code></td><td>V8 built-in CPU profiler</td></tr>
+<tr><td>Chrome DevTools</td><td>Heap snapshots, CPU profiles, memory timeline</td></tr>
+<tr><td><code>perf_hooks</code></td><td>High-resolution timing in code</td></tr>
+</table></div>
+<div class="cb"><span class="cbl">js</span><pre>const { performance, PerformanceObserver } = require('perf_hooks');
+performance.mark('start');
+await doWork();
+performance.mark('end');
+performance.measure('work', 'start', 'end');
+const [entry] = performance.getEntriesByName('work');
+console.log(entry.duration + 'ms');</pre></div>`,
+      fu: ["Event loop lag > 100ms is noticeable; > 500ms is a problem", "clinic.js bubbleprof visualizes async context time", "Use --heap-prof and --cpu-prof flags in Node 12+ for built-in profiles"]
+    },
+    {
+      q: "What is N-API and why use it over native addons?",
+      a: `<div class="ans"><p><span class="g">N-API</span> (Node-API) is a stable C ABI for native addons, independent of V8 internals. Old native addons broke on every Node version upgrade.</p>
+<table><tr><th>Feature</th><th>nan (old)</th><th>N-API (node-api)</th></tr>
+<tr><td>V8 version coupling</td><td>Recompile every Node version</td><td>ABI stable across versions</td></tr>
+<tr><td>Language</td><td>C++ (via nan)</td><td>C (or napi C++ wrapper)</td></tr>
+<tr><td>Error handling</td><td>Exceptions</td><td>Return codes (safer)</td></tr>
+</table></div>`,
+      fu: ["node-addon-api is the C++ wrapper for N-API (friendlier API)", "Use WebAssembly (WASM) as a portable alternative to native addons", "N-API is part of Node.js core since Node 8 (LTS stable since Node 10)"]
+    },
+    {
+      q: "How would you architect a Node.js microservice for high throughput?",
+      imp: true,
+      a: `<div class="ans"><p>Key design decisions for a high-throughput Node microservice:</p>
+<table><tr><th>Concern</th><th>Approach</th></tr>
+<tr><td>Concurrency</td><td>Cluster (1 worker/core) or container replicas</td></tr>
+<tr><td>I/O</td><td>All async; connection pooling (pg-pool, redis)</td></tr>
+<tr><td>Serialization</td><td>protobuf or msgpack over JSON for binary payloads</td></tr>
+<tr><td>Framework</td><td>Fastify (3-4x faster than Express)</td></tr>
+<tr><td>Backpressure</td><td>Queue (BullMQ/Kafka) for burst traffic</td></tr>
+<tr><td>Observability</td><td>OpenTelemetry traces + Prometheus metrics</td></tr>
+<tr><td>Graceful shutdown</td><td>SIGTERM → drain connections → exit</td></tr>
+</table></div>`,
+      fu: ["Keep handlers thin — push CPU work to worker threads or separate services", "Use HTTP/2 or gRPC for internal service communication", "Tune UV_THREADPOOL_SIZE for fs/crypto-heavy services"]
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      title: "HTTP Server with Routing",
+      diff: "easy",
+      desc: "Create a Node.js HTTP server that routes GET / and GET /health, returning JSON responses, with 404 for unknown routes.",
+      concepts: ["http module", "routing", "JSON response"],
+      code: `const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  if (req.method === 'GET' && req.url === '/') {
+    res.writeHead(200);
+    res.end(JSON.stringify({ message: 'Hello World' }));
+  } else if (req.method === 'GET' && req.url === '/health') {
+    res.writeHead(200);
+    res.end(JSON.stringify({ status: 'ok', uptime: process.uptime() }));
+  } else {
+    res.writeHead(404);
+    res.end(JSON.stringify({ error: 'Not Found' }));
+  }
+});
+
+server.listen(3000, () => console.log('Listening on :3000'));`,
+      notes: "req.url includes query string. Use new URL(req.url, 'http://host') to parse it properly."
+    },
+    {
+      title: "Read a File and Serve It",
+      diff: "easy",
+      desc: "Read a file asynchronously and serve its contents over HTTP. Handle file-not-found gracefully.",
+      concepts: ["fs.promises", "async/await", "error handling"],
+      code: `const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const server = http.createServer(async (req, res) => {
+  const filePath = path.join(__dirname, 'public', req.url);
+  try {
+    const data = await fs.promises.readFile(filePath);
+    const ext = path.extname(filePath);
+    const type = ext === '.html' ? 'text/html' : 'text/plain';
+    res.writeHead(200, { 'Content-Type': type });
+    res.end(data);
+  } catch (err) {
+    res.writeHead(err.code === 'ENOENT' ? 404 : 500);
+    res.end(err.code === 'ENOENT' ? 'Not found' : 'Server error');
+  }
+});
+
+server.listen(3000);`,
+      notes: "ENOENT = file not found. Always use path.join to prevent path traversal attacks."
+    },
+    {
+      title: "Parse JSON from a File",
+      diff: "easy",
+      desc: "Read a JSON file, parse it, transform the data, and write the result to a new file.",
+      concepts: ["fs.promises", "JSON.parse", "JSON.stringify"],
+      code: `const fs = require('fs');
+const path = require('path');
+
+async function transformData(inputFile, outputFile) {
+  const raw = await fs.promises.readFile(inputFile, 'utf8');
+  const data = JSON.parse(raw);
+
+  // Transform: add computed field to each item
+  const result = data.map(item => ({
+    ...item,
+    fullName: \`\${item.firstName} \${item.lastName}\`,
+    createdAt: new Date().toISOString()
+  }));
+
+  await fs.promises.writeFile(
+    outputFile,
+    JSON.stringify(result, null, 2),
+    'utf8'
+  );
+  console.log(\`Wrote \${result.length} records to \${outputFile}\`);
+}
+
+transformData('input.json', 'output.json').catch(console.error);`,
+      notes: "JSON.parse throws SyntaxError on invalid JSON — wrap in try/catch. fs.promises.writeFile overwrites by default."
+    }
+  ],
+  2: [
+    {
+      title: "Custom EventEmitter Class",
+      diff: "med",
+      desc: "Build a typed event bus class extending EventEmitter with typed emit/on and automatic cleanup.",
+      concepts: ["EventEmitter", "class inheritance", "TypeScript-like patterns"],
+      code: `const { EventEmitter } = require('events');
+
+class TypedEventBus extends EventEmitter {
+  constructor() {
+    super();
+    this.setMaxListeners(50);
+  }
+
+  subscribe(event, handler) {
+    this.on(event, handler);
+    // Return unsubscribe function
+    return () => this.off(event, handler);
+  }
+
+  publish(event, payload) {
+    this.emit(event, payload);
+  }
+}
+
+const bus = new TypedEventBus();
+const unsub = bus.subscribe('order:created', (order) => {
+  console.log('New order:', order.id);
+});
+
+bus.publish('order:created', { id: 'ORD-001', total: 99.99 });
+unsub(); // cleanup listener
+bus.publish('order:created', { id: 'ORD-002' }); // not received`,
+      notes: "Always return an unsubscribe function to prevent memory leaks. setMaxListeners prevents false leak warnings."
+    },
+    {
+      title: "Readable Stream That Generates Data",
+      diff: "med",
+      desc: "Create a custom Readable stream that generates N lines of synthetic data, then pipe it to a file.",
+      concepts: ["stream.Readable", "objectMode", "pipeline"],
+      code: `const { Readable } = require('stream');
+const { pipeline } = require('stream/promises');
+const fs = require('fs');
+
+class DataGenerator extends Readable {
+  constructor(count) {
+    super({ objectMode: false });
+    this.count = count;
+    this.current = 0;
+  }
+
+  _read() {
+    if (this.current >= this.count) {
+      this.push(null); // signal end of stream
+      return;
+    }
+    const line = JSON.stringify({
+      id: ++this.current,
+      value: Math.random(),
+      ts: Date.now()
+    }) + '\\n';
+    this.push(line);
+  }
+}
+
+(async () => {
+  await pipeline(
+    new DataGenerator(1000),
+    fs.createWriteStream('data.jsonl')
+  );
+  console.log('Done!');
+})();`,
+      notes: "push(null) signals end of stream. pipeline() handles errors and cleanup automatically."
+    },
+    {
+      title: "Run Shell Command with exec and Handle Output",
+      diff: "med",
+      desc: "Run a shell command, capture stdout/stderr, handle errors, and implement a timeout.",
+      concepts: ["child_process", "exec", "Promise", "AbortController"],
+      code: `const { exec } = require('child_process');
+const { promisify } = require('util');
+const execAsync = promisify(exec);
+
+async function runCommand(cmd, timeoutMs = 5000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const { stdout, stderr } = await execAsync(cmd, {
+      signal: controller.signal,
+      maxBuffer: 1024 * 1024 // 1MB max output
+    });
+    if (stderr) console.warn('stderr:', stderr);
+    return stdout.trim();
+  } catch (err) {
+    if (err.code === 'ERR_ABORT_ERR') throw new Error('Command timed out');
+    throw new Error(\`Command failed (\${err.code}): \${err.message}\`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+runCommand('ls -la').then(console.log).catch(console.error);`,
+      notes: "Never pass unsanitized user input to exec — use execFile with args array instead."
+    }
+  ],
+  3: [
+    {
+      title: "Worker Thread for CPU-Intensive Task",
+      diff: "hard",
+      desc: "Offload a CPU-intensive computation (prime number sieve) to a worker thread to keep the event loop free.",
+      concepts: ["worker_threads", "workerData", "parentPort"],
+      code: `const { Worker, isMainThread, parentPort, workerData }
+  = require('worker_threads');
+const path = require('path');
+
+// Sieve of Eratosthenes
+function sieve(limit) {
+  const isPrime = new Uint8Array(limit + 1).fill(1);
+  isPrime[0] = isPrime[1] = 0;
+  for (let i = 2; i * i <= limit; i++) {
+    if (isPrime[i]) for (let j = i*i; j <= limit; j += i) isPrime[j] = 0;
+  }
+  return isPrime.reduce((a, v, i) => v ? a + 1 : a, 0);
+}
+
+if (isMainThread) {
+  const worker = new Worker(__filename, { workerData: { limit: 1e7 } });
+  worker.on('message', n => console.log(\`Found \${n} primes\`));
+  worker.on('error', console.error);
+  console.log('Main thread still responsive!');
+} else {
+  const count = sieve(workerData.limit);
+  parentPort.postMessage(count);
+}`,
+      notes: "isMainThread lets one file serve as both main and worker. workerData is cloned, not shared."
+    },
+    {
+      title: "Rate Limiter Using Token Bucket",
+      diff: "hard",
+      desc: "Implement a token bucket rate limiter that allows bursts up to capacity, refilling at a steady rate.",
+      concepts: ["token bucket", "async patterns", "closure"],
+      code: `class TokenBucket {
+  constructor(capacity, refillRate) {
+    this.capacity = capacity;
+    this.tokens = capacity;
+    this.refillRate = refillRate; // tokens/second
+    this.lastRefill = Date.now();
+  }
+
+  _refill() {
+    const now = Date.now();
+    const elapsed = (now - this.lastRefill) / 1000;
+    this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillRate);
+    this.lastRefill = now;
+  }
+
+  consume(n = 1) {
+    this._refill();
+    if (this.tokens >= n) { this.tokens -= n; return true; }
+    return false;
+  }
+}
+
+// Middleware factory for Express
+function rateLimiter(capacity, refillRate) {
+  const buckets = new Map();
+  return (req, res, next) => {
+    const key = req.ip;
+    if (!buckets.has(key)) buckets.set(key, new TokenBucket(capacity, refillRate));
+    if (buckets.get(key).consume()) return next();
+    res.status(429).json({ error: 'Too Many Requests' });
+  };
+}
+
+// app.use(rateLimiter(10, 2)); // 10 burst, refill 2/sec`,
+      notes: "In production use Redis for distributed rate limiting across multiple Node instances."
+    },
+    {
+      title: "Memory-Efficient CSV Processor with Streams",
+      diff: "hard",
+      desc: "Process a large CSV file line-by-line using Transform streams, aggregate stats without loading the whole file.",
+      concepts: ["Transform stream", "readline", "memory efficiency"],
+      code: `const { Transform } = require('stream');
+const { createReadStream } = require('fs');
+const readline = require('readline');
+
+async function processCSV(filePath) {
+  const rl = readline.createInterface({
+    input: createReadStream(filePath),
+    crlfDelay: Infinity
+  });
+  let headers = null, count = 0, totalAge = 0;
+
+  for await (const line of rl) {
+    if (!headers) { headers = line.split(','); continue; }
+    const row = Object.fromEntries(
+      line.split(',').map((v, i) => [headers[i], v.trim()])
+    );
+    const age = Number(row.age);
+    if (!isNaN(age)) { totalAge += age; count++; }
+  }
+  return { count, avgAge: count ? (totalAge / count).toFixed(2) : 0 };
+}
+
+processCSV('data.csv').then(console.log);`,
+      notes: "for-await over readline is memory efficient — only one line in memory at a time regardless of file size."
+    }
+  ],
+  4: [
+    {
+      title: "Event Loop Phase Demonstration",
+      diff: "hard",
+      desc: "Write code that demonstrates the execution order of all event loop phases with predictable output.",
+      concepts: ["event loop phases", "process.nextTick", "setImmediate", "Promises"],
+      code: `console.log('1: sync start');
+
+process.nextTick(() => console.log('3: nextTick'));
+Promise.resolve().then(() => console.log('4: promise microtask'));
+
+setTimeout(() => console.log('6: setTimeout 0'), 0);
+setImmediate(() => console.log('5: setImmediate'));
+
+// Simulate I/O callback context
+const fs = require('fs');
+fs.readFile(__filename, () => {
+  // Inside I/O callback: setImmediate ALWAYS fires before setTimeout
+  setTimeout(() => console.log('  I/O: setTimeout'), 0);
+  setImmediate(() => console.log('  I/O: setImmediate (always first)'));
+});
+
+console.log('2: sync end');
+// Output: 1,2 → 3(nextTick) → 4(promise) → 5or6(timers/check)
+// Inside I/O: setImmediate always before setTimeout`,
+      notes: "Outside I/O, setTimeout(0) vs setImmediate order is non-deterministic. Inside I/O callbacks, setImmediate always wins."
+    },
+    {
+      title: "Custom Async Queue with Concurrency Limit",
+      diff: "hard",
+      desc: "Build an async task queue that processes tasks with a configurable concurrency limit, like p-limit.",
+      concepts: ["concurrency control", "Promise", "queue pattern"],
+      code: `class AsyncQueue {
+  constructor(concurrency) {
+    this.concurrency = concurrency;
+    this.running = 0;
+    this.queue = [];
+  }
+
+  add(task) {
+    return new Promise((resolve, reject) => {
+      this.queue.push({ task, resolve, reject });
+      this._run();
+    });
+  }
+
+  _run() {
+    while (this.running < this.concurrency && this.queue.length) {
+      const { task, resolve, reject } = this.queue.shift();
+      this.running++;
+      Promise.resolve().then(() => task())
+        .then(resolve, reject)
+        .finally(() => { this.running--; this._run(); });
+    }
+  }
+}
+
+// Usage: fetch 100 URLs with max 5 concurrent
+const q = new AsyncQueue(5);
+const urls = Array.from({ length: 20 }, (_, i) => \`/item/\${i}\`);
+const results = await Promise.all(
+  urls.map(url => q.add(() => fetch(url).then(r => r.json())))
+);`,
+      notes: "This is essentially what p-limit does. The key: running-- then _run() ensures the slot is freed before next task starts."
+    },
+    {
+      title: "Pub/Sub with Backpressure",
+      diff: "hard",
+      desc: "Implement a pub/sub system where fast publishers are slowed down if the subscriber falls behind.",
+      concepts: ["backpressure", "async generators", "EventEmitter"],
+      code: `const { EventEmitter } = require('events');
+
+class BackpressureChannel extends EventEmitter {
+  constructor(highWaterMark = 100) {
+    super();
+    this.hwm = highWaterMark;
+    this.buffer = [];
+    this.waiting = [];
+  }
+
+  async publish(msg) {
+    if (this.buffer.length >= this.hwm) {
+      await new Promise(r => this.waiting.push(r)); // wait for drain
+    }
+    this.buffer.push(msg);
+    this.emit('message');
+  }
+
+  async *subscribe() {
+    while (true) {
+      if (this.buffer.length === 0)
+        await new Promise(r => this.once('message', r));
+      yield this.buffer.shift();
+      if (this.waiting.length) this.waiting.shift()(); // drain waiter
+    }
+  }
+}
+
+const ch = new BackpressureChannel(5);
+(async () => {
+  for await (const msg of ch.subscribe()) {
+    await new Promise(r => setTimeout(r, 100)); // slow consumer
+    console.log('consumed:', msg);
+  }
+})();`,
+      notes: "async generators (for-await) are the idiomatic modern way to consume streaming data in Node.js."
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    {
+      q: "Why does process.nextTick fire before setImmediate even though it's called 'next'?",
+      a: `<span class="g">nextTick</span> doesn't mean "next loop iteration" — it means "next opportunity before the event loop continues." It fires at the end of the <em>current</em> C++ → JS boundary, draining the entire nextTick queue before any I/O callbacks or timers run. setImmediate fires in the check phase, which is after I/O. The naming is considered a historical mistake in Node.js docs.`
+    },
+    {
+      q: "What happens when you emit an 'error' event with no listener?",
+      a: `Node.js treats unlistened <code>error</code> events as a special case: it throws the error as an <span class="r">uncaught exception</span>, which crashes the process (unless process.on('uncaughtException') is set). This is intentional — silent errors are dangerous. Solution: always attach <code>emitter.on('error', handler)</code> or use <code>events.captureRejections = true</code>.`
+    },
+    {
+      q: "Can you require() a JSON file directly?",
+      a: `Yes! <code>const data = require('./config.json')</code> works in CommonJS — Node parses the JSON and returns the object. It's also <span class="g">cached</span> like any other module (subsequent requires return the same object reference). Caveat: in ESM you need <code>import data from './config.json' assert { type: 'json' }</code> or use fs.readFile + JSON.parse. The require() cache can be a gotcha if you mutate the returned object.`
+    }
+  ],
+  4: [
+    {
+      q: "What is the 'convoy effect' in Node.js cluster?",
+      a: `When a cluster master uses the default round-robin load balancing, long-running requests can pile up on one worker while others are idle. This is the <span class="r">convoy effect</span>. Workers handle one connection at a time in some scenarios (TCP server), so a slow request holds the slot. Fix: use PM2 cluster mode with sticky sessions, or use a reverse proxy (nginx) with least-connection balancing instead of cluster's built-in round-robin.`
+    },
+    {
+      q: "How does V8's hidden class mechanism work and what breaks it?",
+      a: `V8 assigns a <span class="g">hidden class (shape)</span> to each object based on its property layout. When you add properties in the same order, objects share hidden classes → fast property access via IC (inline cache). What breaks it: (1) Adding properties after construction in different orders, (2) Deleting properties (<code>delete obj.x</code>), (3) Dynamically adding new properties conditionally. Fix: initialize all properties in the constructor, use <code>obj.x = undefined</code> instead of delete.`
+    },
+    {
+      q: "Why can setImmediate sometimes fire before setTimeout(fn, 0)?",
+      a: `When called <em>outside</em> an I/O callback (e.g. at top level of a script), the timer for setTimeout(fn, 0) might not be ready yet when the timers phase runs (the minimum delay is ~1ms, affected by OS timer resolution). If the event loop reaches the check phase before 1ms has elapsed, setImmediate fires first. When called <em>inside</em> an I/O callback, setImmediate <span class="g">always</span> fires before setTimeout because the timers phase was already processed earlier in the same iteration.`
+    }
+  ]
+};
+
+// STATE
+const DONE_KEY = 'node_prep_done';
+const BK_KEY = 'node_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+let bkd = new Set(JSON.parse(localStorage.getItem(BK_KEY) || '[]'));
+let curLevel = 1;
+
+function saveState() {
+  localStorage.setItem(DONE_KEY, JSON.stringify([...done]));
+  localStorage.setItem(BK_KEY, JSON.stringify([...bkd]));
+}
+
+function toggleQ(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('open');
+}
+
+function toggleCP(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('open');
+}
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (done.has(id)) { done.delete(id); el.classList.remove('done'); }
+  else { done.add(id); el.classList.add('done'); }
+  saveState();
+  updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (bkd.has(id)) { bkd.delete(id); el.classList.remove('bkd'); }
+  else { bkd.add(id); el.classList.add('bkd'); }
+  saveState();
+}
+
+function go(level) {
+  curLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('.lbtn').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll('.lbtn')[level - 1].classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress?')) return;
+  done.clear(); bkd.clear(); saveState();
+  document.querySelectorAll('.qc').forEach(el => el.classList.remove('done', 'bkd'));
+  updateProgress();
+}
+
+function escHTML(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderQA(level) {
+  const container = document.getElementById('qa' + level);
+  if (!container) return;
+  const qs = QA[level] || [];
+  container.innerHTML = qs.map((q, i) => {
+    const id = 'q' + level + '_' + i;
+    const isDone = done.has(id);
+    const isBkd = bkd.has(id);
+    return `<div class="qc${isDone ? ' done' : ''}${isBkd ? ' bkd' : ''}" id="${id}" data-level="${level}">
+  <div class="qh" onclick="toggleQ('${id}')">
+    <div class="qn">${i + 1}</div>
+    <div class="qq">${q.q}</div>
+    <div class="qacts">
+      ${q.imp ? '<span class="imp-tag">★ Important</span>' : ''}
+      <button class="bkbtn" title="Bookmark" onclick="event.stopPropagation();toggleBk('${id}')">${isBkd ? '🔖' : '🏷️'}</button>
+      <button class="dnbtn" title="Mark done" onclick="event.stopPropagation();toggleDone('${id}')">${isDone ? '✅' : '⬜'}</button>
+    </div>
+    <span class="arr">▶</span>
+  </div>
+  <div class="qb">
+    <span class="al">Answer:</span>
+    <div class="ans">${q.a}</div>
+    ${q.fu ? `<div class="fu"><p>Follow-up / deeper:</p><ul>${q.fu.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+  </div>
+</div>`;
+  }).join('');
+}
+
+function renderCoding(level) {
+  const container = document.getElementById('cp' + level);
+  if (!container) return;
+  const probs = CODE[level] || [];
+  container.innerHTML = probs.map((p, i) => {
+    const id = 'cp' + level + '_' + i;
+    return `<div class="cp" id="${id}">
+  <div class="cph" onclick="toggleCP('${id}')">
+    <h3>💻 ${p.title}</h3>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="diff-badge ${p.diff}">${p.diff}</span>
+      <span style="color:rgba(255,255,255,.5);font-size:14px">▼</span>
+    </div>
+  </div>
+  <div class="cpb">
+    <p style="margin-bottom:10px;font-size:15px">${p.desc}</p>
+    <div>${p.concepts.map(c => `<span class="cx">${c}</span>`).join('')}</div>
+    <div class="cb"><span class="cbl">js</span><pre>${escHTML(p.code)}</pre></div>
+    ${p.notes ? `<div class="fu"><p>Notes:</p><ul><li>${p.notes}</li></ul></div>` : ''}
+  </div>
+</div>`;
+  }).join('');
+}
+
+function renderTricky(level) {
+  const container = document.getElementById('trk' + level);
+  if (!container) return;
+  const qs = TRICKY[level] || [];
+  container.innerHTML = qs.map(t => `<div class="trk">
+  <div class="tq">🧩 ${t.q}</div>
+  <div style="font-size:14px;color:var(--text2)">${t.a}</div>
+</div>`).join('');
+}
+
+function renderStats(level) {
+  const container = document.getElementById('st' + level);
+  if (!container) return;
+  const qs = QA[level] || [];
+  const doneCount = qs.filter((_, i) => done.has('q' + level + '_' + i)).length;
+  const impCount = qs.filter(q => q.imp).length;
+  const bkdCount = qs.filter((_, i) => bkd.has('q' + level + '_' + i)).length;
+  const codeCount = (CODE[level] || []).length;
+  container.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><span class="sl">Questions</span></div>
+    <div class="sc"><span class="sn">${codeCount}</span><span class="sl">Coding</span></div>
+    <div class="sc"><span class="sn">${impCount}</span><span class="sl">★ Important</span></div>
+    <div class="sc"><span class="sn" style="color:var(--green)">${doneCount}</span><span class="sl">Done</span></div>
+    <div class="sc"><span class="sn" style="color:var(--gold)">${bkdCount}</span><span class="sl">Bookmarked</span></div>`;
+}
+
+function updateProgress() {
+  let total = 0, doneTotal = 0;
+  [1, 2, 3, 4].forEach(lvl => {
+    const qs = QA[lvl] || [];
+    const d = qs.filter((_, i) => done.has('q' + lvl + '_' + i)).length;
+    total += qs.length;
+    doneTotal += d;
+    const pct = qs.length ? Math.round(d / qs.length * 100) : 0;
+    const el = document.getElementById('pct' + lvl);
+    if (el) el.textContent = pct + '%';
+  });
+  const pct = total ? Math.round(doneTotal / total * 100) : 0;
+  const pb = document.getElementById('pb');
+  if (pb) pb.style.width = pct + '%';
+  const ptxt = document.getElementById('ptxt');
+  if (ptxt) ptxt.textContent = doneTotal + ' / ' + total + ' done';
+
+  // Re-render stats for current level
+  renderStats(curLevel);
+}
+
+(function init() {
+  [1, 2, 3, 4].forEach(lvl => {
+    renderQA(lvl);
+    renderCoding(lvl);
+    renderStats(lvl);
+  });
+  renderTricky(3);
+  renderTricky(4);
+  updateProgress();
+})();
+</script>
+</body>
+</html>

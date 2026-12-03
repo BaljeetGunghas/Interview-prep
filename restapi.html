@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESTful APIs – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f9ff;--surface:#ffffff;--border:#bae6fd;
+  --text:#0c4a6e;--text2:#075985;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#0ea5e9;--l2s:#e0f2fe;
+  --l3:#ca8a04;--l3s:#fef9c3;--l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#0f9d58;--blue:#0ea5e9;
+  --code:#0a1628;--sb:#0c4a6e;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#38bdf8;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);border-radius:8px;font-size:14px;color:#38bdf8;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#38bdf8;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(14,165,233,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #bae6fd;border-left:4px solid #0ea5e9;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#0369a1;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🌐 Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🌐 RESTful APIs <a href="expressjs.html">← Express</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>HTTP methods, status codes, URL design, headers, JSON basics</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Using POST for all operations — use GET/PUT/PATCH/DELETE correctly</li>
+        <li>Returning 200 OK for errors — use proper 4xx/5xx codes</li>
+        <li>Putting sensitive data in URL query params — use headers or body</li>
+        <li>Not versioning the API from day one</li>
+        <li>Mixing camelCase and snake_case in response bodies</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>REST = Representational State Transfer — stateless, resource-based</li>
+        <li>GET=read, POST=create, PUT=replace, PATCH=partial update, DELETE=remove</li>
+        <li>Use nouns for resources: <code>/users/123</code> not <code>/getUser?id=123</code></li>
+        <li>Always set Content-Type: application/json for JSON APIs</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Pagination, filtering, versioning, HATEOAS, caching, rate limiting</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Using offset pagination on large datasets — use cursor-based for scale</li>
+        <li>Not including pagination metadata (total, page, limit) in responses</li>
+        <li>Versioning via date strings — <code>/v1/</code> numbers are cleaner</li>
+        <li>Caching mutable resources without proper Cache-Control headers</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>ETag + If-None-Match = conditional requests (304 Not Modified saves bandwidth)</li>
+        <li>Cursor pagination is O(1); offset pagination is O(n) for deep pages</li>
+        <li>HATEOAS = Hypermedia As The Engine Of Application State (links in responses)</li>
+        <li>Rate limit headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Idempotency, rate limiting, OpenAPI, webhooks, GraphQL comparison</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Idempotent: same request N times = same result (GET, PUT, DELETE are idempotent)</li>
+        <li>Safe methods don't modify state: GET, HEAD, OPTIONS</li>
+        <li>Use Idempotency-Key header for POST to prevent duplicate operations</li>
+        <li>Webhooks are reverse APIs — your server calls the client's endpoint</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>API design patterns, backwards compatibility, contract testing, performance</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>Demonstrate you think about API design from the consumer's perspective: versioning strategy, deprecation policy, OpenAPI documentation, SLAs, and error response contracts. Mention Semantic Versioning and how to evolve APIs without breaking clients. Talk about Richardson Maturity Model levels.</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Additive changes are backwards compatible; removing/renaming fields is a breaking change</li>
+        <li>Consumer-Driven Contract Testing (Pact) verifies API contracts automatically</li>
+        <li>Richardson Maturity Model: L0 (RPC) → L1 (Resources) → L2 (HTTP verbs) → L3 (HATEOAS)</li>
+        <li>BFF (Backend For Frontend) = tailored API per client type (mobile, web, 3rd party)</li>
+      </ul></div>
+    </div>
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const QA = {
+1:[
+  {id:'r1_1',q:'What is REST and what are its 6 architectural constraints?',imp:true,
+   a:`REST (Representational State Transfer) is an architectural style for distributed hypermedia systems, defined by Roy Fielding in 2000.<br><br>
+   <span class="g">6 Constraints:</span><br>
+   1. <strong>Client-Server</strong> — UI and data storage are separated, improving portability<br>
+   2. <strong>Stateless</strong> — each request contains all info needed; no session state on server<br>
+   3. <strong>Cacheable</strong> — responses must define themselves as cacheable or non-cacheable<br>
+   4. <strong>Uniform Interface</strong> — consistent interface between components (resources, representations, self-descriptive messages, HATEOAS)<br>
+   5. <strong>Layered System</strong> — client can't tell if connected directly to server or intermediary<br>
+   6. <strong>Code on Demand</strong> (optional) — server can send executable code to client`,
+   followup:['What makes an API truly RESTful vs just HTTP-based?','What is the difference between REST and RESTful?']},
+
+  {id:'r1_2',q:'What are HTTP methods and when should each be used?',imp:true,
+   a:`<div class="ans"><table><tr><th>Method</th><th>Purpose</th><th>Idempotent</th><th>Safe</th></tr>
+   <tr><td>GET</td><td>Retrieve resource</td><td>✅</td><td>✅</td></tr>
+   <tr><td>POST</td><td>Create resource / trigger action</td><td>❌</td><td>❌</td></tr>
+   <tr><td>PUT</td><td>Replace full resource</td><td>✅</td><td>❌</td></tr>
+   <tr><td>PATCH</td><td>Partial update</td><td>⚠️ depends</td><td>❌</td></tr>
+   <tr><td>DELETE</td><td>Remove resource</td><td>✅</td><td>❌</td></tr>
+   <tr><td>HEAD</td><td>GET without response body</td><td>✅</td><td>✅</td></tr>
+   <tr><td>OPTIONS</td><td>Supported methods (CORS preflight)</td><td>✅</td><td>✅</td></tr>
+   </table></div>`,
+   followup:['Why use PUT vs PATCH?','When would you use HEAD?']},
+
+  {id:'r1_3',q:'What is the difference between PUT and PATCH?',
+   a:`<strong>PUT</strong> replaces the <em>entire</em> resource. If fields are omitted, they're set to null/default.<br>
+   <strong>PATCH</strong> applies a <em>partial</em> update — only send the fields you want to change.<br><br>
+   <div class="cb"><pre>// PUT — must send full object
+PUT /users/1
+{ "name": "Baljeet", "email": "b@test.com", "role": "admin" }
+
+// PATCH — only the changed field
+PATCH /users/1
+{ "email": "new@test.com" }</pre><span class="cbl">HTTP</span></div>
+   PATCH is more efficient for large objects. PUT is safer when you need to guarantee the full resource state.`,
+   followup:['Is PATCH idempotent?']},
+
+  {id:'r1_4',q:'What are HTTP status codes? Explain the main categories.',imp:true,
+   a:`<div class="ans"><table><tr><th>Range</th><th>Category</th><th>Common Codes</th></tr>
+   <tr><td>1xx</td><td>Informational</td><td>100 Continue, 101 Switching Protocols</td></tr>
+   <tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+   <tr><td>3xx</td><td>Redirection</td><td>301 Moved, 304 Not Modified</td></tr>
+   <tr><td>4xx</td><td>Client Error</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable, 429 Too Many Requests</td></tr>
+   <tr><td>5xx</td><td>Server Error</td><td>500 Internal Error, 502 Bad Gateway, 503 Service Unavailable</td></tr>
+   </table></div>
+   Key: 401 = not authenticated; 403 = authenticated but not authorized.`,
+   followup:['When to use 422 vs 400?','What is 429?']},
+
+  {id:'r1_5',q:'What is a resource in REST? How do you design resource URLs?',
+   a:`A resource is any entity that can be identified, named, and addressed — a user, product, order, etc.<br><br>
+   <span class="g">URL Design Rules:</span><br>
+   • Use <strong>nouns</strong>, not verbs: <code>/users</code> not <code>/getUsers</code><br>
+   • Use <strong>plural</strong> nouns: <code>/products</code> not <code>/product</code><br>
+   • Use <strong>hierarchy</strong> for relations: <code>/users/1/orders/5</code><br>
+   • Use <strong>lowercase + hyphens</strong>: <code>/blog-posts</code> not <code>/blogPosts</code><br>
+   • Actions go on sub-resources: <code>POST /orders/5/cancel</code><br><br>
+   <div class="cb"><pre>GET    /products          → list all
+POST   /products          → create
+GET    /products/42       → get one
+PUT    /products/42       → replace
+PATCH  /products/42       → partial update
+DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
+   followup:['How deep should URL nesting go?']},
+
+  {id:'r1_6',q:'What are HTTP headers? Name common request and response headers.',
+   a:`Headers pass metadata with requests and responses.<br><br>
+   <strong>Common Request Headers:</strong><br>
+   • <code>Content-Type</code> — format of the request body (application/json)<br>
+   • <code>Accept</code> — desired response format<br>
+   • <code>Authorization</code> — credentials (Bearer token, Basic)<br>
+   • <code>If-None-Match</code> — for conditional GET with ETag<br><br>
+   <strong>Common Response Headers:</strong><br>
+   • <code>Content-Type</code> — format of the response body<br>
+   • <code>Cache-Control</code> — caching directives<br>
+   • <code>ETag</code> — resource version identifier<br>
+   • <code>Location</code> — URL of newly created resource (201 Created)<br>
+   • <code>X-RateLimit-Remaining</code> — remaining rate limit quota`,
+   followup:['What is the Accept header used for?']},
+
+  {id:'r1_7',q:'What is the difference between authentication and authorization in APIs?',imp:true,
+   a:`<strong>Authentication</strong> — <span class="b">Who are you?</span> Verifying identity (login, API key, JWT).<br>
+   <strong>Authorization</strong> — <span class="r">What can you do?</span> Verifying permissions after identity is confirmed.<br><br>
+   In REST APIs:<br>
+   • <strong>401 Unauthorized</strong> = authentication failed or missing (should be named "Unauthenticated")<br>
+   • <strong>403 Forbidden</strong> = authenticated but not authorized for this resource<br><br>
+   Common auth mechanisms: API Keys, Basic Auth, Bearer JWT, OAuth 2.0`,
+   followup:['What is OAuth 2.0?','What is a JWT?']},
+
+  {id:'r1_8',q:'What is JSON? Why is it preferred over XML for REST APIs?',
+   a:`JSON (JavaScript Object Notation) is a lightweight data interchange format using key-value pairs.<br><br>
+   <strong>JSON vs XML:</strong><br>
+   • <span class="g">Smaller payload</span> — JSON is less verbose, no closing tags<br>
+   • <span class="g">Native JS support</span> — JSON.parse() / JSON.stringify() built-in<br>
+   • <span class="g">Readable</span> — cleaner syntax for humans<br>
+   • <span class="r">XML advantages</span> — schemas (XSD), namespaces, XSLT, better for documents<br><br>
+   <div class="cb"><pre>// JSON
+{ "user": { "id": 1, "name": "Baljeet" } }
+
+// Same in XML (much more verbose)
+&lt;user&gt;&lt;id&gt;1&lt;/id&gt;&lt;name&gt;Baljeet&lt;/name&gt;&lt;/user&gt;</pre><span class="cbl">JSON</span></div>`,
+   followup:['When would you still prefer XML?']}
+],
+2:[
+  {id:'r2_1',q:'How do you design pagination in a REST API? Offset vs cursor-based?',imp:true,
+   a:`<strong>Offset Pagination:</strong> <code>GET /products?page=3&limit=20</code><br>
+   Simple but has problems: slow on deep pages (DB must skip rows), inconsistent if data changes between pages.<br><br>
+   <strong>Cursor Pagination:</strong> <code>GET /products?after=eyJpZCI6MTAwfQ&limit=20</code><br>
+   Uses an opaque cursor (often base64 encoded last-seen ID). O(1) regardless of depth. Consistent under inserts/deletes.<br><br>
+   <div class="cb"><pre>// Response with pagination metadata
+{
+  "data": [...],
+  "meta": {
+    "total": 1500,
+    "page": 3,
+    "limit": 20,
+    "hasNextPage": true,
+    "nextCursor": "eyJpZCI6NjB9"
+  }
+}</pre><span class="cbl">JSON</span></div>
+   Use cursor pagination for feeds/large datasets; offset is fine for small admin tables.`,
+   followup:['What is keyset pagination?','How do you implement cursor pagination in SQL?']},
+
+  {id:'r2_2',q:'What is API versioning? What are the main strategies?',imp:true,
+   a:`Versioning allows you to evolve an API without breaking existing clients.<br><br>
+   <div class="ans"><table><tr><th>Strategy</th><th>Example</th><th>Pros/Cons</th></tr>
+   <tr><td>URL path</td><td><code>/v1/users</code></td><td>✅ Visible, cacheable ❌ Breaks REST purity</td></tr>
+   <tr><td>Query param</td><td><code>/users?v=1</code></td><td>✅ Easy ❌ Easy to miss, caching issues</td></tr>
+   <tr><td>Header</td><td><code>Accept: application/vnd.api+json;v=1</code></td><td>✅ Clean URLs ❌ Not easily testable in browser</td></tr>
+   <tr><td>Subdomain</td><td><code>v1.api.com/users</code></td><td>✅ Total separation ❌ Infrastructure overhead</td></tr>
+   </table></div>
+   <strong>Recommended: URL path versioning</strong> — most explicit, widely understood, easy to route.`,
+   followup:['How do you deprecate an old API version?','Should you version every endpoint?']},
+
+  {id:'r2_3',q:'What is HATEOAS? Why is it considered the highest REST maturity level?',
+   a:`HATEOAS = <strong>Hypermedia As The Engine Of Application State</strong><br>
+   The API response includes links telling the client what actions are available next — no hardcoded URLs needed.<br><br>
+   <div class="cb"><pre>{
+  "id": 123,
+  "status": "pending",
+  "_links": {
+    "self": { "href": "/orders/123" },
+    "confirm": { "href": "/orders/123/confirm", "method": "POST" },
+    "cancel": { "href": "/orders/123/cancel", "method": "POST" }
+  }
+}</pre><span class="cbl">JSON</span></div>
+   It's Level 3 of Richardson Maturity Model. Benefits: discoverable, decoupled from client URL knowledge, self-documenting. Rarely used in practice due to complexity.`,
+   followup:['What is the Richardson Maturity Model?']},
+
+  {id:'r2_4',q:'How do you handle API errors? What should an error response contain?',imp:true,
+   a:`Consistent error responses are critical for API consumers.<br><br>
+   <div class="cb"><pre>{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "Request validation failed",
+    "details": [
+      { "field": "email", "message": "Must be a valid email" },
+      { "field": "age", "message": "Must be >= 18" }
+    ],
+    "requestId": "req_7f8e9a",
+    "timestamp": "2026-12-04T10:00:00Z",
+    "docs": "https://api.example.com/errors/VALIDATION_FAILED"
+  }
+}</pre><span class="cbl">JSON</span></div>
+   Always include: HTTP status code, machine-readable error code, human message, request ID for tracing.`,
+   followup:['Should you use RFC 7807 Problem Details?']},
+
+  {id:'r2_5',q:'What is caching in REST? Explain Cache-Control, ETag, and If-None-Match.',
+   a:`<strong>Cache-Control</strong> header controls caching behaviour:<br>
+   • <code>max-age=3600</code> — cache for 1 hour<br>
+   • <code>no-cache</code> — must revalidate before using cached copy<br>
+   • <code>no-store</code> — never cache (sensitive data)<br>
+   • <code>private</code> — only browser cache, not CDN<br><br>
+   <strong>ETag</strong> — a fingerprint of the resource (hash or version):<br>
+   <div class="cb"><pre>// Server response
+ETag: "abc123hash"
+
+// Client subsequent request
+GET /products/1
+If-None-Match: "abc123hash"
+
+// Server response (resource unchanged)
+304 Not Modified  // no body — saves bandwidth!</pre><span class="cbl">HTTP</span></div>`,
+   followup:['What is Last-Modified vs ETag?','What is a CDN and how does it use Cache-Control?']},
+
+  {id:'r2_6',q:'How do you implement filtering, sorting, and searching in a REST API?',
+   a:`Use query parameters for all three:<br><br>
+   <div class="cb"><pre>// Filtering
+GET /products?category=shoes&minPrice=50&maxPrice=200
+
+// Sorting (prefix - for desc)
+GET /products?sort=-price,name
+
+// Searching
+GET /products?q=running+shoes
+
+// Combined
+GET /products?category=shoes&sort=-price&page=1&limit=20</pre><span class="cbl">HTTP</span></div>
+   Rules: use consistent param names, document all filters in OpenAPI, validate and sanitize inputs, consider indexing on common filter fields.`,
+   followup:['How would you implement full-text search in a REST API?']},
+
+  {id:'r2_7',q:'What is CORS? How does it work in REST APIs?',
+   a:`CORS (Cross-Origin Resource Sharing) is a browser security mechanism that restricts cross-origin HTTP requests.<br><br>
+   <strong>Preflight Request:</strong> Browser sends OPTIONS first to check if the real request is allowed.<br><br>
+   <div class="cb"><pre>// Server CORS headers
+Access-Control-Allow-Origin: https://myapp.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Content-Type, Authorization
+Access-Control-Max-Age: 86400  // cache preflight 24h
+
+// In Express:
+app.use(cors({
+  origin: 'https://myapp.com',
+  credentials: true
+}));</pre><span class="cbl">JS</span></div>
+   CORS only applies in browsers — server-to-server calls are not affected.`,
+   followup:['What is a preflight request?','Why does * not work with credentials?']},
+
+  {id:'r2_8',q:'What is rate limiting and how is it communicated to clients?',
+   a:`Rate limiting prevents abuse and ensures fair usage by capping requests per time window.<br><br>
+   <strong>Standard response headers:</strong><br>
+   • <code>X-RateLimit-Limit</code> — max requests allowed in window<br>
+   • <code>X-RateLimit-Remaining</code> — remaining in current window<br>
+   • <code>X-RateLimit-Reset</code> — Unix timestamp when window resets<br>
+   • <code>Retry-After</code> — seconds to wait (on 429 Too Many Requests)<br><br>
+   <strong>Algorithms:</strong> Fixed window (simple), Sliding window (more accurate), Token bucket (handles bursts), Leaky bucket (smoothed output).`,
+   followup:['How do you implement rate limiting in a distributed system?']}
+],
+3:[
+  {id:'r3_1',q:'What is idempotency? Which HTTP methods are idempotent?',imp:true,
+   a:`An operation is <strong>idempotent</strong> if calling it N times produces the same result as calling it once.<br><br>
+   <div class="ans"><table><tr><th>Method</th><th>Idempotent</th><th>Safe</th><th>Reason</th></tr>
+   <tr><td>GET</td><td>✅</td><td>✅</td><td>Read only</td></tr>
+   <tr><td>PUT</td><td>✅</td><td>❌</td><td>Setting to a specific value repeatedly</td></tr>
+   <tr><td>DELETE</td><td>✅</td><td>❌</td><td>Deleting already-deleted = still gone (return 404 or 204)</td></tr>
+   <tr><td>POST</td><td>❌</td><td>❌</td><td>Creates a new resource each time</td></tr>
+   <tr><td>PATCH</td><td>⚠️</td><td>❌</td><td>Depends on operation (set vs increment)</td></tr>
+   </table></div>
+   Critical for reliability: clients can safely retry idempotent requests on network failure.`,
+   followup:['How do you make a POST idempotent?','Is PATCH idempotent?']},
+
+  {id:'r3_2',q:'What is an Idempotency-Key and when do you use it?',
+   a:`An <strong>Idempotency-Key</strong> is a client-generated unique ID sent in a header for POST requests to prevent duplicate operations on retry.<br><br>
+   <div class="cb"><pre>// Client sends same key on retry
+POST /payments
+Idempotency-Key: uuid-abc-123
+{ "amount": 100, "currency": "GBP" }
+
+// Server logic:
+// 1. Check if key exists in store
+// 2. If yes → return cached response (no duplicate payment)
+// 3. If no → process and store result with key
+
+// Implementation
+const cache = new Map();
+app.post('/payments', async (req, res) => {
+  const key = req.headers['idempotency-key'];
+  if (key && cache.has(key)) return res.json(cache.get(key));
+  const result = await processPayment(req.body);
+  if (key) cache.set(key, result);
+  res.status(201).json(result);
+});</pre><span class="cbl">JS</span></div>
+   Used heavily in payment APIs (Stripe), to prevent double-charges on network retries.`,
+   followup:['How long should you store idempotency keys?']},
+
+  {id:'r3_3',q:'What is OpenAPI/Swagger? What are its benefits?',
+   a:`<strong>OpenAPI</strong> (formerly Swagger) is a specification for describing REST APIs in a machine-readable format (JSON/YAML).<br><br>
+   <div class="cb"><pre>openapi: 3.0.0
+info:
+  title: Products API
+  version: 1.0.0
+paths:
+  /products/{id}:
+    get:
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'</pre><span class="cbl">YAML</span></div>
+   <strong>Benefits:</strong> auto-generated docs (Swagger UI), client SDK generation (openapi-generator), contract testing, API mocking.`,
+   followup:['How do you generate an OpenAPI spec from Express routes?']},
+
+  {id:'r3_4',q:'What are webhooks? How do they differ from polling?',
+   a:`<strong>Polling:</strong> Client repeatedly asks "anything new?" — inefficient, high latency, wastes resources.<br>
+   <strong>Webhooks:</strong> Server pushes events to a client-registered URL when something happens — event-driven, real-time.<br><br>
+   <div class="cb"><pre>// Webhook handler (receiver side)
+app.post('/webhook/payments', express.raw({ type: 'application/json' }), (req, res) => {
+  // 1. Verify signature
+  const sig = req.headers['x-signature'];
+  const isValid = verifyHmac(req.body, sig, process.env.WEBHOOK_SECRET);
+  if (!isValid) return res.status(401).send('Invalid signature');
+
+  // 2. Process event
+  const event = JSON.parse(req.body);
+  if (event.type === 'payment.succeeded') {
+    fulfillOrder(event.data.orderId);
+  }
+
+  // 3. Respond quickly (async processing)
+  res.status(200).send('OK');
+});</pre><span class="cbl">JS</span></div>
+   Always: verify HMAC signature, respond with 200 fast, process async, handle retries idempotently.`,
+   followup:['How do you handle webhook retries?','What is webhook delivery reliability?']},
+
+  {id:'r3_5',q:'REST vs GraphQL vs gRPC — when to use each?',imp:true,
+   a:`<div class="ans"><table><tr><th></th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr>
+   <tr><td>Protocol</td><td>HTTP/1.1</td><td>HTTP/1.1</td><td>HTTP/2</td></tr>
+   <tr><td>Format</td><td>JSON/XML</td><td>JSON</td><td>Protobuf (binary)</td></tr>
+   <tr><td>Fetching</td><td>Fixed per endpoint</td><td>Client specifies fields</td><td>Fixed (schema)</td></tr>
+   <tr><td>Use when</td><td>Public APIs, standard CRUD</td><td>Complex queries, mobile apps</td><td>Internal microservices, high performance</td></tr>
+   <tr><td>Caching</td><td>✅ HTTP caching</td><td>⚠️ Complex</td><td>❌ Manual</td></tr>
+   </table></div>
+   REST = default for public APIs. GraphQL = when clients need flexible queries. gRPC = internal services needing speed.`,
+   followup:['What is over-fetching and under-fetching in REST?','What are Protocol Buffers?']},
+
+  {id:'r3_6',q:'How do you handle file uploads in a REST API?',
+   a:`<strong>Multipart/form-data</strong> for small files directly in the request:<br>
+   <div class="cb"><pre>// Using multer in Express
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/', limits: { fileSize: 5 * 1024 * 1024 } });
+
+app.post('/upload', upload.single('avatar'), (req, res) => {
+  res.json({ url: `/files/${req.file.filename}` });
+});</pre><span class="cbl">JS</span></div>
+   <strong>Pre-signed URLs</strong> for large files (better for S3/cloud):<br>
+   <div class="cb"><pre>// Client requests upload URL
+POST /upload-url
+{ "filename": "photo.jpg", "contentType": "image/jpeg" }
+
+// Server returns pre-signed S3 URL
+{ "uploadUrl": "https://s3.amazonaws.com/...", "fileKey": "uploads/photo.jpg" }
+
+// Client uploads directly to S3 (bypasses your server)</pre><span class="cbl">JS</span></div>`,
+   followup:['What are the security risks of file uploads?']},
+
+  {id:'r3_7',q:'What is content negotiation in REST?',
+   a:`Content negotiation allows client and server to agree on the data format.<br><br>
+   Client uses <code>Accept</code> header to request desired format:<br>
+   <div class="cb"><pre>GET /products/1
+Accept: application/json        // prefer JSON
+Accept: application/xml         // prefer XML
+Accept: text/html, */*;q=0.9   // prefer HTML, fallback anything
+
+// Server responds with
+Content-Type: application/json  // what it actually returned</pre><span class="cbl">HTTP</span></div>
+   Server returns <code>406 Not Acceptable</code> if it can't serve the requested format.
+   Also applies to language: <code>Accept-Language: en-GB</code> and encoding: <code>Accept-Encoding: gzip</code>.`,
+   followup:['What is proactive vs reactive content negotiation?']},
+
+  {id:'r3_8',q:'How do you design a bulk operations endpoint?',
+   a:`Bulk endpoints reduce network round trips for batch operations.<br><br>
+   <div class="cb"><pre>// Bulk create
+POST /products/bulk
+{
+  "operations": [
+    { "action": "create", "data": { "name": "Shoe A", "price": 50 } },
+    { "action": "update", "id": 123, "data": { "price": 60 } },
+    { "action": "delete", "id": 456 }
+  ]
+}
+
+// Response with per-item results
+{
+  "results": [
+    { "index": 0, "status": 201, "id": 789 },
+    { "index": 1, "status": 200 },
+    { "index": 2, "status": 404, "error": "Not found" }
+  ],
+  "summary": { "succeeded": 2, "failed": 1 }
+}
+// Overall status: 207 Multi-Status</pre><span class="cbl">JS</span></div>
+   Use <strong>207 Multi-Status</strong> for partial success scenarios.`,
+   followup:['How do you handle partial failures in bulk operations?']}
+],
+4:[
+  {id:'r4_1',q:'How do you version a REST API without breaking existing clients?',imp:true,
+   a:`Principles for non-breaking API evolution:<br><br>
+   <span class="g">Safe (additive) changes:</span><br>
+   • Adding new endpoints<br>
+   • Adding optional request fields<br>
+   • Adding new response fields (clients should ignore unknown fields)<br>
+   • Adding new enum values (risky — clients may not handle unknown values)<br><br>
+   <span class="r">Breaking changes (require new version):</span><br>
+   • Removing or renaming fields<br>
+   • Changing field types<br>
+   • Changing URL structure<br>
+   • Changing error response format<br><br>
+   <div class="cb"><pre>// Deprecation strategy
+// 1. Add Deprecation header to v1 responses
+Deprecation: true
+Sunset: Sat, 01 Jan 2027 00:00:00 GMT
+Link: &lt;https://api.example.com/v2/users&gt;; rel="successor-version"
+
+// 2. Keep v1 running for 6-12 months
+// 3. Monitor usage, notify clients
+// 4. Turn off after Sunset date</pre><span class="cbl">HTTP</span></div>`,
+   followup:['What is Semantic Versioning for APIs?']},
+
+  {id:'r4_2',q:'What is Consumer-Driven Contract Testing (Pact)?',
+   a:`Contract testing verifies API producer and consumer agree on the interface without end-to-end tests.<br><br>
+   <strong>Flow:</strong><br>
+   1. <strong>Consumer</strong> writes a "pact" — expected requests and responses<br>
+   2. Pact is published to a Pact Broker<br>
+   3. <strong>Provider</strong> verifies it can fulfil the pact (run against real API)<br>
+   4. If verification fails → deployment blocked<br><br>
+   <div class="cb"><pre>// Consumer test (Pact)
+const { Pact } = require('@pact-foundation/pact');
+const provider = new Pact({ consumer: 'WebApp', provider: 'ProductsAPI' });
+
+await provider.addInteraction({
+  state: 'product 1 exists',
+  uponReceiving: 'a request for product 1',
+  withRequest: { method: 'GET', path: '/products/1' },
+  willRespondWith: {
+    status: 200,
+    body: { id: 1, name: like('Shoe'), price: like(50) }
+  }
+});</pre><span class="cbl">JS</span></div>`,
+   followup:['Contract testing vs integration testing — what is the difference?']},
+
+  {id:'r4_3',q:'How do you design an API deprecation strategy?',
+   a:`A good deprecation strategy gives consumers time to migrate without surprises.<br><br>
+   <strong>Steps:</strong><br>
+   1. <strong>Announce</strong> — blog post, changelog, email to registered developers<br>
+   2. <strong>Add headers</strong> — <code>Deprecation: true</code>, <code>Sunset: &lt;date&gt;</code>, <code>Link: &lt;new-url&gt;</code><br>
+   3. <strong>Documentation</strong> — mark endpoint deprecated in OpenAPI spec<br>
+   4. <strong>Monitor usage</strong> — track calls to deprecated endpoints<br>
+   5. <strong>Outreach</strong> — contact high-usage consumers directly<br>
+   6. <strong>Sunset</strong> — return 410 Gone after sunset date<br><br>
+   Minimum deprecation window: 6 months for public APIs; 1-2 months for internal APIs.`,
+   followup:['What HTTP status code do you return for a sunsetted API?']},
+
+  {id:'r4_4',q:'What is the Richardson Maturity Model?',
+   a:`A model for grading REST maturity across 4 levels:<br><br>
+   <div class="ans"><table><tr><th>Level</th><th>Name</th><th>Description</th></tr>
+   <tr><td>0</td><td>The Swamp of POX</td><td>Single endpoint, all ops via POST body (like SOAP/RPC)</td></tr>
+   <tr><td>1</td><td>Resources</td><td>Separate URLs per resource (<code>/users</code>, <code>/products</code>)</td></tr>
+   <tr><td>2</td><td>HTTP Verbs</td><td>Use GET/POST/PUT/DELETE + proper status codes</td></tr>
+   <tr><td>3</td><td>Hypermedia (HATEOAS)</td><td>Responses include links to next possible actions</td></tr>
+   </table></div>
+   Most modern "REST" APIs are Level 2. True Level 3 (HATEOAS) is rare in practice but is what Fielding defined as REST.`,
+   followup:['Is Level 2 really REST?']},
+
+  {id:'r4_5',q:'What is the BFF (Backend For Frontend) pattern?',
+   a:`BFF = a dedicated API layer per client type, optimised for that client's needs.<br><br>
+   <div class="cb"><pre>Client Types:
+  Mobile App  → Mobile BFF  → Microservices
+  Web App     → Web BFF     → Microservices
+  3rd Party   → Public API  → Microservices</pre><span class="cbl">Architecture</span></div>
+   <strong>Benefits:</strong><br>
+   • Each BFF serves exactly what that client needs (no over/under-fetching)<br>
+   • Mobile BFF can batch calls and reduce roundtrips<br>
+   • Web BFF can render data differently (server-side aggregation)<br>
+   • Teams own their BFF — no cross-team dependency<br><br>
+   <strong>Downsides:</strong> Code duplication between BFFs if not managed with shared libraries.`,
+   followup:['BFF vs API Gateway — what is the difference?']},
+
+  {id:'r4_6',q:'How do you optimise REST API performance at scale?',
+   a:`<strong>Response optimisation:</strong><br>
+   • Enable gzip/brotli compression (Content-Encoding: gzip)<br>
+   • Use field selection: <code>GET /users?fields=id,name,email</code><br>
+   • Sparse fieldsets reduce payload size<br><br>
+   <strong>Caching:</strong><br>
+   • CDN caching for public GET endpoints<br>
+   • Redis for server-side caching of expensive queries<br>
+   • HTTP Cache-Control headers on all responses<br><br>
+   <strong>Database:</strong><br>
+   • Index on filter/sort fields<br>
+   • Use read replicas for GET-heavy workloads<br>
+   • Connection pooling (pg-pool, etc.)<br><br>
+   <strong>Architecture:</strong><br>
+   • Horizontal scaling behind load balancer<br>
+   • Async processing for heavy operations (return 202 Accepted + poll URL)`,
+   followup:['What is a 202 Accepted and async job pattern?']}
+]
+};
+
+const CODE = {
+1:[
+  {id:'rc1_1',title:'Full CRUD REST API with Express',diff:'easy',
+   desc:'Implement complete CRUD endpoints for /api/products with proper status codes.',
+   code:`const express = require('express');
+const app = express();
+app.use(express.json());
+
+let products = [{ id: 1, name: 'Shoe', price: 50 }];
+let nextId = 2;
+
+// GET all
+app.get('/api/products', (req, res) => {
+  res.json({ data: products, total: products.length });
+});
+
+// GET one
+app.get('/api/products/:id', (req, res) => {
+  const p = products.find(p => p.id === +req.params.id);
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  res.json(p);
+});
+
+// POST create
+app.post('/api/products', (req, res) => {
+  const { name, price } = req.body;
+  if (!name || price == null) {
+    return res.status(400).json({ error: 'name and price required' });
+  }
+  const product = { id: nextId++, name, price };
+  products.push(product);
+  res.status(201).json(product);
+});
+
+// PUT replace
+app.put('/api/products/:id', (req, res) => {
+  const idx = products.findIndex(p => p.id === +req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Not found' });
+  products[idx] = { id: +req.params.id, ...req.body };
+  res.json(products[idx]);
+});
+
+// PATCH partial update
+app.patch('/api/products/:id', (req, res) => {
+  const p = products.find(p => p.id === +req.params.id);
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  Object.assign(p, req.body);
+  res.json(p);
+});
+
+// DELETE
+app.delete('/api/products/:id', (req, res) => {
+  const idx = products.findIndex(p => p.id === +req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Not found' });
+  products.splice(idx, 1);
+  res.status(204).send();
+});
+
+app.listen(3000);`,complexity:'Time: O(n) for linear scans — use Map/DB for O(1)'},
+
+  {id:'rc1_2',title:'Validate Content-Type Middleware',diff:'easy',
+   desc:'Middleware that rejects requests without Content-Type: application/json on POST/PUT/PATCH.',
+   code:`function requireJson(req, res, next) {
+  const methods = ['POST', 'PUT', 'PATCH'];
+  if (methods.includes(req.method)) {
+    const ct = req.headers['content-type'] || '';
+    if (!ct.includes('application/json')) {
+      return res.status(415).json({
+        error: 'Unsupported Media Type',
+        message: 'Content-Type must be application/json'
+      });
+    }
+  }
+  next();
+}
+
+app.use(requireJson);`,complexity:'O(1) — constant time header check'},
+
+  {id:'rc1_3',title:'Proper HTTP Status Code Mapper',diff:'easy',
+   desc:'Utility that maps error types to correct HTTP status codes.',
+   code:`const STATUS = {
+  NOT_FOUND: 404,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  VALIDATION_FAILED: 422,
+  CONFLICT: 409,
+  TOO_MANY_REQUESTS: 429,
+  INTERNAL_ERROR: 500
+};
+
+class ApiError extends Error {
+  constructor(code, message, details = []) {
+    super(message);
+    this.code = code;
+    this.status = STATUS[code] || 500;
+    this.details = details;
+  }
+}
+
+// Global error handler
+app.use((err, req, res, next) => {
+  if (err instanceof ApiError) {
+    return res.status(err.status).json({
+      error: { code: err.code, message: err.message, details: err.details }
+    });
+  }
+  console.error(err);
+  res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } });
+});
+
+// Usage
+app.get('/products/:id', (req, res, next) => {
+  const p = find(req.params.id);
+  if (!p) throw new ApiError('NOT_FOUND', \`Product \${req.params.id} not found\`);
+  res.json(p);
+});`,complexity:'O(1) — hash map lookup'}
+],
+2:[
+  {id:'rc2_1',title:'Cursor-Based Pagination',diff:'medium',
+   desc:'Implement cursor pagination that scales to millions of rows.',
+   code:`// Encode/decode cursor
+const encodeCursor = (id) => Buffer.from(JSON.stringify({ id })).toString('base64');
+const decodeCursor = (cursor) => JSON.parse(Buffer.from(cursor, 'base64').toString());
+
+app.get('/api/products', async (req, res) => {
+  const limit = Math.min(parseInt(req.query.limit) || 20, 100);
+  const cursor = req.query.after;
+
+  let query = 'SELECT * FROM products';
+  const params = [];
+
+  if (cursor) {
+    const { id } = decodeCursor(cursor);
+    query += ' WHERE id > $1';
+    params.push(id);
+  }
+
+  query += \` ORDER BY id ASC LIMIT \${limit + 1}\`;
+  const rows = await db.query(query, params);
+
+  const hasNextPage = rows.length > limit;
+  const data = hasNextPage ? rows.slice(0, limit) : rows;
+  const nextCursor = hasNextPage ? encodeCursor(data[data.length - 1].id) : null;
+
+  res.json({
+    data,
+    meta: { limit, hasNextPage, nextCursor }
+  });
+});`,complexity:'O(log n) with index on id — consistent regardless of page depth'},
+
+  {id:'rc2_2',title:'ETag Caching Middleware',diff:'medium',
+   desc:'Middleware that adds ETag headers and handles If-None-Match conditional requests.',
+   code:`const crypto = require('crypto');
+
+function etagMiddleware(req, res, next) {
+  const originalJson = res.json.bind(res);
+
+  res.json = function(data) {
+    if (req.method !== 'GET') return originalJson(data);
+
+    const body = JSON.stringify(data);
+    const etag = \`"\${crypto.createHash('md5').update(body).digest('hex')}"\`;
+
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', 'private, must-revalidate');
+
+    const clientEtag = req.headers['if-none-match'];
+    if (clientEtag === etag) {
+      return res.status(304).send(); // Not Modified — saves bandwidth
+    }
+
+    return originalJson(data);
+  };
+  next();
+}
+
+app.use(etagMiddleware);`,complexity:'O(n) where n = response body size (hashing cost)'},
+
+  {id:'rc2_3',title:'Rate Limit Headers Middleware',diff:'medium',
+   desc:'Add rate limiting with standard X-RateLimit-* headers using sliding window.',
+   code:`const store = new Map(); // Use Redis in production
+
+function rateLimit({ max = 100, windowMs = 60000 } = {}) {
+  return (req, res, next) => {
+    const key = req.ip;
+    const now = Date.now();
+    const windowStart = now - windowMs;
+
+    // Get/init request timestamps for this IP
+    if (!store.has(key)) store.set(key, []);
+    const timestamps = store.get(key).filter(t => t > windowStart);
+    timestamps.push(now);
+    store.set(key, timestamps);
+
+    const remaining = Math.max(0, max - timestamps.length);
+    const reset = Math.ceil((timestamps[0] + windowMs) / 1000);
+
+    res.setHeader('X-RateLimit-Limit', max);
+    res.setHeader('X-RateLimit-Remaining', remaining);
+    res.setHeader('X-RateLimit-Reset', reset);
+
+    if (timestamps.length > max) {
+      res.setHeader('Retry-After', Math.ceil(windowMs / 1000));
+      return res.status(429).json({ error: 'Too Many Requests' });
+    }
+    next();
+  };
+}
+
+app.use('/api', rateLimit({ max: 100, windowMs: 60000 }));`,complexity:'O(n) per request where n = requests in window; use Redis sorted sets for distributed'}
+],
+3:[
+  {id:'rc3_1',title:'Idempotency-Key Middleware',diff:'hard',
+   desc:'Prevent duplicate POST operations using an idempotency key store.',
+   code:`const idempotencyStore = new Map(); // Use Redis with TTL in production
+
+function idempotent(ttlMs = 24 * 60 * 60 * 1000) {
+  return async (req, res, next) => {
+    if (req.method !== 'POST') return next();
+
+    const key = req.headers['idempotency-key'];
+    if (!key) return next(); // Key is optional
+
+    if (idempotencyStore.has(key)) {
+      const { status, body, createdAt } = idempotencyStore.get(key);
+      if (Date.now() - createdAt < ttlMs) {
+        res.setHeader('Idempotent-Replayed', 'true');
+        return res.status(status).json(body);
+      }
+      idempotencyStore.delete(key); // Expired
+    }
+
+    // Intercept response to store it
+    const originalJson = res.json.bind(res);
+    res.json = function(body) {
+      idempotencyStore.set(key, {
+        status: res.statusCode,
+        body,
+        createdAt: Date.now()
+      });
+      return originalJson(body);
+    };
+    next();
+  };
+}
+
+app.post('/payments', idempotent(), async (req, res) => {
+  const result = await processPayment(req.body);
+  res.status(201).json(result);
+});`,complexity:'O(1) with hash map; use Redis SETNX for distributed idempotency'},
+
+  {id:'rc3_2',title:'Webhook Dispatcher with Retry & HMAC Signature',diff:'hard',
+   desc:'Send webhooks to subscribers with signature verification and exponential backoff retry.',
+   code:`const crypto = require('crypto');
+const axios = require('axios');
+
+function signPayload(payload, secret) {
+  return 'sha256=' + crypto
+    .createHmac('sha256', secret)
+    .update(JSON.stringify(payload))
+    .digest('hex');
+}
+
+async function sendWebhook(url, event, secret, attempt = 1) {
+  const maxAttempts = 5;
+  const signature = signPayload(event, secret);
+
+  try {
+    await axios.post(url, event, {
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Webhook-Signature': signature,
+        'X-Webhook-Attempt': attempt,
+        'X-Webhook-Timestamp': Date.now()
+      },
+      timeout: 5000
+    });
+    console.log(\`Webhook delivered to \${url}\`);
+  } catch (err) {
+    if (attempt < maxAttempts) {
+      const delay = Math.pow(2, attempt) * 1000; // Exponential backoff
+      console.log(\`Retry attempt \${attempt + 1} in \${delay}ms\`);
+      setTimeout(() => sendWebhook(url, event, secret, attempt + 1), delay);
+    } else {
+      console.error(\`Webhook failed after \${maxAttempts} attempts\`);
+    }
+  }
+}`,complexity:'O(1) per attempt; retries bounded by maxAttempts with exponential backoff'},
+
+  {id:'rc3_3',title:'OpenAPI Spec for Users Endpoint',diff:'medium',
+   desc:'Write an OpenAPI 3.0 specification for a users CRUD endpoint.',
+   code:`openapi: 3.0.0
+info:
+  title: Users API
+  version: 1.0.0
+  description: Manage system users
+
+paths:
+  /users:
+    get:
+      summary: List users
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, maximum: 100 }
+      responses:
+        '200':
+          description: User list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+    post:
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UserInput' }
+      responses:
+        '201': { description: Created }
+        '422': { description: Validation error }
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string, format: email }
+    UserInput:
+      type: object
+      required: [name, email]
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }`,complexity:'N/A — specification file'}
+],
+4:[
+  {id:'rc4_1',title:'API Versioning Router with Deprecation Headers',diff:'hard',
+   desc:'Express router that handles v1/v2 routing and adds deprecation headers to v1.',
+   code:`const express = require('express');
+const app = express();
+
+// V1 router
+const v1 = express.Router();
+v1.use((req, res, next) => {
+  res.setHeader('Deprecation', 'true');
+  res.setHeader('Sunset', 'Sat, 01 Jan 2027 00:00:00 GMT');
+  res.setHeader('Link', \`<\${req.protocol}://\${req.hostname}/v2\${req.path}>; rel="successor-version"\`);
+  next();
+});
+v1.get('/users', (req, res) => {
+  res.json({ users: [{ id: 1, full_name: 'Baljeet Singh' }] }); // old format
+});
+
+// V2 router (new field names)
+const v2 = express.Router();
+v2.get('/users', (req, res) => {
+  res.json({ data: [{ id: 1, name: 'Baljeet Singh' }], meta: { total: 1 } });
+});
+
+app.use('/v1', v1);
+app.use('/v2', v2);
+
+// Redirect unversioned to latest
+app.use('/api', (req, res) => res.redirect(301, \`/v2\${req.path}\`));
+
+app.listen(3000);`,complexity:'O(1) routing'},
+
+  {id:'rc4_2',title:'Response Envelope with Metadata and Links',diff:'medium',
+   desc:'Wrapper that adds consistent metadata and HATEOAS links to all responses.',
+   code:`function envelope(data, meta = {}, links = {}) {
+  return {
+    data,
+    meta: {
+      timestamp: new Date().toISOString(),
+      version: '2.0',
+      requestId: meta.requestId || generateId(),
+      ...meta
+    },
+    links: {
+      self: links.self || null,
+      ...links
+    }
+  };
+}
+
+// Middleware to add requestId
+app.use((req, res, next) => {
+  req.requestId = crypto.randomUUID();
+  next();
+});
+
+// Usage in route
+app.get('/products/:id', (req, res) => {
+  const product = getProduct(req.params.id);
+  res.json(envelope(
+    product,
+    { requestId: req.requestId, cached: false },
+    {
+      self: \`/products/\${product.id}\`,
+      collection: '/products',
+      reviews: \`/products/\${product.id}/reviews\`
+    }
+  ));
+});`,complexity:'O(1) — constant-time envelope creation'},
+
+  {id:'rc4_3',title:'Pact Consumer Contract Test',diff:'hard',
+   desc:'Write a Pact consumer contract test for a products API consumer.',
+   code:`const { Pact } = require('@pact-foundation/pact');
+const { like, eachLike } = require('@pact-foundation/pact').Matchers;
+const path = require('path');
+const axios = require('axios');
+
+const provider = new Pact({
+  consumer: 'WebApp',
+  provider: 'ProductsAPI',
+  port: 1234,
+  dir: path.resolve(__dirname, '../pacts'),
+  logLevel: 'warn'
+});
+
+describe('Products API Contract', () => {
+  beforeAll(() => provider.setup());
+  afterAll(() => provider.finalize());
+  afterEach(() => provider.verify());
+
+  it('returns product by ID', async () => {
+    await provider.addInteraction({
+      state: 'product with ID 1 exists',
+      uponReceiving: 'a request for product 1',
+      withRequest: {
+        method: 'GET',
+        path: '/products/1',
+        headers: { Accept: 'application/json' }
+      },
+      willRespondWith: {
+        status: 200,
+        body: {
+          id: like(1),
+          name: like('Running Shoe'),
+          price: like(49.99)
+        }
+      }
+    });
+
+    const res = await axios.get('http://localhost:1234/products/1');
+    expect(res.status).toBe(200);
+    expect(res.data).toHaveProperty('id');
+  });
+});`,complexity:'N/A — test code; contract verification is O(n) interactions'}
+]
+};
+
+const TRICKY = {
+3:[
+  {q:'Is DELETE idempotent even though the resource no longer exists after the first call?',
+   a:'Yes! DELETE is idempotent because the <em>server state</em> is the same after multiple calls — the resource is gone. The response code may differ (204 on first call, 404 on subsequent), but idempotency is about state change, not response. The key insight: "idempotent" = side effects are the same, not "response is identical."'},
+  {q:'Can you use a GET request with a request body?',
+   a:'Technically the HTTP spec does not forbid it, but in practice it is a terrible idea: proxies, CDNs, and browsers may strip the body, caching becomes unpredictable, and it confuses every developer who reads the code. If you need to send complex query criteria, use POST to a search endpoint (<code>POST /products/search</code>) or use query parameters.'},
+  {q:'Why should you never return 200 OK with an error message in the body?',
+   a:'"200 with error" (popularised by some SOAP and older APIs) breaks: HTTP caching (200 responses get cached — your error gets served from cache), monitoring tools (health checks pass on 200), client error handling (client checks status code first), load balancers (may retry only on 5xx). Always use the correct 4xx/5xx status code.'}
+],
+4:[
+  {q:'What is the N+1 problem in REST APIs and how do you solve it?',
+   a:'N+1: you fetch 1 list (1 query), then N more queries to get details for each item = N+1 total queries. E.g., GET /orders returns 100 orders, then you fetch each order\'s user separately — 101 queries. Solutions: (1) <strong>Include/embed</strong> related data: <code>GET /orders?include=user</code>, (2) <strong>Batch endpoint</strong>: <code>POST /users/batch { ids: [1,2,...] }</code>, (3) <strong>GraphQL</strong> with DataLoader, (4) SQL JOIN at DB level.'},
+  {q:'How do you handle partial success in a bulk API operation?',
+   a:'Return <strong>207 Multi-Status</strong> with per-item results. The overall response indicates partial success; each item in the results array has its own status code. Clients must check each item\'s status individually. Document clearly that partial success is possible. Consider whether to roll back successful items on failure (transactional) or proceed (best-effort) — document the semantics in your API contract.'},
+  {q:'What is the difference between REST and HTTP?',
+   a:'HTTP is a <strong>protocol</strong> — the transport mechanism (methods, headers, status codes, connections). REST is an <strong>architectural style</strong> that uses HTTP as its transport but adds constraints (stateless, resources, uniform interface, etc.). You can violate REST principles while using HTTP perfectly (e.g., using HTTP methods wrong, maintaining server session state). Most "REST APIs" are really "HTTP APIs" — they use HTTP correctly but don\'t fully implement all REST constraints (especially HATEOAS).'}
+]
+};
+
+// ---- State ----
+const DONE_KEY = 'rest_prep_done';
+const BK_KEY   = 'rest_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(DONE_KEY)||'[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(BK_KEY)||'[]'));
+let curLevel = 1;
+
+// ---- Render ----
+function renderQA(cid, level) {
+  const el = document.getElementById(cid);
+  if (!el) return;
+  el.innerHTML = QA[level].map(item => {
+    const isDone = done.has(item.id), isBkd = bkd.has(item.id);
+    return `<div class="qc${isDone?' done':''}${isBkd?' bkd':''}" data-level="${level}" id="qc_${item.id}">
+      <div class="qh" onclick="toggleQ('${item.id}')">
+        <span class="qn">${QA[level].indexOf(item)+1}</span>
+        <span class="qq">${item.q}</span>
+        <div class="qacts">
+          ${item.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${item.id}')" title="Bookmark">${isBkd?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${item.id}')" title="Mark done">${isDone?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${item.a}</div>
+        ${item.code?`<div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>`:''}
+        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>`<li>${f}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCoding(cid, level) {
+  const el = document.getElementById(cid);
+  if (!el) return;
+  el.innerHTML = CODE[level].map(item => `
+    <div class="cp" id="cp_${item.id}">
+      <div class="cph" onclick="toggleCP('${item.id}')">
+        <h3>${item.title}</h3>
+        <span class="diff-badge ${item.diff==='easy'?'easy':item.diff==='medium'?'med':'hard'}">${item.diff}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px">${item.desc}</p>
+        <div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>
+        <span class="cx">⚡ ${item.complexity}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderTricky(cid, level) {
+  const el = document.getElementById(cid);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(item => `
+    <div class="trk">
+      <div class="tq">❓ ${item.q}</div>
+      <div>${item.a}</div>
+    </div>`).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qa = QA[level]||[], cd = CODE[level]||[], tr = TRICKY[level]||[];
+  const doneCount = qa.filter(q=>done.has(q.id)).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qa.length}</span><span class="sl">Questions</span></div>
+    <div class="sc"><span class="sn">${cd.length}</span><span class="sl">Coding</span></div>
+    <div class="sc"><span class="sn">${tr.length}</span><span class="sl">Tricky</span></div>
+    <div class="sc"><span class="sn">${doneCount}/${qa.length}</span><span class="sl">Done</span></div>`;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length, doneCount = all.filter(q=>done.has(q.id)).length;
+  document.getElementById('pb').style.width = total ? (doneCount/total*100)+'%' : '0%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done`;
+  [1,2,3,4].forEach(l => {
+    const qs = QA[l]||[], dc = qs.filter(q=>done.has(q.id)).length;
+    const el = document.getElementById('pct'+l);
+    if (el) el.textContent = qs.length ? `${Math.round(dc/qs.length*100)}%` : '';
+  });
+  [1,2,3,4].forEach(l => renderStats('st'+l, l));
+}
+
+function toggleQ(id) {
+  const el = document.getElementById('qc_'+id);
+  if (el) el.classList.toggle('open');
+}
+
+function toggleCP(id) {
+  const el = document.getElementById('cp_'+id);
+  if (el) el.classList.toggle('open');
+}
+
+function toggleDone(id) {
+  done.has(id) ? done.delete(id) : done.add(id);
+  localStorage.setItem(DONE_KEY, JSON.stringify([...done]));
+  const el = document.getElementById('qc_'+id);
+  if (el) {
+    el.classList.toggle('done', done.has(id));
+    const btn = el.querySelector('.dnbtn');
+    if (btn) btn.textContent = done.has(id)?'✅':'⬜';
+  }
+  updateProgress();
+}
+
+function toggleBk(id) {
+  bkd.has(id) ? bkd.delete(id) : bkd.add(id);
+  localStorage.setItem(BK_KEY, JSON.stringify([...bkd]));
+  const el = document.getElementById('qc_'+id);
+  if (el) {
+    el.classList.toggle('bkd', bkd.has(id));
+    const btn = el.querySelector('.bkbtn');
+    if (btn) btn.textContent = bkd.has(id)?'🔖':'🏷️';
+  }
+}
+
+function go(level) {
+  curLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  const lc = document.getElementById('lc'+level);
+  if (lc) lc.classList.add('on');
+  document.querySelectorAll('.lbtn').forEach((b,i) => b.classList.toggle('on', i+1===level));
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(DONE_KEY);
+  localStorage.removeItem(BK_KEY);
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    const dn = el.querySelector('.dnbtn'); if(dn) dn.textContent='⬜';
+    const bk = el.querySelector('.bkbtn'); if(bk) bk.textContent='🏷️';
+  });
+  updateProgress();
+}
+
+// ---- Init ----
+(function init() {
+  [1,2,3,4].forEach(l => {
+    renderQA('qa'+l, l);
+    renderCoding('cp'+l, l);
+    renderTricky('trk'+l, l);
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>

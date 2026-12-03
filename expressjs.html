@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Express.js – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fffbf0;--surface:#ffffff;--border:#fde68a;
+  --text:#78350f;--text2:#92400e;
+  --l1:#0f9d58;--l1s:#d4f5e9;
+  --l2:#d97706;--l2s:#fef3c7;
+  --l3:#e67e22;--l3s:#fde9d0;
+  --l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#0f9d58;--blue:#0369a1;
+  --code:#1c1407;--sb:#1c1407;
+  --r:12px;--r2:8px;--r3:6px;
+  --sh:0 2px 8px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#f5f0e8;display:flex;flex-direction:column;padding:24px 16px;gap:12px;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;border-right:1px solid rgba(255,255,255,.06)}
+.sb-logo{font-size:1.35rem;font-weight:700;color:#fbbf24;letter-spacing:.5px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:4px}
+.skill-pill{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:#fbbf24;border-radius:20px;padding:3px 12px;font-size:.8rem;display:inline-block;margin-bottom:4px}
+.lbtn{background:none;border:none;color:#ccc;cursor:pointer;text-align:left;padding:8px 10px;border-radius:var(--r3);font-family:inherit;font-size:.92rem;width:100%;transition:background .15s,color .15s;display:flex;align-items:center;gap:8px}
+.lbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.lbtn.active{background:rgba(251,191,36,.15);color:#fbbf24;font-weight:600}
+.badge{font-size:.7rem;padding:1px 7px;border-radius:10px;margin-left:auto;font-weight:700}
+.prog-wrap{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-wrap p{font-size:.78rem;color:#aaa;margin-bottom:6px}
+.pbar-bg{background:rgba(255,255,255,.12);border-radius:10px;height:7px;overflow:hidden}
+.pbar{background:#fbbf24;height:100%;border-radius:10px;transition:width .4s}
+.prog-wrap span{font-size:.78rem;color:#fbbf24;font-weight:700}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--sb);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+.lc{display:none}
+.lc.active{display:block}
+.lvl-banner{border-radius:var(--r);padding:18px 22px;margin-bottom:22px;border-left:5px solid}
+.lvl-banner h2{font-size:1.3rem;font-weight:700;margin-bottom:4px}
+.lvl-banner p{font-size:.88rem;opacity:.85}
+.lvl-banner.l1{background:var(--l1s);border-color:var(--l1)}
+.lvl-banner.l2{background:var(--l2s);border-color:var(--l2)}
+.lvl-banner.l3{background:var(--l3s);border-color:var(--l3)}
+.lvl-banner.l4{background:var(--l4s);border-color:var(--l4)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:10px 16px;font-size:.82rem;color:var(--text2);font-weight:600}
+.sec-hdr{font-size:1rem;font-weight:700;color:var(--text);margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.qc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh)}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;transition:background .15s}
+.qh:hover{background:#fef9ec}
+.qq{flex:1;font-size:.95rem;font-weight:600;color:var(--text)}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{font-size:.68rem;padding:2px 7px;border-radius:10px;font-weight:700;background:#fef3c7;color:#d97706;border:1px solid #fde68a}
+.bkbtn,.dnbtn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:.75rem;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.bkbtn{color:#d97706}.bkbtn:hover,.bkbtn.on{background:#fef3c7;color:#d97706;border-color:#fde68a}
+.dnbtn{color:#0f9d58}.dnbtn:hover,.dnbtn.on{background:#d4f5e9;color:#0f9d58;border-color:#a7f3d0}
+.arr{font-size:.8rem;color:#aaa;transition:transform .2s;flex-shrink:0}
+.qh.open .arr{transform:rotate(180deg)}
+.qb{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s}
+.qb.open{max-height:2000px;padding:4px 16px 16px}
+.al{font-size:.9rem;color:var(--text2);line-height:1.75}
+.al ul,.al ol{padding-left:1.3em;margin:6px 0}
+.al li{margin-bottom:3px}
+.al strong{color:var(--text);font-weight:700}
+.ans{margin-bottom:8px}
+.cb{background:var(--code);border-radius:var(--r2);overflow:hidden;margin:8px 0;border:1px solid rgba(255,255,255,.07)}
+.cb pre{padding:14px 16px;overflow-x:auto;color:#f8f4e8;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.6;white-space:pre}
+.cbl{background:rgba(251,191,36,.12);border-left:3px solid #fbbf24;padding:6px 10px;border-radius:0 var(--r3) var(--r3) 0;font-size:.8rem;color:#fbbf24;margin-bottom:2px}
+.fu{font-size:.8rem;background:#fef9ec;border:1px solid #fde68a;border-radius:var(--r3);padding:8px 12px;color:var(--text2);margin-top:8px}
+.cp{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh)}
+.cph{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;transition:background .15s}
+.cph:hover{background:#fef9ec}
+.cph.open .arr{transform:rotate(180deg)}
+.diff-badge{font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700;margin-left:auto}
+.trk{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s}
+.trk.open{max-height:3000px;padding:4px 16px 16px}
+.rem{font-size:.82rem;color:#aaa;margin-top:8px;font-style:italic}
+.mst{background:#fef3c7;border:1px solid #fde68a;border-radius:var(--r3);padding:8px 12px;font-size:.85rem;color:#92400e;margin-top:8px}
+.tip{background:#d4f5e9;border:1px solid #a7f3d0;border-radius:var(--r3);padding:8px 12px;font-size:.85rem;color:#065f46;margin-top:8px}
+#nores{display:none;text-align:center;padding:40px;color:var(--text2);font-size:1rem}
+.reset-btn{background:none;border:1px solid #fde68a;color:#d97706;border-radius:6px;padding:4px 12px;font-size:.78rem;cursor:pointer;font-family:inherit;margin-top:8px}
+.reset-btn:hover{background:#fef3c7}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo" style="border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px;margin-bottom:4px">
+    <div style="font-family:'Caveat',cursive;font-size:22px;color:#fbbf24">⚡ Interview Prep</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.35);margin-top:3px">Baljeet Singh · Senior Engineer</div>
+  </div>
+  <div style="padding-bottom:8px">
+    <span class="skill-pill">⚡ Express.js <a href="nodejs.html" style="color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto">← Node.js</a></span>
+  </div>
+  <button class="lbtn active" onclick="go(1)" id="lb1">
+    <span>🟢</span> Level 1 — Basics
+    <span class="badge" id="bd1" style="background:var(--l1s);color:var(--l1)">8</span>
+  </button>
+  <button class="lbtn" onclick="go(2)" id="lb2">
+    <span>🟡</span> Level 2 — Intermediate
+    <span class="badge" id="bd2" style="background:var(--l2s);color:var(--l2)">8</span>
+  </button>
+  <button class="lbtn" onclick="go(3)" id="lb3">
+    <span>🟠</span> Level 3 — Advanced
+    <span class="badge" id="bd3" style="background:var(--l3s);color:var(--l3)">8</span>
+  </button>
+  <button class="lbtn" onclick="go(4)" id="lb4">
+    <span>🔴</span> Level 4 — Expert
+    <span class="badge" id="bd4" style="background:var(--l4s);color:var(--l4)">6</span>
+  </button>
+  <div class="prog-wrap">
+    <p>Overall Progress</p>
+    <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+    <span id="pct">0%</span>
+    <br><button class="reset-btn" onclick="resetProg()">Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+<div id="cont">
+
+<!-- LEVEL 1 -->
+<div class="lc active" id="lc1">
+  <div class="lvl-banner l1">
+    <h2>🟢 Level 1 — Basics</h2>
+    <p>Routing, middleware, request/response, static files</p>
+  </div>
+  <div class="stats">
+    <div class="sc" id="st1">0 / 8 done</div>
+    <div class="sc" id="stb1">0 bookmarked</div>
+  </div>
+  <div class="sec-hdr">Q&amp;A Questions</div>
+  <div id="qa1"></div>
+  <div class="sec-hdr">Coding Problems</div>
+  <div id="cp1"></div>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="lc" id="lc2">
+  <div class="lvl-banner l2">
+    <h2>🟡 Level 2 — Intermediate</h2>
+    <p>Error handling, template engines, REST APIs, body parsing</p>
+  </div>
+  <div class="stats">
+    <div class="sc" id="st2">0 / 8 done</div>
+    <div class="sc" id="stb2">0 bookmarked</div>
+  </div>
+  <div class="sec-hdr">Q&amp;A Questions</div>
+  <div id="qa2"></div>
+  <div class="sec-hdr">Coding Problems</div>
+  <div id="cp2"></div>
+</div>
+
+<!-- LEVEL 3 -->
+<div class="lc" id="lc3">
+  <div class="lvl-banner l3">
+    <h2>🟠 Level 3 — Advanced</h2>
+    <p>Authentication, security, rate limiting, testing</p>
+  </div>
+  <div class="stats">
+    <div class="sc" id="st3">0 / 8 done</div>
+    <div class="sc" id="stb3">0 bookmarked</div>
+  </div>
+  <div class="sec-hdr">Q&amp;A Questions</div>
+  <div id="qa3"></div>
+  <div class="sec-hdr">Tricky Questions</div>
+  <div id="tr3"></div>
+  <div class="sec-hdr">Coding Problems</div>
+  <div id="cp3"></div>
+</div>
+
+<!-- LEVEL 4 -->
+<div class="lc" id="lc4">
+  <div class="lvl-banner l4">
+    <h2>🔴 Level 4 — Expert</h2>
+    <p>Performance, microservices, architecture patterns, production</p>
+  </div>
+  <div class="stats">
+    <div class="sc" id="st4">0 / 6 done</div>
+    <div class="sc" id="stb4">0 bookmarked</div>
+  </div>
+  <div class="sec-hdr">Q&amp;A Questions</div>
+  <div id="qa4"></div>
+  <div class="sec-hdr">Tricky Questions</div>
+  <div id="tr4"></div>
+  <div class="sec-hdr">Coding Problems</div>
+  <div id="cp4"></div>
+</div>
+
+<div id="nores">No results found.</div>
+</div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const QA = {
+  1: [
+    {
+      q: "What is Express.js? Why use it over raw http module?",
+      a: `<strong>Express.js</strong> is a minimal, unopinionated web framework for Node.js that wraps the built-in <code>http</code> module with a richer API.<br><br>
+<strong>Why Express over raw http:</strong>
+<ul>
+<li><strong>Routing</strong>: Declarative route definitions vs manual URL parsing</li>
+<li><strong>Middleware</strong>: Composable pipeline for request processing</li>
+<li><strong>Request/Response helpers</strong>: <code>res.json()</code>, <code>res.send()</code>, <code>req.params</code>, <code>req.query</code></li>
+<li><strong>Ecosystem</strong>: Thousands of compatible middleware packages</li>
+<li><strong>Error handling</strong>: Centralized error middleware pattern</li>
+</ul>
+<div class="tip">Raw http module requires manual URL matching, body parsing, header management — Express automates all of this.</div>`,
+      imp: true
+    },
+    {
+      q: "What is middleware in Express? How does it work?",
+      a: `<strong>Middleware</strong> is a function with signature <code>(req, res, next)</code> that sits in the request-response pipeline.<br><br>
+<strong>How it works:</strong>
+<ul>
+<li>Each middleware can read/modify <code>req</code> and <code>res</code></li>
+<li>Must call <code>next()</code> to pass control to the next middleware</li>
+<li>Can short-circuit by sending a response (not calling <code>next()</code>)</li>
+<li>Executed in order they are registered with <code>app.use()</code></li>
+</ul>`,
+      code: `// Middleware anatomy
+function logger(req, res, next) {
+  console.log(\`\${req.method} \${req.url}\`);
+  next(); // pass to next middleware
+}
+
+// Error middleware has 4 params
+function errorHandler(err, req, res, next) {
+  res.status(500).json({ error: err.message });
+}`,
+      imp: true
+    },
+    {
+      q: "What is app.use() vs app.get/post/put/delete()?",
+      a: `<strong>app.use()</strong> registers middleware for ALL HTTP methods on matching paths (prefix match).<br>
+<strong>app.get/post/put/delete()</strong> register route handlers for specific HTTP verbs (exact path match).<br><br>
+<ul>
+<li><code>app.use('/api', mw)</code> matches <code>/api</code>, <code>/api/users</code>, <code>/api/anything</code></li>
+<li><code>app.get('/api', handler)</code> matches only <code>/api</code> exactly</li>
+<li><code>app.use()</code> without path matches ALL routes</li>
+</ul>`,
+      code: `app.use(express.json());         // all methods, all paths
+app.use('/admin', authMiddleware); // all methods, /admin prefix
+
+app.get('/users', listUsers);      // GET /users only
+app.post('/users', createUser);    // POST /users only`,
+      imp: true
+    },
+    {
+      q: "How do you handle route parameters and query strings?",
+      a: `<strong>Route parameters</strong> are defined with <code>:</code> prefix and accessed via <code>req.params</code>.<br>
+<strong>Query strings</strong> (after <code>?</code>) are accessed via <code>req.query</code>.<br>
+<strong>Optional params</strong> use <code>?</code> suffix on the param name.`,
+      code: `// Route: GET /users/:id/posts/:postId
+app.get('/users/:id/posts/:postId', (req, res) => {
+  const { id, postId } = req.params; // route params
+  const { page = 1, limit = 10 } = req.query; // ?page=2&limit=5
+  res.json({ id, postId, page, limit });
+});
+
+// Optional param: /files/:name?
+app.get('/files/:name?', (req, res) => {
+  res.send(req.params.name ?? 'no file');
+});`,
+      imp: false
+    },
+    {
+      q: "What is the req and res object in Express?",
+      a: `<strong>req (request)</strong> extends Node's <code>IncomingMessage</code> with Express helpers:<br>
+<ul>
+<li><code>req.params</code> — URL route params</li>
+<li><code>req.query</code> — parsed query string</li>
+<li><code>req.body</code> — parsed request body (needs body-parser middleware)</li>
+<li><code>req.headers</code> — request headers</li>
+<li><code>req.ip</code>, <code>req.path</code>, <code>req.method</code></li>
+</ul>
+<strong>res (response)</strong> extends Node's <code>ServerResponse</code>:<br>
+<ul>
+<li><code>res.send()</code> — send string/buffer/object</li>
+<li><code>res.json()</code> — send JSON with correct Content-Type</li>
+<li><code>res.status(404).json()</code> — chain status + response</li>
+<li><code>res.redirect()</code>, <code>res.render()</code>, <code>res.sendFile()</code></li>
+</ul>`,
+      imp: true
+    },
+    {
+      q: "How do you serve static files in Express?",
+      a: `Use the built-in <code>express.static()</code> middleware, which is a wrapper around the <code>serve-static</code> package.`,
+      code: `const path = require('path');
+const app = require('express')();
+
+// Serve files from 'public' directory
+app.use(express.static(path.join(__dirname, 'public')));
+
+// With virtual path prefix
+app.use('/assets', express.static('public'));
+
+// With options: cache control, index file
+app.use(express.static('public', {
+  maxAge: '1d',
+  index: 'index.html'
+}));`,
+      fu: "Files in 'public' are accessible at root URL. /public/style.css → GET /style.css"
+    },
+    {
+      q: "What is the difference between app.listen() and http.createServer()?",
+      a: `<code>app.listen()</code> is a convenience method that internally calls <code>http.createServer(app).listen()</code>.<br><br>
+<strong>Use <code>http.createServer()</code> directly when:</strong>
+<ul>
+<li>You need a reference to the HTTP server (e.g., for Socket.io)</li>
+<li>You want to run both HTTP and HTTPS servers</li>
+<li>You need to configure server timeouts, keep-alive, etc.</li>
+</ul>`,
+      code: `// Equivalent
+const app = express();
+app.listen(3000);
+
+// vs — gives server reference
+const http = require('http');
+const server = http.createServer(app);
+server.listen(3000);
+// Now: const io = new Server(server); works`,
+      imp: false
+    },
+    {
+      q: "How do you read request body (JSON, form data)?",
+      a: `Express requires body-parsing middleware to populate <code>req.body</code>.<br><br>
+<strong>Built-in (Express 4.16+):</strong>
+<ul>
+<li><code>express.json()</code> — parses <code>application/json</code></li>
+<li><code>express.urlencoded({ extended: true })</code> — parses HTML forms</li>
+</ul>
+<strong>Third-party:</strong>
+<ul>
+<li><code>multer</code> — multipart/form-data (file uploads)</li>
+<li><code>express.raw()</code> / <code>express.text()</code> — raw buffers/text</li>
+</ul>`,
+      code: `app.use(express.json());                        // JSON bodies
+app.use(express.urlencoded({ extended: true })); // form bodies
+
+app.post('/data', (req, res) => {
+  console.log(req.body); // parsed body object
+  res.json({ received: req.body });
+});`,
+      imp: true
+    }
+  ],
+  2: [
+    {
+      q: "What is error-handling middleware? How does it differ from normal middleware?",
+      a: `<strong>Error-handling middleware</strong> has exactly 4 parameters: <code>(err, req, res, next)</code>. Express identifies it by the arity (parameter count).<br><br>
+<strong>Key differences:</strong>
+<ul>
+<li>Receives the error as first argument (<code>err</code>)</li>
+<li>Must be registered <em>after</em> all other routes/middleware</li>
+<li>Triggered by calling <code>next(err)</code> from any middleware</li>
+<li>Can chain multiple error handlers for different error types</li>
+</ul>`,
+      code: `// Normal middleware — 3 params
+app.use((req, res, next) => {
+  next(new Error('Something broke'));
+});
+
+// Error middleware — 4 params (MUST be 4)
+app.use((err, req, res, next) => {
+  const status = err.status ?? 500;
+  res.status(status).json({ error: err.message });
+});`,
+      imp: true
+    },
+    {
+      q: "What are template engines? How to use EJS/Pug with Express?",
+      a: `Template engines render server-side HTML by combining templates with data. Express supports any engine via <code>app.set('view engine', ...)</code>.<br><br>
+<strong>Setup:</strong>
+<ul>
+<li>Install engine: <code>npm install ejs</code></li>
+<li>Set engine: <code>app.set('view engine', 'ejs')</code></li>
+<li>Set views directory: <code>app.set('views', './views')</code></li>
+<li>Render: <code>res.render('template', { data })</code></li>
+</ul>`,
+      code: `app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.get('/profile', (req, res) => {
+  res.render('profile', {
+    user: { name: 'Alice', role: 'admin' }
+  });
+  // Renders views/profile.ejs with user data
+});`,
+      imp: false
+    },
+    {
+      q: "How do you structure a large Express application (MVC)?",
+      a: `<strong>Recommended structure:</strong>
+<ul>
+<li><code>routes/</code> — route definitions (thin, delegate to controllers)</li>
+<li><code>controllers/</code> — request handlers, business logic orchestration</li>
+<li><code>services/</code> — business logic, database calls</li>
+<li><code>models/</code> — data models/schemas</li>
+<li><code>middleware/</code> — custom middleware (auth, logging, validation)</li>
+<li><code>config/</code> — configuration files</li>
+<li><code>app.js</code> — Express app setup (no listen)</li>
+<li><code>server.js</code> — entry point (listen)</li>
+</ul>
+<div class="mst">Separating app.js from server.js enables easier testing (import app without binding to port).</div>`,
+      imp: true
+    },
+    {
+      q: "What is express.Router()? How to use it?",
+      a: `<code>express.Router()</code> creates a mini-Express application that can handle routing independently. It's used to modularize routes.`,
+      code: `// routes/users.js
+const router = require('express').Router();
+
+router.get('/', listUsers);        // GET /users
+router.post('/', createUser);      // POST /users
+router.get('/:id', getUser);       // GET /users/:id
+router.put('/:id', updateUser);    // PUT /users/:id
+router.delete('/:id', deleteUser); // DELETE /users/:id
+
+module.exports = router;
+
+// app.js
+app.use('/users', require('./routes/users'));`,
+      imp: true
+    },
+    {
+      q: "What is CORS? How to enable it in Express?",
+      a: `<strong>CORS (Cross-Origin Resource Sharing)</strong> is a browser security mechanism that blocks requests from different origins unless the server explicitly allows them.<br><br>
+Use the <code>cors</code> npm package for easy configuration:`,
+      code: `const cors = require('cors');
+
+// Allow all origins
+app.use(cors());
+
+// Allow specific origin with options
+app.use(cors({
+  origin: 'https://myapp.com',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true  // allow cookies
+}));`,
+      fu: "CORS headers are set by the SERVER, not the browser. The browser enforces them.",
+      imp: true
+    },
+    {
+      q: "How to implement file upload with multer?",
+      a: `<strong>multer</strong> handles <code>multipart/form-data</code> which is used for file uploads.`,
+      code: `const multer = require('multer');
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, 'uploads/'),
+  filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname)
+});
+
+const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024 } });
+
+// Single file
+app.post('/upload', upload.single('avatar'), (req, res) => {
+  res.json({ file: req.file });
+});
+
+// Multiple files
+app.post('/gallery', upload.array('photos', 10), (req, res) => {
+  res.json({ files: req.files });
+});`,
+      imp: false
+    },
+    {
+      q: "What is cookie-parser and express-session?",
+      a: `<strong>cookie-parser</strong>: Parses <code>Cookie</code> header and populates <code>req.cookies</code> (and <code>req.signedCookies</code> for HMAC-signed cookies).<br><br>
+<strong>express-session</strong>: Server-side session management. Stores session data on the server, sends only a session ID cookie to the client.`,
+      code: `const cookieParser = require('cookie-parser');
+const session = require('express-session');
+
+app.use(cookieParser('secret'));
+app.use(session({
+  secret: 'keyboard cat',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: true, httpOnly: true, maxAge: 86400000 }
+}));
+
+app.get('/login', (req, res) => {
+  req.session.userId = 42;  // saved on server
+  res.json({ ok: true });
+});`,
+      imp: false
+    },
+    {
+      q: "How do you validate request data (joi, express-validator)?",
+      a: `<strong>express-validator</strong> (middleware-based, integrates with Express):`,
+      code: `const { body, validationResult } = require('express-validator');
+
+const validateUser = [
+  body('email').isEmail().normalizeEmail(),
+  body('password').isLength({ min: 8 }),
+  body('name').trim().notEmpty(),
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty())
+      return res.status(400).json({ errors: errors.array() });
+    next();
+  }
+];
+
+app.post('/register', validateUser, createUser);`,
+      fu: "Validation should be in a middleware array BEFORE the route handler.",
+      imp: true
+    }
+  ],
+  3: [
+    {
+      q: "How to implement JWT authentication in Express?",
+      a: `JWT auth uses a token (signed payload) instead of server-side sessions. Common flow:<br>
+<ol>
+<li>User logs in → server creates JWT with <code>jwt.sign()</code></li>
+<li>Client sends JWT in <code>Authorization: Bearer &lt;token&gt;</code> header</li>
+<li>Auth middleware verifies token with <code>jwt.verify()</code></li>
+<li>Decoded payload (user info) attached to <code>req.user</code></li>
+</ol>`,
+      code: `const jwt = require('jsonwebtoken');
+
+function authMiddleware(req, res, next) {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'No token' });
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+}
+
+app.post('/login', (req, res) => {
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+  res.json({ token });
+});`,
+      imp: true
+    },
+    {
+      q: "What is Helmet.js and what security headers does it set?",
+      a: `<strong>Helmet</strong> is a collection of middleware functions that set HTTP security headers by default.<br><br>
+<strong>Key headers set by Helmet:</strong>
+<ul>
+<li><code>Content-Security-Policy</code> — prevents XSS by whitelisting sources</li>
+<li><code>X-Frame-Options: SAMEORIGIN</code> — prevents clickjacking</li>
+<li><code>Strict-Transport-Security</code> — force HTTPS</li>
+<li><code>X-Content-Type-Options: nosniff</code> — prevents MIME sniffing</li>
+<li><code>Referrer-Policy</code> — controls referrer information</li>
+<li>Removes <code>X-Powered-By: Express</code> header</li>
+</ul>`,
+      code: `const helmet = require('helmet');
+
+app.use(helmet());  // sensible defaults
+
+// Or configure individual directives
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"] }
+  }
+}));`,
+      imp: true
+    },
+    {
+      q: "How to implement rate limiting (express-rate-limit)?",
+      a: `Rate limiting prevents abuse by restricting request frequency per IP or user.`,
+      code: `const rateLimit = require('express-rate-limit');
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100,                  // max 100 requests per window
+  standardHeaders: true,     // RateLimit-* headers
+  legacyHeaders: false,
+  message: { error: 'Too many requests, slow down' }
+});
+
+// Apply globally
+app.use(limiter);
+
+// Or per-route (stricter for auth endpoints)
+const authLimiter = rateLimit({ windowMs: 60000, max: 5 });
+app.post('/login', authLimiter, loginHandler);`,
+      imp: true
+    },
+    {
+      q: "How to write unit and integration tests for Express routes?",
+      a: `<strong>Supertest</strong> is the standard tool for Express integration testing — it starts an HTTP server and makes real requests.<br><br>
+<strong>Unit tests</strong>: Test controllers/services in isolation, mock dependencies.<br>
+<strong>Integration tests</strong>: Use supertest to test the full route pipeline.`,
+      code: `const request = require('supertest');
+const app = require('./app'); // import without listen()
+
+describe('GET /users', () => {
+  it('returns 200 with users array', async () => {
+    const res = await request(app)
+      .get('/users')
+      .set('Authorization', 'Bearer valid-token');
+    expect(res.status).toBe(200);
+    expect(res.body).toBeInstanceOf(Array);
+  });
+
+  it('returns 401 without token', async () => {
+    const res = await request(app).get('/users');
+    expect(res.status).toBe(401);
+  });
+});`,
+      imp: true
+    },
+    {
+      q: "What is the difference between app.locals and res.locals?",
+      a: `Both provide a way to pass data to template engines, but with different scopes:<br><br>
+<strong><code>app.locals</code></strong>:
+<ul>
+<li>Available throughout the app's lifetime</li>
+<li>Shared across all requests</li>
+<li>Use for static data: app name, version, config</li>
+</ul>
+<strong><code>res.locals</code></strong>:
+<ul>
+<li>Scoped to a single request/response cycle</li>
+<li>Set in middleware, available in route handlers and views for that request</li>
+<li>Use for request-specific data: authenticated user, flash messages</li>
+</ul>`,
+      code: `app.locals.appName = 'MyApp';  // available in all templates
+
+app.use((req, res, next) => {
+  res.locals.user = req.user;   // per-request user data
+  res.locals.flash = req.flash?.();
+  next();
+});`,
+      imp: false
+    },
+    {
+      q: "How to implement request logging with Morgan?",
+      a: `<strong>Morgan</strong> is an HTTP request logger middleware. It supports predefined formats and custom tokens.`,
+      code: `const morgan = require('morgan');
+
+// Predefined formats: combined, common, dev, short, tiny
+app.use(morgan('dev'));       // dev format for development
+app.use(morgan('combined')); // Apache Combined Log for production
+
+// Custom format with tokens
+morgan.token('user-id', (req) => req.user?.id ?? 'anon');
+app.use(morgan(':method :url :status :user-id :response-time ms'));
+
+// Log only errors
+app.use(morgan('combined', {
+  skip: (req, res) => res.statusCode < 400
+}));`,
+      imp: false
+    },
+    {
+      q: "How to handle async errors in Express middleware?",
+      a: `Express 4.x does NOT catch Promise rejections automatically. You must either:<br>
+<ol>
+<li>Wrap async handlers with try/catch and call <code>next(err)</code></li>
+<li>Use <code>express-async-errors</code> package (monkey-patches Express)</li>
+<li>Use Express 5 (handles async errors natively)</li>
+</ol>`,
+      code: `// Manual try/catch (Express 4)
+app.get('/users', async (req, res, next) => {
+  try {
+    const users = await db.getUsers();
+    res.json(users);
+  } catch (err) {
+    next(err); // forward to error middleware
+  }
+});
+
+// With express-async-errors (import once at top)
+require('express-async-errors');
+app.get('/users', async (req, res) => {
+  const users = await db.getUsers(); // throws → error middleware
+  res.json(users);
+});`,
+      imp: true
+    },
+    {
+      q: "What is express-async-errors and why is it needed?",
+      a: `<strong>express-async-errors</strong> is a small package that patches Express's routing layer to automatically catch Promise rejections from async route handlers and forward them to error middleware via <code>next(err)</code>.<br><br>
+<strong>Why needed:</strong>
+<ul>
+<li>Express 4 uses try/catch internally but only for synchronous errors</li>
+<li>Unhandled Promise rejections crash the process (Node 15+) or are silently swallowed (older)</li>
+<li>Without it, every async handler needs a try/catch wrapper</li>
+</ul>
+<div class="mst">Express 5 (stable 2024) handles async errors natively — no package needed.</div>`,
+      imp: true
+    }
+  ],
+  4: [
+    {
+      q: "How to implement graceful shutdown in Express?",
+      a: `Graceful shutdown ensures in-flight requests complete before the process exits.<br><br>
+<strong>Steps:</strong>
+<ol>
+<li>Listen for <code>SIGTERM</code>/<code>SIGINT</code> signals</li>
+<li>Stop accepting new connections: <code>server.close()</code></li>
+<li>Wait for existing connections to drain</li>
+<li>Close database connections, flush logs</li>
+<li>Exit with code 0</li>
+</ol>`,
+      code: `const server = app.listen(3000);
+
+process.on('SIGTERM', () => {
+  console.log('SIGTERM received, shutting down gracefully');
+  server.close(async () => {
+    await db.close();
+    console.log('All connections closed');
+    process.exit(0);
+  });
+  // Force exit if shutdown takes too long
+  setTimeout(() => process.exit(1), 10000);
+});`,
+      imp: true
+    },
+    {
+      q: "How to structure Express for microservices?",
+      a: `<strong>Key patterns for Express microservices:</strong>
+<ul>
+<li><strong>Single responsibility</strong>: One Express app per business domain</li>
+<li><strong>Health endpoints</strong>: <code>GET /health</code> for orchestrators (Kubernetes)</li>
+<li><strong>Config via env</strong>: 12-Factor app — no hardcoded config</li>
+<li><strong>Graceful shutdown</strong>: Handle SIGTERM for rolling deploys</li>
+<li><strong>Structured logging</strong>: JSON logs (pino/winston) for log aggregators</li>
+<li><strong>Circuit breakers</strong>: Handle downstream service failures (opossum)</li>
+<li><strong>Distributed tracing</strong>: Propagate trace IDs across services</li>
+<li><strong>Separate app.js from server.js</strong>: Enables testing and Lambda deployment</li>
+</ul>`,
+      imp: true
+    },
+    {
+      q: "What is the difference between cluster and PM2 for scaling Express?",
+      a: `Both use Node.js cluster to spawn multiple worker processes, but at different levels:<br><br>
+<strong>Node.js cluster module</strong>:
+<ul>
+<li>Built-in, no dependencies</li>
+<li>Manual worker management, restart logic</li>
+<li>No zero-downtime reload out-of-box</li>
+</ul>
+<strong>PM2</strong>:
+<ul>
+<li>Process manager with cluster mode built-in</li>
+<li>Zero-downtime reload: <code>pm2 reload app</code></li>
+<li>Log management, monitoring dashboard</li>
+<li>Auto-restart on crash, startup scripts</li>
+<li><code>pm2 start app.js -i max</code> — spawn CPU-count workers</li>
+</ul>
+<div class="tip">In containers (Docker/K8s), run a single process per container and scale with replicas instead.</div>`,
+      imp: true
+    },
+    {
+      q: "How to implement API versioning in Express?",
+      a: `Three common strategies:<br><br>
+<strong>1. URL path versioning</strong> (most common): <code>/v1/users</code>, <code>/v2/users</code><br>
+<strong>2. Query param</strong>: <code>/users?version=2</code><br>
+<strong>3. Header versioning</strong>: <code>Accept: application/vnd.api.v2+json</code>`,
+      code: `// URL path versioning with Routers
+const v1 = require('./routes/v1');
+const v2 = require('./routes/v2');
+
+app.use('/v1', v1);
+app.use('/v2', v2);
+
+// Header-based versioning middleware
+app.use((req, res, next) => {
+  const ver = req.headers['accept-version'] ?? '1';
+  req.apiVersion = parseInt(ver);
+  next();
+});`,
+      imp: false
+    },
+    {
+      q: "How to implement a plugin/middleware system like Express internally?",
+      a: `Express's routing engine uses a <strong>layer stack</strong>. Each <code>app.use()</code> and <code>app.get()</code> creates a Layer with a path pattern and handler. On each request, Express iterates the layer stack calling <code>layer.match()</code> and dispatching.<br><br>
+<strong>Simplified internal model:</strong>`,
+      code: `class MiniExpress {
+  constructor() { this.stack = []; }
+
+  use(path, fn) {
+    if (typeof path === 'function') { fn = path; path = '/'; }
+    this.stack.push({ path, fn });
+  }
+
+  handle(req, res) {
+    let i = 0;
+    const next = (err) => {
+      const layer = this.stack[i++];
+      if (!layer) return res.end('Not found');
+      if (err && layer.fn.length !== 4) return next(err);
+      if (!req.url.startsWith(layer.path)) return next(err);
+      try { layer.fn(err, req, res, next); } catch(e) { next(e); }
+    };
+    next();
+  }
+}`,
+      imp: false
+    },
+    {
+      q: "How to debug memory leaks in an Express application?",
+      a: `<strong>Detection tools:</strong>
+<ul>
+<li><code>process.memoryUsage()</code> — baseline monitoring</li>
+<li><code>node --inspect</code> + Chrome DevTools Heap Snapshots</li>
+<li><code>clinic.js</code> — heap profiling (npm install -g clinic)</li>
+<li><code>heapdump</code> package — trigger heap dumps on demand</li>
+</ul>
+<strong>Common Express leak causes:</strong>
+<ul>
+<li>Event listeners added per-request (not removed)</li>
+<li>Closures holding references to large req/res objects</li>
+<li>Growing in-memory caches without eviction</li>
+<li>Not calling <code>next()</code> (keeps request in middleware stack)</li>
+<li>Streaming responses not properly closed</li>
+</ul>`,
+      code: `// Expose heap endpoint for debugging (dev only!)
+app.get('/debug/heap', (req, res) => {
+  const used = process.memoryUsage();
+  res.json({ heapUsed: Math.round(used.heapUsed / 1024 / 1024) + 'MB' });
+});`,
+      imp: true
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    {
+      q: "Why must error middleware have exactly 4 parameters (err, req, res, next)?",
+      a: `Express determines whether a middleware is an error handler by checking <code>fn.length</code> (the number of declared parameters). If <code>fn.length === 4</code>, Express treats it as an error handler and skips it in normal flow, only invoking it when <code>next(err)</code> is called.<br><br>
+<div class="mst">If you define error middleware with 3 params (even if you don't use <code>next</code>), Express will treat it as a regular middleware and your errors will never reach it.</div>
+<div class="tip">Always declare all 4 params even if you don't use <code>next</code>: <code>(err, req, res, next) => {}</code></div>`
+    },
+    {
+      q: "What happens if you call next() after sending a response?",
+      a: `Calling <code>next()</code> after <code>res.json()</code> or <code>res.send()</code> will pass control to the next middleware, but the response has already been sent. If the next middleware also tries to send a response, Node will throw:<br>
+<code>Error: Cannot set headers after they are sent to the client</code><br><br>
+The original response is already delivered. The subsequent middleware can still run code (logging, cleanup), but must NOT send another response. Always guard with <code>if (!res.headersSent)</code> or simply don't call <code>next()</code> after sending.`
+    },
+    {
+      q: "Why does async error middleware require try/catch or express-async-errors?",
+      a: `Express 4's dispatch loop is wrapped in a synchronous try/catch. When an async function throws, the rejection happens asynchronously (on the microtask queue), outside the try/catch that Express set up. The rejection is unhandled, crashing the process.<br><br>
+<strong>express-async-errors</strong> patches Express's Layer prototype to wrap every handler in a Promise chain, so if the Promise rejects it calls <code>next(err)</code> automatically.<br><br>
+<strong>Express 5</strong> handles this natively by returning the Promise from the layer dispatch and chaining <code>.catch(next)</code> internally.`
+    }
+  ],
+  4: [
+    {
+      q: "How does Express's routing engine work internally (layer matching)?",
+      a: `Express maintains a <strong>Router</strong> which has a <strong>stack</strong> of <strong>Layers</strong>. Each Layer has a <code>regexp</code> (compiled from the path), a list of param keys, and a handler function.<br><br>
+When a request arrives, the Router iterates the stack calling <code>layer.match(req.path)</code>. If the path matches and the HTTP method matches, the handler is invoked. <code>next()</code> advances the iterator. <code>next('route')</code> skips remaining handlers on the current route. <code>next(err)</code> skips to error handlers.<br><br>
+<strong>Subrouters</strong> created by <code>express.Router()</code> are themselves mounted as Layers, creating a tree structure.`
+    },
+    {
+      q: "What is the 'diamond problem' in Express middleware ordering?",
+      a: `When multiple middleware (A, B) independently modify <code>req</code> or <code>res</code> and both are needed but their <strong>order matters</strong>, you get a "diamond" dependency problem:<br><br>
+Example: auth middleware sets <code>req.user</code>, tenant middleware sets <code>req.tenant</code> based on user. If tenant runs before auth, <code>req.user</code> is undefined.<br><br>
+<strong>Solution</strong>: Be explicit about ordering. Compose middleware in documented order, or use a middleware factory that expresses dependencies clearly (or chain them: auth calls next which is tenant).`
+    },
+    {
+      q: "Why is app.use(express.json()) order important?",
+      a: `Middleware in Express runs <strong>in registration order</strong>. If you register <code>express.json()</code> AFTER your route handler, <code>req.body</code> will be <code>undefined</code> when the route runs — the body parser never got the chance to parse it.<br><br>
+<strong>Rule</strong>: Always register body-parsing middleware BEFORE the routes that consume <code>req.body</code>. Similarly, auth middleware must run before protected routes, rate limiting before all routes, etc.<br><br>
+<div class="mst">This is a very common beginner bug: "why is req.body undefined?" — almost always a middleware ordering issue.</div>`
+    }
+  ]
+};
+
+const CODING = {
+  1: [
+    {
+      title: "Basic Express server with GET/POST routes",
+      diff: "Easy",
+      code: `const express = require('express');
+const app = express();
+app.use(express.json());
+
+const items = [];
+
+app.get('/items', (req, res) => {
+  res.json(items);
+});
+
+app.post('/items', (req, res) => {
+  const item = { id: Date.now(), ...req.body };
+  items.push(item);
+  res.status(201).json(item);
+});
+
+app.listen(3000, () => console.log('Server running on :3000'));`,
+      notes: "Always use express.json() before routes that read req.body"
+    },
+    {
+      title: "Middleware that logs request method, path, timestamp",
+      diff: "Easy",
+      code: `function requestLogger(req, res, next) {
+  const start = Date.now();
+  const { method, url, ip } = req;
+
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    console.log(\`[\${new Date().toISOString()}] \${method} \${url} \${res.statusCode} \${duration}ms - \${ip}\`);
+  });
+
+  next();
+}
+
+app.use(requestLogger);`,
+      notes: "Use res.on('finish') to log the status code after response is sent"
+    },
+    {
+      title: "Serve static files + send JSON response",
+      diff: "Easy",
+      code: `const path = require('path');
+const express = require('express');
+const app = express();
+
+// Serve static files from 'public' directory
+app.use(express.static(path.join(__dirname, 'public')));
+
+// API route that returns JSON
+app.get('/api/status', (req, res) => {
+  res.json({
+    status: 'ok',
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.listen(3000);`,
+      notes: "Static middleware checks for files first; if no file matches, falls through to routes"
+    }
+  ],
+  2: [
+    {
+      title: "Express Router for /api/users CRUD endpoints",
+      diff: "Medium",
+      code: `const router = require('express').Router();
+const users = new Map();
+let nextId = 1;
+
+router.get('/', (req, res) => res.json([...users.values()]));
+
+router.post('/', (req, res) => {
+  const user = { id: nextId++, ...req.body };
+  users.set(user.id, user);
+  res.status(201).json(user);
+});
+
+router.get('/:id', (req, res) => {
+  const user = users.get(Number(req.params.id));
+  if (!user) return res.status(404).json({ error: 'Not found' });
+  res.json(user);
+});
+
+router.delete('/:id', (req, res) => {
+  users.delete(Number(req.params.id));
+  res.status(204).end();
+});
+
+module.exports = router;
+// app.use('/api/users', router);`,
+      notes: "Use Map for in-memory storage during demos; replace with DB in production"
+    },
+    {
+      title: "Error handling middleware that returns JSON errors",
+      diff: "Medium",
+      code: `class AppError extends Error {
+  constructor(message, status = 500) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// Must be LAST middleware, AFTER all routes
+function errorHandler(err, req, res, next) {
+  const status = err.status ?? 500;
+  const message = status < 500 ? err.message : 'Internal Server Error';
+
+  if (process.env.NODE_ENV !== 'production') {
+    console.error(err.stack);
+  }
+
+  res.status(status).json({ error: message, status });
+}
+
+app.use(errorHandler);
+// Usage: next(new AppError('Not found', 404))`,
+      notes: "Never expose stack traces in production. Only expose message for client errors (4xx)"
+    },
+    {
+      title: "JWT auth middleware (verify token, attach user to req)",
+      diff: "Medium",
+      code: `const jwt = require('jsonwebtoken');
+
+function authenticate(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith('Bearer '))
+    return res.status(401).json({ error: 'Missing token' });
+
+  const token = authHeader.slice(7);
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    const msg = err.name === 'TokenExpiredError' ? 'Token expired' : 'Invalid token';
+    res.status(401).json({ error: msg });
+  }
+}
+
+// Role-based guard factory
+const authorize = (role) => (req, res, next) =>
+  req.user?.role === role ? next() : res.status(403).json({ error: 'Forbidden' });
+
+app.get('/admin', authenticate, authorize('admin'), handler);`,
+      notes: "Separate authentication (who are you) from authorization (what can you do)"
+    }
+  ],
+  3: [
+    {
+      title: "Rate limiter middleware using Map (sliding window)",
+      diff: "Hard",
+      code: `function slidingWindowLimiter(limit, windowMs) {
+  const store = new Map(); // ip -> [timestamps]
+
+  return (req, res, next) => {
+    const key = req.ip;
+    const now = Date.now();
+    const windowStart = now - windowMs;
+
+    const hits = (store.get(key) ?? []).filter(t => t > windowStart);
+    hits.push(now);
+    store.set(key, hits);
+
+    res.setHeader('X-RateLimit-Limit', limit);
+    res.setHeader('X-RateLimit-Remaining', Math.max(0, limit - hits.length));
+
+    if (hits.length > limit) {
+      return res.status(429).json({ error: 'Rate limit exceeded' });
+    }
+    next();
+  };
+}
+
+app.use(slidingWindowLimiter(100, 60 * 1000)); // 100 req/min`,
+      notes: "Real production use: use Redis for distributed rate limiting across multiple servers"
+    },
+    {
+      title: "File upload endpoint using multer",
+      diff: "Hard",
+      code: `const multer = require('multer');
+const path = require('path');
+
+const storage = multer.diskStorage({
+  destination: 'uploads/',
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, \`\${Date.now()}-\${Math.random().toString(36).slice(2)}\${ext}\`);
+  }
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  fileFilter: (req, file, cb) => {
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    cb(null, allowed.includes(file.mimetype));
+  }
+});
+
+app.post('/avatar', upload.single('file'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No valid file' });
+  res.json({ url: \`/uploads/\${req.file.filename}\` });
+});`,
+      notes: "Always validate file type AND size. Use random filenames to prevent path traversal"
+    },
+    {
+      title: "Integration test for an Express route using supertest",
+      diff: "Hard",
+      code: `// app.js (no listen — export app)
+const app = require('./app');
+const request = require('supertest');
+
+describe('POST /api/users', () => {
+  it('creates a user with valid data', async () => {
+    const res = await request(app)
+      .post('/api/users')
+      .send({ name: 'Alice', email: 'alice@example.com' });
+
+    expect(res.status).toBe(201);
+    expect(res.body).toMatchObject({ name: 'Alice' });
+    expect(res.body.id).toBeDefined();
+  });
+
+  it('returns 400 for missing email', async () => {
+    const res = await request(app)
+      .post('/api/users')
+      .send({ name: 'Bob' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.errors).toBeDefined();
+  });
+});`,
+      notes: "Export app without calling listen(). Supertest manages its own ephemeral port"
+    }
+  ],
+  4: [
+    {
+      title: "Graceful shutdown handler (drain connections)",
+      diff: "Expert",
+      code: `const http = require('http');
+const app = require('./app');
+const server = http.createServer(app);
+
+server.listen(3000, () => console.log('Listening on :3000'));
+
+function shutdown(signal) {
+  console.log(\`\${signal} received — starting graceful shutdown\`);
+
+  server.close(async (err) => {
+    if (err) { console.error('Error during shutdown:', err); process.exit(1); }
+    try {
+      await db.close();
+      await cache.quit();
+      console.log('Graceful shutdown complete');
+      process.exit(0);
+    } catch (e) {
+      console.error(e);
+      process.exit(1);
+    }
+  });
+
+  // Force exit fallback
+  setTimeout(() => { console.error('Forced shutdown'); process.exit(1); }, 10000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));`,
+      notes: ".unref() on the timeout ensures it doesn't prevent normal exit if everything closes cleanly"
+    },
+    {
+      title: "API versioning middleware (/v1, /v2 routing)",
+      diff: "Expert",
+      code: `const express = require('express');
+const app = express();
+
+// Version-specific routers
+const v1Router = express.Router();
+const v2Router = express.Router();
+
+v1Router.get('/users', (req, res) =>
+  res.json({ version: 'v1', users: [] }));
+
+v2Router.get('/users', (req, res) =>
+  res.json({ version: 'v2', data: { users: [], meta: { total: 0 } } }));
+
+app.use('/v1', v1Router);
+app.use('/v2', v2Router);
+
+// Header-based versioning middleware
+app.use((req, res, next) => {
+  const v = req.headers['api-version'] ?? '1';
+  req.apiVersion = parseInt(v, 10);
+  next();
+});`,
+      notes: "URL path versioning is explicit and cacheable. Header versioning is cleaner but harder to test in browser"
+    },
+    {
+      title: "Request context using AsyncLocalStorage",
+      diff: "Expert",
+      code: `const { AsyncLocalStorage } = require('async_hooks');
+const { randomUUID } = require('crypto');
+
+const requestContext = new AsyncLocalStorage();
+
+// Middleware: create context store for each request
+app.use((req, res, next) => {
+  const store = { requestId: randomUUID(), userId: null, startTime: Date.now() };
+  requestContext.run(store, next);
+});
+
+// Auth middleware updates context
+app.use(authenticate, (req, res, next) => {
+  const store = requestContext.getStore();
+  if (store) store.userId = req.user.id;
+  next();
+});
+
+// Access from anywhere in the call stack (no req passing!)
+function logQuery(sql) {
+  const { requestId } = requestContext.getStore() ?? {};
+  console.log(\`[req:\${requestId}] SQL: \${sql}\`);
+}`,
+      notes: "AsyncLocalStorage propagates context through async boundaries without passing req/res everywhere"
+    }
+  ]
+};
+
+// --- State ---
+let doneSet, bkSet;
+
+function loadState() {
+  try { doneSet = new Set(JSON.parse(localStorage.getItem('express_prep_done') ?? '[]')); } catch { doneSet = new Set(); }
+  try { bkSet = new Set(JSON.parse(localStorage.getItem('express_prep_bkd') ?? '[]')); } catch { bkSet = new Set(); }
+}
+
+function saveState() {
+  localStorage.setItem('express_prep_done', JSON.stringify([...doneSet]));
+  localStorage.setItem('express_prep_bkd', JSON.stringify([...bkSet]));
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress?')) return;
+  doneSet.clear(); bkSet.clear(); saveState();
+  document.querySelectorAll('.dnbtn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.bkbtn').forEach(b => b.classList.remove('on'));
+  updateProgress();
+}
+
+// --- Render ---
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderQA(lvl) {
+  const container = document.getElementById('qa' + lvl);
+  if (!container) return;
+  container.innerHTML = QA[lvl].map((item, i) => {
+    const id = 'qa_' + lvl + '_' + i;
+    const isDone = doneSet.has(id);
+    const isBk = bkSet.has(id);
+    let body = `<div class="al ans">${item.a}</div>`;
+    if (item.code) body += `<div class="cb"><pre>${esc(item.code)}</pre></div>`;
+    if (item.fu) body += `<div class="fu">${item.fu}</div>`;
+    return `<div class="qc" id="${id}">
+      <div class="qh" onclick="toggleQ('${id}')">
+        <span class="qq">${item.q}</span>
+        <div class="qacts">
+          ${item.imp ? '<span class="imp-tag">★ Important</span>' : ''}
+          <button class="bkbtn ${isBk ? 'on' : ''}" onclick="toggleBk(event,'${id}')">🔖</button>
+          <button class="dnbtn ${isDone ? 'on' : ''}" onclick="toggleDone(event,'${id}',${lvl})">✓</button>
+        </div>
+        <span class="arr">▼</span>
+      </div>
+      <div class="qb" id="qb_${id}">
+        <div class="al">${body}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTricky(lvl) {
+  const container = document.getElementById('tr' + lvl);
+  if (!container || !TRICKY[lvl]) return;
+  container.innerHTML = TRICKY[lvl].map((item, i) => {
+    const id = 'tr_' + lvl + '_' + i;
+    return `<div class="qc" id="${id}" style="border-left:3px solid var(--gold)">
+      <div class="qh" onclick="toggleQ('${id}')">
+        <span class="qq">🧠 ${item.q}</span>
+        <span class="arr">▼</span>
+      </div>
+      <div class="qb" id="qb_${id}">
+        <div class="al">${item.a}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCoding(lvl) {
+  const container = document.getElementById('cp' + lvl);
+  if (!container) return;
+  const colors = { 1: '#0f9d58', 2: '#d97706', 3: '#e67e22', 4: '#c0392b' };
+  container.innerHTML = CODING[lvl].map((item, i) => {
+    const id = 'cp_' + lvl + '_' + i;
+    return `<div class="cp" id="${id}">
+      <div class="cph" onclick="toggleCP('${id}')">
+        <span class="qq">💻 ${item.title}</span>
+        <span class="diff-badge" style="background:${colors[lvl]}22;color:${colors[lvl]};border:1px solid ${colors[lvl]}44">${item.diff}</span>
+        <span class="arr">▼</span>
+      </div>
+      <div class="trk" id="trk_${id}">
+        <div class="cb"><pre>${esc(item.code)}</pre></div>
+        ${item.notes ? `<div class="tip">${item.notes}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats() {
+  [1, 2, 3, 4].forEach(lvl => {
+    const total = QA[lvl].length;
+    const done = QA[lvl].filter((_, i) => doneSet.has('qa_' + lvl + '_' + i)).length;
+    const bk = QA[lvl].filter((_, i) => bkSet.has('qa_' + lvl + '_' + i)).length;
+    const st = document.getElementById('st' + lvl);
+    const stb = document.getElementById('stb' + lvl);
+    if (st) st.textContent = done + ' / ' + total + ' done';
+    if (stb) stb.textContent = bk + ' bookmarked';
+  });
+}
+
+function updateProgress() {
+  const total = Object.values(QA).reduce((s, a) => s + a.length, 0);
+  const done = [...doneSet].filter(id => id.startsWith('qa_')).length;
+  const pct = Math.round(done / total * 100);
+  const pbar = document.getElementById('pbar');
+  const pctEl = document.getElementById('pct');
+  if (pbar) pbar.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+  renderStats();
+  updateBadges();
+}
+
+function updateBadges() {
+  [1, 2, 3, 4].forEach(lvl => {
+    const total = QA[lvl].length;
+    const done = QA[lvl].filter((_, i) => doneSet.has('qa_' + lvl + '_' + i)).length;
+    const bd = document.getElementById('bd' + lvl);
+    if (bd) bd.textContent = done + ' / ' + total;
+  });
+}
+
+function toggleQ(id) {
+  const qh = document.querySelector('#' + id + ' .qh');
+  const qb = document.getElementById('qb_' + id);
+  if (!qb) return;
+  const isOpen = qb.classList.contains('open');
+  qb.classList.toggle('open', !isOpen);
+  if (qh) qh.classList.toggle('open', !isOpen);
+}
+
+function toggleCP(id) {
+  const cph = document.querySelector('#' + id + ' .cph');
+  const trk = document.getElementById('trk_' + id);
+  if (!trk) return;
+  const isOpen = trk.classList.contains('open');
+  trk.classList.toggle('open', !isOpen);
+  if (cph) cph.classList.toggle('open', !isOpen);
+}
+
+function toggleDone(e, id, lvl) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (doneSet.has(id)) { doneSet.delete(id); btn.classList.remove('on'); }
+  else { doneSet.add(id); btn.classList.add('on'); }
+  saveState();
+  updateProgress();
+}
+
+function toggleBk(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (bkSet.has(id)) { bkSet.delete(id); btn.classList.remove('on'); }
+  else { bkSet.add(id); btn.classList.add('on'); }
+  saveState();
+  renderStats();
+}
+
+function go(lvl) {
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.lbtn').forEach(el => el.classList.remove('active'));
+  const lc = document.getElementById('lc' + lvl);
+  const lb = document.getElementById('lb' + lvl);
+  if (lc) lc.classList.add('active');
+  if (lb) lb.classList.add('active');
+  document.getElementById('nores').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+(function init() {
+  loadState();
+  [1, 2, 3, 4].forEach(lvl => {
+    renderQA(lvl);
+    renderCoding(lvl);
+    renderTricky(lvl);
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
