@@ -12,6 +12,10 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 |-------|--------|-----------|--------|---------|
 | 🟡 JavaScript | L1 → L4 | 32 | 10 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/javascript.html) |
 | ⚛️ React | L1 → L4 | 30 | 10 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/react.html) |
+| 🔷 TypeScript | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/typescript.html) |
+| 🟠 HTML5 | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/html5.html) |
+| 🎨 CSS3 | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/css3.html) |
+| 🗄️ SQL | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/sql.html) |
 
 ---
 

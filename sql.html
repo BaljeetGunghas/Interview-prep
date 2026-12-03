@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f0f5ff;
+  --surface:#ffffff;
+  --border:#c8d8f0;
+  --text:#1a2742;
+  --text2:#3a5272;
+  --l1:#0f9d58;--l1s:#d4f5e9;
+  --l2:#336791;--l2s:#d0dff0;
+  --l3:#e67e22;--l3s:#fde9d0;
+  --l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;
+  --red:#c0392b;--green:#0f9d58;--blue:#336791;
+  --code:#1a2030;
+  --sb:#0d1f35;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.06);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+
+body{
+  font-family:'Patrick Hand','Comic Sans MS',cursive;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  font-size:16px;
+  line-height:1.78;
+}
+
+/* ─── SIDEBAR ─── */
+#sb{
+  width:260px;min-width:260px;
+  background:var(--sb);
+  color:#e2e8f0;
+  position:fixed;top:0;left:0;
+  height:100vh;overflow-y:auto;
+  z-index:200;
+  display:flex;flex-direction:column;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+.sb-logo{
+  padding:20px 20px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.sb-logo h2{
+  font-family:'Caveat',cursive;
+  font-size:22px;color:#5ba3d0;
+  display:flex;align-items:center;gap:8px;
+}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:1.2px;color:rgba(255,255,255,.3);
+  display:block;margin-bottom:8px;font-weight:600;
+}
+
+.skill-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;
+  background:rgba(91,163,208,.1);
+  border:1px solid rgba(91,163,208,.25);
+  border-radius:8px;
+  font-size:14px;color:#5ba3d0;
+  font-family:'Patrick Hand',cursive;
+  margin-bottom:4px;
+  flex-wrap:wrap;
+}
+.skill-pill a{
+  color:rgba(255,255,255,.4);font-size:12px;
+  text-decoration:none;margin-left:auto;
+  transition:color .2s;
+}
+.skill-pill a:hover{color:rgba(255,255,255,.7)}
+
+.lbtn{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:9px 12px;
+  background:none;border:none;border-radius:8px;
+  color:rgba(255,255,255,.65);
+  font-family:'Patrick Hand',cursive;font-size:15px;
+  cursor:pointer;margin-bottom:3px;
+  transition:all .2s;text-align:left;
+}
+.lbtn:hover,.lbtn.on{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+}
+.lbtn.on{background:rgba(255,255,255,.1)}
+
+.badge{
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.b1{background:var(--l1)}.b2{background:var(--l2)}
+.b3{background:var(--l3)}.b4{background:var(--l4)}
+
+.lbtn-pct{
+  margin-left:auto;font-size:11px;
+  color:rgba(255,255,255,.3);
+}
+
+.prog-wrap{
+  padding:16px;
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:auto;
+}
+.prog-wrap label{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:1.2px;color:rgba(255,255,255,.3);
+  display:block;margin-bottom:8px;
+}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#5ba3d0;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{
+  margin-top:10px;background:none;
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.35);
+  padding:4px 12px;border-radius:20px;
+  cursor:pointer;font-size:12px;
+  font-family:'Patrick Hand',cursive;
+  transition:all .2s;
+}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+
+/* ─── MAIN ─── */
+#main{
+  margin-left:260px;
+  flex:1;min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── HEADER ─── */
+#hdr{
+  background:var(--surface);
+  border-bottom:2px solid var(--border);
+  padding:18px 36px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.hdr-row{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:14px;gap:12px;
+  flex-wrap:wrap;
+}
+#hdr h1{
+  font-family:'Caveat',cursive;font-size:28px;
+  color:var(--text);display:flex;align-items:center;gap:10px;
+}
+#hdr h1 .skill-name{
+  color:var(--blue);
+  border-bottom:3px solid #5ba3d0;
+  padding-bottom:1px;
+}
+.hdr-actions{display:flex;gap:10px;align-items:center}
+
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:24px;
+  padding:7px 14px;
+  transition:border-color .2s;
+}
+.search-box:focus-within{border-color:var(--blue)}
+.search-box input{
+  border:none;background:none;
+  font-family:'Patrick Hand',cursive;font-size:14px;
+  color:var(--text);outline:none;width:220px;
+}
+.search-box span{color:var(--text2);font-size:14px}
+
+.prt-btn{
+  background:var(--text);color:#fff;
+  border:none;padding:8px 18px;border-radius:24px;
+  font-family:'Caveat',cursive;font-size:16px;
+  cursor:pointer;transition:background .2s;
+  white-space:nowrap;
+}
+.prt-btn:hover{background:var(--text2)}
+
+.lvl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ltab{
+  padding:6px 20px;
+  border:1.5px solid var(--border);
+  border-radius:24px;
+  background:var(--surface);
+  font-family:'Caveat',cursive;font-size:17px;
+  color:var(--text2);
+  cursor:pointer;transition:all .2s;
+  white-space:nowrap;
+}
+.ltab:hover{border-color:var(--text2);color:var(--text)}
+.ltab.on{color:#fff;border-color:transparent;font-weight:600}
+.ltab[data-l="1"].on{background:var(--l1)}
+.ltab[data-l="2"].on{background:var(--l2)}
+.ltab[data-l="3"].on{background:var(--l3)}
+.ltab[data-l="4"].on{background:var(--l4)}
+
+/* ─── CONTENT ─── */
+#cont{
+  padding:28px 36px 60px;
+  max-width:100%;
+  overflow:hidden;
+}
+
+.lc{display:none}.lc.on{display:block}
+
+/* Level banner */
+.lvl-banner{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;border-radius:12px;
+  margin-bottom:24px;
+  border:1.5px solid;
+}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+
+/* Stats row */
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;padding:10px 18px;
+  text-align:center;min-width:88px;
+  box-shadow:var(--shadow);
+}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+
+/* Section header */
+.sec-hdr{
+  display:flex;align-items:center;gap:10px;
+  margin:28px 0 14px;
+}
+.sec-hdr h2{
+  font-family:'Caveat',cursive;font-size:22px;
+  color:var(--text);
+  padding-bottom:3px;
+  border-bottom:2.5px solid var(--text);
+}
+.sec-hdr .ic{font-size:20px}
+
+/* Theory blocks */
+.th{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-left:4px solid var(--blue);
+  border-radius:0 10px 10px 0;
+  padding:18px 22px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.th::before{
+  content:attr(data-lbl);
+  position:absolute;top:0;left:0;
+  background:var(--blue);color:#fff;
+  padding:2px 10px;
+  font-family:'Caveat',cursive;font-size:12px;
+  border-radius:0 0 8px 0;
+}
+.th h3{
+  font-family:'Caveat',cursive;font-size:19px;
+  color:var(--text);margin:18px 0 8px;
+}
+.th p{margin-bottom:8px}
+.th ul,.th ol{padding-left:20px;margin-bottom:8px}
+.th li{margin-bottom:4px}
+.th code{
+  font-family:'Courier New',monospace;
+  background:rgba(0,0,0,.06);
+  padding:1px 5px;border-radius:4px;
+  font-size:13px;
+}
+.th table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.th th,.th td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.th th{background:rgba(0,0,0,.04)}
+
+/* Inline highlights */
+.r{color:var(--red);font-weight:600}
+.g{color:var(--green);font-weight:600}
+.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+
+/* Q&A cards */
+.qc{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform .15s,box-shadow .15s;
+}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}
+.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}
+.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+
+.qh{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;cursor:pointer;user-select:none;
+}
+.qn{
+  width:28px;height:28px;border-radius:7px;
+  background:var(--text);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+  font-family:'Caveat',cursive;font-weight:600;
+}
+.qc[data-level="1"] .qn{background:var(--l1)}
+.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}
+.qc[data-level="4"] .qn{background:var(--l4)}
+
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+
+.imp-tag{
+  background:var(--red);color:#fff;
+  font-size:11px;padding:2px 8px;
+  border-radius:20px;
+  font-family:'Patrick Hand',cursive;
+  white-space:nowrap;
+}
+.bkbtn,.dnbtn{
+  background:none;border:none;cursor:pointer;
+  font-size:16px;padding:2px;line-height:1;
+  transition:transform .2s;
+}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{
+  font-size:11px;color:var(--text2);
+  transition:transform .3s;margin-left:2px;
+}
+.qc.open .arr{transform:rotate(90deg)}
+
+.qb{
+  display:none;
+  padding:4px 16px 16px;
+  border-top:1px solid var(--border);
+}
+.qc.open .qb{display:block}
+
+.al{
+  display:block;
+  font-family:'Caveat',cursive;font-size:14px;
+  color:var(--green);margin:10px 0 6px;
+  font-weight:600;
+}
+.ans{
+  margin-bottom:8px;
+  overflow-x:auto;
+}
+.ans table{
+  width:100%;border-collapse:collapse;
+  font-size:14px;margin:8px 0;
+  min-width:360px;
+}
+.ans th,.ans td{
+  padding:7px 10px;
+  border:1px solid var(--border);
+  text-align:left;
+}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{
+  font-family:'Courier New',monospace;
+  background:rgba(0,0,0,.06);
+  padding:1px 5px;border-radius:4px;font-size:13px;
+}
+
+/* Code block */
+.cb{
+  background:var(--code);
+  border-radius:10px;
+  padding:16px 18px;
+  margin:10px 0;
+  overflow-x:auto;
+  position:relative;
+  max-width:100%;
+}
+.cb pre{
+  font-family:'Courier New',Courier,monospace;
+  font-size:13px;color:#abb2bf;
+  white-space:pre;
+  line-height:1.65;
+  display:inline-block;
+  min-width:100%;
+}
+.cbl{
+  position:absolute;top:8px;right:10px;
+  background:rgba(255,255,255,.07);
+  color:rgba(255,255,255,.4);
+  font-size:11px;padding:2px 9px;
+  border-radius:8px;font-family:'Patrick Hand',cursive;
+  pointer-events:none;
+}
+
+/* Follow-up */
+.fu{
+  margin-top:10px;
+  padding:10px 14px;
+  background:rgba(51,103,145,.05);
+  border-left:3px solid var(--l2);
+  border-radius:0 8px 8px 0;
+}
+.fu p{
+  font-family:'Caveat',cursive;font-size:14px;
+  color:var(--blue);margin-bottom:5px;font-weight:600;
+}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+
+/* Coding problem */
+.cp{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.cph{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;
+  background:var(--text);color:#fff;
+  cursor:pointer;
+}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{
+  font-size:11px;padding:3px 10px;
+  border-radius:20px;font-family:'Patrick Hand',cursive;
+  font-weight:600;
+}
+.easy{background:#0f9d58;color:#fff}
+.med{background:#d97706;color:#fff}
+.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{
+  display:inline-block;
+  background:rgba(0,0,0,.06);border-radius:5px;
+  padding:3px 10px;font-size:13px;margin:5px 3px 0 0;
+}
+
+/* Tricky */
+.trk{
+  background:var(--surface);
+  border:1.5px solid #e9d5ff;
+  border-left:4px solid #9333ea;
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;margin-bottom:10px;
+  box-shadow:var(--shadow);
+}
+.trk .tq{
+  font-family:'Caveat',cursive;font-size:17px;
+  color:#7c3aed;margin-bottom:6px;font-weight:600;
+}
+
+/* Remember */
+.rem{
+  background:var(--surface);
+  border:1.5px solid #bbf7d0;
+  border-radius:10px;
+  padding:16px 20px;margin:16px 0;
+  box-shadow:var(--shadow);
+}
+.rem h3{
+  font-family:'Caveat',cursive;font-size:19px;
+  color:var(--green);margin-bottom:10px;
+}
+.rem li{margin-bottom:5px}
+.rem code{
+  font-family:'Courier New',monospace;
+  background:rgba(0,0,0,.06);
+  padding:1px 5px;border-radius:4px;font-size:13px;
+}
+
+/* Mistakes */
+.mst{
+  background:var(--surface);
+  border:1.5px dashed #fca5a5;
+  border-radius:10px;
+  padding:16px 20px;margin:16px 0;
+  box-shadow:var(--shadow);
+}
+.mst h3{
+  font-family:'Caveat',cursive;font-size:19px;
+  color:var(--red);margin-bottom:10px;
+}
+.mst li{margin-bottom:5px}
+.mst code{
+  font-family:'Courier New',monospace;
+  background:rgba(0,0,0,.06);
+  padding:1px 5px;border-radius:4px;font-size:13px;
+}
+
+/* Tip box */
+.tip{
+  background:var(--surface);
+  border:1.5px solid #fde68a;
+  border-radius:10px;
+  padding:14px 18px;margin:14px 0;
+  box-shadow:var(--shadow);
+}
+.tip h3{
+  font-family:'Caveat',cursive;font-size:17px;
+  color:var(--gold);margin-bottom:6px;
+}
+
+/* No results */
+#nores{
+  text-align:center;padding:48px;
+  font-family:'Caveat',cursive;font-size:22px;
+  color:var(--text2);display:none;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  #sb{transform:translateX(-260px);transition:transform .3s}
+  #sb.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #mob{display:flex!important}
+  #cont{padding:16px 16px 60px}
+  #hdr{padding:12px 16px}
+  .search-box input{width:150px}
+}
+#mob{
+  display:none;position:fixed;bottom:20px;left:20px;
+  z-index:300;background:var(--text);color:#fff;
+  border:none;border-radius:50%;width:46px;height:46px;
+  font-size:20px;cursor:pointer;
+  align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+/* Print */
+@media print{
+  #sb,#mob,.qacts,.arr,.lvl-tabs,.search-box,.prt-btn{display:none!important}
+  #main{margin-left:0}
+  .qb,.cpb{display:block!important}
+  body{background:#fff}
+  .qc{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<nav id="sb">
+  <div class="sb-logo">
+    <h2>🗄️ Interview Prep</h2>
+    <p>Baljeet Singh · Senior Engineer</p>
+  </div>
+
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">
+      🗄️ SQL
+      <a href="css3.html">← CSS3</a>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)">
+      <span class="badge b1">1</span>Beginner
+      <span class="lbtn-pct" id="pct1"></span>
+    </button>
+    <button class="lbtn" onclick="go(2)">
+      <span class="badge b2">2</span>Intermediate
+      <span class="lbtn-pct" id="pct2"></span>
+    </button>
+    <button class="lbtn" onclick="go(3)">
+      <span class="badge b3">3</span>Advanced
+      <span class="lbtn-pct" id="pct3"></span>
+    </button>
+    <button class="lbtn" onclick="go(4)">
+      <span class="badge b4">4</span>Expert
+      <span class="lbtn-pct" id="pct4"></span>
+    </button>
+  </div>
+
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+
+<main id="main">
+  <header id="hdr">
+    <div class="hdr-row">
+      <h1>🗄️ <span class="skill-name">SQL</span> – Interview Prep</h1>
+      <div class="hdr-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search questions…" oninput="doSearch(this.value)">
+        </div>
+        <button class="prt-btn" onclick="window.print()">🖨️ Print</button>
+      </div>
+    </div>
+    <div class="lvl-tabs">
+      <button class="ltab on" data-l="1" onclick="go(1)">🌱 Beginner</button>
+      <button class="ltab" data-l="2" onclick="go(2)">⚙️ Intermediate</button>
+      <button class="ltab" data-l="3" onclick="go(3)">🔥 Advanced</button>
+      <button class="ltab" data-l="4" onclick="go(4)">💎 Expert</button>
+    </div>
+  </header>
+
+  <div id="cont">
+
+    <!-- ── LEVEL 1 ── -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1">
+        <span style="font-size:28px">🌱</span>
+        <div><h2>Level 1 – Beginner</h2><p>SQL categories, JOINs, aggregates, constraints &amp; fundamentals</p></div>
+      </div>
+      <div class="stats" id="st1"></div>
+
+      <div class="sec-hdr"><span class="ic">📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="SQL Categories">
+        <h3>SQL Command Categories</h3>
+        <table>
+          <tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
+          <tr><td><span class="r">DDL</span> – Data Definition</td><td><code>CREATE, ALTER, DROP, TRUNCATE</code></td><td>Define/modify schema</td></tr>
+          <tr><td><span class="g">DML</span> – Data Manipulation</td><td><code>SELECT, INSERT, UPDATE, DELETE</code></td><td>Query/modify data</td></tr>
+          <tr><td><span class="b">DCL</span> – Data Control</td><td><code>GRANT, REVOKE</code></td><td>Permissions</td></tr>
+          <tr><td><span class="hy">TCL</span> – Transaction Control</td><td><code>COMMIT, ROLLBACK, SAVEPOINT</code></td><td>Manage transactions</td></tr>
+        </table>
+      </div>
+
+      <div class="th" data-lbl="JOIN Types">
+        <h3>JOIN Cheat-Sheet</h3>
+        <ul>
+          <li><span class="g">INNER JOIN</span> — only matching rows in both tables</li>
+          <li><span class="b">LEFT JOIN</span> — all rows from left + matched from right (NULLs if no match)</li>
+          <li><span class="b">RIGHT JOIN</span> — all rows from right + matched from left</li>
+          <li><span class="r">FULL OUTER JOIN</span> — all rows from both (NULLs where no match)</li>
+          <li><span class="r">CROSS JOIN</span> — cartesian product (every row × every row)</li>
+          <li>SELF JOIN — join a table to itself (e.g. employees ↔ managers)</li>
+        </ul>
+      </div>
+
+      <div class="th" data-lbl="WHERE vs HAVING">
+        <h3>WHERE vs HAVING</h3>
+        <ul>
+          <li><span class="r">WHERE</span> — filters rows <span class="hy">before</span> grouping — cannot use aggregate functions</li>
+          <li><span class="g">HAVING</span> — filters groups <span class="hy">after</span> GROUP BY — can use <code>COUNT()</code>, <code>SUM()</code>, etc.</li>
+        </ul>
+        <p>Query execution order: <code>FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</code></p>
+      </div>
+
+      <div class="th" data-lbl="Aggregate Functions">
+        <h3>Aggregate Functions</h3>
+        <ul>
+          <li><code>COUNT(*)</code> — counts all rows including NULLs</li>
+          <li><code>COUNT(col)</code> — ignores NULLs</li>
+          <li><code>SUM(col)</code>, <code>AVG(col)</code>, <code>MIN(col)</code>, <code>MAX(col)</code></li>
+        </ul>
+        <p>Always used with <code>GROUP BY</code> (or on the whole table without it).</p>
+      </div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Using <code>WHERE</code> with aggregate functions instead of <code>HAVING</code></li>
+          <li>Forgetting that <code>COUNT(col)</code> ignores NULLs — use <code>COUNT(*)</code> for total rows</li>
+          <li>Mixing up <code>DELETE</code> and <code>TRUNCATE</code> — TRUNCATE cannot be rolled back (most DBs)</li>
+          <li>Using <code>UNION</code> when you need <code>UNION ALL</code> — UNION deduplicates (slow!)</li>
+          <li>Forgetting to add <code>ON</code> condition in JOIN — creates a CROSS JOIN accidentally</li>
+        </ul>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>SQL execution order: <code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code></li>
+          <li><code>NULL ≠ NULL</code> — use <code>IS NULL</code> not <code>= NULL</code></li>
+          <li><code>COUNT(*)</code> counts rows, <code>COUNT(col)</code> ignores NULLs</li>
+          <li>PRIMARY KEY = UNIQUE + NOT NULL; only one per table</li>
+          <li><code>TRUNCATE</code> resets identity columns; <code>DELETE</code> does not</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 2 ── -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2">
+        <span style="font-size:28px">⚙️</span>
+        <div><h2>Level 2 – Intermediate</h2><p>Subqueries, indexes, window functions, CTEs, transactions &amp; views</p></div>
+      </div>
+      <div class="stats" id="st2"></div>
+
+      <div class="sec-hdr"><span class="ic">📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="Indexes">
+        <h3>How Indexes Work</h3>
+        <p>Indexes are B-tree data structures that allow the DB to find rows without full table scan.</p>
+        <ul>
+          <li><span class="g">Clustered index</span> — physically reorders the table data; one per table (usually PK)</li>
+          <li><span class="b">Non-clustered index</span> — separate structure pointing to rows; multiple per table</li>
+        </ul>
+        <p><b>Trade-off:</b> Faster <code>SELECT</code> at the cost of slower <code>INSERT/UPDATE/DELETE</code> (index must be maintained).</p>
+      </div>
+
+      <div class="th" data-lbl="Window Functions">
+        <h3>Window Functions</h3>
+        <p>Calculate across a set of rows related to current row <span class="hy">without collapsing them</span> (unlike GROUP BY).</p>
+        <ul>
+          <li><span class="r">Ranking:</span> <code>ROW_NUMBER()</code>, <code>RANK()</code>, <code>DENSE_RANK()</code>, <code>NTILE(n)</code></li>
+          <li><span class="b">Offset:</span> <code>LAG(col, n)</code>, <code>LEAD(col, n)</code>, <code>FIRST_VALUE()</code>, <code>LAST_VALUE()</code></li>
+          <li><span class="g">Aggregate:</span> <code>SUM() OVER()</code>, <code>AVG() OVER()</code>, <code>COUNT() OVER()</code></li>
+        </ul>
+        <p>Syntax: <code>function() OVER (PARTITION BY col ORDER BY col ROWS BETWEEN ...)</code></p>
+      </div>
+
+      <div class="th" data-lbl="ACID">
+        <h3>ACID Properties</h3>
+        <ul>
+          <li><span class="r">Atomicity</span> — all or nothing; partial failures roll back</li>
+          <li><span class="g">Consistency</span> — DB moves from one valid state to another</li>
+          <li><span class="b">Isolation</span> — concurrent transactions don't interfere with each other</li>
+          <li><span class="hy">Durability</span> — committed data survives crashes (written to disk)</li>
+        </ul>
+      </div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+
+      <div class="tip">
+        <h3>💡 Pro Tip — CTEs vs Subqueries</h3>
+        <p>Use CTEs for readability and when you need to reference the same subquery multiple times. CTEs are NOT always faster — the optimizer may inline them. Use <code>MATERIALIZED</code> hint in PostgreSQL to force execution.</p>
+      </div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Window functions don't reduce row count — GROUP BY does</li>
+          <li>Correlated subqueries run once per outer row — can be slow on large datasets</li>
+          <li>Clustered index = physically sorted table; only one per table</li>
+          <li>Views don't store data (unless materialized)</li>
+          <li><code>RANK()</code> skips numbers after ties; <code>DENSE_RANK()</code> does not</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 3 ── -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3">
+        <span style="font-size:28px">🔥</span>
+        <div><h2>Level 3 – Advanced</h2><p>Isolation levels, query optimization, normalization, triggers, partitioning</p></div>
+      </div>
+      <div class="stats" id="st3"></div>
+
+      <div class="sec-hdr"><span class="ic">📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="Isolation Levels">
+        <h3>Transaction Isolation Levels</h3>
+        <table>
+          <tr><th>Level</th><th>Dirty Read</th><th>Non-repeatable Read</th><th>Phantom Read</th></tr>
+          <tr><td>READ UNCOMMITTED</td><td class="r">Yes</td><td class="r">Yes</td><td class="r">Yes</td></tr>
+          <tr><td>READ COMMITTED</td><td class="g">No</td><td class="r">Yes</td><td class="r">Yes</td></tr>
+          <tr><td>REPEATABLE READ</td><td class="g">No</td><td class="g">No</td><td class="r">Yes</td></tr>
+          <tr><td>SERIALIZABLE</td><td class="g">No</td><td class="g">No</td><td class="g">No</td></tr>
+        </table>
+        <p><b>Default:</b> READ COMMITTED (PostgreSQL, Oracle, SQL Server), REPEATABLE READ (MySQL InnoDB)</p>
+      </div>
+
+      <div class="th" data-lbl="Query Optimization">
+        <h3>Query Optimization Checklist</h3>
+        <ul>
+          <li>Run <code>EXPLAIN ANALYZE</code> to see execution plan + actual timings</li>
+          <li>Look for <span class="r">Seq Scan</span> on large tables — add index</li>
+          <li>Avoid functions on indexed columns in WHERE: <code>WHERE YEAR(date) = 2024</code> → <span class="r">kills index</span></li>
+          <li>Use <code>EXISTS</code> instead of <code>IN</code> for large subquery sets</li>
+          <li>Use keyset pagination (<code>WHERE id > last_id</code>) instead of <code>OFFSET</code></li>
+          <li>Select only needed columns — avoid <code>SELECT *</code></li>
+          <li>Add composite index in the right column order: equality first, then range</li>
+        </ul>
+      </div>
+
+      <div class="th" data-lbl="Normalization">
+        <h3>Normal Forms</h3>
+        <ul>
+          <li><span class="g">1NF</span> — atomic values; no repeating groups; each row unique</li>
+          <li><span class="b">2NF</span> — 1NF + no partial dependencies (non-key cols depend on WHOLE PK)</li>
+          <li><span class="b">3NF</span> — 2NF + no transitive dependencies (non-key → non-key)</li>
+          <li><span class="r">BCNF</span> — stricter 3NF; every determinant is a candidate key</li>
+        </ul>
+        <p><b>Denormalization</b> tradeoff: more redundancy for faster reads (data warehouses, reporting).</p>
+      </div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Questions</h2></div>
+      <div id="trk3"></div>
+
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Using <code>OFFSET 100000</code> for deep pagination — scans 100,000 rows every time</li>
+          <li>Applying function on indexed column in WHERE — bypasses the index</li>
+          <li>Using <code>NOT IN</code> with a subquery that may return NULLs — returns no rows!</li>
+          <li>Running <code>EXPLAIN</code> without <code>ANALYZE</code> — shows estimated plan, not actual</li>
+          <li>Over-indexing — every index slows down writes</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── LEVEL 4 ── -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4">
+        <span style="font-size:28px">💎</span>
+        <div><h2>Level 4 – Expert</h2><p>OLTP vs OLAP, sharding, replication, anti-patterns, MVCC, column-stores</p></div>
+      </div>
+      <div class="stats" id="st4"></div>
+
+      <div class="sec-hdr"><span class="ic">📖</span><h2>Theory Notes</h2></div>
+
+      <div class="th" data-lbl="OLTP vs OLAP">
+        <h3>OLTP vs OLAP</h3>
+        <table>
+          <tr><th>Property</th><th>OLTP</th><th>OLAP</th></tr>
+          <tr><td>Purpose</td><td>Transactional (insert/update)</td><td>Analytics (aggregations)</td></tr>
+          <tr><td>Schema</td><td>Normalized (3NF)</td><td>Denormalized (star/snowflake)</td></tr>
+          <tr><td>Storage</td><td>Row-store</td><td>Column-store</td></tr>
+          <tr><td>Query size</td><td>Small, many rows</td><td>Large, few columns</td></tr>
+          <tr><td>Examples</td><td>PostgreSQL, MySQL</td><td>Redshift, BigQuery, Snowflake</td></tr>
+        </table>
+      </div>
+
+      <div class="th" data-lbl="MVCC">
+        <h3>PostgreSQL MVCC</h3>
+        <p><span class="hy">Multi-Version Concurrency Control</span> — readers never block writers.</p>
+        <ul>
+          <li>Each row has <code>xmin</code> (transaction that created it) and <code>xmax</code> (transaction that deleted it)</li>
+          <li>A transaction sees rows where <code>xmin ≤ tx_id &lt; xmax</code></li>
+          <li><code>VACUUM</code> removes dead row versions (old xmax rows)</li>
+          <li>Transaction ID wraparound — 32-bit counter; must vacuum before it wraps</li>
+          <li>No read locks needed — concurrent reads and writes coexist</li>
+        </ul>
+      </div>
+
+      <div class="th" data-lbl="Sharding">
+        <h3>Sharding Strategies</h3>
+        <ul>
+          <li><span class="b">Range sharding</span> — shard by value range (user_id 1-1M on shard 1, etc.). Easy, but hotspots.</li>
+          <li><span class="g">Hash sharding</span> — <code>user_id % N</code>. Even distribution but hard to rebalance.</li>
+          <li><span class="r">Directory sharding</span> — lookup table maps keys to shards. Flexible, single point of failure.</li>
+          <li><span class="hy">Consistent hashing</span> — minimizes re-distribution when adding/removing nodes.</li>
+        </ul>
+        <p>Challenges: cross-shard queries, distributed transactions, rebalancing.</p>
+      </div>
+
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Questions</h2></div>
+      <div id="trk4"></div>
+
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Row-store: fast for OLTP (fetch full row). Column-store: fast for OLAP (sum one column)</li>
+          <li>MVCC: readers don't block writers — key to PostgreSQL concurrency</li>
+          <li>Sharding: breaks cross-shard joins; use application-level joins sparingly</li>
+          <li><code>CREATE INDEX CONCURRENTLY</code> in PostgreSQL avoids full table lock</li>
+          <li><code>NOT IN</code> with NULLs = broken — always use <code>NOT EXISTS</code> for safety</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+// ═══════════════════════════════════════════════════
+// Q&A DATA
+// ═══════════════════════════════════════════════════
+const QA = {
+  1: [
+    {
+      id:'q1_1', imp:true,
+      q:'What is SQL? What are DDL, DML, DCL, and TCL?',
+      a:`<b>SQL</b> (Structured Query Language) is the standard language for managing and querying relational databases.<br><br>
+      <b>DDL – Data Definition Language:</b> defines schema structure<br>
+      &nbsp;&nbsp;<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code><br><br>
+      <b>DML – Data Manipulation Language:</b> works with data<br>
+      &nbsp;&nbsp;<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code><br><br>
+      <b>DCL – Data Control Language:</b> manages permissions<br>
+      &nbsp;&nbsp;<code>GRANT</code>, <code>REVOKE</code><br><br>
+      <b>TCL – Transaction Control Language:</b> manages transactions<br>
+      &nbsp;&nbsp;<code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>`,
+      followup:['Is SELECT part of DML or its own category?','What is the difference between TRUNCATE and DROP in DDL?']
+    },
+    {
+      id:'q1_2', imp:true,
+      q:'What is the difference between WHERE and HAVING?',
+      a:`<b>WHERE</b> filters rows <b>BEFORE</b> grouping — applied to individual rows, cannot use aggregate functions.<br><br>
+      <b>HAVING</b> filters groups <b>AFTER</b> GROUP BY — applied to grouped results, CAN use aggregates like <code>COUNT()</code>, <code>SUM()</code>.`,
+      code:`-- WHERE filters rows first, then GROUP BY groups them
+-- HAVING filters the resulting groups
+SELECT dept, COUNT(*) AS emp_count
+FROM employees
+WHERE salary > 30000           -- filter individual rows first
+GROUP BY dept
+HAVING COUNT(*) > 5;           -- then filter groups`,
+      followup:['Can you use WHERE and HAVING in the same query?','What is the SQL execution order?']
+    },
+    {
+      id:'q1_3', imp:true,
+      q:'What are the different types of JOINs?',
+      a:`<table>
+        <tr><th>JOIN Type</th><th>Returns</th></tr>
+        <tr><td><code>INNER JOIN</code></td><td>Only rows that match in BOTH tables</td></tr>
+        <tr><td><code>LEFT JOIN</code></td><td>All rows from left + matched from right (NULL if no match)</td></tr>
+        <tr><td><code>RIGHT JOIN</code></td><td>All rows from right + matched from left (NULL if no match)</td></tr>
+        <tr><td><code>FULL OUTER JOIN</code></td><td>All rows from BOTH tables (NULLs where no match)</td></tr>
+        <tr><td><code>CROSS JOIN</code></td><td>Cartesian product — every row × every row</td></tr>
+        <tr><td>SELF JOIN</td><td>Table joined to itself (e.g. employee ↔ manager)</td></tr>
+      </table>`,
+      code:`-- INNER JOIN: only matching employees with departments
+SELECT e.name, d.dept_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.id;
+
+-- LEFT JOIN: all employees, even those with no department
+SELECT e.name, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;
+
+-- SELF JOIN: employee and their manager (same table!)
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;`,
+      followup:['What is the difference between INNER JOIN and WHERE with two tables?','When would you use a CROSS JOIN?']
+    },
+    {
+      id:'q1_4', imp:true,
+      q:'What are aggregate functions?',
+      a:`Aggregate functions perform a calculation on a set of rows and return a single value.<br><br>
+      <code>COUNT(*)</code> — counts all rows (including NULLs)<br>
+      <code>COUNT(col)</code> — counts non-NULL values in column<br>
+      <code>SUM(col)</code> — sum of non-NULL values<br>
+      <code>AVG(col)</code> — average of non-NULL values<br>
+      <code>MIN(col)</code> / <code>MAX(col)</code> — min/max value<br><br>
+      <b>Key distinction:</b> <code>COUNT(*)</code> vs <code>COUNT(col)</code> — only <code>COUNT(*)</code> counts rows with NULLs.`,
+      code:`SELECT
+  dept_id,
+  COUNT(*)           AS total_rows,     -- includes NULLs
+  COUNT(salary)      AS non_null_salaries,
+  SUM(salary)        AS total_salary,
+  AVG(salary)        AS avg_salary,
+  MIN(salary)        AS min_salary,
+  MAX(salary)        AS max_salary
+FROM employees
+GROUP BY dept_id;`,
+      followup:['What happens to AVG() if all values are NULL?','Can you use aggregate functions in WHERE clause?']
+    },
+    {
+      id:'q1_5',
+      q:'What is the difference between DELETE, TRUNCATE, and DROP?',
+      a:`<table>
+        <tr><th></th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+        <tr><td><b>What it removes</b></td><td>Specific rows (with WHERE) or all rows</td><td>All rows</td><td>Entire table (structure + data)</td></tr>
+        <tr><td><b>Category</b></td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+        <tr><td><b>Rollback</b></td><td>Yes (logged)</td><td>No (minimal logging)</td><td>No</td></tr>
+        <tr><td><b>WHERE clause</b></td><td>Yes</td><td>No</td><td>No</td></tr>
+        <tr><td><b>Speed</b></td><td>Slow (row-by-row)</td><td>Fast</td><td>Fast</td></tr>
+        <tr><td><b>Resets identity</b></td><td>No</td><td>Yes</td><td>N/A</td></tr>
+      </table>`,
+      followup:['When would you prefer DELETE over TRUNCATE?','Can TRUNCATE be rolled back in PostgreSQL?']
+    },
+    {
+      id:'q1_6', imp:true,
+      q:'What are primary keys and foreign keys?',
+      a:`<b>Primary Key (PK):</b><br>
+      • Uniquely identifies each row in a table<br>
+      • Cannot be NULL; must be unique<br>
+      • One per table (can be composite)<br><br>
+      <b>Foreign Key (FK):</b><br>
+      • References the PK of another table<br>
+      • Enforces <b>referential integrity</b> — no orphan records<br>
+      • Can have multiple FKs per table<br>
+      • Can be NULL (optional relationship)`,
+      code:`CREATE TABLE departments (
+  id      INT PRIMARY KEY,
+  name    VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE employees (
+  id          INT PRIMARY KEY,
+  name        VARCHAR(100) NOT NULL,
+  dept_id     INT,
+  manager_id  INT,
+  FOREIGN KEY (dept_id) REFERENCES departments(id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE,
+  FOREIGN KEY (manager_id) REFERENCES employees(id)
+);`,
+      followup:['What happens to child rows when you delete a parent (ON DELETE behavior)?','Can a foreign key reference a non-primary key column?']
+    },
+    {
+      id:'q1_7',
+      q:'What is the difference between UNION and UNION ALL?',
+      a:`<b>UNION:</b> combines result sets and <b>removes duplicates</b>. Requires a sort/dedup step — slower.<br><br>
+      <b>UNION ALL:</b> combines result sets and <b>keeps all rows including duplicates</b> — faster (no dedup).<br><br>
+      <b>Requirements for both:</b> same number of columns, compatible data types in each position.`,
+      code:`-- UNION: removes duplicates (slower)
+SELECT name FROM employees_2023
+UNION
+SELECT name FROM employees_2024;
+
+-- UNION ALL: keeps duplicates (faster — preferred when duplicates OK)
+SELECT name FROM employees_2023
+UNION ALL
+SELECT name FROM employees_2024;`,
+      followup:['When would you always prefer UNION ALL over UNION?','Can you ORDER BY with UNION?']
+    },
+    {
+      id:'q1_8',
+      q:'What are SQL constraints?',
+      a:`Constraints enforce rules on data at the column or table level:<br><br>
+      <code>NOT NULL</code> — column cannot contain NULL<br>
+      <code>UNIQUE</code> — all values in column must be distinct<br>
+      <code>PRIMARY KEY</code> — UNIQUE + NOT NULL; identifies each row<br>
+      <code>FOREIGN KEY</code> — references PK of another table<br>
+      <code>CHECK</code> — custom validation expression<br>
+      <code>DEFAULT</code> — default value when none provided`,
+      code:`CREATE TABLE products (
+  id          INT          PRIMARY KEY,
+  name        VARCHAR(100) NOT NULL,
+  sku         VARCHAR(50)  UNIQUE,
+  price       DECIMAL(10,2) NOT NULL CHECK (price > 0),
+  stock       INT          DEFAULT 0 CHECK (stock >= 0),
+  category_id INT,
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+);`,
+      followup:['Can a column be both UNIQUE and NULL?','What is a composite unique constraint?']
+    }
+  ],
+
+  2: [
+    {
+      id:'q2_1', imp:true,
+      q:'What are subqueries? What are correlated subqueries?',
+      a:`A <b>subquery</b> is a query nested inside another query. Can appear in:<br>
+      • <code>WHERE</code> clause (filter using subquery result)<br>
+      • <code>FROM</code> clause (derived table / inline view)<br>
+      • <code>SELECT</code> clause (scalar subquery)<br><br>
+      A <b>correlated subquery</b> references a column from the outer query — it executes <b>once per outer row</b>. Can be slow on large tables.`,
+      code:`-- Regular subquery (executes once)
+SELECT name FROM employees
+WHERE dept_id IN (SELECT id FROM departments WHERE name = 'Engineering');
+
+-- Derived table (subquery in FROM)
+SELECT dept_avg.dept_id, dept_avg.avg_salary
+FROM (SELECT dept_id, AVG(salary) AS avg_salary
+      FROM employees GROUP BY dept_id) AS dept_avg
+WHERE avg_salary > 60000;
+
+-- Correlated subquery (runs once per outer row — slow!)
+SELECT name, salary
+FROM employees e1
+WHERE salary > (
+  SELECT AVG(salary) FROM employees e2
+  WHERE e2.dept_id = e1.dept_id  -- references outer query!
+);`,
+      followup:['How can you rewrite a correlated subquery as a JOIN?','What is the difference between EXISTS and IN?']
+    },
+    {
+      id:'q2_2', imp:true,
+      q:'What are indexes? How do they work? When should you NOT index?',
+      a:`Indexes are B-tree data structures that allow the DB to find rows in <b>O(log n)</b> instead of O(n).<br><br>
+      <b>Types:</b><br>
+      • <b>Clustered index</b> — rows physically stored in index order; one per table<br>
+      • <b>Non-clustered index</b> — pointer structure; multiple per table<br>
+      • <b>Composite index</b> — multiple columns; order matters!<br>
+      • <b>Covering index</b> — includes all columns the query needs<br><br>
+      <b>When NOT to index:</b><br>
+      • Small tables (full scan is faster)<br>
+      • High-write, low-read columns<br>
+      • Columns with very low cardinality (e.g. boolean, gender)`,
+      code:`-- Simple index
+CREATE INDEX idx_employees_dept ON employees(dept_id);
+
+-- Composite index (equality first, then range)
+CREATE INDEX idx_emp_dept_salary ON employees(dept_id, salary);
+
+-- Covering index (all query columns in the index)
+CREATE INDEX idx_covering ON orders(user_id, status)
+  INCLUDE (created_at, total_amount);  -- PostgreSQL syntax`,
+      followup:['What is index cardinality and why does it matter?','How does a composite index column order affect query performance?']
+    },
+    {
+      id:'q2_3', imp:true,
+      q:'What are window functions?',
+      a:`Window functions perform calculations across a set of rows related to the current row <b>without grouping them</b> (all rows remain in result).<br><br>
+      <b>Ranking functions:</b><br>
+      • <code>ROW_NUMBER()</code> — unique sequential number (1,2,3,4)<br>
+      • <code>RANK()</code> — gaps after ties (1,2,2,4)<br>
+      • <code>DENSE_RANK()</code> — no gaps after ties (1,2,2,3)<br>
+      • <code>NTILE(n)</code> — divides rows into n equal buckets<br><br>
+      <b>Offset functions:</b><br>
+      • <code>LAG(col, n)</code> — value from n rows before<br>
+      • <code>LEAD(col, n)</code> — value from n rows after<br>
+      • <code>FIRST_VALUE()</code>, <code>LAST_VALUE()</code>`,
+      code:`SELECT
+  name,
+  dept_id,
+  salary,
+  ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rn,
+  RANK()       OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk,
+  DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS dense_rnk,
+  SUM(salary)  OVER (PARTITION BY dept_id)                      AS dept_total,
+  LAG(salary, 1) OVER (PARTITION BY dept_id ORDER BY salary)    AS prev_salary
+FROM employees;`,
+      followup:['What is the difference between ROWS BETWEEN and RANGE BETWEEN in a window frame?','Can window functions be used in WHERE clause?']
+    },
+    {
+      id:'q2_4', imp:true,
+      q:'What are Common Table Expressions (CTEs)?',
+      a:`A CTE is a <b>named temporary result set</b> defined with the <code>WITH</code> clause. Benefits:<br>
+      • Improved readability vs nested subqueries<br>
+      • Can be referenced multiple times in the same query<br>
+      • Supports <b>recursion</b> for hierarchical data (WITH RECURSIVE)<br><br>
+      CTEs are not always materialised — the optimizer may inline them. Use <code>MATERIALIZED</code> in PostgreSQL to force storage.`,
+      code:`-- Simple CTE
+WITH high_earners AS (
+  SELECT dept_id, AVG(salary) AS avg_sal
+  FROM employees
+  GROUP BY dept_id
+  HAVING AVG(salary) > 70000
+)
+SELECT d.name, h.avg_sal
+FROM departments d
+JOIN high_earners h ON d.id = h.dept_id;
+
+-- Recursive CTE: org chart (all reports under manager 1)
+WITH RECURSIVE org AS (
+  -- Anchor: start with the top-level manager
+  SELECT id, name, manager_id, 1 AS level
+  FROM employees WHERE id = 1
+
+  UNION ALL
+
+  -- Recursive: find direct reports of each found employee
+  SELECT e.id, e.name, e.manager_id, o.level + 1
+  FROM employees e
+  JOIN org o ON e.manager_id = o.id
+)
+SELECT level, name FROM org ORDER BY level, name;`,
+      followup:['What is the maximum recursion depth for recursive CTEs?','When would you use a CTE over a temp table?']
+    },
+    {
+      id:'q2_5',
+      q:'What are stored procedures and functions? What is the difference?',
+      a:`<table>
+        <tr><th></th><th>Stored Procedure</th><th>Function</th></tr>
+        <tr><td><b>Returns</b></td><td>Optional (output params)</td><td>Must return a value</td></tr>
+        <tr><td><b>Use in SELECT</b></td><td>No</td><td>Yes</td></tr>
+        <tr><td><b>Transactions</b></td><td>Can have COMMIT/ROLLBACK</td><td>Cannot (in most DBs)</td></tr>
+        <tr><td><b>DML</b></td><td>Yes</td><td>Varies by DB</td></tr>
+      </table>`,
+      code:`-- Stored Procedure
+CREATE PROCEDURE get_dept_employees(IN dept_id INT)
+BEGIN
+  SELECT * FROM employees WHERE dept_id = dept_id;
+END;
+
+CALL get_dept_employees(5);
+
+-- Function (returns value, usable in SELECT)
+CREATE FUNCTION get_full_name(first VARCHAR(50), last VARCHAR(50))
+RETURNS VARCHAR(100)
+LANGUAGE SQL
+AS $$
+  SELECT first || ' ' || last;
+$$;
+
+SELECT id, get_full_name(first_name, last_name) FROM employees;`,
+      followup:['Can you call a stored procedure inside a function?','What are the security implications of EXECUTE permission on stored procedures?']
+    },
+    {
+      id:'q2_6', imp:true,
+      q:'What are transactions? What are ACID properties?',
+      a:`A <b>transaction</b> is a unit of work that must be completed fully or not at all.<br><br>
+      <b>ACID properties:</b><br>
+      • <span style="color:var(--red)">Atomicity</span> — all operations succeed or all are rolled back<br>
+      • <span style="color:var(--green)">Consistency</span> — DB moves from one valid state to another (constraints respected)<br>
+      • <span style="color:var(--blue)">Isolation</span> — concurrent transactions don't see each other's uncommitted changes<br>
+      • <b>Durability</b> — committed changes persist even after crashes (written to disk/WAL)`,
+      code:`-- Bank transfer: must be atomic (both succeed or both fail)
+BEGIN;
+
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+
+-- If anything fails between here, ROLLBACK
+COMMIT;
+
+-- With error handling (PostgreSQL)
+BEGIN;
+  UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+  SAVEPOINT after_debit;    -- partial save point
+  UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+
+  -- Oops, error? Roll back to savepoint only
+  ROLLBACK TO SAVEPOINT after_debit;
+COMMIT;`,
+      followup:['How does SAVEPOINT work?','What is the difference between implicit and explicit transactions?']
+    },
+    {
+      id:'q2_7',
+      q:'What is the difference between RANK(), DENSE_RANK(), and ROW_NUMBER()?',
+      a:`<table>
+        <tr><th>Function</th><th>Ties</th><th>Example output</th></tr>
+        <tr><td><code>ROW_NUMBER()</code></td><td>Always unique</td><td>1, 2, 3, 4, 5</td></tr>
+        <tr><td><code>RANK()</code></td><td>Same rank, then skips</td><td>1, 2, 2, 4, 5</td></tr>
+        <tr><td><code>DENSE_RANK()</code></td><td>Same rank, no skip</td><td>1, 2, 2, 3, 4</td></tr>
+      </table><br>
+      Use <code>DENSE_RANK()</code> when you want "top N per group" and need consecutive rank numbers.`,
+      code:`SELECT
+  name,
+  salary,
+  ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num,
+  RANK()       OVER (ORDER BY salary DESC) AS rnk,
+  DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rnk
+FROM employees;
+
+-- Output:
+-- name    salary  row_num  rnk  dense_rnk
+-- Alice   95000      1      1       1
+-- Bob     90000      2      2       2
+-- Carol   90000      3      2       2    ← tied!
+-- Dave    85000      4      4       3    ← RANK skips to 4; DENSE stays at 3`,
+      followup:['How would you get the top 3 employees per department using DENSE_RANK?']
+    },
+    {
+      id:'q2_8',
+      q:'What are views? When would you use them?',
+      a:`A <b>view</b> is a named virtual table based on a SELECT query. It doesn't store data (queried live each time).<br><br>
+      <b>Use cases:</b><br>
+      • Security — hide sensitive columns (e.g. salary) from certain users<br>
+      • Simplify complex queries — wrap multi-join logic in a named view<br>
+      • Abstraction — decouple application from table structure<br><br>
+      <b>Materialized view</b> — stores the result physically; must be refreshed. Used for expensive aggregations (data warehouses).`,
+      code:`-- Regular view
+CREATE VIEW active_employees AS
+SELECT id, name, dept_id, email
+FROM employees
+WHERE status = 'active';
+
+-- Query it like a table
+SELECT * FROM active_employees WHERE dept_id = 5;
+
+-- Materialized view (PostgreSQL)
+CREATE MATERIALIZED VIEW monthly_sales AS
+SELECT date_trunc('month', created_at) AS month,
+       SUM(total) AS revenue
+FROM orders
+GROUP BY 1;
+
+-- Refresh when data changes
+REFRESH MATERIALIZED VIEW monthly_sales;`,
+      followup:['Can you INSERT/UPDATE through a view?','What are the limitations of views?']
+    }
+  ],
+
+  3: [
+    {
+      id:'q3_1', imp:true,
+      q:'What are isolation levels in SQL? What are dirty reads, phantom reads, and non-repeatable reads?',
+      a:`<b>Read anomalies:</b><br>
+      • <b>Dirty read</b> — reading uncommitted data from another transaction (may be rolled back)<br>
+      • <b>Non-repeatable read</b> — same query within transaction returns different values (another tx committed update)<br>
+      • <b>Phantom read</b> — same query returns different set of rows (another tx inserted/deleted)<br><br>
+      <b>Isolation levels (weakest → strongest):</b><br>
+      <code>READ UNCOMMITTED</code> → <code>READ COMMITTED</code> → <code>REPEATABLE READ</code> → <code>SERIALIZABLE</code><br><br>
+      Default: READ COMMITTED in PostgreSQL, Oracle, SQL Server. REPEATABLE READ in MySQL InnoDB.`,
+      followup:['How does PostgreSQL handle SERIALIZABLE isolation?','What is the performance cost of higher isolation levels?']
+    },
+    {
+      id:'q3_2', imp:true,
+      q:'How do you optimise a slow SQL query?',
+      a:`<b>Diagnosis first:</b><br>
+      1. Run <code>EXPLAIN ANALYZE</code> — see actual execution plan and row counts<br>
+      2. Look for <b>Seq Scan</b> on large tables (needs index)<br>
+      3. Check estimated vs actual rows — big difference = stale statistics, run <code>ANALYZE</code><br><br>
+      <b>Fixes:</b><br>
+      • Add index on filtered/joined columns<br>
+      • Use composite index (equality cols first, then range cols)<br>
+      • Avoid <code>SELECT *</code> — select only needed columns<br>
+      • Avoid functions on indexed columns in WHERE<br>
+      • Replace <code>IN (subquery)</code> with <code>EXISTS</code> for large sets<br>
+      • Replace <code>OFFSET n</code> deep pagination with keyset pagination<br>
+      • Rewrite correlated subqueries as JOINs`,
+      code:`-- BAD: function on indexed column kills index usage
+SELECT * FROM orders WHERE YEAR(created_at) = 2024;
+
+-- GOOD: sargable predicate — uses index on created_at
+SELECT * FROM orders
+WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01';
+
+-- BAD: deep OFFSET pagination (scans 100,000 rows)
+SELECT * FROM posts ORDER BY id LIMIT 20 OFFSET 100000;
+
+-- GOOD: keyset pagination (uses index on id)
+SELECT * FROM posts WHERE id > 100000 ORDER BY id LIMIT 20;`,
+      followup:['What is a sargable predicate?','How do you read and interpret EXPLAIN ANALYZE output?']
+    },
+    {
+      id:'q3_3', imp:true,
+      q:'What is a query plan and how do you read it?',
+      a:`A <b>query plan</b> (execution plan) shows how the database engine will execute a query. Use <code>EXPLAIN</code> (estimated) or <code>EXPLAIN ANALYZE</code> (actual).<br><br>
+      <b>Key nodes to know:</b><br>
+      • <span style="color:var(--red)">Seq Scan</span> — full table scan; bad for large tables<br>
+      • <span style="color:var(--green)">Index Scan</span> — uses index to find rows; fast for selective queries<br>
+      • <span style="color:var(--green)">Index Only Scan</span> — all data from index (covering index); fastest<br>
+      • <b>Nested Loop</b> — good for small inner tables<br>
+      • <b>Hash Join</b> — builds hash table; good for large unsorted sets<br>
+      • <b>Merge Join</b> — requires sorted input; efficient for large sorted sets<br>
+      • <span style="color:var(--red)">Sort</span> — expensive without an index`,
+      code:`-- PostgreSQL EXPLAIN ANALYZE example
+EXPLAIN ANALYZE
+SELECT e.name, d.dept_name
+FROM employees e
+JOIN departments d ON e.dept_id = d.id
+WHERE e.salary > 80000;
+
+-- Output:
+-- Hash Join  (cost=15.00..95.50 rows=50 width=50)
+--            (actual time=0.312..1.234 rows=47 loops=1)
+--   Hash Cond: (e.dept_id = d.id)
+--   ->  Seq Scan on employees e
+--         Filter: (salary > 80000)
+--         Rows Removed by Filter: 953
+--   ->  Hash  (cost=8.00..8.00 rows=100 width=24)
+--         ->  Seq Scan on departments d
+-- Planning Time: 0.432 ms
+-- Execution Time: 1.567 ms`,
+      followup:['What does "cost" mean in a query plan?','How do you force PostgreSQL to use a specific index?']
+    },
+    {
+      id:'q3_4',
+      q:'What is database normalization? Explain 1NF, 2NF, 3NF, and BCNF.',
+      a:`Normalization eliminates data redundancy and update anomalies by decomposing tables into smaller, well-structured ones.<br><br>
+      <b>1NF – First Normal Form:</b> Atomic values only; no repeating groups; each row unique<br>
+      <b>2NF – Second Normal Form:</b> 1NF + no partial dependencies (non-key cols depend on WHOLE PK, not part of it)<br>
+      <b>3NF – Third Normal Form:</b> 2NF + no transitive dependencies (non-key → non-key)<br>
+      <b>BCNF – Boyce-Codd NF:</b> Stricter 3NF; every determinant must be a candidate key<br><br>
+      <b>Denormalization:</b> intentionally add redundancy for read performance (data warehouses, caching).`,
+      followup:['What is a transitive dependency?','When is denormalization the right choice?']
+    },
+    {
+      id:'q3_5', imp:true,
+      q:'What are triggers?',
+      a:`A <b>trigger</b> is a stored procedure that automatically executes in response to a DML event on a table.<br><br>
+      <b>Timing:</b> <code>BEFORE</code> or <code>AFTER</code> the DML event<br>
+      <b>Events:</b> <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code><br>
+      <b>Level:</b> per-row (<code>FOR EACH ROW</code>) or per-statement (<code>FOR EACH STATEMENT</code>)<br><br>
+      <b>Common uses:</b> audit logs, timestamp auto-update, enforcing complex business rules, cascading changes.`,
+      code:`-- Audit log trigger (PostgreSQL)
+CREATE TABLE employees_audit (
+  changed_at TIMESTAMP DEFAULT NOW(),
+  operation  VARCHAR(10),
+  emp_id     INT,
+  old_salary DECIMAL,
+  new_salary DECIMAL
+);
+
+CREATE OR REPLACE FUNCTION log_salary_change()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+  IF OLD.salary <> NEW.salary THEN
+    INSERT INTO employees_audit(operation, emp_id, old_salary, new_salary)
+    VALUES ('UPDATE', OLD.id, OLD.salary, NEW.salary);
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER salary_audit
+AFTER UPDATE ON employees
+FOR EACH ROW EXECUTE FUNCTION log_salary_change();`,
+      followup:['What is the performance impact of triggers?','Can triggers call other triggers (cascading triggers)?']
+    },
+    {
+      id:'q3_6',
+      q:'What is the N+1 query problem and how do you solve it?',
+      a:`The <b>N+1 problem</b> happens when you execute 1 query to fetch N records, then N additional queries to fetch related data for each.<br><br>
+      <b>Example:</b> Fetch 100 users → then 100 queries to get each user's orders = 101 queries total.<br><br>
+      <b>Solutions:</b><br>
+      • <b>JOIN</b> — fetch everything in one query<br>
+      • <b>Subquery</b> — use a correlated subquery or derived table<br>
+      • <b>Eager loading</b> — ORM-level (Hibernate <code>JOIN FETCH</code>, ActiveRecord <code>includes</code>)<br>
+      • <b>Batch loading</b> — load all IDs, then <code>WHERE id IN (...)</code> (DataLoader pattern)`,
+      code:`-- N+1 PROBLEM (bad — runs 1 + N queries)
+-- Query 1:
+SELECT id, name FROM users LIMIT 100;
+-- Then for each user (100 more queries):
+SELECT * FROM orders WHERE user_id = 1;
+SELECT * FROM orders WHERE user_id = 2;
+-- ... 98 more
+
+-- SOLUTION: single JOIN query
+SELECT u.name, o.id AS order_id, o.total
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+LIMIT 100;`,
+      followup:['How do ORMs help prevent N+1 queries?','What is the DataLoader pattern?']
+    },
+    {
+      id:'q3_7', imp:true,
+      q:'What are partitioning strategies in SQL?',
+      a:`<b>Partitioning</b> splits a large table into smaller physical pieces while presenting as one logical table.<br><br>
+      <b>Types:</b><br>
+      • <span style="color:var(--blue)">Range</span> — partition by value range (e.g. month, year). Common for time-series.<br>
+      • <span style="color:var(--green)">List</span> — partition by specific values (e.g. region = 'US', 'EU')<br>
+      • <span style="color:var(--red)">Hash</span> — partition by hash of key; even distribution<br><br>
+      <b>Benefits:</b> partition pruning (query only relevant partitions), faster DELETEs (drop whole partition), parallelism, better maintenance.`,
+      code:`-- Range partitioning by date (PostgreSQL)
+CREATE TABLE orders (
+  id         BIGINT,
+  created_at DATE NOT NULL,
+  total      DECIMAL
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE orders_2023 PARTITION OF orders
+  FOR VALUES FROM ('2023-01-01') TO ('2024-01-01');
+
+CREATE TABLE orders_2024 PARTITION OF orders
+  FOR VALUES FROM ('2024-01-01') TO ('2025-01-01');
+
+CREATE TABLE orders_2025 PARTITION OF orders
+  FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+
+-- Partition pruning: only scans orders_2024
+SELECT * FROM orders WHERE created_at >= '2024-06-01';`,
+      followup:['What is partition pruning and when does it NOT work?','How do you handle data that falls outside defined partition ranges?']
+    },
+    {
+      id:'q3_8',
+      q:'What is a covering index?',
+      a:`A <b>covering index</b> is an index that contains all columns needed to satisfy a query — so the DB can answer the query from the index alone <b>without touching the table</b> (no heap fetch / table lookup).<br><br>
+      This is called an <b>Index Only Scan</b> in PostgreSQL. Much faster because:<br>
+      • Index pages are smaller and cache better<br>
+      • Avoids random I/O to table heap<br><br>
+      PostgreSQL syntax: <code>CREATE INDEX ... INCLUDE (extra_col)</code> — adds columns to leaf nodes without affecting sort order.`,
+      code:`-- Query: get order totals for a user, filtered by status
+SELECT user_id, status, created_at, total
+FROM orders
+WHERE user_id = 42 AND status = 'paid';
+
+-- Covering index: all query columns in one index
+CREATE INDEX idx_orders_covering
+ON orders(user_id, status)
+INCLUDE (created_at, total);  -- PostgreSQL 11+
+
+-- EXPLAIN shows "Index Only Scan" — never touches the table!
+-- vs regular index which shows "Index Scan" (still hits table)`,
+      followup:['What is the difference between Index Scan and Index Only Scan?','Are there downsides to covering indexes?']
+    }
+  ],
+
+  4: [
+    {
+      id:'q4_1', imp:true,
+      q:'What is the difference between OLTP and OLAP? How do you design for each?',
+      a:`<b>OLTP (Online Transaction Processing):</b><br>
+      • Many small, fast read/write transactions<br>
+      • Normalized schema (3NF) — minimize redundancy<br>
+      • Row-oriented storage (fetch complete rows)<br>
+      • Optimised for concurrent writes with low latency<br>
+      • Examples: PostgreSQL, MySQL, Oracle<br><br>
+      <b>OLAP (Online Analytical Processing):</b><br>
+      • Complex aggregations over large datasets<br>
+      • Denormalized (star or snowflake schema)<br>
+      • Column-oriented storage — read one column of millions of rows fast<br>
+      • Optimised for throughput on analytical queries<br>
+      • Examples: Redshift, BigQuery, Snowflake, ClickHouse<br><br>
+      <b>Star schema:</b> central fact table + dimension tables (denormalized). <b>Snowflake schema:</b> normalized dimension tables.`,
+      followup:['What is a data lake vs a data warehouse?','When would you use Redshift vs PostgreSQL?']
+    },
+    {
+      id:'q4_2', imp:true,
+      q:'What is sharding? How does horizontal vs vertical scaling differ?',
+      a:`<b>Vertical scaling (scale-up):</b> bigger machine (more CPU, RAM, faster disk). Has limits and single point of failure.<br><br>
+      <b>Horizontal scaling (scale-out) / Sharding:</b> split data across multiple database instances.<br><br>
+      <b>Sharding approaches:</b><br>
+      • <b>Range</b> — user_id 1-1M on shard 1, 1M-2M on shard 2 (hotspots risk)<br>
+      • <b>Hash</b> — <code>user_id % N</code> (even distribution, hard to rebalance)<br>
+      • <b>Consistent hashing</b> — minimize redistribution when adding nodes<br><br>
+      <b>Challenges:</b><br>
+      • Cross-shard JOINs are expensive/impossible<br>
+      • Distributed transactions (2-phase commit)<br>
+      • Rebalancing when adding shards`,
+      followup:['What is consistent hashing?','How does Vitess handle MySQL sharding?']
+    },
+    {
+      id:'q4_3',
+      q:'What is replication? What are the tradeoffs of read replicas?',
+      a:`<b>Replication:</b> copying data from a primary DB to one or more replica DBs.<br><br>
+      <b>Primary-replica setup:</b><br>
+      • Writes go to primary only<br>
+      • Reads can be distributed to replicas<br>
+      • Replicas apply changes from primary's WAL / binlog<br><br>
+      <b>Read replica tradeoffs:</b><br>
+      • <span style="color:var(--green)">Pro:</span> scale read throughput, offload analytics queries<br>
+      • <span style="color:var(--red)">Con:</span> <b>replication lag</b> — replica may be seconds behind<br>
+      • <b>Read-your-writes problem:</b> user writes, reads immediately from replica, sees stale data<br>
+      • <b>Failover:</b> promoting replica to primary is not instant — potential data loss with async replication<br><br>
+      <b>Sync vs async:</b> synchronous replication guarantees no data loss but adds write latency.`,
+      followup:['How do you handle the read-your-writes problem with replicas?','What is semi-synchronous replication?']
+    },
+    {
+      id:'q4_4', imp:true,
+      q:'What are common SQL anti-patterns?',
+      a:`<ul>
+        <li><b>SELECT *</b> — fetches unneeded columns; breaks when schema changes; prevents index-only scans</li>
+        <li><b>Functions in WHERE on indexed cols</b> — <code>WHERE LOWER(email) = 'x'</code> kills index; use functional index instead</li>
+        <li><b>Leading wildcard in LIKE</b> — <code>WHERE name LIKE '%smith'</code> can't use index; full scan</li>
+        <li><b>OFFSET for deep pagination</b> — <code>OFFSET 100000</code> scans 100,000 rows every time; use keyset</li>
+        <li><b>NOT IN with NULLs</b> — returns no rows if subquery contains any NULL; use NOT EXISTS</li>
+        <li><b>Implicit type conversion</b> — <code>WHERE id = '42'</code> (string vs int) may skip index</li>
+        <li><b>No bind parameters</b> — string concatenation = SQL injection risk + no plan caching</li>
+        <li><b>OR in JOIN conditions</b> — often prevents index use; rewrite with UNION</li>
+      </ul>`,
+      followup:['How do bind parameters improve query plan caching?','What is a functional index and when to use it?']
+    },
+    {
+      id:'q4_5',
+      q:'What is the difference between row-store and column-store databases?',
+      a:`<b>Row-store (traditional RDBMS):</b><br>
+      • Stores all columns of a row together on disk<br>
+      • Fast for OLTP: insert/update one row, read full row<br>
+      • Poor for analytics: <code>SELECT SUM(revenue)</code> must read all columns<br>
+      • Examples: PostgreSQL, MySQL, SQL Server<br><br>
+      <b>Column-store (columnar):</b><br>
+      • Stores each column separately<br>
+      • Fast for OLAP: sum one column of 1M rows without reading other columns<br>
+      • Excellent compression (similar values in a column)<br>
+      • <b>Vectorized execution</b> — process large batches of same-type values with SIMD<br>
+      • Examples: ClickHouse, Redshift, Snowflake, DuckDB, Parquet (file format)<br><br>
+      <b>Hybrid:</b> PAX (Partition Attributes Across) — row groups, columnar within groups (Parquet, ORC).`,
+      followup:['How does columnar compression work (run-length encoding, dictionary encoding)?','What is DuckDB and when would you use it?']
+    },
+    {
+      id:'q4_6', imp:true,
+      q:'How does PostgreSQL MVCC work?',
+      a:`<b>MVCC (Multi-Version Concurrency Control)</b> allows readers and writers to coexist without blocking each other.<br><br>
+      <b>How it works:</b><br>
+      • Each row has <code>xmin</code> (transaction ID that inserted it) and <code>xmax</code> (transaction ID that deleted/updated it)<br>
+      • A transaction with ID <code>T</code> sees rows where <code>xmin ≤ T</code> and (<code>xmax = 0</code> or <code>xmax > T</code>)<br>
+      • UPDATE creates a NEW row version; old version stays until cleaned up<br>
+      • DELETE sets <code>xmax</code> on the row; doesn't immediately free space<br><br>
+      <b>VACUUM:</b> removes dead row versions (rows where <code>xmax</code> is committed and no active transaction can see them).<br><br>
+      <b>Transaction ID wraparound:</b> 32-bit counter; after ~2 billion transactions, IDs wrap around. Must run VACUUM before this or DB will freeze.`,
+      followup:['What is autovacuum and when does it not keep up?','What is VACUUM FULL vs regular VACUUM?','What is the visibility map in PostgreSQL?']
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// CODING PROBLEMS
+// ═══════════════════════════════════════════════════
+const CODE = {
+  1: [
+    {
+      id:'c1_1', title:'Find Duplicates and Count', diff:'easy',
+      desc:'Find all duplicate names in a users table and count how many times each appears.',
+      code:`-- Find all names that appear more than once, sorted by count
+SELECT
+  name,
+  COUNT(*) AS cnt
+FROM users
+GROUP BY name
+HAVING COUNT(*) > 1
+ORDER BY cnt DESC;
+
+-- To find duplicate rows based on multiple columns
+SELECT
+  email, phone,
+  COUNT(*) AS cnt
+FROM users
+GROUP BY email, phone
+HAVING COUNT(*) > 1;`
+    },
+    {
+      id:'c1_2', title:'Second Highest Salary', diff:'easy',
+      desc:'Find the second highest salary from an employees table. Handle the case where it may not exist.',
+      code:`-- Method 1: Subquery (classic, works everywhere)
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+-- Method 2: LIMIT/OFFSET
+SELECT DISTINCT salary AS second_highest
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+
+-- Method 3: DENSE_RANK (handles ties correctly)
+SELECT salary AS second_highest
+FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+  FROM employees
+) ranked
+WHERE rnk = 2
+LIMIT 1;`
+    },
+    {
+      id:'c1_3', title:'JOIN Across 3 Tables', diff:'easy',
+      desc:'Find all users who ordered a specific product. Join users, orders, and order_items tables.',
+      code:`-- users → orders → order_items → products
+-- Find users who ordered product_id = 42
+
+SELECT DISTINCT u.id, u.name, u.email
+FROM users u
+INNER JOIN orders o       ON u.id = o.user_id
+INNER JOIN order_items oi ON o.id = oi.order_id
+INNER JOIN products p     ON oi.product_id = p.id
+WHERE p.name = 'Widget Pro'
+ORDER BY u.name;
+
+-- With order count per user
+SELECT
+  u.name,
+  COUNT(DISTINCT o.id) AS order_count,
+  SUM(oi.quantity)     AS total_units
+FROM users u
+JOIN orders o       ON u.id = o.user_id
+JOIN order_items oi ON o.id = oi.order_id
+WHERE oi.product_id = 42
+GROUP BY u.id, u.name;`
+    }
+  ],
+
+  2: [
+    {
+      id:'c2_1', title:'Running Total with Window Function', diff:'medium',
+      desc:'Calculate a running (cumulative) balance per user across their transactions, ordered by date.',
+      code:`-- Running total of transaction amounts per user
+SELECT
+  user_id,
+  transaction_date,
+  amount,
+  SUM(amount) OVER (
+    PARTITION BY user_id
+    ORDER BY transaction_date
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+  ) AS running_balance
+FROM transactions
+ORDER BY user_id, transaction_date;
+
+-- Also show running count and running average
+SELECT
+  user_id,
+  transaction_date,
+  amount,
+  SUM(amount)   OVER (PARTITION BY user_id ORDER BY transaction_date) AS running_total,
+  COUNT(*)      OVER (PARTITION BY user_id ORDER BY transaction_date) AS tx_number,
+  AVG(amount)   OVER (PARTITION BY user_id ORDER BY transaction_date) AS running_avg
+FROM transactions;`
+    },
+    {
+      id:'c2_2', title:'CTE: Recursive Org Chart', diff:'medium',
+      desc:'Given an employees table with manager_id, find all direct and indirect reports under a given manager.',
+      code:`-- employees(id, name, manager_id)
+-- Get full hierarchy under manager with id = 1
+
+WITH RECURSIVE org_chart AS (
+  -- Anchor: start with the specified manager
+  SELECT
+    id,
+    name,
+    manager_id,
+    1 AS depth,
+    name AS path
+  FROM employees
+  WHERE id = 1
+
+  UNION ALL
+
+  -- Recursive: find each employee's direct reports
+  SELECT
+    e.id,
+    e.name,
+    e.manager_id,
+    oc.depth + 1,
+    oc.path || ' > ' || e.name
+  FROM employees e
+  INNER JOIN org_chart oc ON e.manager_id = oc.id
+)
+SELECT
+  depth,
+  REPEAT('  ', depth - 1) || name AS indented_name,
+  path
+FROM org_chart
+ORDER BY path;`
+    },
+    {
+      id:'c2_3', title:'Top N Per Group', diff:'medium',
+      desc:'Find the top 3 highest-paid employees in each department.',
+      code:`-- Top 3 earners per department using DENSE_RANK
+SELECT dept_id, name, salary, dept_rank
+FROM (
+  SELECT
+    dept_id,
+    name,
+    salary,
+    DENSE_RANK() OVER (
+      PARTITION BY dept_id
+      ORDER BY salary DESC
+    ) AS dept_rank
+  FROM employees
+) ranked
+WHERE dept_rank <= 3
+ORDER BY dept_id, dept_rank;
+
+-- Alternative: show department name with join
+SELECT d.name AS department, e.name, e.salary, r.dept_rank
+FROM (
+  SELECT id, dept_id, name, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS dept_rank
+  FROM employees
+) r
+JOIN employees e ON r.id = e.id
+JOIN departments d ON r.dept_id = d.id
+WHERE r.dept_rank <= 3;`
+    }
+  ],
+
+  3: [
+    {
+      id:'c3_1', title:'Pivot Table with CASE', diff:'hard',
+      desc:'Transform row data to columns: show total sales per product category as separate columns for each month.',
+      code:`-- Source: sales(sale_date, category, amount)
+-- Goal: one row per month with columns: Electronics, Clothing, Food
+
+SELECT
+  DATE_TRUNC('month', sale_date) AS month,
+  SUM(CASE WHEN category = 'Electronics' THEN amount ELSE 0 END) AS Electronics,
+  SUM(CASE WHEN category = 'Clothing'    THEN amount ELSE 0 END) AS Clothing,
+  SUM(CASE WHEN category = 'Food'        THEN amount ELSE 0 END) AS Food,
+  SUM(amount) AS total
+FROM sales
+GROUP BY DATE_TRUNC('month', sale_date)
+ORDER BY month;
+
+-- PostgreSQL dynamic pivot using crosstab (tablefunc extension)
+-- For truly dynamic columns (unknown categories at query time),
+-- you need dynamic SQL or application-level pivot.`
+    },
+    {
+      id:'c3_2', title:'Gap and Islands Problem', diff:'hard',
+      desc:'Find consecutive date ranges in an attendance table — group rows into contiguous "islands".',
+      code:`-- attendance(user_id, attend_date)
+-- Find contiguous attendance periods per user
+
+WITH numbered AS (
+  SELECT
+    user_id,
+    attend_date,
+    -- ROW_NUMBER increments by 1, dates increment by 1 for consecutive days
+    -- So (date - row_number) is constant for consecutive rows = same "island"
+    attend_date - ROW_NUMBER() OVER (
+      PARTITION BY user_id ORDER BY attend_date
+    )::INT * INTERVAL '1 day' AS island_id
+  FROM attendance
+),
+islands AS (
+  SELECT
+    user_id,
+    MIN(attend_date) AS start_date,
+    MAX(attend_date) AS end_date,
+    COUNT(*)         AS days_present
+  FROM numbered
+  GROUP BY user_id, island_id
+)
+SELECT
+  user_id,
+  start_date,
+  end_date,
+  days_present,
+  (end_date - start_date + 1) AS range_days
+FROM islands
+ORDER BY user_id, start_date;`
+    },
+    {
+      id:'c3_3', title:'Pagination: Keyset vs OFFSET', diff:'medium',
+      desc:'Demonstrate why OFFSET is slow for deep pagination and how to use keyset pagination instead.',
+      code:`-- BAD: OFFSET pagination
+-- To get page 5000 (20 items per page), DB must:
+-- 1. Scan and sort 100,000 rows
+-- 2. Discard first 99,980
+-- 3. Return next 20
+-- Gets slower with every page!
+
+SELECT id, title, created_at
+FROM posts
+ORDER BY created_at DESC, id DESC
+LIMIT 20 OFFSET 100000;  -- scans 100,020 rows!
+
+-- ─────────────────────────────────────────────────
+
+-- GOOD: Keyset (cursor) pagination
+-- Client stores last seen (created_at, id) from previous page
+-- Next page: WHERE (created_at, id) < (last_seen_created_at, last_seen_id)
+
+SELECT id, title, created_at
+FROM posts
+WHERE (created_at, id) < ('2024-06-15 10:30:00', 50123)
+ORDER BY created_at DESC, id DESC
+LIMIT 20;
+
+-- Requires composite index:
+CREATE INDEX idx_posts_pagination ON posts(created_at DESC, id DESC);
+-- Always O(log n) regardless of page depth!`
+    }
+  ],
+
+  4: [
+    {
+      id:'c4_1', title:'Query Optimization Challenge', diff:'hard',
+      desc:'Take a slow query, read the EXPLAIN plan, add the right index, and show the improvement.',
+      code:`-- Slow query: no index on filtered columns
+SELECT u.name, o.total, o.created_at
+FROM orders o
+JOIN users u ON o.user_id = u.id
+WHERE o.status = 'pending'
+  AND o.created_at >= '2024-01-01';
+
+-- EXPLAIN (before) shows:
+-- Seq Scan on orders (cost=0..15420.00 rows=823 width=52)
+--   Filter: (status = 'pending' AND created_at >= '2024-01-01')
+--   Rows Removed by Filter: 99177
+
+-- Add composite index (equality first, then range)
+CREATE INDEX idx_orders_status_date
+  ON orders(status, created_at DESC);
+
+-- EXPLAIN (after) shows:
+-- Index Scan using idx_orders_status_date on orders
+--   (cost=0.43..124.56 rows=823 width=52)
+--   Index Cond: (status = 'pending' AND created_at >= '2024-01-01')
+
+-- For a covering index (avoid table lookup entirely):
+CREATE INDEX idx_orders_covering
+  ON orders(status, created_at DESC)
+  INCLUDE (user_id, total);
+-- → Index Only Scan (fastest!)`
+    },
+    {
+      id:'c4_2', title:'Upsert / Merge Pattern', diff:'hard',
+      desc:'Insert a row if it does not exist; update it if it does. Idempotent upsert for ETL pipelines.',
+      code:`-- PostgreSQL: INSERT ... ON CONFLICT DO UPDATE (UPSERT)
+INSERT INTO products (sku, name, price, updated_at)
+VALUES ('ABC-123', 'Widget Pro', 29.99, NOW())
+ON CONFLICT (sku) DO UPDATE SET
+  name       = EXCLUDED.name,
+  price      = EXCLUDED.price,
+  updated_at = EXCLUDED.updated_at;
+
+-- ON CONFLICT DO NOTHING (idempotent insert, ignore duplicates)
+INSERT INTO user_roles (user_id, role)
+VALUES (42, 'admin')
+ON CONFLICT (user_id, role) DO NOTHING;
+
+-- MySQL: INSERT ... ON DUPLICATE KEY UPDATE
+INSERT INTO products (sku, name, price)
+VALUES ('ABC-123', 'Widget Pro', 29.99)
+ON DUPLICATE KEY UPDATE
+  name  = VALUES(name),
+  price = VALUES(price);
+
+-- SQL Standard MERGE (SQL Server, Oracle, PostgreSQL 15+)
+MERGE INTO products AS target
+USING (VALUES ('ABC-123', 'Widget Pro', 29.99)) AS src(sku, name, price)
+ON target.sku = src.sku
+WHEN MATCHED THEN
+  UPDATE SET name = src.name, price = src.price
+WHEN NOT MATCHED THEN
+  INSERT (sku, name, price) VALUES (src.sku, src.name, src.price);`
+    },
+    {
+      id:'c4_3', title:'Hierarchical Data: Adjacency List vs Nested Set', diff:'hard',
+      desc:'Compare two approaches for storing tree structures in SQL. Show how to query descendants in each.',
+      code:`-- ═══════════════════════════════════════
+-- APPROACH 1: Adjacency List (simple)
+-- ═══════════════════════════════════════
+-- employees(id, name, manager_id)
+-- Pro: easy inserts/moves, intuitive
+-- Con: multi-level queries need recursive CTE or app-side
+
+-- Get all descendants: recursive CTE (shown in coding problem 2)
+
+-- ═══════════════════════════════════════
+-- APPROACH 2: Nested Set (Celko)
+-- ═══════════════════════════════════════
+-- nodes(id, name, lft, rgt)
+-- A node contains all nodes where lft BETWEEN parent.lft AND parent.rgt
+-- Pro: extremely fast reads (all descendants in one range query)
+-- Con: expensive inserts/moves (must update lft/rgt of MANY rows)
+
+-- Get all descendants of node with id=1 (lft=1, rgt=20)
+SELECT child.*
+FROM nodes parent
+JOIN nodes child ON child.lft BETWEEN parent.lft AND parent.rgt
+WHERE parent.id = 1;
+
+-- ═══════════════════════════════════════
+-- APPROACH 3: Materialized Path (best balance)
+-- ═══════════════════════════════════════
+-- nodes(id, name, path)  e.g. path = '/1/4/7/'
+-- Pro: readable, fast prefix queries
+-- Con: path string length grows
+
+SELECT * FROM nodes WHERE path LIKE '/1/%';  -- all descendants of 1
+
+-- Or use PostgreSQL ltree extension for type-safe hierarchical paths`
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// TRICKY QUESTIONS
+// ═══════════════════════════════════════════════════
+const TRICKY = {
+  3: [
+    {
+      q:'What does `SELECT * FROM a, b` produce?',
+      a:'Implicit CROSS JOIN (cartesian product) — every row of a multiplied by every row of b. If a has 100 rows and b has 100 rows = 10,000 rows returned. Always use explicit JOIN syntax with an ON condition.'
+    },
+    {
+      q:'Why is COUNT(1) the same as COUNT(*) in most databases?',
+      a:'COUNT(*) counts all rows including those with NULLs. COUNT(1) also counts all rows — the literal 1 is never NULL. They produce identical results. COUNT(column) is different — it ignores NULLs. Modern optimisers treat COUNT(*) and COUNT(1) identically.'
+    },
+    {
+      q:'What is the difference between `IN` and `EXISTS` for subqueries?',
+      a:'IN evaluates the subquery first, builds the full result set, then checks membership — slow if subquery returns many rows. EXISTS short-circuits as soon as the first match is found — better for large correlated subqueries. Also: NOT IN with NULLs returns no rows; NOT EXISTS handles NULLs correctly.'
+    }
+  ],
+  4: [
+    {
+      q:'What happens when you add an index to a production table with millions of rows?',
+      a:'A regular CREATE INDEX takes an ACCESS SHARE lock and blocks writes in many DBs. In PostgreSQL: CREATE INDEX CONCURRENTLY avoids a full write lock (takes longer but allows concurrent DML). MySQL InnoDB: online DDL. Always test in non-peak hours, monitor replication lag, and have a rollback plan.'
+    },
+    {
+      q:'What is the Halloween Problem in SQL?',
+      a:'When an UPDATE uses an index that the same query also scans — the same row can be updated multiple times in one statement. Example: UPDATE salaries SET salary = salary * 1.1 WHERE salary < 100000 — if the index is on salary, updated rows may re-enter the scan range. DBs prevent this by materializing the scan results before applying updates.'
+    },
+    {
+      q:'Why does `NOT IN` behave unexpectedly with NULLs?',
+      a:'`NOT IN (1, 2, NULL)` returns NO rows because comparison with NULL is UNKNOWN (not TRUE), and NOT UNKNOWN = UNKNOWN. The entire predicate evaluates to UNKNOWN, which is treated like FALSE. Fix: use NOT EXISTS, or filter NULLs: WHERE id NOT IN (SELECT id FROM t WHERE id IS NOT NULL).'
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const LS_DONE = 'sql_prep_done';
+const LS_BKD  = 'sql_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderQA(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = QA[level].map((q, i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')" title="Bookmark">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')" title="Mark done">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">SQL</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoding(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff-badge ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px;color:var(--text2)">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">SQL</div><pre>${esc(p.code)}</pre></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTricky(containerId, level) {
+  const el = document.getElementById(containerId);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div style="color:var(--text);font-size:15px">${esc(t.a)}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qs = QA[level] || [];
+  const doneCount = qs.filter(q => done.has(q.id)).length;
+  const bkdCount  = qs.filter(q => bkd.has(q.id)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${impCount}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${doneCount}</span><div class="sl">Done</div></div>
+    <div class="sc"><span class="sn">${bkdCount}</span><div class="sl">Bookmarked</div></div>
+  `;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const doneCount = all.filter(q => done.has(q.id)).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done (${pct}%)`;
+
+  for (let l = 1; l <= 4; l++) {
+    const qs = QA[l] || [];
+    const lDone = qs.filter(q => done.has(q.id)).length;
+    const lPct = qs.length ? Math.round((lDone/qs.length)*100) : 0;
+    const el = document.getElementById('pct' + l);
+    if (el) el.textContent = lPct > 0 ? lPct + '%' : '';
+  }
+
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+// ═══════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════
+function toggleQ(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleCP(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (done.has(id)) {
+    done.delete(id);
+    el.classList.remove('done');
+    el.querySelector('.dnbtn').textContent = '⬜';
+  } else {
+    done.add(id);
+    el.classList.add('done');
+    el.querySelector('.dnbtn').textContent = '✅';
+  }
+  saveDone();
+  updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (bkd.has(id)) {
+    bkd.delete(id);
+    el.classList.remove('bkd');
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  } else {
+    bkd.add(id);
+    el.classList.add('bkd');
+    el.querySelector('.bkbtn').textContent = '🔖';
+  }
+  saveBkd();
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('.ltab').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll(`.ltab[data-l="${level}"]`).forEach(el => el.classList.add('on'));
+  document.querySelectorAll('#sb .lbtn').forEach((el,i) => {
+    el.classList.toggle('on', i+1 === level);
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSearch(val) {
+  const q = val.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.qc').forEach(el => {
+    const text = el.querySelector('.qq').textContent.toLowerCase();
+    if (!q || text.includes(q)) {
+      el.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      el.classList.add('hidden');
+    }
+  });
+  document.getElementById('nores').style.display = (q && visibleCount === 0) ? 'block' : 'none';
+}
+
+function resetProg() {
+  if (!confirm('Reset all progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(LS_DONE);
+  localStorage.removeItem(LS_BKD);
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent = '⬜';
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+(function init() {
+  for (let l = 1; l <= 4; l++) {
+    renderQA('qa' + l, l);
+    renderCoding('cp' + l, l);
+    renderTricky('trk' + l, l);
+    renderStats('st' + l, l);
+  }
+  [...done].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('done'); el.querySelector('.dnbtn').textContent = '✅'; }
+  });
+  [...bkd].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('bkd'); el.querySelector('.bkbtn').textContent = '🔖'; }
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>

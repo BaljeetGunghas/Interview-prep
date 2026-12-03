@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f0f4ff;
+  --surface:#ffffff;
+  --border:#d4e0f5;
+  --text:#1a2742;
+  --text2:#4a6080;
+  --l1:#0f9d58;--l1s:#d4f5e9;
+  --l2:#3178c6;--l2s:#dbeafe;
+  --l3:#e67e22;--l3s:#fde9d0;
+  --l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;
+  --red:#c0392b;--green:#0f9d58;--blue:#3178c6;
+  --code:#1e2433;
+  --sb:#1a2f4a;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Patrick Hand','Comic Sans MS',cursive;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  font-size:16px;
+  line-height:1.78;
+}
+
+#sb{
+  width:260px;min-width:260px;
+  background:var(--sb);
+  color:#e2e8f0;
+  position:fixed;top:0;left:0;
+  height:100vh;overflow-y:auto;
+  z-index:200;
+  display:flex;flex-direction:column;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#60a5fa;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+
+.skill-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;
+  background:rgba(96,165,250,.1);
+  border:1px solid rgba(96,165,250,.25);
+  border-radius:8px;
+  font-size:14px;color:#60a5fa;
+  font-family:'Patrick Hand',cursive;
+  margin-bottom:4px;
+}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+
+.lbtn{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:9px 12px;
+  background:none;border:none;border-radius:8px;
+  color:rgba(255,255,255,.65);
+  font-family:'Patrick Hand',cursive;font-size:15px;
+  cursor:pointer;margin-bottom:3px;
+  transition:all .2s;text-align:left;
+}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.lbtn.on{background:rgba(255,255,255,.1)}
+
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#60a5fa;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+
+.r{color:var(--red);font-weight:600}
+.g{color:var(--green);font-weight:600}
+.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}
+.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}
+.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}
+.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}
+.qc[data-level="4"] .qn{background:var(--l4)}
+
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+
+.fu{margin-top:10px;padding:10px 14px;background:rgba(49,120,198,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+
+.trk{background:var(--surface);border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+
+@media(max-width:768px){
+  #sb{transform:translateX(-260px);transition:transform .3s}
+  #sb.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #mob{display:flex!important}
+  #cont{padding:16px 16px 60px}
+}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+
+@media print{
+  #sb,#mob,.qacts,.arr{display:none!important}
+  #main{margin-left:0}
+  .qb,.cpb{display:block!important}
+  body{background:#fff}
+  .qc{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<nav id="sb">
+  <div class="sb-logo">
+    <h2>🔷 Interview Prep</h2>
+    <p>Baljeet Singh · Senior Engineer</p>
+  </div>
+
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">
+      🔷 TypeScript
+      <a href="react.html">← React</a>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)">
+      <span class="badge b1">1</span>Beginner
+      <span class="lbtn-pct" id="pct1"></span>
+    </button>
+    <button class="lbtn" onclick="go(2)">
+      <span class="badge b2">2</span>Intermediate
+      <span class="lbtn-pct" id="pct2"></span>
+    </button>
+    <button class="lbtn" onclick="go(3)">
+      <span class="badge b3">3</span>Advanced
+      <span class="lbtn-pct" id="pct3"></span>
+    </button>
+    <button class="lbtn" onclick="go(4)">
+      <span class="badge b4">4</span>Expert
+      <span class="lbtn-pct" id="pct4"></span>
+    </button>
+  </div>
+
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="cont">
+
+    <!-- LEVEL 1 -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1">
+        <span style="font-size:28px">🌱</span>
+        <div><h2>Level 1 – Beginner</h2><p>Types, interfaces, enums, unions, type inference, basic annotations</p></div>
+      </div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Using <code>any</code> everywhere — defeats the purpose of TypeScript entirely</li>
+          <li>Not running <code>tsc --strict</code> — misses null checks and strict function types</li>
+          <li>Using type assertion <code>as</code> to silence errors instead of fixing the type</li>
+        </ul>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>TypeScript is a superset of JS — all valid JS is valid TS</li>
+          <li><code>any</code> = opt out of type checking; <code>unknown</code> = type-safe opt-out</li>
+          <li>Prefer <code>const</code> for narrower literal types</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 2 -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2">
+        <span style="font-size:28px">⚙️</span>
+        <div><h2>Level 2 – Intermediate</h2><p>Generics, utility types, type guards, keyof, index signatures, overloads</p></div>
+      </div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Forgetting to constrain generics — use <code>T extends object</code> when needed</li>
+          <li>Using type intersection when union is more accurate</li>
+          <li>Not using utility types — reinventing <code>Partial</code>, <code>Pick</code>, <code>Omit</code></li>
+        </ul>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Generics are erased at runtime — zero overhead</li>
+          <li>Utility types are just mapped/conditional types under the hood</li>
+          <li><code>keyof T</code> returns a union of string literal types (keys of T)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 3 -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3">
+        <span style="font-size:28px">🔥</span>
+        <div><h2>Level 3 – Advanced</h2><p>Mapped types, conditional types, template literals, satisfies, decorators</p></div>
+      </div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Conditional types distribute over union types — <code>T extends U ? X : Y</code></li>
+          <li>Mapped types iterate over <code>keyof</code> — <code>{ [K in keyof T]: ... }</code></li>
+          <li><code>infer</code> only works inside an <code>extends</code> clause of a conditional type</li>
+          <li>Missing exhaustive checks with <code>never</code> is a common advanced bug</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 4 -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4">
+        <span style="font-size:28px">🏆</span>
+        <div><h2>Level 4 – Expert / Senior Engineer</h2><p>Variance, declaration files, project references, recursive types, compiler API</p></div>
+      </div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip">
+        <h3>💡 Senior Interview Tip</h3>
+        <p>When discussing types: mention <b>keep types readable first</b> — overly complex types slow the compiler and confuse teammates. If a type needs a 10-line comment to explain, simplify it. Use <code>strict</code> mode — it catches 90% of real bugs.</p>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>TS types exist <b>only at compile time</b> — zero runtime cost</li>
+          <li><code>strict</code> mode enables strictNullChecks, strictFunctionTypes, noImplicitAny</li>
+          <li>Keep types simple and readable — complexity is a code smell</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+const QA = {
+  1: [
+    {
+      id:'ts1_1', imp:true,
+      q:'What is TypeScript and why use it over JavaScript?',
+      a:`TypeScript is a <b>statically-typed superset of JavaScript</b> that compiles to plain JS. It adds optional type annotations, interfaces, enums, and generics.<br><br>
+      <b>Why use it:</b><br>
+      • <b>Catch errors at compile time</b> — not at runtime<br>
+      • <b>Better IDE support</b> — autocomplete, refactoring, go-to-definition<br>
+      • <b>Self-documenting code</b> — types are live documentation<br>
+      • <b>Safer refactoring</b> — the compiler tells you what broke<br>
+      • Compiles to any JS version (ES3–ESNext) via <code>tsc</code>`,
+      followup:['What is the TypeScript compiler (tsc)?','Can you use TypeScript with Node.js?','What is tsconfig.json?']
+    },
+    {
+      id:'ts1_2', imp:true,
+      q:'What are the basic types in TypeScript?',
+      a:`TS has all JS primitives plus extras:<br>
+      <b>Primitives:</b> <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>symbol</code>, <code>bigint</code><br>
+      <b>Special:</b> <code>any</code> (opt-out), <code>unknown</code> (safe opt-out), <code>never</code> (unreachable), <code>void</code> (no return)<br>
+      <b>Collections:</b> <code>string[]</code> or <code>Array&lt;string&gt;</code>, tuple <code>[string, number]</code><br>
+      <b>Object:</b> <code>object</code>, <code>Record&lt;K,V&gt;</code>, interfaces, type aliases`,
+      code:`let name: string = 'Baljeet';
+let age: number = 30;
+let active: boolean = true;
+let tags: string[] = ['ts', 'js'];
+let pair: [string, number] = ['score', 99];
+let anything: unknown = fetchData(); // must narrow before use`,
+      followup:['What is the difference between null and undefined in TypeScript?','When would you use the never type?']
+    },
+    {
+      id:'ts1_3', imp:true,
+      q:'What is the difference between `interface` and `type`?',
+      a:`Both describe object shapes, but differ in capability:<br><br>
+      <b>interface:</b><br>
+      • Extendable via <code>extends</code> and <b>declaration merging</b><br>
+      • Can be implemented by classes<br>
+      • Preferred for public APIs and object shapes<br><br>
+      <b>type:</b><br>
+      • Can represent unions, intersections, primitives, tuples<br>
+      • Cannot be re-opened (no declaration merging)<br>
+      • Use for unions, mapped types, utility types`,
+      code:`interface User { name: string; age: number }
+interface Admin extends User { role: string } // extends
+
+type ID = string | number;              // union — only type can do this
+type AdminUser = User & { role: string }; // intersection
+
+// Declaration merging (interface only)
+interface Window { myLib: MyLib }  // adds to existing Window`,
+      followup:['When would you choose interface over type?','Can a class implement a type alias?','What is declaration merging?']
+    },
+    {
+      id:'ts1_4', imp:true,
+      q:'What is type inference in TypeScript?',
+      a:`TypeScript <b>automatically determines the type</b> of a variable from its value — you don't always need to annotate.<br><br>
+      <b>Benefits:</b> less boilerplate, still type-safe.<br>
+      <b>When to annotate explicitly:</b> function parameters, return types, complex objects, when inference is too wide.`,
+      code:`let x = 42;           // inferred: number
+let msg = 'hello';     // inferred: string
+const arr = [1, 2, 3]; // inferred: number[]
+
+// Function — params NOT inferred, return IS
+function add(a: number, b: number) {
+  return a + b; // return type inferred as number
+}`,
+      followup:['What is contextual typing?','When does TypeScript infer `any`?','What is the difference between widening and narrowing?']
+    },
+    {
+      id:'ts1_5',
+      q:'What are enums in TypeScript?',
+      a:`Enums define a set of named constants. TypeScript supports <b>numeric</b> (auto-increment), <b>string</b>, and <b>const</b> (inlined) enums.<br><br>
+      <b>const enum</b>: values are inlined at compile time — no runtime object generated.`,
+      code:`enum Direction { Up, Down, Left, Right } // 0,1,2,3
+
+enum Status { Active = 'ACTIVE', Inactive = 'INACTIVE' }
+
+const enum Color { Red = 1, Green, Blue } // inlined — no JS object
+let c: Color = Color.Green; // compiles to: let c = 2`,
+      followup:['What is the difference between enum and union of string literals?','Why do some teams avoid enums in favor of const objects?']
+    },
+    {
+      id:'ts1_6', imp:true,
+      q:'What are union and intersection types?',
+      a:`<b>Union (A | B):</b> value is <i>one of</i> the types. Use when a value can be multiple things.<br>
+      <b>Intersection (A &amp; B):</b> value must satisfy <i>all</i> types. Use to combine shapes.<br><br>
+      Union = OR. Intersection = AND.`,
+      code:`type StringOrNum = string | number;
+let id: StringOrNum = 'abc'; // or 42
+
+type Named = { name: string };
+type Aged  = { age: number };
+type Person = Named & Aged; // must have both name AND age
+const p: Person = { name: 'Baljeet', age: 30 };`,
+      followup:['How do you narrow a union type?','What is a discriminated union?','Can you intersect primitive types?']
+    },
+    {
+      id:'ts1_7', imp:true,
+      q:'What is the difference between `any` and `unknown`?',
+      a:`<b>any:</b> completely opts out of type checking. You can do anything with it — unsafe. Avoid!<br>
+      <b>unknown:</b> type-safe alternative. You cannot use the value until you <b>narrow</b> its type with <code>typeof</code>, <code>instanceof</code>, or a type guard.`,
+      code:`let a: any = 'hello';
+a.toFixed(); // TS allows — no error, but crashes at runtime!
+
+let u: unknown = fetchData();
+// u.toFixed(); // Error! Must narrow first:
+if (typeof u === 'number') u.toFixed(); // OK after narrowing`,
+      followup:['When would you legitimately use any?','What is the never type and how does it relate to unknown?']
+    },
+    {
+      id:'ts1_8',
+      q:'What are optional and readonly properties?',
+      a:`<b>Optional (<code>?</code>):</b> property may or may not be present. Type becomes <code>T | undefined</code>.<br>
+      <b>Readonly:</b> property cannot be reassigned after creation. Enforced at compile time only.`,
+      code:`interface Config {
+  host: string;
+  port?: number;        // optional — may be undefined
+  readonly apiKey: string; // cannot be changed after assignment
+}
+
+const cfg: Config = { host: 'localhost', apiKey: 'abc' };
+// cfg.apiKey = 'new'; // Error: Cannot assign to 'apiKey'`,
+      followup:['What is the difference between readonly and const?','How do you make all properties of a type optional?']
+    }
+  ],
+
+  2: [
+    {
+      id:'ts2_1', imp:true,
+      q:'What are generics in TypeScript?',
+      a:`Generics let you write <b>reusable, type-safe components</b> that work over a variety of types using a <b>type parameter</b> <code>&lt;T&gt;</code>.<br><br>
+      • Generic functions, interfaces, and classes<br>
+      • <b>Constraints:</b> <code>T extends SomeType</code> to restrict what T can be<br>
+      • Erased at compile time — zero runtime cost`,
+      code:`function identity<T>(x: T): T { return x; }
+identity<string>('hello'); // T = string
+identity(42);              // T inferred as number
+
+interface ApiResponse<T> {
+  data: T;
+  error: string | null;
+  loading: boolean;
+}`,
+      followup:['What is a generic constraint?','Can you have multiple type parameters?','What is the difference between generics and any?']
+    },
+    {
+      id:'ts2_2', imp:true,
+      q:'What are TypeScript utility types?',
+      a:`Built-in mapped/conditional types that transform existing types:<br><br>
+      • <code>Partial&lt;T&gt;</code> — all props optional<br>
+      • <code>Required&lt;T&gt;</code> — all props required<br>
+      • <code>Readonly&lt;T&gt;</code> — all props readonly<br>
+      • <code>Pick&lt;T,K&gt;</code> — select subset of keys<br>
+      • <code>Omit&lt;T,K&gt;</code> — remove subset of keys<br>
+      • <code>Record&lt;K,V&gt;</code> — object with keys K and values V<br>
+      • <code>Exclude&lt;T,U&gt;</code>, <code>Extract&lt;T,U&gt;</code>, <code>NonNullable&lt;T&gt;</code><br>
+      • <code>ReturnType&lt;T&gt;</code>, <code>Parameters&lt;T&gt;</code>`,
+      code:`interface User { id: number; name: string; email: string }
+
+type PartialUser = Partial<User>;         // all optional
+type UserPreview = Pick<User, 'id'|'name'>; // only id & name
+type NoEmail    = Omit<User, 'email'>;    // everything except email
+type UserMap    = Record<string, User>;   // { [key: string]: User }`,
+      followup:['How is Partial<T> implemented internally?','What is the difference between Omit and Exclude?','How do you get the return type of a function?']
+    },
+    {
+      id:'ts2_3', imp:true,
+      q:'What are type guards? How do you narrow types?',
+      a:`Type guards are expressions that <b>narrow the type</b> of a value within a conditional block.<br><br>
+      • <code>typeof</code> — narrows primitives<br>
+      • <code>instanceof</code> — narrows class instances<br>
+      • <code>in</code> — narrows by property presence<br>
+      • <b>Discriminated unions</b> — narrow by literal discriminant<br>
+      • <b>User-defined type guard:</b> function returning <code>value is Type</code>`,
+      code:`function process(val: string | number) {
+  if (typeof val === 'string') val.toUpperCase(); // string here
+}
+
+function isUser(x: unknown): x is User {
+  return typeof x === 'object' && x !== null && 'name' in x;
+}`,
+      followup:['What is a discriminated union?','How does the in operator narrow types?','What is the difference between type assertion and type guard?']
+    },
+    {
+      id:'ts2_4',
+      q:'What is the `keyof` operator and how is it used?',
+      a:`<code>keyof T</code> produces a <b>union of the string/symbol keys</b> of type T. Used with generics for type-safe property access.`,
+      code:`interface User { id: number; name: string; email: string }
+type UserKeys = keyof User; // 'id' | 'name' | 'email'
+
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key]; // fully type-safe, return type is T[K]
+}
+const name = getProperty(user, 'name'); // string`,
+      followup:['What is the difference between keyof and Object.keys()?','What is T[K] (indexed access type)?']
+    },
+    {
+      id:'ts2_5', imp:true,
+      q:'What are index signatures? When do you use them?',
+      a:`Index signatures allow objects with <b>dynamic keys</b> of a known value type. Use when you don't know key names in advance.`,
+      code:`interface StringMap { [key: string]: string }
+interface NumberMap { [key: string]: number }
+
+const scores: NumberMap = {};
+scores['alice'] = 95;  // OK
+// scores['bob'] = 'A'; // Error: string not assignable to number
+
+// Mixed: specific keys + index signature
+interface Config {
+  host: string;           // known key
+  [key: string]: unknown; // any other keys
+}`,
+      followup:['What is the difference between Record<K,V> and an index signature?','Can you mix index signatures with specific properties?']
+    },
+    {
+      id:'ts2_6',
+      q:'What are function overloads in TypeScript?',
+      a:`Overloads let you define <b>multiple call signatures</b> for a function so callers get specific return types based on argument types.<br>
+      You write the overload signatures first, then one implementation that handles all cases.`,
+      code:`function format(x: string): string;
+function format(x: number): string;
+function format(x: string | number): string {
+  if (typeof x === 'string') return x.trim();
+  return x.toFixed(2);
+}
+const s = format('hello '); // return type: string
+const n = format(3.14159);  // return type: string`,
+      followup:['When are overloads better than union types?','How do overloads work with methods in classes?']
+    },
+    {
+      id:'ts2_7', imp:true,
+      q:'What is the difference between `never` and `void`?',
+      a:`<b>void:</b> function <i>returns</i> but produces no useful value (returns <code>undefined</code>).<br>
+      <b>never:</b> function <i>never returns</i> — it throws or runs forever.<br><br>
+      <code>never</code> is also used in <b>exhaustive checks</b> to ensure all union cases are handled.`,
+      code:`function log(): void { console.log('hi'); } // returns undefined
+
+function fail(msg: string): never { throw new Error(msg); }
+
+function assertExhaustive(x: never): never { throw new Error('missed case'); }
+
+type Shape = 'circle' | 'square';
+function area(s: Shape) {
+  if (s === 'circle') return Math.PI;
+  if (s === 'square') return 1;
+  return assertExhaustive(s); // TS error if Shape gains a new member
+}`,
+      followup:['How is never used in conditional types?','What is the bottom type?']
+    },
+    {
+      id:'ts2_8',
+      q:'What is declaration merging in TypeScript?',
+      a:`When TS finds <b>multiple declarations with the same name</b>, it merges them into a single definition.<br><br>
+      Works for: interfaces, namespaces, enums, and module augmentation. Does NOT work for type aliases.`,
+      code:`interface Animal { name: string }
+interface Animal { age: number }  // merged!
+// Animal now = { name: string; age: number }
+
+// Module augmentation — extend a 3rd-party type
+import 'express';
+declare module 'express' {
+  interface Request { userId?: string }
+}`,
+      followup:['What is module augmentation?','How do you add properties to global objects like Window?']
+    }
+  ],
+
+  3: [
+    {
+      id:'ts3_1', imp:true,
+      q:'What are mapped types?',
+      a:`Mapped types <b>transform each property</b> of an existing type using the syntax <code>{ [K in keyof T]: NewType }</code>.<br><br>
+      You can add/remove modifiers: <code>+?</code>, <code>-?</code>, <code>+readonly</code>, <code>-readonly</code>`,
+      code:`type Nullable<T> = { [K in keyof T]: T[K] | null };
+type Optional<T> = { [K in keyof T]?: T[K] };     // same as Partial<T>
+type Mutable<T>  = { -readonly [K in keyof T]: T[K] }; // remove readonly
+
+type Flags<T> = { [K in keyof T]: boolean };
+type UserFlags = Flags<User>; // { id: boolean; name: boolean; ... }`,
+      followup:['How do you remap keys in a mapped type (as clause)?','What is the difference between mapped types and index signatures?']
+    },
+    {
+      id:'ts3_2', imp:true,
+      q:'What are conditional types?',
+      a:`Conditional types select a type based on a condition: <code>T extends U ? X : Y</code>.<br><br>
+      • <b>Distributive</b> — when T is a naked type parameter, distributes over unions<br>
+      • <b>infer</b> — capture a type within the condition`,
+      code:`type IsString<T> = T extends string ? true : false;
+type A = IsString<string>; // true
+type B = IsString<number>; // false
+
+// Built-in ReturnType uses conditional + infer:
+type ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
+type Fn = () => string;
+type R = ReturnType<Fn>; // string`,
+      followup:['How do you prevent distribution in conditional types?','What is the infer keyword?','How do you flatten an array type?']
+    },
+    {
+      id:'ts3_3', imp:true,
+      q:'What are template literal types?',
+      a:`Template literal types perform <b>string manipulation at the type level</b>, using the same backtick syntax as JS template literals.<br><br>
+      Built-in helpers: <code>Uppercase</code>, <code>Lowercase</code>, <code>Capitalize</code>, <code>Uncapitalize</code>`,
+      code:`type EventName = \`on\${Capitalize<string>}\`; // 'onClick', 'onChange'...
+type CssUnit  = \`\${number}px\` | \`\${number}rem\`;
+
+type Getter<T extends string> = \`get\${Capitalize<T>}\`;
+type FnName = Getter<'name'>; // 'getName'
+
+type Actions = 'create' | 'update' | 'delete';
+type ApiRoute = \`/api/\${Actions}\`; // '/api/create' | '/api/update' | ...`,
+      followup:['How do template literal types help with event handler typing?','What are the string manipulation utility types?']
+    },
+    {
+      id:'ts3_4',
+      q:'What are discriminated unions?',
+      a:`A discriminated union is a union of types sharing a <b>common literal discriminant field</b> that TS uses to narrow the type. Used for state machines, action types, result types.`,
+      code:`type Shape =
+  | { kind: 'circle';   radius: number }
+  | { kind: 'square';   side: number }
+  | { kind: 'rectangle'; w: number; h: number };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case 'circle':    return Math.PI * s.radius ** 2;
+    case 'square':    return s.side ** 2;
+    case 'rectangle': return s.w * s.h;
+  }
+}`,
+      followup:['How does discriminated union help with exhaustive checks?','What is a tagged union?']
+    },
+    {
+      id:'ts3_5', imp:true,
+      q:'What is the `satisfies` operator (TS 4.9)?',
+      a:`<code>satisfies</code> validates that a value matches a type <b>without widening it</b>. The variable keeps its narrow inferred type, but TS checks it satisfies the constraint.<br><br>
+      Useful when you want both type-safety AND the precise inferred type.`,
+      code:`type ColorMap = Record<string, string | number[]>;
+
+// Without satisfies — type is ColorMap, loses precision
+const palette: ColorMap = { red: [255,0,0], green: '#00ff00' };
+
+// With satisfies — TS validates shape but keeps narrow types
+const p = { red: [255,0,0], green: '#00ff00' } satisfies ColorMap;
+p.red.map(v => v * 2); // OK — TS knows red is number[]`,
+      followup:['How is satisfies different from a type annotation?','What problem does satisfies solve that as does not?']
+    },
+    {
+      id:'ts3_6',
+      q:'What are decorators in TypeScript?',
+      a:`Decorators are <b>functions that modify classes, methods, properties, or parameters</b> at definition time. Requires <code>"experimentalDecorators": true</code> in tsconfig.<br><br>
+      Heavily used in Angular, NestJS, TypeORM. Stage 3 TC39 proposal now also supported natively.`,
+      code:`function Log(target: any, key: string, desc: PropertyDescriptor) {
+  const orig = desc.value;
+  desc.value = function(...args: any[]) {
+    console.log(\`Calling \${key} with\`, args);
+    return orig.apply(this, args);
+  };
+}
+
+class Service {
+  @Log
+  fetchUser(id: number) { /* ... */ }
+}`,
+      followup:['What is the difference between class and method decorators?','How do decorators work in Angular vs NestJS?']
+    },
+    {
+      id:'ts3_7',
+      q:'What is structural typing (duck typing) in TypeScript?',
+      a:`TypeScript uses <b>structural typing</b> — compatibility is based on <b>shape</b>, not name. Any object with the required properties is assignable, regardless of how it was created.`,
+      code:`interface Printable { print(): void }
+
+class Document { print() { console.log('doc'); } }
+class Photo    { print() { console.log('photo'); } }
+
+function render(p: Printable) { p.print(); }
+
+render(new Document()); // OK — has print()
+render(new Photo());    // OK — has print()
+render({ print: () => {} }); // OK — anonymous object also works`,
+      followup:['How is structural typing different from nominal typing?','What is excess property checking?']
+    },
+    {
+      id:'ts3_8', imp:true,
+      q:'What is `infer` in conditional types?',
+      a:`<code>infer</code> declares a type variable <b>within a conditional type's extends clause</b> to capture a matched type. Used to extract component types.`,
+      code:`type UnpackPromise<T> = T extends Promise<infer U> ? U : T;
+type R = UnpackPromise<Promise<string>>; // string
+
+type UnpackArray<T> = T extends (infer U)[] ? U : T;
+type E = UnpackArray<number[]>; // number
+
+type FirstArg<T> = T extends (first: infer A, ...rest: any[]) => any ? A : never;
+type FA = FirstArg<(x: string, y: number) => void>; // string`,
+      followup:['How is infer used to implement Parameters<T>?','Can you use infer multiple times in one conditional type?']
+    }
+  ],
+
+  4: [
+    {
+      id:'ts4_1', imp:true,
+      q:'What is covariance and contravariance in TypeScript?',
+      a:`<b>Covariant</b> (return types): a subtype can be used where a supertype is expected — you can widen return types.<br>
+      <b>Contravariant</b> (parameter types): with <code>strictFunctionTypes</code>, function parameters are checked contravariantly — you must narrow parameter types.<br><br>
+      Rule: <i>return types are covariant, parameter types are contravariant</i>.`,
+      code:`type Animal = { name: string };
+type Dog = Animal & { breed: string };
+
+// Covariant return: (Dog is a subtype of Animal — OK)
+type GetAnimal = () => Animal;
+type GetDog    = () => Dog;
+let fn: GetAnimal = (() => ({ name:'Rex', breed:'Lab' })); // OK
+
+// Contravariant params: handler for Animal can handle Dog, not vice versa
+type HandleAnimal = (a: Animal) => void;
+type HandleDog    = (d: Dog) => void;
+// let h: HandleDog = ((a: Animal) => {}); // Error with strictFunctionTypes`,
+      followup:['What is strictFunctionTypes and what does it enable?','Why are method signatures bivariant in TypeScript?']
+    },
+    {
+      id:'ts4_2', imp:true,
+      q:'How do you write declaration files (.d.ts)?',
+      a:`Declaration files provide <b>type information for JS code</b> without implementation. Used to type third-party libraries or legacy JS.<br><br>
+      • <code>declare module</code> — type a module<br>
+      • <code>declare global</code> — add to global scope<br>
+      • Automatically consumed by TS — place alongside JS or in <code>@types/</code>`,
+      code:`// mylib.d.ts — typing an untyped JS module
+declare module 'mylib' {
+  export function greet(name: string): string;
+  export const version: string;
+}
+
+// global.d.ts — extend Window
+declare global {
+  interface Window { analytics: Analytics }
+}
+
+// typing CSS modules
+declare module '*.css' { const styles: Record<string, string>; export default styles; }`,
+      followup:['What is the @types npm scope?','How do you create ambient declarations?','What is skipLibCheck in tsconfig?']
+    },
+    {
+      id:'ts4_3',
+      q:'What are project references in TypeScript?',
+      a:`Project references let you <b>split a large codebase into smaller TS projects</b> that reference each other. Enables incremental builds and clear dependency boundaries.<br><br>
+      Benefits: faster builds (only rebuild changed projects), enforce module boundaries, support monorepos.`,
+      code:`// tsconfig.json (root)
+{
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/api" },
+    { "path": "./packages/web" }
+  ]
+}
+
+// packages/shared/tsconfig.json
+{ "compilerOptions": { "composite": true, "outDir": "./dist" } }
+
+// Build: tsc --build (builds in dependency order)`,
+      followup:['What is composite: true in tsconfig?','How do project references compare to monorepo tools like Turborepo?']
+    },
+    {
+      id:'ts4_4', imp:true,
+      q:'How does TypeScript handle deeply recursive types?',
+      a:`TS has depth limits on recursive types to prevent infinite loops. Workarounds:<br>
+      • Use <b>tail recursion with an accumulator</b><br>
+      • Use <code>interface</code> (lazily evaluated) instead of <code>type</code> for some patterns<br>
+      • Libraries like <code>type-fest</code> use proven patterns`,
+      code:`// Naive DeepReadonly — hits depth limits on deep objects
+type DeepReadonly<T> = {
+  readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K];
+};
+
+// Tree node — interface avoids immediate recursion
+interface TreeNode<T> {
+  value: T;
+  children: TreeNode<T>[]; // OK — interface is lazily resolved
+}`,
+      followup:['What is the TS recursion depth limit?','How do you use accumulator pattern in types?']
+    },
+    {
+      id:'ts4_5',
+      q:'What is the TypeScript compiler API?',
+      a:`The TS compiler API provides <b>programmatic access</b> to the TypeScript compiler — parse source files, inspect ASTs, perform type-checking, and emit output.<br><br>
+      Used in: codemods, linters (ESLint TS rules), code generators, IDEs.`,
+      code:`import ts from 'typescript';
+
+const program = ts.createProgram(['./src/index.ts'], {});
+const checker = program.getTypeChecker();
+
+for (const sourceFile of program.getSourceFiles()) {
+  ts.forEachChild(sourceFile, node => {
+    if (ts.isFunctionDeclaration(node) && node.name) {
+      const type = checker.getTypeAtLocation(node);
+      console.log(node.name.text, checker.typeToString(type));
+    }
+  });
+}`,
+      followup:['How is the TS compiler API used in ts-morph?','What is an AST transformer?']
+    },
+    {
+      id:'ts4_6',
+      q:'What are advanced patterns: Builder and Fluent API with types?',
+      a:`A type-safe <b>Builder / Fluent API</b> uses generics to track state at the type level — the available methods change based on what has already been called.`,
+      code:`class QueryBuilder<T> {
+  private filters: Partial<T> = {};
+  private fields?: (keyof T)[];
+
+  select<K extends keyof T>(...keys: K[]): QueryBuilder<Pick<T, K>> {
+    this.fields = keys as any;
+    return this as any;
+  }
+
+  where(filter: Partial<T>): this {
+    this.filters = { ...this.filters, ...filter };
+    return this;
+  }
+
+  build(): { fields?: (keyof T)[]; filters: Partial<T> } {
+    return { fields: this.fields, filters: this.filters };
+  }
+}`,
+      followup:['How do you make a builder pattern that enforces required steps at compile time?']
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      id:'tsc1_1', title:'Type a function and interface', diff:'easy',
+      desc:'Create a User interface, type a function that takes User and returns a greeting string. Show array typing and optional properties.',
+      code:`interface User {
+  id: number;
+  name: string;
+  email?: string; // optional
+}
+
+function greet(user: User): string {
+  return \`Hello, \${user.name}!\${user.email ? ' (' + user.email + ')' : ''}\`;
+}
+
+const users: User[] = [{ id: 1, name: 'Baljeet' }, { id: 2, name: 'Alice', email: 'a@a.com' }];
+users.forEach(u => console.log(greet(u)));`,
+      complexity:'Type-checked at compile time, zero runtime cost'
+    },
+    {
+      id:'tsc1_2', title:'Enum state machine', diff:'easy',
+      desc:'Create an OrderStatus enum, function that returns the next valid status. Type-safe switch.',
+      code:`enum OrderStatus { Pending, Processing, Shipped, Delivered, Cancelled }
+
+function nextStatus(current: OrderStatus): OrderStatus {
+  switch (current) {
+    case OrderStatus.Pending:    return OrderStatus.Processing;
+    case OrderStatus.Processing: return OrderStatus.Shipped;
+    case OrderStatus.Shipped:    return OrderStatus.Delivered;
+    default: throw new Error(\`No next status for: \${OrderStatus[current]}\`);
+  }
+}`,
+      complexity:'Exhaustive at compile time with strict mode'
+    },
+    {
+      id:'tsc1_3', title:'Generic identity function', diff:'easy',
+      desc:'Write identity<T>(x: T): T. Write a typed wrapper for localStorage.getItem.',
+      code:`function identity<T>(x: T): T { return x; }
+
+function getStorageItem<T>(key: string, fallback: T): T {
+  const raw = localStorage.getItem(key);
+  if (raw === null) return fallback;
+  try { return JSON.parse(raw) as T; }
+  catch { return fallback; }
+}
+
+const theme = getStorageItem<string>('theme', 'light');
+const count = getStorageItem<number>('count', 0);`,
+      complexity:'Generic — reusable, fully typed'
+    }
+  ],
+
+  2: [
+    {
+      id:'tsc2_1', title:'Generic API Response wrapper', diff:'medium',
+      desc:'ApiResponse<T> with data, error, loading. Generic useFetch-style signature.',
+      code:`interface ApiResponse<T> {
+  data: T | null;
+  error: string | null;
+  loading: boolean;
+}
+
+async function fetchData<T>(url: string): Promise<ApiResponse<T>> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.statusText);
+    const data: T = await res.json();
+    return { data, error: null, loading: false };
+  } catch (e) {
+    return { data: null, error: (e as Error).message, loading: false };
+  }
+}`,
+      complexity:'Generic wrapper reusable across all API calls'
+    },
+    {
+      id:'tsc2_2', title:'Implement DeepPartial<T>', diff:'medium',
+      desc:'Recursive mapped type making all properties optional at all depths.',
+      code:`type DeepPartial<T> = T extends object
+  ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : T;
+
+interface Config {
+  server: { host: string; port: number };
+  db: { url: string; poolSize: number };
+}
+
+function mergeConfig(base: Config, override: DeepPartial<Config>): Config {
+  return { ...base, ...override, server: { ...base.server, ...override.server } } as Config;
+}`,
+      complexity:'Recursive — depth-limited by TS compiler'
+    },
+    {
+      id:'tsc2_3', title:'Type-safe object pick utility', diff:'medium',
+      desc:'Implement typed pick<T, K extends keyof T>(obj: T, keys: K[]): Pick<T, K>.',
+      code:`function pick<T extends object, K extends keyof T>(obj: T, keys: K[]): Pick<T, K> {
+  return keys.reduce((acc, key) => {
+    acc[key] = obj[key];
+    return acc;
+  }, {} as Pick<T, K>);
+}
+
+const user = { id: 1, name: 'Baljeet', email: 'b@b.com', role: 'admin' };
+const preview = pick(user, ['id', 'name']); // type: { id: number; name: string }`,
+      complexity:'O(n) where n = keys.length'
+    }
+  ],
+
+  3: [
+    {
+      id:'tsc3_1', title:'Build Paths<T> type', diff:'hard',
+      desc:"Type that extracts all dot-notation paths from a nested object type: 'user' | 'user.name' | 'user.address.city'",
+      code:`type Paths<T, Prefix extends string = ''> = {
+  [K in keyof T & string]:
+    Prefix extends '' ? K | (T[K] extends object ? Paths<T[K], K> : never)
+                      : \`\${Prefix}.\${K}\` | (T[K] extends object ? Paths<T[K], \`\${Prefix}.\${K}\`> : never)
+}[keyof T & string];
+
+type Profile = { user: { name: string; address: { city: string } } };
+type P = Paths<Profile>; // 'user' | 'user.name' | 'user.address' | 'user.address.city'`,
+      complexity:'Recursive — may hit TS depth limits on deep objects'
+    },
+    {
+      id:'tsc3_2', title:'Type-safe EventEmitter', diff:'hard',
+      desc:'EventEmitter<EventMap> where EventMap = { click: MouseEvent; keydown: KeyboardEvent }. on(event, handler) fully typed.',
+      code:`type EventMap = Record<string, unknown>;
+
+class TypedEmitter<T extends EventMap> {
+  private listeners: { [K in keyof T]?: Array<(e: T[K]) => void> } = {};
+
+  on<K extends keyof T>(event: K, handler: (e: T[K]) => void): this {
+    (this.listeners[event] ??= []).push(handler);
+    return this;
+  }
+
+  emit<K extends keyof T>(event: K, data: T[K]): void {
+    this.listeners[event]?.forEach(h => h(data));
+  }
+}`,
+      complexity:'Fully typed — wrong event/handler is a compile error'
+    },
+    {
+      id:'tsc3_3', title:'Implement Optional<T, K>', diff:'medium',
+      desc:'Make specific keys optional: Optional<User, "email" | "phone">.',
+      code:`type Optional<T, K extends keyof T> =
+  Omit<T, K> & Partial<Pick<T, K>>;
+
+interface User { id: number; name: string; email: string; phone: string }
+
+type UserCreate = Optional<User, 'email' | 'phone'>;
+// { id: number; name: string; email?: string; phone?: string }
+
+const u: UserCreate = { id: 1, name: 'Baljeet' }; // OK — email/phone optional`,
+      complexity:'Compile-time only — zero runtime cost'
+    }
+  ],
+
+  4: [
+    {
+      id:'tsc4_1', title:'Type-safe Redux actions', diff:'hard',
+      desc:'ActionCreator pattern, discriminated union of actions, typed dispatch.',
+      code:`type Action =
+  | { type: 'INCREMENT'; payload: number }
+  | { type: 'SET_USER';  payload: User }
+  | { type: 'LOGOUT' };
+
+function createAction<T extends Action['type']>(
+  type: T,
+  ...args: Extract<Action, { type: T }> extends { payload: infer P } ? [P] : []
+): Extract<Action, { type: T }> {
+  return (args.length ? { type, payload: args[0] } : { type }) as any;
+}
+
+const inc = createAction('INCREMENT', 5); // { type: 'INCREMENT', payload: 5 }`,
+      complexity:'Fully typed — wrong payload is a compile error'
+    },
+    {
+      id:'tsc4_2', title:'Builder pattern with types', diff:'hard',
+      desc:'QueryBuilder<T> with .select<K>().where().build() fully typed.',
+      code:`type QueryState<T, Selected extends keyof T = keyof T> = {
+  model: new () => T;
+  fields: Selected[];
+  filters: Partial<T>;
+};
+
+class QB<T, S extends keyof T = keyof T> {
+  constructor(private state: QueryState<T, S>) {}
+  select<K extends keyof T>(...f: K[]): QB<T, K> {
+    return new QB({ ...this.state, fields: f } as any);
+  }
+  where(f: Partial<T>): this { this.state.filters = f; return this; }
+  build(): Pick<T, S>[] { return [] as any; /* execute query */ }
+}`,
+      complexity:'Type-safe builder — wrong fields caught at compile time'
+    },
+    {
+      id:'tsc4_3', title:'Recursive DeepReadonly', diff:'hard',
+      desc:'Type DeepReadonly<T> that makes all nested properties readonly recursively.',
+      code:`type DeepReadonly<T> =
+  T extends (infer U)[]    ? ReadonlyArray<DeepReadonly<U>> :
+  T extends Map<infer K, infer V> ? ReadonlyMap<DeepReadonly<K>, DeepReadonly<V>> :
+  T extends Set<infer U>   ? ReadonlySet<DeepReadonly<U>> :
+  T extends object         ? { readonly [K in keyof T]: DeepReadonly<T[K]> } :
+  T;
+
+type Config = { server: { host: string; ports: number[] } };
+type FrozenConfig = DeepReadonly<Config>;
+// FrozenConfig.server.ports is ReadonlyArray<number>`,
+      complexity:'Handles arrays, Maps, Sets, and plain objects'
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    {
+      q:'What does `type A = string extends any ? 1 : 0` evaluate to? What about with a union?',
+      a:'<code>string extends any ? 1 : 0</code> = 1 (always, since everything extends any). Conditional types <b>distribute over union types</b> when T is a naked type parameter. With <code>T extends any ? T[] : never</code> and T = string | number, result is <code>string[] | number[]</code> — each union member is processed separately.'
+    },
+    {
+      q:'What is the difference between `Partial<T>` and `{ [K in keyof T]?: T[K] }`?',
+      a:'They are <b>equivalent</b>! <code>Partial&lt;T&gt;</code> is literally defined as <code>{ [P in keyof T]?: T[P] }</code>. Understanding this means you understand mapped types — Partial is not magic, it\'s a standard mapped type you could write yourself.'
+    },
+    {
+      q:'Can a type alias be recursive?',
+      a:'<b>Yes!</b> <code>type TreeNode&lt;T&gt; = { value: T; children: TreeNode&lt;T&gt;[] }</code> is valid. Recursive type aliases must be in an object type context (not direct primitive recursion like <code>type A = A</code>). For better performance with deep recursion, prefer <code>interface</code> which is lazily resolved.'
+    }
+  ],
+  4: [
+    {
+      q:'What is the difference between `interface Foo { (): void }` and `type Foo = () => void`?',
+      a:'Both describe a callable. Interface callable signature can <b>also have properties</b> (like <code>{ (): void; name: string }</code>). Type alias is cleaner for pure function types. Interface callable is used in frameworks like jQuery where <code>$</code> is both callable and has properties. For plain functions, prefer type alias.'
+    },
+    {
+      q:'Why does `const x = [] as string[]` differ from `const x: string[] = []`?',
+      a:'<code>as</code> is a <b>type assertion</b> — you\'re telling TS "trust me, I know better." TS does minimal checking. The annotation <code>: string[]</code> asks TS to <b>verify</b> the assignment is compatible. Prefer annotations. <code>as</code> is an escape hatch that can hide real type errors (e.g., <code>as unknown as string[]</code> is always unsafe).'
+    },
+    {
+      q:'What happens with `readonly` arrays and variance?',
+      a:'<code>ReadonlyArray&lt;T&gt;</code> is a <b>supertype</b> of <code>Array&lt;T&gt;</code> — you can assign a mutable array to a ReadonlyArray variable but not vice versa. <code>readonly T[]</code> is covariant. Regular <code>T[]</code> is bivariant for methods (due to TS\'s pre-strictFunctionTypes behavior). Using <code>ReadonlyArray</code> in function parameters is a good practice to signal no mutation.'
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const LS_DONE = 'ts_prep_done';
+const LS_BKD  = 'ts_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+function renderQA(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = QA[level].map((q, i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')" title="Bookmark">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')" title="Mark done">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">TypeScript</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoding(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff-badge ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px;color:var(--text2)">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">TypeScript</div><pre>${esc(p.code)}</pre></div>
+        ${p.complexity?`<p style="margin-top:8px"><span class="cx">⏱ ${esc(p.complexity)}</span></p>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTricky(containerId, level) {
+  const el = document.getElementById(containerId);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div style="color:#374151;font-size:15px">${t.a}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qs = QA[level] || [];
+  const doneCount = qs.filter(q => done.has(q.id)).length;
+  const bkdCount  = qs.filter(q => bkd.has(q.id)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${impCount}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${doneCount}</span><div class="sl">Done</div></div>
+    <div class="sc"><span class="sn">${bkdCount}</span><div class="sl">Bookmarked</div></div>
+  `;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const doneCount = all.filter(q => done.has(q.id)).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done (${pct}%)`;
+  for (let l = 1; l <= 4; l++) {
+    const qs = QA[l] || [];
+    const lDone = qs.filter(q => done.has(q.id)).length;
+    const lPct = qs.length ? Math.round((lDone/qs.length)*100) : 0;
+    const el = document.getElementById('pct' + l);
+    if (el) el.textContent = lPct > 0 ? lPct + '%' : '';
+  }
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+// ═══════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════
+function toggleQ(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleCP(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (done.has(id)) {
+    done.delete(id); el.classList.remove('done');
+    el.querySelector('.dnbtn').textContent = '⬜';
+  } else {
+    done.add(id); el.classList.add('done');
+    el.querySelector('.dnbtn').textContent = '✅';
+  }
+  saveDone(); updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (bkd.has(id)) {
+    bkd.delete(id); el.classList.remove('bkd');
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  } else {
+    bkd.add(id); el.classList.add('bkd');
+    el.querySelector('.bkbtn').textContent = '🔖';
+  }
+  saveBkd(); renderStats('st' + currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('#sb .lbtn').forEach((el,i) => {
+    el.classList.toggle('on', i+1 === level);
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSearch(val) {
+  const q = val.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.qc').forEach(el => {
+    const text = el.querySelector('.qq').textContent.toLowerCase();
+    if (!q || text.includes(q)) { el.classList.remove('hidden'); visibleCount++; }
+    else el.classList.add('hidden');
+  });
+  document.getElementById('nores').style.display = (q && visibleCount === 0) ? 'block' : 'none';
+}
+
+function resetProg() {
+  if (!confirm('Reset all TypeScript progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem('ts_prep_done'); localStorage.removeItem('ts_prep_bkd');
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent = '⬜';
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+(function init() {
+  for (let l = 1; l <= 4; l++) {
+    renderQA('qa' + l, l);
+    renderCoding('cp' + l, l);
+    renderTricky('trk' + l, l);
+    renderStats('st' + l, l);
+  }
+  [...done].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('done'); el.querySelector('.dnbtn').textContent = '✅'; }
+  });
+  [...bkd].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('bkd'); el.querySelector('.bkbtn').textContent = '🔖'; }
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>

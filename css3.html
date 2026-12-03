@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS3 – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f4ff;--surface:#ffffff;--border:#c7cef5;
+  --text:#1a1d4a;--text2:#4a4f8a;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#264de4;--l2s:#dce0fc;
+  --l3:#e67e22;--l3s:#fde9d0;--l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#0f9d58;--blue:#264de4;
+  --code:#1a1c33;--sb:#0f1138;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#818cf8;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.25);border-radius:8px;font-size:14px;color:#818cf8;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#818cf8;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(38,77,228,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🎨 Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🎨 CSS3 <a href="html5.html">← HTML5</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+
+    <!-- L1 -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>Box model, selectors, specificity, display, flexbox, units, pseudo-classes</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Not using <code>box-sizing: border-box</code> globally — layouts break unpredictably</li>
+        <li>Using <code>!important</code> to fix specificity instead of restructuring selectors</li>
+        <li>Forgetting that <code>z-index</code> only works on positioned elements</li>
+        <li>Using <code>px</code> for font-size (use <code>rem</code> for accessibility)</li>
+        <li>Mixing <code>margin: auto</code> without setting a width on block elements</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Default <code>box-sizing</code> is <code>content-box</code> — set <code>border-box</code> globally</li>
+        <li>Specificity: inline &gt; ID &gt; class/attribute &gt; element</li>
+        <li><code>em</code> is relative to parent; <code>rem</code> is relative to root (&lt;html&gt;)</li>
+        <li><code>display: inline-block</code> respects width/height unlike <code>inline</code></li>
+        <li><code>::before</code>/<code>::after</code> need <code>content</code> property to show</li>
+      </ul></div>
+    </div>
+
+    <!-- L2 -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Grid, variables, animations, media queries, BEM, z-index, advanced selectors</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Using <code>max-width</code> media queries (desktop-first) when mobile-first is cleaner</li>
+        <li>Animating <code>width/height</code> instead of <code>transform: scaleX/scaleY</code></li>
+        <li>Forgetting <code>will-change</code> can waste GPU memory if overused</li>
+        <li>Not using <code>gap</code> in flex/grid (using margins on children instead)</li>
+        <li>Forgetting BEM double underscore vs double hyphen: <code>__element</code> vs <code>--modifier</code></li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>CSS Grid = 2D layout; Flexbox = 1D layout</li>
+        <li>CSS variables cascade and can be overridden per component or theme</li>
+        <li>Mobile-first: use <code>min-width</code> media queries</li>
+        <li>Animations: use <code>transform</code> and <code>opacity</code> for GPU compositing</li>
+        <li>BEM keeps specificity flat — all selectors are single-class level</li>
+      </ul></div>
+    </div>
+
+    <!-- L3 -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Container queries, cascade layers, logical properties, CSS-in-JS, scroll snap, clip-path</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Container queries respond to <b>parent size</b>, not viewport — set <code>container-type</code></li>
+        <li><code>@layer</code> lets you control specificity order explicitly — later layers win</li>
+        <li>Logical properties (<code>margin-inline</code>) are essential for RTL/LTR support</li>
+        <li>CSS Modules are a good middle ground between global CSS and CSS-in-JS</li>
+      </ul></div>
+    </div>
+
+    <!-- L4 -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>Rendering pipeline, design tokens, Houdini, compositing, @property, subgrid</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>When discussing CSS performance: mention <b>measuring first</b> (Chrome DevTools Layers, Rendering panel), then identify paint/layout causes, then apply targeted fixes (transform vs top/left, will-change, contain). Never optimise blindly.</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Only <code>transform</code> and <code>opacity</code> are GPU-composited — animate these for 60fps</li>
+        <li>Design tokens = platform-agnostic values; CSS custom properties are the CSS layer</li>
+        <li>Houdini APIs give low-level access to the CSS engine — still experimental</li>
+        <li>Subgrid lets nested elements align to the parent grid's tracks</li>
+      </ul></div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+const QA = {
+  1: [
+    {
+      id:'c1_1', imp:true,
+      q:'What is the CSS Box Model? How does box-sizing affect it?',
+      a:`Every HTML element is a rectangular box with four layers:<br>
+      <b>Content → Padding → Border → Margin</b><br><br>
+      <b>box-sizing: content-box</b> (default): <code>width</code> = content only. Padding and border add to total size.<br>
+      <b>box-sizing: border-box</b> (recommended): <code>width</code> includes padding + border. Much more intuitive.`,
+      code:`/* Global reset — always do this */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #333;
+  /* content-box total: 300 + 40 + 4 = 344px */
+  /* border-box total: 300px exactly */
+}`,
+      followup:['What is the difference between padding and margin?','How do you remove default browser margins?','What is outline vs border?']
+    },
+    {
+      id:'c1_2', imp:true,
+      q:'What is CSS specificity? How is it calculated?',
+      a:`Specificity determines which CSS rule wins when multiple rules target the same element.<br><br>
+      <b>Specificity score (a, b, c, d):</b><br>
+      • <span class="r">Inline styles</span>: (1,0,0,0) — highest<br>
+      • <span class="r">ID selectors</span> (#id): (0,1,0,0)<br>
+      • <span class="g">Class, attribute, pseudo-class</span> (.cls, [attr], :hover): (0,0,1,0)<br>
+      • <span class="b">Element, pseudo-element</span> (div, ::before): (0,0,0,1)<br><br>
+      <code>!important</code> overrides everything (avoid it — breaks the cascade).`,
+      code:`/* Specificity: 0,0,0,1 */
+p { color: black; }
+
+/* Specificity: 0,0,1,1 — wins */
+p.highlight { color: blue; }
+
+/* Specificity: 0,1,0,0 — wins over class */
+#header { color: red; }
+
+/* Specificity: 0,0,1,0 — :is() takes highest arg specificity */
+:is(#header, .nav) p { color: green; } /* 0,1,0,1 */`,
+      followup:['What does !important do to specificity?','What is the difference between :is() and :where() specificity?','How do you reset specificity issues without !important?']
+    },
+    {
+      id:'c1_3', imp:true,
+      q:'What is the difference between display: block, inline, and inline-block?',
+      a:`<b>block</b>: takes full available width, starts on a new line, respects width/height/all margins.<br>
+      Examples: div, p, h1, section<br><br>
+      <b>inline</b>: only takes content width, no new line, ignores width/height, top/bottom margins don't work.<br>
+      Examples: span, a, strong<br><br>
+      <b>inline-block</b>: flows inline like text, BUT respects width, height, and all margins.<br>
+      Examples: img (essentially), buttons`,
+      code:`.block   { display: block;        } /* full width, new line     */
+.inline  { display: inline;       } /* content width, no break  */
+.inblk   { display: inline-block; } /* inline flow + box model  */
+
+/* Common use: navigation items side by side */
+.nav-item {
+  display: inline-block;
+  width: 120px;
+  padding: 10px;
+  text-align: center;
+}`,
+      followup:['What is display: contents?','What is the difference between visibility: hidden and display: none?','What are the new display values in CSS (flow-root, grid, flex)?']
+    },
+    {
+      id:'c1_4', imp:true,
+      q:'What is Flexbox? List the main properties.',
+      a:`Flexbox is a <b>1D layout system</b> (row OR column). Set on a container with <code>display: flex</code>.<br><br>
+      <b>Container properties:</b> flex-direction, justify-content (main axis), align-items (cross axis), align-content, flex-wrap, gap<br><br>
+      <b>Item properties:</b> flex-grow, flex-shrink, flex-basis, flex (shorthand), align-self, order`,
+      code:`/* Perfect centering */
+.container {
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical   */
+  min-height: 100vh;
+}
+
+/* Space between nav items */
+nav { display: flex; justify-content: space-between; gap: 16px; }
+
+/* Grow to fill space */
+.sidebar { flex: 0 0 260px; }  /* no grow, no shrink, 260px */
+.content  { flex: 1; }         /* grow to fill remaining */`,
+      followup:['What is the difference between align-items and align-content?','What does flex: 1 mean exactly?','When would you choose Flexbox over Grid?']
+    },
+    {
+      id:'c1_5', imp:true,
+      q:'What is the difference between position: static, relative, absolute, fixed, and sticky?',
+      a:`• <b>static</b>: default, normal document flow, top/left/etc. have no effect<br>
+      • <b>relative</b>: offset from its own normal position, stays in flow, creates containing block<br>
+      • <b>absolute</b>: removed from flow, positioned to nearest <b>positioned ancestor</b> (not static)<br>
+      • <b>fixed</b>: removed from flow, positioned to <b>viewport</b>, stays on scroll<br>
+      • <b>sticky</b>: relative until it hits a scroll threshold, then becomes fixed within its parent`,
+      code:`/* Tooltip over a button */
+.btn-wrap { position: relative; } /* containing block */
+.tooltip  { position: absolute; top: -40px; left: 0; }
+
+/* Sticky header */
+header {
+  position: sticky;
+  top: 0;        /* sticks when scrolled to top of viewport */
+  z-index: 100;
+}`,
+      followup:['What is a containing block?','Why does position: sticky sometimes not work?','How do you stack positioned elements predictably?']
+    },
+    {
+      id:'c1_6',
+      q:'What are CSS units? When do you use each?',
+      a:`<b>Absolute:</b> <code>px</code> — exact pixels (use for borders, fine details)<br><br>
+      <b>Relative to font:</b><br>
+      • <code>em</code> — relative to <b>parent</b> font-size (compounds in nesting!)<br>
+      • <code>rem</code> — relative to <b>root</b> (html) font-size (more predictable)<br><br>
+      <b>Relative to viewport:</b> <code>vh</code>, <code>vw</code>, <code>dvh</code> (dynamic, mobile-safe)<br><br>
+      <b>Relative to parent:</b> <code>%</code> — width relative to parent width<br><br>
+      Rule of thumb: <span class="hy">rem for font-size, px for spacing/borders, % for fluid widths, vh for full-height sections</span>`,
+      followup:['Why is rem better than em for font-size?','What is the difference between vh and dvh?','What are ch and ex units?']
+    },
+    {
+      id:'c1_7', imp:true,
+      q:'What are CSS pseudo-classes and pseudo-elements? Give examples.',
+      a:`<b>Pseudo-classes</b> (<code>:</code>) — select elements based on <b>state</b> or <b>position</b>:<br>
+      :hover, :focus, :active, :visited, :nth-child(n), :not(.x), :first-child, :last-child, :is(), :where(), :has()<br><br>
+      <b>Pseudo-elements</b> (<code>::</code>) — select a <b>part</b> of an element:<br>
+      ::before, ::after, ::placeholder, ::selection, ::first-line, ::first-letter`,
+      code:`/* Add icon after external links */
+a[href^="http"]::after {
+  content: ' ↗';
+  font-size: 0.75em;
+}
+
+/* Style placeholder text */
+input::placeholder { color: #aaa; font-style: italic; }
+
+/* nth-child: stripe table rows */
+tr:nth-child(even) { background: #f5f5f5; }
+
+/* :has() — parent selector! */
+.card:has(img) { padding-top: 0; }`,
+      followup:['What is the :has() selector and why is it powerful?','What is the difference between :nth-child and :nth-of-type?','Can you have multiple pseudo-elements?']
+    },
+    {
+      id:'c1_8',
+      q:'What is the CSS cascade and inheritance?',
+      a:`<b>Cascade</b>: determines which rule wins when multiple rules apply. Priority order:<br>
+      1. <code>!important</code> (avoid)<br>
+      2. Inline styles<br>
+      3. Specificity (ID > class > element)<br>
+      4. Source order (last wins if equal specificity)<br><br>
+      <b>Inheritance</b>: some properties inherit from parent (font-size, color, font-family, line-height). Others don't (margin, padding, border, background).<br><br>
+      Use <code>inherit</code>, <code>initial</code>, <code>unset</code>, <code>revert</code> to control inheritance explicitly.`,
+      followup:['What is the difference between initial, inherit, and unset?','How do you reset all properties on an element?','What is the CSS revert keyword?']
+    }
+  ],
+  2: [
+    {
+      id:'c2_1', imp:true,
+      q:'What is CSS Grid? How does it differ from Flexbox?',
+      a:`CSS Grid is a <b>2D layout system</b> (rows AND columns simultaneously). Flexbox is 1D (one axis).<br><br>
+      <b>Grid container properties:</b> display:grid, grid-template-columns, grid-template-rows, grid-template-areas, gap, place-items<br>
+      <b>Grid item properties:</b> grid-column, grid-row, grid-area, place-self<br><br>
+      <b>Rule of thumb:</b> Grid for overall page layout and 2D components; Flexbox for 1D alignment (nav, button groups, card internals).`,
+      code:`/* 12-column grid */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+.sidebar { grid-column: 1 / 4; }
+.main    { grid-column: 4 / 13; }
+
+/* Named grid areas */
+.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 260px 1fr;
+}
+header { grid-area: header; }`,
+      followup:['What is the difference between auto-fill and auto-fit in repeat()?','How do you create a masonry layout with CSS Grid?','What is implicit vs explicit grid?']
+    },
+    {
+      id:'c2_2', imp:true,
+      q:'What are CSS custom properties (variables)?',
+      a:`CSS custom properties are defined with <code>--name: value</code> and accessed with <code>var(--name, fallback)</code>.<br><br>
+      They <b>cascade and inherit</b> — override them on a child selector or :root. They can be changed via JavaScript. Unlike preprocessor variables, they are <b>live at runtime</b>.`,
+      code:`/* Define on :root (global) */
+:root {
+  --color-primary: #264de4;
+  --spacing-md: 16px;
+  --radius: 8px;
+}
+
+/* Override for dark theme */
+[data-theme="dark"] {
+  --color-primary: #818cf8;
+}
+
+.btn {
+  background: var(--color-primary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius);
+}
+
+/* Change via JS */
+document.documentElement.style.setProperty('--color-primary', '#ff0');`,
+      followup:['How do CSS variables differ from Sass variables?','Can you animate CSS custom properties?','What is the @property rule?']
+    },
+    {
+      id:'c2_3', imp:true,
+      q:'What are CSS transitions and animations?',
+      a:`<b>Transition</b>: smoothly interpolates between two states (triggered by state change).<br>
+      Syntax: <code>transition: property duration timing delay</code><br><br>
+      <b>Animation</b>: multi-step sequences defined with <code>@keyframes</code>. Runs automatically.`,
+      code:`/* Transition on hover */
+.btn {
+  background: blue;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn:hover { background: darkblue; transform: translateY(-2px); }
+
+/* Keyframe animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.loader {
+  animation: spin 1s linear infinite;
+}
+
+/* Only animate transform + opacity for GPU compositing */`,
+      followup:['What is animation-fill-mode?','What is the difference between ease, ease-in, ease-out, and linear?','How do you pause a CSS animation?']
+    },
+    {
+      id:'c2_4', imp:true,
+      q:'What are media queries? What is mobile-first design?',
+      a:`Media queries apply CSS based on conditions (screen width, orientation, print, etc.).<br><br>
+      <b>Mobile-first</b> (recommended): write base styles for mobile, use <code>min-width</code> to add styles for larger screens.<br>
+      <b>Desktop-first</b>: write for desktop, use <code>max-width</code> to override for smaller. Harder to maintain.`,
+      code:`/* Mobile-first: base = mobile */
+.card { padding: 12px; font-size: 14px; }
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .card { padding: 20px; font-size: 16px; }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .card { display: flex; gap: 24px; }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1a2e; }
+}`,
+      followup:['What is the meta viewport tag and why is it needed?','What are common CSS breakpoints?','What is a fluid layout vs adaptive layout?']
+    },
+    {
+      id:'c2_5', imp:true,
+      q:'What is the BEM methodology?',
+      a:`BEM (Block__Element--Modifier) is a CSS naming convention that keeps specificity flat and classes meaningful.<br><br>
+      • <b>Block</b>: standalone component (<code>.card</code>)<br>
+      • <b>Element</b>: part of block (<code>.card__title</code>, <code>.card__image</code>)<br>
+      • <b>Modifier</b>: variant/state (<code>.card--featured</code>, <code>.card__title--large</code>)<br><br>
+      All selectors are single class — equal specificity, no nesting needed.`,
+      code:`/* BEM structure */
+.card { ... }
+.card__image { ... }
+.card__title { ... }
+.card__description { ... }
+.card__button { ... }
+
+/* Modifier */
+.card--featured { border: 2px solid gold; }
+.card__button--disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* HTML */
+/* <div class="card card--featured">
+     <img class="card__image" ...>
+     <h2 class="card__title">...</h2>
+   </div> */`,
+      followup:['What are the advantages of BEM over SMACSS or OOCSS?','How do you handle nested elements in BEM?','What is the alternative: utility-first CSS (Tailwind)?']
+    },
+    {
+      id:'c2_6',
+      q:'What is z-index and how does the stacking context work?',
+      a:`<code>z-index</code> controls the stacking order of positioned elements. Higher = on top.<br><br>
+      <b>Stacking context</b>: a 3D rendering layer. Created by: position + z-index (non-auto), opacity &lt; 1, transform, filter, isolation: isolate, will-change.<br><br>
+      Children CANNOT escape their parent's stacking context — a z-index: 9999 child inside a z-index: 1 parent still loses to z-index: 2 sibling.`,
+      code:`/* Classic z-index trap */
+.modal-wrapper { position: relative; z-index: 1; }
+.modal { z-index: 9999; }   /* ← still trapped inside wrapper! */
+
+.tooltip-wrapper { position: relative; z-index: 2; }
+.tooltip { z-index: 1; }    /* ← this wins because parent (2) > modal parent (1) */
+
+/* Fix: use isolation: isolate to create explicit context */
+.sidebar { isolation: isolate; }`,
+      followup:['How do you debug z-index issues?','What is isolation: isolate used for?','What creates a new stacking context?']
+    },
+    {
+      id:'c2_7', imp:true,
+      q:'What is the difference between em, rem, %, px for responsive design?',
+      a:`For responsive, flexible design prefer relative units:<br>
+      • <code>rem</code> for font-sizes (consistent, respects user browser settings)<br>
+      • <code>%</code> for fluid widths relative to parent<br>
+      • <code>px</code> for borders, box-shadows, fine details that shouldn't scale<br>
+      • <code>vh/vw</code> for full-screen sections<br>
+      • <code>em</code> for padding/margin that should scale WITH the element's own font-size`,
+      code:`/* Accessible font scaling */
+html { font-size: 100%; }     /* = 16px default */
+body { font-size: 1rem; }     /* 16px */
+h1   { font-size: 2.5rem; }   /* 40px */
+
+/* em for component-relative spacing */
+.btn {
+  font-size: 1rem;
+  padding: 0.5em 1em;  /* scales with btn font-size */
+}
+.btn--large { font-size: 1.25rem; } /* padding scales automatically */`,
+      followup:['What is clamp() and how does it help with fluid typography?','What is the difference between vw and svw/dvw?']
+    },
+    {
+      id:'c2_8',
+      q:'What are advanced CSS selectors?',
+      a:`<b>Attribute selectors:</b> <code>[href]</code>, <code>[href^="https"]</code> (starts), <code>[href$=".pdf"]</code> (ends), <code>[href*="example"]</code> (contains)<br>
+      <b>Combinators:</b> <code>A &gt; B</code> (direct child), <code>A + B</code> (adjacent sibling), <code>A ~ B</code> (general sibling)<br>
+      <b>Functional:</b> <code>:is()</code>, <code>:where()</code>, <code>:not()</code>, <code>:has()</code> (parent selector!)<br>
+      <b>:nth-child:</b> <code>:nth-child(2n+1)</code> (odd), <code>:nth-child(3)</code>`,
+      code:`/* Style external links */
+a[href^="http"]::after { content: " ↗"; }
+
+/* :has() — style parent based on child */
+li:has(input:checked) { background: #e8f5e9; text-decoration: line-through; }
+
+/* :is() for grouping (takes highest specificity arg) */
+:is(h1, h2, h3) { font-family: 'Caveat', cursive; }
+
+/* :where() for resets (always 0 specificity) */
+:where(h1, h2, h3) { margin-top: 0; }`,
+      followup:['What browsers support :has()?','What is the difference in specificity between :not() and :is()?']
+    }
+  ],
+  3: [
+    {
+      id:'c3_1', imp:true,
+      q:'What are CSS Container Queries? How do they differ from media queries?',
+      a:`Container queries apply styles based on the <b>size of a parent container</b>, not the viewport. This enables truly component-level responsive design.<br><br>
+      Set <code>container-type: inline-size</code> on the parent. Then use <code>@container</code> inside child styles.`,
+      code:`/* Parent */
+.card-wrapper {
+  container-type: inline-size;
+  container-name: card; /* optional name */
+}
+
+/* Child responds to parent width, not viewport */
+@container card (min-width: 400px) {
+  .card { display: flex; gap: 16px; }
+  .card__image { width: 160px; flex-shrink: 0; }
+}
+
+/* vs media query — responds to viewport: */
+@media (min-width: 768px) { .card { display: flex; } }`,
+      followup:['What browsers support container queries?','Can you query height with container queries?','What is container-type: size vs inline-size?']
+    },
+    {
+      id:'c3_2', imp:true,
+      q:'What is CSS-in-JS? What are the tradeoffs?',
+      a:`CSS-in-JS writes styles as JavaScript (Styled Components, Emotion).<br><br>
+      <b>Benefits:</b> automatic scoping (no collisions), colocated styles, dynamic styles via props, dead code elimination, TypeScript support.<br><br>
+      <b>Drawbacks:</b> runtime overhead (generates &lt;style&gt; tags), larger bundle, SSR hydration complexity, no static CSS file, IDE/tooling gaps.<br><br>
+      <b>Middle grounds:</b> CSS Modules (scoped, no runtime), Vanilla Extract (zero-runtime type-safe CSS), Tailwind (utility-first).`,
+      code:`// Styled Components
+const Button = styled.button\`
+  background: \${props => props.primary ? 'blue' : 'white'};
+  padding: 0.5em 1em;
+  border-radius: 4px;
+\`;
+
+// CSS Modules (scoped, no runtime cost)
+import styles from './Button.module.css';
+<button className={styles.btn}>Click</button>
+
+// Tailwind (utility-first)
+<button className="bg-blue-500 px-4 py-2 rounded text-white">Click</button>`,
+      followup:['What is vanilla-extract and how does it achieve zero runtime?','What is the difference between CSS Modules and CSS-in-JS?','How does Next.js recommend handling styles?']
+    },
+    {
+      id:'c3_3', imp:true,
+      q:'What are CSS cascade layers (@layer)?',
+      a:`<code>@layer</code> lets you define an explicit order of specificity layers. Styles in <b>later layers always win</b> over earlier ones, regardless of selector specificity.<br><br>
+      This solves the "specificity war" problem in large codebases and makes overriding third-party CSS clean.`,
+      code:`/* Define layer order — later layers win */
+@layer base, components, utilities;
+
+@layer base {
+  h1 { font-size: 2rem; color: black; }
+}
+
+@layer components {
+  .title { font-size: 1.5rem; color: blue; } /* wins over base */
+}
+
+@layer utilities {
+  .text-red { color: red !important; } /* wins over all */
+}
+
+/* Import with layer */
+@import url('third-party.css') layer(vendor);`,
+      followup:['How do unlayered styles interact with @layer?','What is the specificity of a style inside @layer?','How does @layer help when using third-party CSS libraries?']
+    },
+    {
+      id:'c3_4', imp:true,
+      q:'What is will-change? How does it affect performance?',
+      a:`<code>will-change</code> hints the browser that an element will change, allowing it to <b>pre-create a GPU compositing layer</b>.<br><br>
+      <b>Use for:</b> elements that animate (transform, opacity). Prevents jank by preparing the layer before animation starts.<br><br>
+      <b>⚠️ Overuse is harmful</b> — each layer consumes GPU memory. Apply just before animation, remove after.`,
+      code:`/* Good — applied to element about to animate */
+.modal-overlay {
+  will-change: opacity, transform;
+}
+
+/* Better — toggle via JS just before animation */
+element.addEventListener('mouseenter', () => {
+  el.style.willChange = 'transform';
+});
+element.addEventListener('animationend', () => {
+  el.style.willChange = 'auto'; /* release GPU layer */
+});
+
+/* DON'T apply to everything */
+* { will-change: transform; } /* ❌ wastes memory */`,
+      followup:['What is the difference between will-change and transform: translateZ(0)?','What creates a new compositing layer?','How do you identify layer issues in Chrome DevTools?']
+    },
+    {
+      id:'c3_5',
+      q:'What are CSS Logical Properties?',
+      a:`Logical properties are <b>writing-mode independent</b> equivalents of physical properties. They adapt to text direction (LTR/RTL) and writing mode.<br><br>
+      <code>margin-left</code> → <code>margin-inline-start</code><br>
+      <code>margin-right</code> → <code>margin-inline-end</code><br>
+      <code>margin-top</code> → <code>margin-block-start</code><br>
+      <code>width</code> → <code>inline-size</code> | <code>height</code> → <code>block-size</code>`,
+      code:`/* Physical — breaks in RTL */
+.icon { margin-right: 8px; }
+
+/* Logical — works in LTR and RTL */
+.icon { margin-inline-end: 8px; }
+
+/* Shorthand */
+.card {
+  padding-inline: 24px;  /* left + right */
+  padding-block: 16px;   /* top + bottom */
+  border-inline-start: 4px solid blue; /* left in LTR, right in RTL */
+}`,
+      followup:['What is the block axis vs inline axis?','When must you use logical properties?','How do you set text direction in CSS/HTML?']
+    },
+    {
+      id:'c3_6',
+      q:'What are CSS scroll-snap, scroll-behavior, and overscroll-behavior?',
+      a:`<b>scroll-snap</b>: snaps scroll position to defined points. Great for carousels, full-page scrolling.<br>
+      <b>scroll-behavior: smooth</b>: animated smooth scrolling for anchor links.<br>
+      <b>overscroll-behavior</b>: prevents scroll from propagating to parent (contain) or the bounce effect (none).`,
+      code:`/* Horizontal carousel with snap */
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+}
+.slide {
+  scroll-snap-align: start;
+  flex: 0 0 100%;
+}
+
+/* Smooth anchor scrolling */
+html { scroll-behavior: smooth; }
+
+/* Prevent modal scroll from affecting body */
+.modal { overscroll-behavior: contain; }`,
+      followup:['What is the difference between mandatory and proximity snap?','How does scroll-snap interact with touch devices?']
+    },
+    {
+      id:'c3_7',
+      q:'What is clip-path and when would you use it?',
+      a:`<code>clip-path</code> clips an element to a geometric shape. Content outside the shape is not rendered (but still in layout).<br><br>
+      Shapes: <code>circle()</code>, <code>ellipse()</code>, <code>polygon()</code>, <code>path()</code>, <code>inset()</code><br><br>
+      Use for: decorative shapes, image cropping, reveal animations, diagonal sections.`,
+      code:`/* Circle crop */
+.avatar { clip-path: circle(50%); }
+
+/* Diagonal section */
+.hero {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+/* Animated reveal */
+.card {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s ease;
+}
+.card.visible {
+  clip-path: inset(0 0% 0 0);
+}`,
+      followup:['What is the difference between clip-path and mask?','Is clip-path hardware accelerated?','How do you animate clip-path?']
+    },
+    {
+      id:'c3_8',
+      q:'What are CSS nesting and the :has() selector?',
+      a:`<b>CSS Nesting</b> (native, no Sass needed): nest rules inside a parent. Use <code>&amp;</code> for the parent reference.<br><br>
+      <b>:has()</b>: the "parent selector". Select an element based on its descendants. One of the most powerful CSS selectors added.`,
+      code:`/* Native CSS nesting */
+.card {
+  padding: 16px;
+
+  & .title {
+    font-size: 1.25rem;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  }
+
+  @media (min-width: 768px) {
+    padding: 24px;
+  }
+}
+
+/* :has() — parent selector */
+/* Style form with invalid input */
+form:has(input:invalid) .submit-btn { opacity: 0.5; }
+
+/* Card with image gets different padding */
+.card:has(> img) { padding-top: 0; }`,
+      followup:['What is the browser support for native CSS nesting?','How is :has() different from a parent selector in Sass?']
+    }
+  ],
+  4: [
+    {
+      id:'c4_1', imp:true,
+      q:'How does the CSS rendering pipeline work? What triggers layout, paint, and composite?',
+      a:`<b>Rendering pipeline:</b><br>
+      1. <b>Style</b> — compute which CSS rules apply<br>
+      2. <b>Layout (Reflow)</b> — calculate size/position of every element<br>
+      3. <b>Paint</b> — fill in pixels (color, text, shadows, borders)<br>
+      4. <b>Composite</b> — combine layers on GPU<br><br>
+      <b>What triggers each stage:</b><br>
+      • <b>Layout</b>: changing width, height, margin, padding, position, font-size<br>
+      • <b>Paint</b>: changing color, background, box-shadow, outline<br>
+      • <b>Composite only</b>: changing <span class="hy">transform, opacity</span> → 60fps smooth`,
+      code:`/* ❌ Triggers layout on every frame */
+element.style.left = x + 'px';
+
+/* ✅ Composite only — GPU-accelerated */
+element.style.transform = 'translateX(' + x + 'px)';
+
+/* ❌ Layout thrashing — forced synchronous layout */
+const height = el.offsetHeight;    // read (browser recalculates)
+el.style.height = height + 'px';   // write (invalidates layout)
+
+/* ✅ Batch reads before writes */
+const heights = elements.map(el => el.offsetHeight);
+elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
+      followup:['What is layout thrashing and how do you detect it?','What does the Chrome DevTools Rendering panel show?','What is the difference between repaint and reflow?']
+    },
+    {
+      id:'c4_2', imp:true,
+      q:'What are design tokens and how do you implement them in CSS?',
+      a:`Design tokens are <b>named, platform-agnostic design decisions</b> (colors, spacing, typography, radii). They're the single source of truth shared between design and code.<br><br>
+      In CSS: implemented as <b>custom properties</b>. Build tools (Style Dictionary, Theo) can export tokens to CSS, iOS, Android, JSON simultaneously.`,
+      code:`/* Token layers */
+:root {
+  /* Primitive tokens — raw values */
+  --color-blue-500: #264de4;
+  --space-4: 16px;
+
+  /* Semantic tokens — meaningful names */
+  --color-primary: var(--color-blue-500);
+  --spacing-component: var(--space-4);
+
+  /* Component tokens — component-specific */
+  --btn-bg: var(--color-primary);
+  --btn-padding: var(--spacing-component);
+}
+
+/* Theme override — only semantic tokens change */
+[data-theme="dark"] {
+  --color-primary: #818cf8;
+}
+
+.btn {
+  background: var(--btn-bg);
+  padding: var(--btn-padding);
+}`,
+      followup:['How does Style Dictionary work?','What is the difference between primitive and semantic tokens?','How do you sync design tokens between Figma and code?']
+    },
+    {
+      id:'c4_3', imp:true,
+      q:'What is the difference between transform animation and top/left animation?',
+      a:`<b>Animating top/left</b>: triggers <b>Layout → Paint → Composite</b> every frame. Expensive. Forces browser to recalculate entire layout tree.<br><br>
+      <b>Animating transform/opacity</b>: skip Layout and Paint, go directly to <b>Composite</b>. The GPU handles it. Smooth 60fps even on complex pages.<br><br>
+      Always use <code>transform: translate/scale/rotate</code> for movement/scaling animations.`,
+      code:`/* ❌ Causes layout on every frame — janky */
+@keyframes slideLeft {
+  from { left: 100px; }
+  to   { left: 0px; }
+}
+
+/* ✅ Composite only — silky smooth */
+@keyframes slideLeft {
+  from { transform: translateX(100px); }
+  to   { transform: translateX(0); }
+}
+
+/* ✅ Both are composite-only */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}`,
+      followup:['How do you check if an animation is hitting 60fps in DevTools?','What properties can be safely animated at 60fps?','What is FLIP animation technique?']
+    },
+    {
+      id:'c4_4',
+      q:'What is the CSS @property rule?',
+      a:`<code>@property</code> (CSS Houdini Properties & Values API) lets you <b>register a custom property with a type, initial value, and inheritance behavior</b>.<br><br>
+      Most importantly: it enables <b>transitions and animations on custom properties</b> — normally CSS can't interpolate custom property values.`,
+      code:`/* Register a typed custom property */
+@property --progress {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: false;
+}
+
+/* Now you can animate it! */
+.progress-bar {
+  --progress: 0;
+  width: calc(var(--progress) * 100%);
+  transition: --progress 0.5s ease;
+}
+
+.progress-bar.loaded {
+  --progress: 0.75; /* animates from 0 to 0.75 */
+}
+
+/* Animated gradient via @property */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}`,
+      followup:['What browsers support @property?','What is the difference between registered and unregistered custom properties?','What other Houdini APIs exist?']
+    },
+    {
+      id:'c4_5',
+      q:'What is CSS subgrid?',
+      a:`Subgrid allows a grid item (that is itself a grid container) to <b>participate in its parent grid's track sizing</b>. Without it, nested grids create their own independent tracks — alignment across nested components is impossible.<br><br>
+      Set <code>grid-template-columns: subgrid</code> (or rows) on a nested grid container.`,
+      code:`/* Parent grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card spans all 3 columns */
+.card {
+  display: grid;
+  grid-column: span 3;
+  /* subgrid inherits parent's 3 columns */
+  grid-template-columns: subgrid;
+}
+
+/* Card children align to parent's columns */
+.card__image   { grid-column: 1; }
+.card__content { grid-column: 2 / 4; }`,
+      followup:['What browsers support subgrid?','What problem does subgrid solve that normal nested grid cannot?','Can you use subgrid for rows?']
+    },
+    {
+      id:'c4_6',
+      q:'What is the CSS contain property and content-visibility?',
+      a:`<code>contain</code> tells the browser that an element and its subtree are <b>independent from the rest of the document</b>. The browser can skip layout/paint for off-screen contained elements.<br><br>
+      <code>content-visibility: auto</code>: the browser skips rendering of off-screen elements entirely — massive performance win for long pages.`,
+      code:`/* contain: layout — layout changes don't escape */
+.widget { contain: layout; }
+
+/* contain: paint — no overflow, no layer escape */
+.sidebar { contain: paint; }
+
+/* content-visibility: auto — skip rendering off-screen */
+.article-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px; /* placeholder size while hidden */
+}
+/* Browser skips paint/layout for off-screen sections */
+/* Can reduce initial render time by 7x on content-heavy pages */`,
+      followup:['What is the difference between contain: strict and contain: content?','How does content-visibility affect accessibility?','What is contain-intrinsic-size?']
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      id:'cc1_1', title:'Center a div — 3 ways', diff:'easy',
+      desc:'Vertically and horizontally center an element using Flexbox, Grid, and absolute positioning.',
+      code:`/* Method 1: Flexbox */
+.parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Method 2: Grid */
+.parent {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+/* Method 3: Absolute + transform */
+.parent { position: relative; min-height: 100vh; }
+.child {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}`,
+      complexity:'Pure CSS — no JS needed'
+    },
+    {
+      id:'cc1_2', title:'Responsive card with hover effect', diff:'easy',
+      desc:'Build a card component with image, content, and smooth hover elevation.',
+      code:`.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 320px;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+.card__image { width: 100%; height: 200px; object-fit: cover; }
+.card__body  { padding: 20px; }
+.card__title { font-size: 1.25rem; margin-bottom: 8px; }`,
+      complexity:'GPU-composited hover (transform)'
+    },
+    {
+      id:'cc1_3', title:'Responsive navigation bar', diff:'easy',
+      desc:'Horizontal nav that collapses to a stacked layout on mobile using Flexbox.',
+      code:`nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 60px;
+  background: #0f1138;
+}
+.nav__links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.nav__links a { color: #fff; text-decoration: none; }
+.nav__links a:hover { color: #818cf8; }
+
+@media (max-width: 768px) {
+  nav { flex-direction: column; height: auto; padding: 16px; }
+  .nav__links { flex-direction: column; gap: 8px; }
+}`,
+      complexity:'No JS — pure CSS responsive'
+    }
+  ],
+  2: [
+    {
+      id:'cc2_1', title:'Holy Grail layout with Grid', diff:'medium',
+      desc:'Classic header/sidebar/main/sidebar/footer layout using CSS Grid template areas.',
+      code:`.page {
+  display: grid;
+  grid-template-areas:
+    "header  header  header"
+    "sidebar main    aside"
+    "footer  footer  footer";
+  grid-template-columns: 220px 1fr 200px;
+  grid-template-rows: 60px 1fr 50px;
+  min-height: 100vh;
+  gap: 0;
+}
+header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+main    { grid-area: main; }
+aside   { grid-area: aside; }
+footer  { grid-area: footer; }
+
+@media (max-width: 768px) {
+  .page {
+    grid-template-areas:
+      "header" "main" "sidebar" "aside" "footer";
+    grid-template-columns: 1fr;
+  }
+}`,
+      complexity:'Pure CSS — no JS, responsive'
+    },
+    {
+      id:'cc2_2', title:'Dark/Light theme with CSS variables', diff:'medium',
+      desc:'Implement a theme switcher using CSS custom properties toggled by a data attribute.',
+      code:`:root {
+  --bg: #ffffff;
+  --text: #1a1d4a;
+  --surface: #f2f4ff;
+  --primary: #264de4;
+}
+[data-theme="dark"] {
+  --bg: #0d0f1a;
+  --text: #e2e8f0;
+  --surface: #1a1d2e;
+  --primary: #818cf8;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+// JavaScript toggle
+const btn = document.getElementById('theme-btn');
+btn.addEventListener('click', () => {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
+});`,
+      complexity:'Zero-runtime — pure CSS variables'
+    },
+    {
+      id:'cc2_3', title:'CSS loading spinner', diff:'easy',
+      desc:'Build a spinning ring loader using border, border-radius, and @keyframes.',
+      code:`.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(38, 77, 228, 0.15);
+  border-top-color: #264de4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dot pulse variant */
+@keyframes pulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.4; }
+  50%       { transform: scale(1);   opacity: 1; }
+}
+.dot {
+  width: 10px; height: 10px;
+  background: #264de4; border-radius: 50%;
+  animation: pulse 1.2s ease-in-out infinite;
+}`,
+      complexity:'GPU-composited (transform only)'
+    }
+  ],
+  3: [
+    {
+      id:'cc3_1', title:'Container query responsive card', diff:'hard',
+      desc:'A card that shows as a row in wide containers and stacks in narrow ones — no media queries.',
+      code:`.card-container {
+  container-type: inline-size;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* When container ≥ 500px: row layout */
+@container (min-width: 500px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .card__image {
+    width: 160px;
+    flex-shrink: 0;
+  }
+}`,
+      complexity:'Component-level responsive — no viewport dependency'
+    },
+    {
+      id:'cc3_2', title:'CSS-only tooltip', diff:'medium',
+      desc:'Build a tooltip using ::after pseudo-element and data-tooltip attribute — no JavaScript.',
+      code:`[data-tooltip] {
+  position: relative;
+  cursor: pointer;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip); /* reads from HTML attribute */
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1d4a;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+[data-tooltip]:hover::after { opacity: 1; }
+
+/* Usage: <button data-tooltip="Save changes">Save</button> */`,
+      complexity:'Zero JS — purely CSS + HTML attribute'
+    },
+    {
+      id:'cc3_3', title:'Animated gradient border', diff:'hard',
+      desc:'Create a rotating gradient border using @property and conic-gradient.',
+      code:`@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: 12px;
+  background: #fff;
+  padding: 20px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    #264de4, #818cf8, #264de4
+  );
+  z-index: -1;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  to { --angle: 360deg; }
+}`,
+      complexity:'GPU-composited via @property animation'
+    }
+  ],
+  4: [
+    {
+      id:'cc4_1', title:'Design token system with @property', diff:'hard',
+      desc:'Implement a typed design token system where custom properties are animatable.',
+      code:`/* Register typed tokens */
+@property --color-primary-h { syntax: '<number>'; initial-value: 230; inherits: true; }
+@property --color-primary-s { syntax: '<percentage>'; initial-value: 75%; inherits: true; }
+@property --color-primary-l { syntax: '<percentage>'; initial-value: 55%; inherits: true; }
+
+:root {
+  --color-primary: hsl(var(--color-primary-h), var(--color-primary-s), var(--color-primary-l));
+}
+
+/* Animate the hue — works because @property gives it a type */
+.btn { background: var(--color-primary); transition: --color-primary-h 0.3s; }
+.btn:hover { --color-primary-h: 260; } /* shifts to purple on hover */
+
+/* Theme by overriding tokens */
+[data-theme="warm"] { --color-primary-h: 20; }  /* orange */
+[data-theme="cool"] { --color-primary-h: 190; } /* teal */`,
+      complexity:'Zero-runtime — CSS engine handles everything'
+    },
+    {
+      id:'cc4_2', title:'GPU-optimized parallax', diff:'hard',
+      desc:'Implement a parallax scrolling effect using transform (not top) for 60fps performance.',
+      code:`/* ❌ Bad — triggers layout every frame */
+window.addEventListener('scroll', () => {
+  bg.style.top = -(scrollY * 0.5) + 'px';
+});
+
+/* ✅ Good — composite only */
+window.addEventListener('scroll', () => {
+  bg.style.transform = 'translateY(' + -(scrollY * 0.5) + 'px)';
+}, { passive: true }); /* passive: won't block scroll */
+
+/* Even better — CSS only with will-change hint */
+.parallax-layer {
+  will-change: transform;
+  transform: translateZ(0); /* force GPU layer */
+}
+
+/* Modern: CSS scroll-driven animations (no JS!) */
+.hero-bg {
+  animation: parallax linear both;
+  animation-timeline: scroll();
+  animation-range: 0 500px;
+}
+@keyframes parallax {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-150px); }
+}`,
+      complexity:'GPU-composited at 60fps, no layout'
+    },
+    {
+      id:'cc4_3', title:'Fluid typography with clamp()', diff:'medium',
+      desc:'Build a type scale that smoothly scales between viewport sizes using clamp().',
+      code:`/* clamp(min, preferred, max) */
+/* Scales linearly between 375px and 1200px viewports */
+
+:root {
+  --text-xs:   clamp(0.75rem,  0.69rem + 0.29vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.81rem + 0.33vw, 1rem);
+  --text-base: clamp(1rem,     0.93rem + 0.38vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.63vw, 1.375rem);
+  --text-xl:   clamp(1.25rem,  1.06rem + 0.96vw, 1.75rem);
+  --text-2xl:  clamp(1.5rem,   1.19rem + 1.54vw, 2.25rem);
+  --text-3xl:  clamp(1.875rem, 1.38rem + 2.4vw,  3rem);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+p  { font-size: var(--text-base); line-height: 1.75; }`,
+      complexity:'No media queries — fluid and automatic'
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    { q:'What is the difference between visibility: collapse and display: none on table rows?', a:'visibility: collapse on table rows removes the row from layout (like display: none) but on non-table elements it behaves like visibility: hidden (keeps space). This is a quirky distinction almost only relevant to tables.' },
+    { q:'Why do margins collapse and when does it NOT happen?', a:'Adjacent block element vertical margins collapse (larger wins). Does NOT collapse when: elements are flex/grid children; elements have overflow (not visible); elements have padding or border between them; parent is formatted as a block formatting context.' },
+    { q:'What does position: sticky require to work?', a:'Parent (or any ancestor) must have overflow: visible (the default). If ANY ancestor has overflow: hidden/auto/scroll, sticky breaks. Must also set top/left/right/bottom. Must have scrollable content above it.' }
+  ],
+  4: [
+    { q:'What is the specificity of :is() vs :where()?', a:':is() takes the specificity of its MOST SPECIFIC argument — :is(#id, .class) has ID specificity. :where() ALWAYS has zero specificity — perfect for resets and base styles that are easy to override.' },
+    { q:'Why does transform: translateZ(0) improve performance?', a:'It forces the browser to create a new GPU compositing layer. This is the "null transform hack" — the element gets its own layer so it animates without affecting others. But overuse wastes VRAM and can cause performance issues.' },
+    { q:'What is the difference between auto and 1fr in CSS Grid?', a:'auto: sized to content (like min-content/max-content depending on context). 1fr: takes a fraction of the remaining FREE space after auto/fixed tracks are sized. auto rows grow to fit content; 1fr rows take equal shares of leftover space.' }
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+const LS_DONE = 'css3_prep_done';
+const LS_BKD  = 'css3_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderQA(cid, level) {
+  const el = document.getElementById(cid);
+  el.innerHTML = QA[level].map((q,i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">CSS</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function renderCoding(cid, level) {
+  const el = document.getElementById(cid);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff-badge ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px;color:var(--text2)">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">Solution</div><pre>${esc(p.code)}</pre></div>
+        ${p.complexity?`<p style="margin-top:8px"><span class="cx">⏱ ${esc(p.complexity)}</span></p>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function renderTricky(cid, level) {
+  const el = document.getElementById(cid);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div style="color:#374151;font-size:15px">${esc(t.a)}</div>
+    </div>`).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qs = QA[level]||[];
+  const dc = qs.filter(q=>done.has(q.id)).length;
+  const bc = qs.filter(q=>bkd.has(q.id)).length;
+  const ic = qs.filter(q=>q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${ic}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${dc}</span><div class="sl">Done</div></div>
+    <div class="sc"><span class="sn">${bc}</span><div class="sl">Bookmarked</div></div>`;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const dc = all.filter(q=>done.has(q.id)).length;
+  const pct = total ? Math.round((dc/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${dc} / ${total} done (${pct}%)`;
+  for (let l=1;l<=4;l++) {
+    const qs=QA[l]||[], ld=qs.filter(q=>done.has(q.id)).length;
+    const lp=qs.length?Math.round((ld/qs.length)*100):0;
+    const el=document.getElementById('pct'+l);
+    if(el) el.textContent=lp>0?lp+'%':'';
+  }
+  renderStats('st'+currentLevel, currentLevel);
+}
+
+function toggleQ(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleCP(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if(done.has(id)){done.delete(id);el.classList.remove('done');el.querySelector('.dnbtn').textContent='⬜';}
+  else{done.add(id);el.classList.add('done');el.querySelector('.dnbtn').textContent='✅';}
+  saveDone(); updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if(bkd.has(id)){bkd.delete(id);el.classList.remove('bkd');el.querySelector('.bkbtn').textContent='🏷️';}
+  else{bkd.add(id);el.classList.add('bkd');el.querySelector('.bkbtn').textContent='🔖';}
+  saveBkd(); renderStats('st'+currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lc').forEach(el=>el.classList.remove('on'));
+  document.getElementById('lc'+level).classList.add('on');
+  document.querySelectorAll('#sb .lbtn').forEach((el,i)=>el.classList.toggle('on',i+1===level));
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function doSearch(val) {
+  const q = val.trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll('.qc').forEach(el=>{
+    const t = el.querySelector('.qq').textContent.toLowerCase();
+    if(!q||t.includes(q)){el.classList.remove('hidden');n++;}
+    else el.classList.add('hidden');
+  });
+  document.getElementById('nores').style.display=(q&&n===0)?'block':'none';
+}
+
+function resetProg() {
+  if(!confirm('Reset all CSS3 progress?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(LS_DONE); localStorage.removeItem(LS_BKD);
+  document.querySelectorAll('.qc').forEach(el=>{
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent='⬜';
+    el.querySelector('.bkbtn').textContent='🏷️';
+  });
+  updateProgress();
+}
+
+(function init() {
+  for(let l=1;l<=4;l++){renderQA('qa'+l,l);renderCoding('cp'+l,l);renderTricky('trk'+l,l);renderStats('st'+l,l);}
+  [...done].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.add('done');el.querySelector('.dnbtn').textContent='✅';}});
+  [...bkd].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.add('bkd');el.querySelector('.bkbtn').textContent='🔖';}});
+  updateProgress();
+})();
+</script>
+</body>
+</html>

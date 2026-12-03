@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 – Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff8f5;--surface:#ffffff;--border:#fad9cc;
+  --text:#2d1a0e;--text2:#7a4a35;
+  --l1:#0f9d58;--l1s:#d4f5e9;
+  --l2:#e34c26;--l2s:#fde8e2;
+  --l3:#e67e22;--l3s:#fde9d0;
+  --l4:#c0392b;--l4s:#fad7d4;
+  --gold:#d97706;--red:#c0392b;--green:#0f9d58;--blue:#e34c26;
+  --code:#1e1a18;--sb:#2d1a0e;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#ff8c69;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,140,105,.1);border:1px solid rgba(255,140,105,.25);border-radius:8px;font-size:14px;color:#ff8c69;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#ff8c69;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}
+.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}
+.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}
+.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}
+.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(227,76,38,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:var(--blue);margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #e9d5ff;border-left:4px solid #9333ea;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#7c3aed;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){
+  #sb{transform:translateX(-260px);transition:transform .3s}
+  #sb.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #mob{display:flex!important}
+  #cont{padding:16px 16px 60px}
+}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{
+  #sb,#mob,.qacts,.arr{display:none!important}
+  #main{margin-left:0}
+  .qb,.cpb{display:block!important}
+  body{background:#fff}
+  .qc{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<nav id="sb">
+  <div class="sb-logo">
+    <h2>🌐 Interview Prep</h2>
+    <p>Baljeet Singh · Senior Engineer</p>
+  </div>
+
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">
+      🌐 HTML5
+      <a href="typescript.html">← TypeScript</a>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)">
+      <span class="badge b1">1</span>Beginner
+      <span class="lbtn-pct" id="pct1"></span>
+    </button>
+    <button class="lbtn" onclick="go(2)">
+      <span class="badge b2">2</span>Intermediate
+      <span class="lbtn-pct" id="pct2"></span>
+    </button>
+    <button class="lbtn" onclick="go(3)">
+      <span class="badge b3">3</span>Advanced
+      <span class="lbtn-pct" id="pct3"></span>
+    </button>
+    <button class="lbtn" onclick="go(4)">
+      <span class="badge b4">4</span>Expert
+      <span class="lbtn-pct" id="pct4"></span>
+    </button>
+  </div>
+
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="cont">
+
+    <!-- LEVEL 1 -->
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1">
+        <span style="font-size:28px">🌱</span>
+        <div><h2>Level 1 – Beginner</h2><p>Semantic elements, forms, attributes, script loading, meta tags</p></div>
+      </div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Using <code>&lt;div&gt;</code> for everything — use semantic elements for structure</li>
+          <li>Missing <code>lang</code> attribute on <code>&lt;html&gt;</code> — required for accessibility</li>
+          <li>Skipping <code>&lt;label&gt;</code> for inputs — screen readers need explicit labels</li>
+          <li>Not using <code>type</code> attribute on buttons — defaults to <code>submit</code> inside forms</li>
+          <li>Placing <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> without <code>defer</code> — blocks HTML parsing</li>
+        </ul>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>HTML5 DOCTYPE: <code>&lt;!DOCTYPE html&gt;</code> — simple and case-insensitive</li>
+          <li>Semantic elements carry <b>meaning</b>, not just presentation</li>
+          <li><code>id</code> must be <b>unique</b> per page; <code>class</code> can repeat</li>
+          <li><code>defer</code> executes scripts <b>in order</b> after parse; <code>async</code> does not</li>
+          <li>Always include <code>meta viewport</code> for responsive design</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 2 -->
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2">
+        <span style="font-size:28px">⚙️</span>
+        <div><h2>Level 2 – Intermediate</h2><p>Canvas, Storage, Web Workers, Drag &amp; Drop, Media, Geolocation, ARIA</p></div>
+      </div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst">
+        <h3>⚠️ Common Mistakes</h3>
+        <ul>
+          <li>Storing sensitive data in <code>localStorage</code> — it's accessible via JS (XSS risk)</li>
+          <li>Not checking <code>navigator.geolocation</code> before calling it — not all browsers support it</li>
+          <li>Forgetting <code>event.preventDefault()</code> on <code>dragover</code> — required to allow drop</li>
+          <li>Using canvas for simple scalable icons — use SVG instead</li>
+          <li>Missing <code>controls</code> on <code>&lt;video&gt;</code> — users can't pause/play</li>
+        </ul>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li><code>localStorage</code> survives page close; <code>sessionStorage</code> does not</li>
+          <li>Cookies are sent with <b>every HTTP request</b>; storage APIs are not</li>
+          <li>Canvas draws pixels — once drawn, individual shapes have <b>no DOM representation</b></li>
+          <li>Web Workers cannot access the DOM — use <code>postMessage</code> to communicate</li>
+          <li>Geolocation requires <b>HTTPS</b> in modern browsers</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 3 -->
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3">
+        <span style="font-size:28px">🔥</span>
+        <div><h2>Level 3 – Advanced</h2><p>Shadow DOM, Web Components, History API, Service Workers, IntersectionObserver</p></div>
+      </div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Shadow DOM styles are <b>encapsulated</b> — external CSS does not bleed in</li>
+          <li>Service Workers intercept <b>network requests</b> — they're the backbone of PWAs</li>
+          <li><code>customElements.define()</code> name must contain a <b>hyphen</b> — e.g. <code>user-card</code></li>
+          <li>History API changes the URL <b>without a page reload</b> — used by all SPAs</li>
+          <li>IntersectionObserver is <b>async</b> and doesn't block the main thread</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LEVEL 4 -->
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4">
+        <span style="font-size:28px">🏆</span>
+        <div><h2>Level 4 – Expert</h2><p>Critical Rendering Path, PWA, WebAssembly, Performance API, CSP, Permissions</p></div>
+      </div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip">
+        <h3>💡 Senior Interview Tip</h3>
+        <p>When discussing performance: mention <b>measure first</b> (Lighthouse, Chrome DevTools Performance tab, Web Vitals), identify the bottleneck (render-blocking resources, large images, layout thrashing), then apply the targeted fix. Always tie answers back to <b>user experience metrics</b>: LCP, FID/INP, CLS.</p>
+      </div>
+      <div class="rem">
+        <h3>✅ Remember</h3>
+        <ul>
+          <li>Critical Rendering Path: HTML → DOM → CSS → CSSOM → Render Tree → Layout → Paint</li>
+          <li>PWA requires: HTTPS + Service Worker + Web App Manifest</li>
+          <li>CSP prevents XSS by restricting allowed resource origins</li>
+          <li>LCP is a Core Web Vital — target &lt; 2.5s</li>
+          <li>WebAssembly runs at near-native speed but can't access DOM directly</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<script>
+const QA = {
+  1: [
+    {
+      id:'h1_1', imp:true,
+      q:'What is HTML5? What are the new features introduced?',
+      a:`HTML5 is the latest major version of HTML, standardised in 2014. It introduced many features that previously required plugins (Flash) or workarounds.<br><br>
+      <b>Key new features:</b><br>
+      • <b>Semantic elements</b> — header, nav, main, article, section, aside, footer<br>
+      • <b>Media</b> — &lt;audio&gt;, &lt;video&gt; natively without plugins<br>
+      • <b>Graphics</b> — &lt;canvas&gt; API for 2D/3D drawing<br>
+      • <b>Storage</b> — localStorage, sessionStorage (vs cookies)<br>
+      • <b>Offline/Background</b> — Web Workers, Service Workers, AppCache (deprecated)<br>
+      • <b>APIs</b> — Geolocation, Drag &amp; Drop, WebSocket, History API<br>
+      • <b>Forms</b> — new input types: email, number, date, range, color, search, tel, url<br><br>
+      <b>vs HTML4:</b> Cleaner DOCTYPE (<code>&lt;!DOCTYPE html&gt;</code>), no need for XHTML strictness, native multimedia.`,
+      followup:['What DOCTYPE declaration does HTML5 use?','What features were deprecated from HTML4?','What browsers support HTML5?']
+    },
+    {
+      id:'h1_2', imp:true,
+      q:'What are semantic HTML elements? Why do they matter?',
+      a:`Semantic elements clearly <b>describe their meaning</b> to both the browser and the developer — unlike &lt;div&gt; and &lt;span&gt; which carry no meaning.<br><br>
+      <b>Key semantic elements:</b><br>
+      • <code>&lt;header&gt;</code> — intro / navigation group<br>
+      • <code>&lt;nav&gt;</code> — navigation links<br>
+      • <code>&lt;main&gt;</code> — primary content (one per page)<br>
+      • <code>&lt;article&gt;</code> — self-contained content (blog post, news item)<br>
+      • <code>&lt;section&gt;</code> — thematic grouping with heading<br>
+      • <code>&lt;aside&gt;</code> — tangentially related content (sidebar)<br>
+      • <code>&lt;footer&gt;</code> — footer for nearest sectioning element<br>
+      • <code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code> — media with caption<br>
+      • <code>&lt;time&gt;</code> — machine-readable date/time<br>
+      • <code>&lt;mark&gt;</code> — highlighted text<br><br>
+      <b>Benefits:</b> Better SEO (search engines understand content structure), accessibility (screen readers navigate by landmarks), code readability.`,
+      code:`<!-- Semantic page structure -->
+<header>
+  <nav><a href="/">Home</a></nav>
+</header>
+<main>
+  <article>
+    <h1>Post Title</h1>
+    <time datetime="2024-01-15">Jan 15, 2024</time>
+    <section><p>Content...</p></section>
+  </article>
+  <aside><p>Related links</p></aside>
+</main>
+<footer><p>&copy; 2024</p></footer>`,
+      followup:['What is the difference between article and section?','Can you have multiple main elements?','How do semantic elements help screen readers?']
+    },
+    {
+      id:'h1_3', imp:true,
+      q:'What is the difference between id and class attributes?',
+      a:`<b>id:</b> Unique identifier — must be unique within a page. Used for JS targeting, anchor links (#section), and CSS. Higher CSS specificity.<br><br>
+      <b>class:</b> Reusable classifier — multiple elements can share the same class, one element can have multiple classes.<br><br>
+      <b>CSS Specificity:</b>
+      <table>
+        <tr><th>Selector</th><th>Specificity</th><th>Example</th></tr>
+        <tr><td>id</td><td>0,1,0,0 (100)</td><td>#header</td></tr>
+        <tr><td>class</td><td>0,0,1,0 (10)</td><td>.nav-item</td></tr>
+        <tr><td>element</td><td>0,0,0,1 (1)</td><td>div</td></tr>
+      </table>`,
+      followup:['Can you have multiple IDs on one element?','What happens if you use the same id twice on a page?','When should you prefer class over id?']
+    },
+    {
+      id:'h1_4',
+      q:'What are HTML forms? List important form elements and attributes.',
+      a:`Forms collect user input and submit data.<br><br>
+      <b>Key elements:</b> <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>/<code>&lt;option&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code><br><br>
+      <b>Input types:</b> text, email, number, date, checkbox, radio, file, range, color, search, tel, url, password<br><br>
+      <b>Key attributes:</b><br>
+      • <code>required</code> — field must be filled<br>
+      • <code>placeholder</code> — hint text<br>
+      • <code>min</code>/<code>max</code> — for numeric/date ranges<br>
+      • <code>pattern</code> — regex validation<br>
+      • <code>autocomplete</code> — browser autofill hints<br>
+      • <code>novalidate</code> on form — skip browser validation`,
+      code:`<form action="/submit" method="POST">
+  <fieldset>
+    <legend>Contact</legend>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+    <input type="range" min="1" max="10" value="5">
+    <input type="color" value="#ff8c69">
+  </fieldset>
+  <button type="submit">Send</button>
+</form>`,
+      followup:['What is the difference between GET and POST form methods?','How do you prevent form resubmission on page refresh?','What is the enctype attribute used for?']
+    },
+    {
+      id:'h1_5', imp:true,
+      q:'What is the difference between &lt;div&gt; and &lt;span&gt;?',
+      a:`<b>&lt;div&gt; — Block-level element:</b><br>
+      • Takes up the full width of its container<br>
+      • Forces a new line before and after<br>
+      • Used to group block-level content<br><br>
+      <b>&lt;span&gt; — Inline element:</b><br>
+      • Takes up only as much width as its content<br>
+      • Does not force a new line<br>
+      • Used to style part of a text or inline content<br><br>
+      Neither carries semantic meaning — they're purely structural/styling hooks. Prefer semantic elements when meaning exists.`,
+      code:`<!-- div: wraps a block section -->
+<div class="card">
+  <h2>Title</h2>
+  <!-- span: highlights a word inline -->
+  <p>Price: <span class="highlight">$29.99</span></p>
+</div>`,
+      followup:['Can you make a div behave like inline? Can you make span block?','What is the difference between block and inline-block?']
+    },
+    {
+      id:'h1_6',
+      q:'What are HTML5 data attributes?',
+      a:`Data attributes (<code>data-*</code>) allow you to store <b>custom data</b> on HTML elements without using non-standard attributes or hidden inputs.<br><br>
+      • Syntax: <code>data-&lt;name&gt;="value"</code><br>
+      • Name must be lowercase, no colons<br>
+      • Access in JS via <code>element.dataset.name</code> (camelCase)<br>
+      • Useful for passing configuration to JS, storing IDs for manipulation`,
+      code:`<ul>
+  <li data-user-id="42" data-role="admin">Alice</li>
+  <li data-user-id="43" data-role="viewer">Bob</li>
+</ul>
+<script>
+  const li = document.querySelector('[data-user-id="42"]');
+  console.log(li.dataset.userId); // "42"
+  console.log(li.dataset.role);   // "admin"
+  li.dataset.role = 'moderator';  // set
+<\/script>`,
+      followup:['Are data attributes visible to CSS?','When would you use data attributes vs hidden inputs?','Can data attributes store objects?']
+    },
+    {
+      id:'h1_7', imp:true,
+      q:'What is the difference between &lt;script&gt; async and defer?',
+      a:`Without attributes, <code>&lt;script&gt;</code> <span class="r">blocks HTML parsing</span> until the script downloads and executes.<br><br>
+      <table>
+        <tr><th>Attribute</th><th>Download</th><th>Execute</th><th>Order</th></tr>
+        <tr><td>none</td><td>Blocks parse</td><td>Immediately</td><td>In-order</td></tr>
+        <tr><td>async</td><td>Parallel</td><td>As soon as ready</td><td>Not guaranteed</td></tr>
+        <tr><td>defer</td><td>Parallel</td><td>After HTML parsed</td><td>In-order</td></tr>
+      </table><br>
+      <b>async:</b> Good for independent scripts (analytics, ads) — may execute out of order.<br>
+      <b>defer:</b> Good for scripts that need the DOM — execute in order after parse completes.<br>
+      Both only work on external scripts (<code>src</code> required).`,
+      followup:['Can you use async and defer together?','What is the difference between DOMContentLoaded and load event?','Where should you place scripts for best performance?']
+    },
+    {
+      id:'h1_8',
+      q:'What are meta tags? Which are important for SEO and responsive design?',
+      a:`Meta tags provide <b>metadata about the HTML document</b> — not displayed on page, read by browsers and search engines.<br><br>
+      <b>Essential meta tags:</b><br>
+      • <code>charset</code> — character encoding (UTF-8)<br>
+      • <code>viewport</code> — responsive design control<br>
+      • <code>description</code> — shown in search results (150-160 chars)<br>
+      • <code>robots</code> — tells crawlers to index or not<br>
+      • <b>Open Graph:</b> <code>og:title</code>, <code>og:description</code>, <code>og:image</code> — social sharing previews<br>
+      • <b>Twitter Card:</b> <code>twitter:card</code>, <code>twitter:image</code>`,
+      code:`<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Page description for SEO">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Page Title">
+<meta property="og:image" content="https://example.com/img.png">
+<meta name="twitter:card" content="summary_large_image">`,
+      followup:['What is the viewport meta tag and why is it needed?','What is the difference between og: and twitter: meta tags?','How does robots meta tag differ from robots.txt?']
+    }
+  ],
+
+  2: [
+    {
+      id:'h2_1', imp:true,
+      q:'What is the HTML5 Canvas API? How does it differ from SVG?',
+      a:`<b>Canvas:</b> A pixel-based (raster) drawing surface. You draw with JavaScript — there are no DOM elements per shape. Fast for complex animations and game graphics.<br><br>
+      <b>SVG:</b> Vector-based, each shape is a DOM element. Scalable at any resolution. Accessible and event-driven per element.<br><br>
+      <table>
+        <tr><th></th><th>Canvas</th><th>SVG</th></tr>
+        <tr><td>Type</td><td>Raster (pixels)</td><td>Vector (math)</td></tr>
+        <tr><td>DOM</td><td>Single element</td><td>Each shape = element</td></tr>
+        <tr><td>Scalability</td><td>Blurs when scaled</td><td>Perfect at any size</td></tr>
+        <tr><td>Accessibility</td><td>Poor</td><td>Good (aria roles)</td></tr>
+        <tr><td>Performance</td><td>Better for many objects</td><td>Better for few complex shapes</td></tr>
+        <tr><td>Use for</td><td>Games, charts, image manipulation</td><td>Icons, diagrams, charts</td></tr>
+      </table>`,
+      code:`const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#e34c26';
+ctx.fillRect(10, 10, 100, 60);
+ctx.font = '16px sans-serif';
+ctx.fillStyle = '#fff';
+ctx.fillText('Hello Canvas', 20, 45);`,
+      followup:['Can Canvas content be indexed by search engines?','What is WebGL in relation to Canvas?','When would you choose D3.js over Canvas?']
+    },
+    {
+      id:'h2_2', imp:true,
+      q:'What is the difference between localStorage, sessionStorage, and cookies?',
+      a:`<table>
+        <tr><th></th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr>
+        <tr><td>Capacity</td><td>5-10 MB</td><td>5-10 MB</td><td>~4 KB</td></tr>
+        <tr><td>Expiry</td><td>Until cleared</td><td>Tab close</td><td>Set expiry / session</td></tr>
+        <tr><td>Server access</td><td>No</td><td>No</td><td>Yes (HTTP header)</td></tr>
+        <tr><td>Scope</td><td>Same origin</td><td>Same tab</td><td>Domain + path</td></tr>
+        <tr><td>XSS risk</td><td>Yes (JS access)</td><td>Yes</td><td>Mitigated with HttpOnly</td></tr>
+      </table>`,
+      code:`// localStorage (persists)
+localStorage.setItem('theme', 'dark');
+const theme = localStorage.getItem('theme');
+localStorage.removeItem('theme');
+
+// sessionStorage (tab only)
+sessionStorage.setItem('draft', JSON.stringify({text:'hello'}));
+
+// Cookie (sent with requests)
+document.cookie = 'user=alice; expires=Fri, 31 Dec 2024 23:59:59 GMT; path=/';`,
+      followup:['Why should you not store JWT tokens in localStorage?','What is the difference between HttpOnly and Secure cookie flags?','How do you share data between browser tabs?']
+    },
+    {
+      id:'h2_3',
+      q:'What are HTML5 Web Workers?',
+      a:`Web Workers let you run JavaScript in a <b>background thread</b>, separate from the main UI thread — preventing the UI from freezing during heavy computation.<br><br>
+      <b>Limitations:</b> No DOM access, no window object. Communicate via <code>postMessage</code>.<br><br>
+      <b>Types:</b><br>
+      • <b>Dedicated Worker</b> — one-to-one with the script that created it<br>
+      • <b>Shared Worker</b> — shared between multiple scripts/windows on same origin<br>
+      • <b>Service Worker</b> — special worker that intercepts network requests (PWA backbone)`,
+      code:`// main.js
+const worker = new Worker('worker.js');
+worker.postMessage({ data: [1,2,3,4,5] });
+worker.onmessage = e => console.log('Result:', e.data);
+
+// worker.js
+self.onmessage = e => {
+  const result = e.data.data.reduce((a, b) => a + b, 0);
+  self.postMessage(result);
+};`,
+      followup:['Can a worker access the DOM?','What is the difference between a Worker and a Service Worker?','How do you terminate a web worker?']
+    },
+    {
+      id:'h2_4', imp:true,
+      q:'What is the HTML5 Drag and Drop API?',
+      a:`HTML5 provides native drag-and-drop without libraries. Key pieces:<br><br>
+      • <code>draggable="true"</code> — makes element draggable<br>
+      • <b>Drag source events:</b> <code>dragstart</code>, <code>drag</code>, <code>dragend</code><br>
+      • <b>Drop target events:</b> <code>dragenter</code>, <code>dragover</code>, <code>dragleave</code>, <code>drop</code><br>
+      • <code>dataTransfer</code> object — carries data between source and target<br>
+      • <span class="r">Must call <code>event.preventDefault()</code> on dragover</span> to allow drop`,
+      code:`// Drag source
+el.addEventListener('dragstart', e => {
+  e.dataTransfer.setData('text/plain', el.id);
+  e.dataTransfer.effectAllowed = 'move';
+});
+
+// Drop target
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', e => {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text/plain');
+  zone.appendChild(document.getElementById(id));
+});`,
+      followup:['What is the dataTransfer object?','How do you provide visual feedback during dragging?','How do you restrict where something can be dropped?']
+    },
+    {
+      id:'h2_5',
+      q:'What are HTML5 media elements &lt;audio&gt; and &lt;video&gt;?',
+      a:`HTML5 provides native media playback without Flash or plugins.<br><br>
+      <b>Key attributes:</b><br>
+      • <code>controls</code> — show play/pause/volume UI<br>
+      • <code>autoplay</code> — start immediately (usually requires <code>muted</code>)<br>
+      • <code>loop</code> — repeat when ended<br>
+      • <code>muted</code> — start muted<br>
+      • <code>poster</code> (video) — image shown before play<br>
+      • <code>&lt;source&gt;</code> — multiple formats for browser compatibility<br><br>
+      Browser codec support: Chrome/Firefox/Safari all support WebM + MP4/H.264. Use multiple sources for best compatibility.`,
+      code:`<video controls poster="thumb.jpg" width="640">
+  <source src="video.webm" type="video/webm">
+  <source src="video.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+<audio controls>
+  <source src="audio.ogg" type="audio/ogg">
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>`,
+      followup:['How do you control media via JavaScript?','What is the MediaStream API?','How do you implement custom video controls?']
+    },
+    {
+      id:'h2_6', imp:true,
+      q:'What is the Geolocation API?',
+      a:`The Geolocation API lets web apps access the user's physical location, with <b>explicit user permission</b>.<br><br>
+      • <code>navigator.geolocation.getCurrentPosition(success, error, options)</code> — one-time location<br>
+      • <code>watchPosition()</code> — continuous updates as user moves<br>
+      • <code>clearWatch(id)</code> — stop watching<br>
+      • Returns: <code>latitude</code>, <code>longitude</code>, <code>accuracy</code> (metres), optionally altitude/speed/heading<br>
+      • <span class="r">Requires HTTPS</span> in modern browsers<br>
+      • <code>enableHighAccuracy</code> option uses GPS (slower, more battery)`,
+      code:`navigator.geolocation.getCurrentPosition(
+  pos => {
+    const { latitude, longitude, accuracy } = pos.coords;
+    console.log(\`Lat: \${latitude}, Lng: \${longitude} ±\${accuracy}m\`);
+  },
+  err => console.error('Error:', err.message),
+  { enableHighAccuracy: true, timeout: 10000 }
+);`,
+      followup:['How do you handle geolocation permission denial?','What is the difference between getCurrentPosition and watchPosition?','How accurate is the Geolocation API?']
+    },
+    {
+      id:'h2_7',
+      q:'What is the Picture element and responsive images?',
+      a:`HTML5 provides two ways to serve different images based on viewport/device:<br><br>
+      <b>1. &lt;picture&gt; (Art direction):</b> Serve completely different image crops per breakpoint.<br>
+      <b>2. srcset + sizes (Resolution switching):</b> Same image, different resolutions.<br><br>
+      Browser picks the most appropriate source automatically.`,
+      code:`<!-- Art direction: different crops -->
+<picture>
+  <source media="(max-width:600px)" srcset="mobile.jpg">
+  <source media="(min-width:601px)" srcset="desktop.jpg">
+  <img src="fallback.jpg" alt="Description">
+</picture>
+
+<!-- Resolution switching: same image, different sizes -->
+<img
+  src="image-800.jpg"
+  srcset="image-400.jpg 400w, image-800.jpg 800w, image-1600.jpg 1600w"
+  sizes="(max-width:600px) 100vw, 800px"
+  alt="Description">`,
+      followup:['What is the difference between srcset with w descriptors vs x descriptors?','How does loading="lazy" work with picture?','What is WebP and why use it?']
+    },
+    {
+      id:'h2_8',
+      q:'What are ARIA attributes? Why are they important?',
+      a:`ARIA (Accessible Rich Internet Applications) attributes add semantic information to elements that are <b>not natively accessible</b> — particularly custom UI components.<br><br>
+      <b>Key attributes:</b><br>
+      • <code>role</code> — defines what an element is (button, dialog, navigation)<br>
+      • <code>aria-label</code> — provides accessible name<br>
+      • <code>aria-hidden="true"</code> — hides from assistive tech<br>
+      • <code>aria-expanded</code> — state for accordion/dropdown<br>
+      • <code>aria-live</code> — announces dynamic content updates<br>
+      • <code>aria-describedby</code> — links to description element<br><br>
+      <b>Rule:</b> Use native HTML elements first. ARIA is for cases where native semantics are insufficient.`,
+      code:`<!-- Custom button: needs role + keyboard handling -->
+<div role="button" tabindex="0" aria-pressed="false"
+     aria-label="Toggle dark mode">
+  🌙
+</div>
+
+<!-- Live region: screen reader announces changes -->
+<div aria-live="polite" aria-atomic="true" id="status">
+  Form submitted successfully
+</div>`,
+      followup:['What is the first rule of ARIA?','What is the difference between aria-label and aria-labelledby?','How do you test for accessibility?']
+    }
+  ],
+
+  3: [
+    {
+      id:'h3_1', imp:true,
+      q:'What is the Shadow DOM? How does it relate to Web Components?',
+      a:`The Shadow DOM provides <b>encapsulation</b> — a hidden, isolated DOM subtree attached to an element. Styles inside the shadow root don't leak out, and external styles don't bleed in.<br><br>
+      • <code>el.attachShadow({ mode: 'open' })</code> — creates shadow root<br>
+      • <code>mode: 'open'</code> — accessible via <code>el.shadowRoot</code> from outside<br>
+      • <code>mode: 'closed'</code> — not accessible from outside<br>
+      • <code>&lt;slot&gt;</code> — projects host content into the shadow DOM<br>
+      • Foundation for encapsulated Web Components`,
+      code:`class MyCard extends HTMLElement {
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: 'open' });
+    shadow.innerHTML = \`
+      <style>p { color: #e34c26; }</style>
+      <p><slot>Default content</slot></p>
+    \`;
+  }
+}
+customElements.define('my-card', MyCard);
+// <my-card>Hello</my-card>  → "Hello" projected via slot`,
+      followup:['What is the difference between open and closed shadow mode?','Can shadow DOM styles affect the light DOM?','What are CSS custom properties and how do they pierce shadow boundaries?']
+    },
+    {
+      id:'h3_2', imp:true,
+      q:'What are Web Components? What are the 4 main specs?',
+      a:`Web Components are a set of browser-native APIs for creating <b>reusable, encapsulated custom HTML elements</b> — no framework required.<br><br>
+      <b>4 Core specifications:</b><br>
+      1. <b>Custom Elements</b> — define new HTML tags with <code>customElements.define()</code><br>
+      2. <b>Shadow DOM</b> — encapsulated styling and DOM<br>
+      3. <b>HTML Templates</b> — <code>&lt;template&gt;</code> and <code>&lt;slot&gt;</code> for lazy, reusable markup<br>
+      4. <b>ES Modules</b> — standard JS module system for importing components<br><br>
+      Custom element name must contain a <span class="r">hyphen</span>.`,
+      code:`class UserCard extends HTMLElement {
+  static get observedAttributes() { return ['name', 'role']; }
+  connectedCallback() { this.render(); }
+  attributeChangedCallback() { this.render(); }
+  render() {
+    this.innerHTML = \`
+      <div class="card">
+        <strong>\${this.getAttribute('name')}</strong>
+        <span>\${this.getAttribute('role')}</span>
+      </div>\`;
+  }
+}
+customElements.define('user-card', UserCard);`,
+      followup:['What lifecycle callbacks do custom elements have?','What is observedAttributes and attributeChangedCallback?','How do Web Components compare to React components?']
+    },
+    {
+      id:'h3_3', imp:true,
+      q:'What is the HTML5 History API?',
+      a:`The History API lets SPAs <b>change the browser URL without a full page reload</b> and manage navigation state.<br><br>
+      • <code>history.pushState(state, title, url)</code> — add entry to history stack<br>
+      • <code>history.replaceState(state, title, url)</code> — replace current entry<br>
+      • <code>window.addEventListener('popstate', handler)</code> — fires when user clicks Back/Forward<br>
+      • <code>history.back()</code>, <code>history.forward()</code>, <code>history.go(n)</code><br><br>
+      Used by React Router, Vue Router, Angular Router — all SPA routing is built on this.`,
+      code:`// Navigate to /users/42 without page reload
+history.pushState({ userId: 42 }, '', '/users/42');
+
+// Handle back/forward button
+window.addEventListener('popstate', event => {
+  const state = event.state;
+  if (state?.userId) loadUser(state.userId);
+  else loadHome();
+});
+
+// Replace current URL (no new history entry)
+history.replaceState({ page: 'login' }, '', '/login');`,
+      followup:['What is the difference between pushState and replaceState?','How does the popstate event work?','What was used before the History API (hash-based routing)?']
+    },
+    {
+      id:'h3_4',
+      q:'What is the Intersection Observer API?',
+      a:`IntersectionObserver <b>asynchronously observes</b> when an element enters or exits the viewport (or another container element). Much more efficient than scroll event listeners.<br><br>
+      <b>Use cases:</b> Lazy loading images, infinite scroll, analytics (impression tracking), sticky header detection, animate-on-scroll.<br><br>
+      • <code>threshold</code> — 0 to 1, percentage of element visible to trigger<br>
+      • <code>rootMargin</code> — extend/shrink the intersection area<br>
+      • Runs off the main thread — does not cause layout thrashing`,
+      code:`const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target); // stop after first
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+document.querySelectorAll('.animate-on-scroll')
+  .forEach(el => observer.observe(el));`,
+      followup:['How is IntersectionObserver better than scroll event listeners?','What is the threshold option?','How do you use IntersectionObserver for lazy loading?']
+    },
+    {
+      id:'h3_5', imp:true,
+      q:'What is the Service Worker? How does it enable PWAs?',
+      a:`A Service Worker is a <b>script that runs in the background</b>, separate from the web page, intercepting network requests and enabling offline capability.<br><br>
+      <b>Capabilities:</b><br>
+      • Intercept and cache network requests (Cache API)<br>
+      • Serve cached content offline<br>
+      • Push notifications<br>
+      • Background sync<br><br>
+      <b>Lifecycle:</b> <code>installing</code> → <code>waiting</code> → <code>active</code><br>
+      Requires HTTPS. Only one active SW per scope at a time.`,
+      code:`// Register
+navigator.serviceWorker.register('/sw.js');
+
+// sw.js — Cache on install
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open('v1').then(c =>
+      c.addAll(['/','styles.css','app.js'])
+    )
+  );
+});
+// Serve from cache on fetch
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request))
+  );
+});`,
+      followup:['What is the difference between Service Worker and Web Worker?','How does cache invalidation work with Service Workers?','What is Workbox?']
+    },
+    {
+      id:'h3_6',
+      q:'What is the ResizeObserver API?',
+      a:`ResizeObserver <b>observes changes to the dimensions of an element</b>. It fires whenever an element's content box or border box changes size — without requiring window resize.<br><br>
+      <b>Better than <code>window.resize</code> because:</b><br>
+      • Triggers when any element resizes, not just the window<br>
+      • No scroll/resize event throttling needed<br>
+      • Useful for responsive components that react to their container size (container queries alternative)<br>
+      • Also detects font size changes that affect layout`,
+      code:`const observer = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    const { width, height } = entry.contentRect;
+    console.log(\`Element is now \${width}px × \${height}px\`);
+    if (width < 400) entry.target.classList.add('compact');
+    else entry.target.classList.remove('compact');
+  }
+});
+observer.observe(document.getElementById('sidebar'));`,
+      followup:['What is the difference between ResizeObserver and window resize event?','What are CSS container queries and how do they compare?','How do you stop observing with ResizeObserver?']
+    },
+    {
+      id:'h3_7',
+      q:'What are HTML templates and slots?',
+      a:`<b>&lt;template&gt;:</b> Holds HTML markup that is <b>not rendered</b> when the page loads. Content is inert (no scripts run, images not fetched) until cloned into the document.<br><br>
+      <b>&lt;slot&gt;:</b> Used inside Shadow DOM. A placeholder where the host element's children are inserted (content projection).<br><br>
+      • <code>template.content.cloneNode(true)</code> — clone and activate template<br>
+      • Named slots: <code>&lt;slot name="title"&gt;</code> matches <code>&lt;h2 slot="title"&gt;</code>`,
+      code:`<template id="card-tpl">
+  <div class="card">
+    <slot name="title"><em>Untitled</em></slot>
+    <slot>No content</slot>
+  </div>
+</template>
+
+<script>
+  const tpl = document.getElementById('card-tpl');
+  const clone = tpl.content.cloneNode(true);
+  document.body.appendChild(clone);
+<\/script>
+
+<!-- Usage in Web Component -->
+<my-card>
+  <h2 slot="title">Hello</h2>
+  <p>Body text here</p>
+</my-card>`,
+      followup:['What is the difference between named and default slots?','Can you have multiple default slots?','How does template content get activated?']
+    },
+    {
+      id:'h3_8',
+      q:'What is WebSocket and how does it differ from HTTP?',
+      a:`WebSocket provides a <b>full-duplex, persistent connection</b> between client and server over a single TCP connection. Unlike HTTP, both sides can send messages at any time.<br><br>
+      <table>
+        <tr><th></th><th>HTTP</th><th>WebSocket</th></tr>
+        <tr><td>Connection</td><td>Request/Response (new per request)</td><td>Persistent (one connection)</td></tr>
+        <tr><td>Direction</td><td>Client initiates only</td><td>Both directions</td></tr>
+        <tr><td>Overhead</td><td>Headers on every request</td><td>Minimal after handshake</td></tr>
+        <tr><td>Use case</td><td>REST APIs, pages</td><td>Chat, trading, games, live data</td></tr>
+      </table>`,
+      code:`const ws = new WebSocket('wss://example.com/socket');
+
+ws.onopen    = () => ws.send(JSON.stringify({ type: 'join' }));
+ws.onmessage = e => console.log('Received:', JSON.parse(e.data));
+ws.onerror   = e => console.error('WS error:', e);
+ws.onclose   = () => console.log('Connection closed');
+
+// Server-side Node.js (ws library)
+// wss.on('connection', ws => { ws.on('message', msg => {}); });`,
+      followup:['What is the difference between WebSocket and Server-Sent Events?','How do you handle WebSocket reconnection?','What is Socket.IO and why is it used over raw WebSocket?']
+    }
+  ],
+
+  4: [
+    {
+      id:'h4_1', imp:true,
+      q:'What is the Critical Rendering Path? How do you optimize it?',
+      a:`The Critical Rendering Path (CRP) is the sequence of steps the browser takes before displaying pixels:<br><br>
+      <b>Parse HTML → Build DOM → Parse CSS → Build CSSOM → Combine → Render Tree → Layout → Paint → Composite</b><br><br>
+      <b>Blockers:</b> CSS is <span class="r">render-blocking</span>; synchronous scripts are <span class="r">parser-blocking</span>.<br><br>
+      <b>Optimizations:</b><br>
+      • Minimize render-blocking CSS — inline critical CSS, use <code>media</code> attribute<br>
+      • Use <code>defer</code>/<code>async</code> on scripts<br>
+      • Reduce CSS specificity/complexity<br>
+      • Use <code>font-display: swap</code> to prevent font blocking<br>
+      • Preload critical resources: <code>&lt;link rel="preload"&gt;</code><br>
+      • Compress and minify HTML/CSS/JS`,
+      code:`<!-- Preload critical font -->
+<link rel="preload" href="font.woff2" as="font" crossorigin>
+
+<!-- Non-critical CSS loaded async -->
+<link rel="preload" href="print.css" as="style"
+      onload="this.rel='stylesheet'">
+
+<!-- Inline critical CSS in <head> -->
+<style>/* above-fold styles here */</style>
+
+<!-- Defer non-critical JS -->
+<script src="app.js" defer><\/script>`,
+      followup:['What is Time to First Byte (TTFB) and how does it affect CRP?','What is the difference between preload, prefetch, and preconnect?','What is render-blocking vs parser-blocking?']
+    },
+    {
+      id:'h4_2', imp:true,
+      q:'What are Progressive Web Apps (PWAs)? What makes a good PWA?',
+      a:`PWAs are web applications that use modern APIs to provide <b>native app-like experiences</b> — installable, offline-capable, fast, and re-engageable.<br><br>
+      <b>Requirements:</b><br>
+      • Served over <b>HTTPS</b><br>
+      • Has a <b>Web App Manifest</b> (name, icons, theme color, start URL)<br>
+      • Has a registered <b>Service Worker</b> (enables offline)<br>
+      • Responsive design<br>
+      • Fast loading (Core Web Vitals passing)<br><br>
+      <b>Lighthouse PWA audit</b> checks all criteria automatically.<br>
+      Install prompt: listen for <code>beforeinstallprompt</code> event.`,
+      code:`// manifest.json
+{
+  "name": "My App", "short_name": "App",
+  "start_url": "/", "display": "standalone",
+  "theme_color": "#e34c26",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+}
+
+// HTML
+<link rel="manifest" href="manifest.json">
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallButton();
+});`,
+      followup:['What is the difference between standalone and fullscreen display mode?','How do you update a Service Worker in production?','What is a Web Share API?']
+    },
+    {
+      id:'h4_3',
+      q:'What is WebAssembly? How does it integrate with HTML/JS?',
+      a:`WebAssembly (WASM) is a <b>binary instruction format</b> that runs in the browser at near-native speed. It's a compilation target for C, C++, Rust — not hand-written.<br><br>
+      <b>Key properties:</b><br>
+      • Runs alongside JS, not replacing it<br>
+      • Memory-safe, sandboxed<br>
+      • Can call JS functions and be called from JS<br>
+      • No DOM access directly — uses JS as a bridge<br><br>
+      <b>Use cases:</b> Game engines, image/video processing, cryptography, codecs (e.g. Figma, Google Meet).`,
+      code:`// Load and instantiate a .wasm module
+const { instance } = await WebAssembly.instantiateStreaming(
+  fetch('math.wasm'),
+  { env: { consoleLog: (n) => console.log(n) } } // JS imports
+);
+
+// Call exported WASM function
+const result = instance.exports.add(10, 20);
+console.log(result); // 30
+
+// Rust compiled to WASM via wasm-pack
+// npm: @wasm/my-lib`,
+      followup:['What is Emscripten?','What is the difference between WebAssembly.compile and WebAssembly.instantiate?','Can WebAssembly replace JavaScript?']
+    },
+    {
+      id:'h4_4', imp:true,
+      q:'What is the Performance API?',
+      a:`The Performance API exposes <b>precise timing data</b> for navigation, resources, and paint milestones in the browser.<br><br>
+      <b>Key APIs:</b><br>
+      • <code>performance.getEntriesByType('navigation')</code> — full navigation timing<br>
+      • <code>performance.getEntriesByType('resource')</code> — per-resource load times<br>
+      • <code>PerformanceObserver</code> — observe paint/layout entries in real time<br>
+      • <b>Paint Timing:</b> First Paint (FP), First Contentful Paint (FCP)<br>
+      • <b>Largest Contentful Paint (LCP)</b> — Core Web Vital<br>
+      • Used for <b>Real User Monitoring (RUM)</b>`,
+      code:`// Observe LCP (Core Web Vital)
+const observer = new PerformanceObserver(list => {
+  const entries = list.getEntries();
+  const lcp = entries[entries.length - 1];
+  console.log('LCP:', lcp.startTime.toFixed(0), 'ms');
+});
+observer.observe({ type: 'largest-contentful-paint', buffered: true });
+
+// Mark + Measure custom timing
+performance.mark('api-start');
+await fetchData();
+performance.mark('api-end');
+performance.measure('api-duration', 'api-start', 'api-end');`,
+      followup:['What are the Core Web Vitals?','What is the difference between FCP and LCP?','How do you send performance data to your analytics backend?']
+    },
+    {
+      id:'h4_5',
+      q:'What is Content Security Policy (CSP)?',
+      a:`CSP is an HTTP response header that tells the browser <b>which sources are trusted</b> for scripts, styles, images, etc. — the primary defense against XSS.<br><br>
+      • <code>Content-Security-Policy: default-src 'self'</code> — only allow same-origin resources<br>
+      • <code>script-src 'self' cdn.example.com</code> — scripts from self + specific CDN<br>
+      • <code>'nonce-abc123'</code> — allow specific inline scripts via nonce attribute<br>
+      • <code>report-uri /csp-report</code> — report violations without blocking (use with <code>Content-Security-Policy-Report-Only</code> for testing)<br>
+      • Violations: blocked resources log to console and optionally report to your server`,
+      code:`<!-- HTTP Header (server sets this) -->
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self' 'nonce-abc123';
+  style-src 'self' fonts.googleapis.com;
+  img-src 'self' data: https:;
+  report-uri /csp-report
+
+<!-- Nonce-based inline script (server generates unique nonce) -->
+<script nonce="abc123">
+  /* This inline script is allowed */
+<\/script>`,
+      followup:['What is the difference between CSP and CORS?','How do you deploy CSP without breaking the site?','What does unsafe-inline mean in CSP?']
+    },
+    {
+      id:'h4_6',
+      q:'What is the Permissions API?',
+      a:`The Permissions API lets you <b>query the current state of browser permissions</b> before requesting them — avoiding unnecessary permission prompts and providing better UX.<br><br>
+      <b>Permission states:</b> <code>granted</code>, <code>denied</code>, <code>prompt</code><br><br>
+      <b>Supported permissions:</b> geolocation, notifications, camera, microphone, clipboard-read, clipboard-write, push, persistent-storage<br><br>
+      Only <code>query()</code> is universally supported. <code>request()</code> is experimental — triggering the actual API still requests permission.`,
+      code:`// Query without requesting
+const result = await navigator.permissions.query({
+  name: 'geolocation'
+});
+console.log(result.state); // "granted" | "denied" | "prompt"
+
+// Listen for changes
+result.addEventListener('change', () => {
+  console.log('Permission changed to:', result.state);
+});
+
+// Only request if not denied
+if (result.state !== 'denied') {
+  navigator.geolocation.getCurrentPosition(success, error);
+}`,
+      followup:['How is Permissions API different from actually requesting a permission?','Can you use the Permissions API to request camera?','What happens when a user denies a permission?']
+    }
+  ]
+};
+
+const CODE = {
+  1: [
+    {
+      id:'hc1_1', title:'Semantic HTML Page Structure', diff:'easy',
+      desc:'Write semantic HTML for a blog post page with proper heading hierarchy.',
+      code:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post | Site Name</title>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/blog">Blog</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header>
+        <h1>Understanding Web Components</h1>
+        <p>By <address>Jane Doe</address> ·
+           <time datetime="2024-01-15">January 15, 2024</time></p>
+      </header>
+      <section aria-label="Introduction">
+        <h2>What Are They?</h2>
+        <p>Web Components are...</p>
+      </section>
+      <section aria-label="Deep dive">
+        <h2>Shadow DOM</h2>
+        <h3>Open vs Closed</h3>
+      </section>
+      <footer><p>Tags: <a href="/tag/html5">HTML5</a></p></footer>
+    </article>
+    <aside aria-label="Related posts">
+      <h2>Related Articles</h2>
+      <ul><li><a href="/service-workers">Service Workers</a></li></ul>
+    </aside>
+  </main>
+  <footer><p>&copy; 2024 Site Name</p></footer>
+</body>
+</html>`
+    },
+    {
+      id:'hc1_2', title:'Accessible Contact Form', diff:'easy',
+      desc:'Build a contact form with labels, fieldset/legend, required fields, and aria-describedby for errors.',
+      code:`<form id="contact-form" novalidate>
+  <fieldset>
+    <legend>Your Details</legend>
+
+    <div class="field">
+      <label for="name">Full Name <span aria-hidden="true">*</span></label>
+      <input type="text" id="name" name="name" required
+             autocomplete="name" aria-describedby="name-err">
+      <span id="name-err" role="alert" class="error" hidden>
+        Please enter your name
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address <span aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" required
+             autocomplete="email" aria-describedby="email-err">
+      <span id="email-err" role="alert" class="error" hidden>
+        Enter a valid email
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" rows="5"
+                minlength="10" maxlength="500"></textarea>
+    </div>
+  </fieldset>
+
+  <button type="submit">Send Message</button>
+</form>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name');
+  const err  = document.getElementById('name-err');
+  if (!name.value.trim()) {
+    err.hidden = false;
+    name.focus();
+    return;
+  }
+  err.hidden = true;
+  // proceed with form submission
+});
+<\/script>`
+    },
+    {
+      id:'hc1_3', title:'Custom Data Attributes', diff:'easy',
+      desc:'Use data-* attributes on a list, read and set values via the JS dataset API.',
+      code:`<ul id="user-list">
+  <li data-user-id="1" data-role="admin" data-active="true">Alice</li>
+  <li data-user-id="2" data-role="viewer" data-active="false">Bob</li>
+  <li data-user-id="3" data-role="editor" data-active="true">Charlie</li>
+</ul>
+
+<script>
+const list = document.getElementById('user-list');
+
+// Read all users
+list.querySelectorAll('li').forEach(li => {
+  const { userId, role, active } = li.dataset;
+  console.log(userId, role, active);
+});
+
+// Find by data attribute
+const admin = list.querySelector('[data-role="admin"]');
+console.log('Admin:', admin.textContent); // "Alice"
+
+// Set a data attribute
+admin.dataset.lastLogin = '2024-01-15';
+admin.dataset.active = 'false'; // deactivate
+
+// CSS can read data attributes
+// li[data-active="false"] { opacity: 0.5; }
+<\/script>`
+    }
+  ],
+
+  2: [
+    {
+      id:'hc2_1', title:'Canvas Bar Chart', diff:'medium',
+      desc:'Draw a bar chart on canvas with JS. Loop through data, draw filled rects with labels.',
+      code:`<canvas id="chart" width="400" height="250"></canvas>
+
+<script>
+const data = [
+  { label: 'HTML', value: 90, color: '#e34c26' },
+  { label: 'CSS',  value: 75, color: '#264de4' },
+  { label: 'JS',   value: 85, color: '#f7df1e' },
+  { label: 'WASM', value: 40, color: '#654ff0' },
+];
+const canvas = document.getElementById('chart');
+const ctx    = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const pad = 40, barW = 60, gap = 20;
+const maxVal = Math.max(...data.map(d => d.value));
+
+data.forEach((d, i) => {
+  const x = pad + i * (barW + gap);
+  const barH = ((d.value / maxVal) * (H - pad - 30));
+  const y = H - pad - barH;
+
+  ctx.fillStyle = d.color;
+  ctx.fillRect(x, y, barW, barH);
+
+  ctx.fillStyle = '#333';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(d.label, x + barW / 2, H - 10);
+  ctx.fillText(d.value + '%', x + barW / 2, y - 5);
+});
+<\/script>`
+    },
+    {
+      id:'hc2_2', title:'localStorage Todo App', diff:'medium',
+      desc:'Todo app that persists to localStorage. Load on init, save on change.',
+      code:`<div id="app">
+  <input id="inp" placeholder="Add todo…">
+  <button onclick="addTodo()">Add</button>
+  <ul id="list"></ul>
+</div>
+
+<script>
+let todos = JSON.parse(localStorage.getItem('todos') || '[]');
+
+function save() {
+  localStorage.setItem('todos', JSON.stringify(todos));
+}
+function render() {
+  document.getElementById('list').innerHTML = todos.map((t, i) => \`
+    <li style="text-decoration:\${t.done?'line-through':'none'}">
+      <input type="checkbox" \${t.done?'checked':''} onchange="toggle(\${i})">
+      \${t.text}
+      <button onclick="remove(\${i})">✕</button>
+    </li>\`).join('');
+}
+function addTodo() {
+  const val = document.getElementById('inp').value.trim();
+  if (!val) return;
+  todos.push({ text: val, done: false });
+  document.getElementById('inp').value = '';
+  save(); render();
+}
+function toggle(i) { todos[i].done = !todos[i].done; save(); render(); }
+function remove(i) { todos.splice(i, 1); save(); render(); }
+render();
+<\/script>`
+    },
+    {
+      id:'hc2_3', title:'Drag and Drop List Reordering', diff:'medium',
+      desc:'Reorder list items via HTML5 drag/drop API with visual feedback on dragover.',
+      code:`<ul id="sortable">
+  <li draggable="true" data-id="1">🍎 Apple</li>
+  <li draggable="true" data-id="2">🍌 Banana</li>
+  <li draggable="true" data-id="3">🍇 Grape</li>
+  <li draggable="true" data-id="4">🍊 Orange</li>
+</ul>
+
+<script>
+let dragSrc = null;
+document.querySelectorAll('#sortable li').forEach(li => {
+  li.addEventListener('dragstart', e => {
+    dragSrc = li;
+    e.dataTransfer.effectAllowed = 'move';
+    li.style.opacity = '0.4';
+  });
+  li.addEventListener('dragend', () => {
+    li.style.opacity = '';
+    document.querySelectorAll('.over')
+      .forEach(el => el.classList.remove('over'));
+  });
+  li.addEventListener('dragover', e => {
+    e.preventDefault();
+    li.classList.add('over');
+  });
+  li.addEventListener('dragleave', () => li.classList.remove('over'));
+  li.addEventListener('drop', e => {
+    e.preventDefault();
+    if (dragSrc !== li) {
+      const list = li.parentNode;
+      const srcIdx = [...list.children].indexOf(dragSrc);
+      const tgtIdx = [...list.children].indexOf(li);
+      srcIdx < tgtIdx
+        ? list.insertBefore(dragSrc, li.nextSibling)
+        : list.insertBefore(dragSrc, li);
+    }
+  });
+});
+<\/script>
+
+<style>
+  #sortable li { padding:8px;margin:4px;background:#fff;border:1px solid #ddd;cursor:grab;list-style:none }
+  #sortable li.over { background:#fde8e2;border-color:#e34c26 }
+</style>`
+    }
+  ],
+
+  3: [
+    {
+      id:'hc3_1', title:'Custom Web Component <user-card>', diff:'hard',
+      desc:'Build a user-card custom element with Shadow DOM. Properties: name, role, avatar. Encapsulated styles.',
+      code:`class UserCard extends HTMLElement {
+  static get observedAttributes() {
+    return ['name', 'role', 'avatar'];
+  }
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
+  connectedCallback() { this.render(); }
+  attributeChangedCallback() { this.render(); }
+
+  render() {
+    const name   = this.getAttribute('name')   || 'Unknown';
+    const role   = this.getAttribute('role')   || 'Member';
+    const avatar = this.getAttribute('avatar') || 'https://i.pravatar.cc/80';
+    this.shadowRoot.innerHTML = \`
+      <style>
+        :host { display:inline-block; font-family:sans-serif; }
+        .card { display:flex;align-items:center;gap:12px;
+                padding:12px;border:1px solid #fad9cc;border-radius:8px;
+                background:#fff8f5; }
+        img   { width:48px;height:48px;border-radius:50%; }
+        .name { font-weight:600;color:#2d1a0e; }
+        .role { font-size:12px;color:#7a4a35; }
+      </style>
+      <div class="card">
+        <img src="\${avatar}" alt="\${name}">
+        <div>
+          <div class="name">\${name}</div>
+          <div class="role">\${role}</div>
+        </div>
+      </div>\`;
+  }
+}
+customElements.define('user-card', UserCard);
+
+// Usage:
+// <user-card name="Alice" role="Senior Engineer"
+//            avatar="https://i.pravatar.cc/80?img=1"></user-card>`
+    },
+    {
+      id:'hc3_2', title:'Service Worker Cache Strategy', diff:'hard',
+      desc:'Register service worker. Cache-first for static assets, network-first for API calls.',
+      code:`// main.js — register
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+
+// sw.js
+const STATIC_CACHE = 'static-v1';
+const STATIC = ['/', '/styles.css', '/app.js'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(STATIC_CACHE).then(c => c.addAll(STATIC))
+  );
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys
+        .filter(k => k !== STATIC_CACHE)
+        .map(k => caches.delete(k))
+      )
+    )
+  );
+});
+self.addEventListener('fetch', e => {
+  const isAPI = e.request.url.includes('/api/');
+  if (isAPI) {
+    // Network-first for API
+    e.respondWith(
+      fetch(e.request)
+        .catch(() => caches.match(e.request))
+    );
+  } else {
+    // Cache-first for static assets
+    e.respondWith(
+      caches.match(e.request)
+        .then(r => r || fetch(e.request))
+    );
+  }
+});`
+    },
+    {
+      id:'hc3_3', title:'IntersectionObserver Lazy Load', diff:'medium',
+      desc:'Lazy load images using IntersectionObserver. Replace data-src with src when visible.',
+      code:`<!-- Images use data-src instead of src to prevent loading -->
+<img data-src="photo1.jpg" alt="Photo 1" class="lazy"
+     src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+<img data-src="photo2.jpg" alt="Photo 2" class="lazy"
+     src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+
+<script>
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const img = entry.target;
+    img.src = img.dataset.src;
+    img.classList.remove('lazy');
+    img.classList.add('loaded');
+    obs.unobserve(img); // stop watching after load
+  });
+}, {
+  rootMargin: '200px 0px', // start loading 200px before entering viewport
+  threshold: 0
+});
+
+document.querySelectorAll('img.lazy')
+  .forEach(img => observer.observe(img));
+<\/script>
+
+<style>
+  .lazy { filter: blur(5px); transition: filter .3s; }
+  .loaded { filter: none; }
+</style>`
+    }
+  ],
+
+  4: [
+    {
+      id:'hc4_1', title:'Virtual Scroll Implementation', diff:'hard',
+      desc:'Implement a virtual scroll: only render visible items, position them absolutely.',
+      code:`<div id="scroll-container" style="height:400px;overflow-y:auto;position:relative;border:1px solid #fad9cc">
+  <div id="scroll-spacer"></div>
+</div>
+
+<script>
+const ITEM_H  = 48;
+const OVERSCAN = 3;
+const items = Array.from({length:10000}, (_,i) => ({ id:i+1, text:\`Item #\${i+1}\` }));
+
+const container = document.getElementById('scroll-container');
+const spacer    = document.getElementById('scroll-spacer');
+spacer.style.height = (items.length * ITEM_H) + 'px';
+
+function render(scrollTop) {
+  const viewH  = container.clientHeight;
+  const start  = Math.max(0, Math.floor(scrollTop / ITEM_H) - OVERSCAN);
+  const end    = Math.min(items.length, start + Math.ceil(viewH / ITEM_H) + OVERSCAN * 2);
+
+  // Remove old items
+  container.querySelectorAll('.vrow').forEach(el => el.remove());
+
+  // Render only visible slice
+  const frag = document.createDocumentFragment();
+  for (let i = start; i < end; i++) {
+    const div = document.createElement('div');
+    div.className = 'vrow';
+    div.style.cssText = \`position:absolute;top:\${i*ITEM_H}px;width:100%;
+                          height:\${ITEM_H}px;padding:0 16px;
+                          display:flex;align-items:center;
+                          border-bottom:1px solid #fad9cc\`;
+    div.textContent = items[i].text;
+    frag.appendChild(div);
+  }
+  container.appendChild(frag);
+}
+container.addEventListener('scroll', () => render(container.scrollTop));
+render(0);
+<\/script>`
+    },
+    {
+      id:'hc4_2', title:'IndexedDB Promise Wrapper', diff:'hard',
+      desc:'Promise-based wrapper around IndexedDB for storing/reading complex offline data.',
+      code:`class DB {
+  constructor(name, version, stores) {
+    this.name = name; this.version = version; this.stores = stores;
+  }
+  open() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(this.name, this.version);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        this.stores.forEach(s => {
+          if (!db.objectStoreNames.contains(s.name))
+            db.createObjectStore(s.name, { keyPath: s.key });
+        });
+      };
+      req.onsuccess = e => res(e.target.result);
+      req.onerror   = e => rej(e.target.error);
+    });
+  }
+  async tx(store, mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(store, mode);
+      const os = tx.objectStore(store);
+      const req = fn(os);
+      req.onsuccess = e => res(e.target.result);
+      req.onerror   = e => rej(e.target.error);
+    });
+  }
+  put(store, item)  { return this.tx(store, 'readwrite', os => os.put(item)); }
+  get(store, key)   { return this.tx(store, 'readonly',  os => os.get(key)); }
+  del(store, key)   { return this.tx(store, 'readwrite', os => os.delete(key)); }
+  getAll(store)     { return this.tx(store, 'readonly',  os => os.getAll()); }
+}
+
+// Usage
+const db = new DB('app-db', 1, [{ name:'notes', key:'id' }]);
+await db.put('notes', { id: 1, title: 'First note', body: 'Hello' });
+const note = await db.get('notes', 1);
+console.log(note.title); // "First note"`
+    },
+    {
+      id:'hc4_3', title:'PWA Manifest + Install Prompt', diff:'medium',
+      desc:'Create manifest.json fields, handle beforeinstallprompt, show custom install button.',
+      code:`<!-- manifest.json -->
+{
+  "name": "My PWA App",
+  "short_name": "MyApp",
+  "description": "A sample Progressive Web App",
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "background_color": "#fff8f5",
+  "theme_color": "#e34c26",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png",
+      "purpose": "any maskable" }
+  ]
+}
+
+<!-- HTML -->
+<link rel="manifest" href="/manifest.json">
+<button id="install-btn" hidden>⬇️ Install App</button>
+
+<!-- JS -->
+<script>
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-btn').hidden = false;
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('User choice:', outcome); // "accepted" or "dismissed"
+  deferredPrompt = null;
+  document.getElementById('install-btn').hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('PWA installed!');
+});
+<\/script>`
+    }
+  ]
+};
+
+const TRICKY = {
+  3: [
+    {
+      q:'What is the difference between display:none, visibility:hidden, and opacity:0?',
+      a:'<code>display:none</code>: element is removed from the layout flow — takes no space, invisible, not accessible to AT. <code>visibility:hidden</code>: invisible but still occupies space in the layout. <code>opacity:0</code>: fully transparent but still in flow AND still receives pointer events. All three keep the element in the DOM.'
+    },
+    {
+      q:'What does the loading="lazy" attribute do?',
+      a:'It enables <b>native browser lazy loading</b> for images and iframes. The browser defers fetching until the resource is near the viewport. No JavaScript required. Supported in all modern browsers. Use <code>loading="eager"</code> (or omit) for above-the-fold critical images. The LCP image should never be lazy-loaded.'
+    },
+    {
+      q:'What is the difference between &lt;b&gt; and &lt;strong&gt;, &lt;i&gt; and &lt;em&gt;?',
+      a:'<code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> are <b>presentational</b> — they just make text bold or italic visually with no semantic meaning. <code>&lt;strong&gt;</code> conveys <b>strong importance</b>; <code>&lt;em&gt;</code> conveys <b>stress emphasis</b> — both are read by screen readers with appropriate inflection. Prefer <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> for meaningful content, <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> for purely stylistic uses (e.g. keywords in a recipe, ship names).'
+    }
+  ],
+  4: [
+    {
+      q:'Why should scripts go at the bottom of body or use defer?',
+      a:'Without <code>defer</code>/<code>async</code>, <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> <b>pauses HTML parsing</b> while the script downloads and executes. The browser cannot render anything below the script until it completes. Bottom placement ensures the DOM is fully parsed. <code>defer</code> is preferred — it loads in parallel and executes in order after parse, regardless of script position.'
+    },
+    {
+      q:'What causes layout thrashing?',
+      a:'Layout thrashing occurs when you <b>interleave reads and writes</b> of layout properties. Reading <code>offsetWidth</code>, <code>getBoundingClientRect()</code> etc. after writing styles forces the browser to synchronously recalculate layout ("forced synchronous layout"). Fix: batch all reads before all writes, or use <code>requestAnimationFrame</code> to coalesce writes. Use CSS <code>transform</code>/<code>opacity</code> (compositor-only) instead of <code>top</code>/<code>left</code>.'
+    },
+    {
+      q:'What is the difference between First Contentful Paint and Largest Contentful Paint?',
+      a:'<b>FCP</b> (First Contentful Paint): time until the first bit of content (text, image, SVG) is painted on screen. Measures when users see <em>anything</em>. <b>LCP</b> (Largest Contentful Paint): time until the largest visible content element (image or text block) completes rendering. Measures when the main content is <em>visible</em> — a Core Web Vital. Target LCP &lt; 2.5s. FCP is a signal; LCP is what users care about.'
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const LS_DONE = 'html5_prep_done';
+const LS_BKD  = 'html5_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(LS_DONE) || '[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(LS_BKD)  || '[]'));
+let currentLevel = 1;
+
+function saveDone() { localStorage.setItem(LS_DONE, JSON.stringify([...done])); }
+function saveBkd()  { localStorage.setItem(LS_BKD,  JSON.stringify([...bkd])); }
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function renderQA(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = QA[level].map((q, i) => `
+    <div class="qc ${done.has(q.id)?'done':''} ${bkd.has(q.id)?'bkd':''}" id="${q.id}" data-level="${level}">
+      <div class="qh" onclick="toggleQ('${q.id}')">
+        <div class="qn">${i+1}</div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="qacts">
+          ${q.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${q.id}')" title="Bookmark">${bkd.has(q.id)?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${q.id}')" title="Mark done">${done.has(q.id)?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${q.a}</div>
+        ${q.code?`<div class="cb"><div class="cbl">HTML</div><pre>${esc(q.code)}</pre></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCoding(containerId, level) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = (CODE[level]||[]).map(p => `
+    <div class="cp" id="${p.id}">
+      <div class="cph" onclick="toggleCP('${p.id}')">
+        <h3>💻 ${esc(p.title)}</h3>
+        <span class="diff-badge ${p.diff}">${p.diff.toUpperCase()}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px;color:var(--text2)">${esc(p.desc)}</p>
+        <div class="cb"><div class="cbl">HTML</div><pre>${esc(p.code)}</pre></div>
+        ${p.complexity?`<p style="margin-top:8px"><span class="cx">⏱ ${esc(p.complexity)}</span></p>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTricky(containerId, level) {
+  const el = document.getElementById(containerId);
+  if (!el || !TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(t => `
+    <div class="trk">
+      <div class="tq">🎯 ${esc(t.q)}</div>
+      <div style="color:var(--text);font-size:15px">${t.a}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const qs = QA[level] || [];
+  const doneCount = qs.filter(q => done.has(q.id)).length;
+  const bkdCount  = qs.filter(q => bkd.has(q.id)).length;
+  const impCount  = qs.filter(q => q.imp).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qs.length}</span><div class="sl">Questions</div></div>
+    <div class="sc"><span class="sn">${CODE[level]?.length||0}</span><div class="sl">Coding</div></div>
+    <div class="sc"><span class="sn">${impCount}</span><div class="sl">★ Important</div></div>
+    <div class="sc"><span class="sn">${doneCount}</span><div class="sl">Done</div></div>
+    <div class="sc"><span class="sn">${bkdCount}</span><div class="sl">Bookmarked</div></div>
+  `;
+}
+
+function updateProgress() {
+  const all = Object.values(QA).flat();
+  const total = all.length;
+  const doneCount = all.filter(q => done.has(q.id)).length;
+  const pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = `${doneCount} / ${total} done (${pct}%)`;
+  for (let l = 1; l <= 4; l++) {
+    const qs = QA[l] || [];
+    const lDone = qs.filter(q => done.has(q.id)).length;
+    const lPct = qs.length ? Math.round((lDone/qs.length)*100) : 0;
+    const el = document.getElementById('pct' + l);
+    if (el) el.textContent = lPct > 0 ? lPct + '%' : '';
+  }
+  renderStats('st' + currentLevel, currentLevel);
+}
+
+// ═══════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════
+function toggleQ(id) { document.getElementById(id).classList.toggle('open'); }
+function toggleCP(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleDone(id) {
+  const el = document.getElementById(id);
+  if (done.has(id)) {
+    done.delete(id); el.classList.remove('done');
+    el.querySelector('.dnbtn').textContent = '⬜';
+  } else {
+    done.add(id); el.classList.add('done');
+    el.querySelector('.dnbtn').textContent = '✅';
+  }
+  saveDone(); updateProgress();
+}
+
+function toggleBk(id) {
+  const el = document.getElementById(id);
+  if (bkd.has(id)) {
+    bkd.delete(id); el.classList.remove('bkd');
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  } else {
+    bkd.add(id); el.classList.add('bkd');
+    el.querySelector('.bkbtn').textContent = '🔖';
+  }
+  saveBkd(); renderStats('st' + currentLevel, currentLevel);
+}
+
+function go(level) {
+  currentLevel = level;
+  document.querySelectorAll('.lc').forEach(el => el.classList.remove('on'));
+  document.getElementById('lc' + level).classList.add('on');
+  document.querySelectorAll('#sb .lbtn').forEach((el, i) => {
+    el.classList.toggle('on', i+1 === level);
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetProg() {
+  if (!confirm('Reset all HTML5 progress and bookmarks?')) return;
+  done.clear(); bkd.clear();
+  localStorage.removeItem(LS_DONE); localStorage.removeItem(LS_BKD);
+  document.querySelectorAll('.qc').forEach(el => {
+    el.classList.remove('done','bkd');
+    el.querySelector('.dnbtn').textContent = '⬜';
+    el.querySelector('.bkbtn').textContent = '🏷️';
+  });
+  updateProgress();
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+(function init() {
+  for (let l = 1; l <= 4; l++) {
+    renderQA('qa' + l, l);
+    renderCoding('cp' + l, l);
+    renderTricky('trk' + l, l);
+    renderStats('st' + l, l);
+  }
+  [...done].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('done'); el.querySelector('.dnbtn').textContent = '✅'; }
+  });
+  [...bkd].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('bkd'); el.querySelector('.bkbtn').textContent = '🔖'; }
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
