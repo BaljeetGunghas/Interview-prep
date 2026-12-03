@@ -208,7 +208,7 @@ body{
 /* ─── CONTENT ─── */
 #cont{
   padding:28px 36px 60px;
-  max-width:860px;
+  max-width:100%;
   overflow:hidden;
 }
 
@@ -604,25 +604,6 @@ body{
 </nav>
 
 <main id="main">
-  <div id="hdr">
-    <div class="hdr-row">
-      <h1>🟡 <span class="skill-name">JavaScript</span> Interview Notes</h1>
-      <div class="hdr-actions">
-        <div class="search-box">
-          <span>🔍</span>
-          <input type="text" id="srch" placeholder="Search questions…" oninput="doSearch(this.value)">
-        </div>
-        <button class="prt-btn" onclick="window.print()">🖨 Print</button>
-      </div>
-    </div>
-    <div class="lvl-tabs">
-      <button class="ltab on" data-l="1" onclick="go(1)">Level 1 · Beginner</button>
-      <button class="ltab" data-l="2" onclick="go(2)">Level 2 · Intermediate</button>
-      <button class="ltab" data-l="3" onclick="go(3)">Level 3 · Advanced</button>
-      <button class="ltab" data-l="4" onclick="go(4)">Level 4 · Expert</button>
-    </div>
-  </div>
-
   <div id="cont">
 
     <!-- ── LEVEL 1 ── -->
