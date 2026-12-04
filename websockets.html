@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebSockets – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0fdfa;--surface:#ffffff;--border:#99f6e4;
+  --text:#134e4a;--text2:#0f766e;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#0d9488;--l2s:#ccfbf1;
+  --l3:#ca8a04;--l3s:#fef9c3;--l4:#7c3aed;--l4s:#ede9fe;
+  --gold:#d97706;--red:#dc2626;--green:#0f9d58;--blue:#0d9488;
+  --code:#0a1628;--sb:#134e4a;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#2dd4bf;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);border-radius:8px;font-size:14px;color:#2dd4bf;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#2dd4bf;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(13,148,136,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:#0d9488;margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #99f6e4;border-left:4px solid #0d9488;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#0f766e;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🔌 Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🔌 WebSockets <a href="rbac.html">← RBAC</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>WebSocket vs HTTP, handshake, events, use cases, basic server</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Using WebSockets for one-time request/response (HTTP is better)</li>
+        <li>Not handling the <code>close</code> and <code>error</code> events</li>
+        <li>Sending non-serialized objects — always <code>JSON.stringify()</code></li>
+        <li>Not implementing reconnection logic on the client</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>WebSocket = persistent, full-duplex TCP channel after HTTP upgrade handshake</li>
+        <li>Use WebSockets for: chat, live notifications, collaborative editing, games, live dashboards</li>
+        <li>ws: (port 80) and wss: (port 443, TLS) — always use wss: in production</li>
+        <li>Events: open, message, close, error — handle all four</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Socket.IO rooms/namespaces, auth, heartbeat, reconnection, presence</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Not cleaning up listeners on reconnect — memory leaks from duplicate listeners</li>
+        <li>Emitting sensitive data to entire rooms instead of targeted sockets</li>
+        <li>Not validating data received over WebSocket (treat like any user input)</li>
+        <li>Using Socket.IO's default namespace for everything — use named namespaces</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Socket.IO room = grouping of sockets that receive the same events</li>
+        <li>Namespace = separate communication channel (like a separate WS endpoint)</li>
+        <li>Authenticate in the <code>io.use()</code> middleware, not inside event handlers</li>
+        <li>Heartbeat (ping/pong) detects stale connections that TCP keepalive misses</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>Horizontal scaling, Redis adapter, sticky sessions, backpressure, security</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Horizontal scaling needs either sticky sessions (same server per client) or a pub/sub bus (Redis)</li>
+        <li>Redis adapter: server A emits → Redis → all servers → their connected sockets receive it</li>
+        <li>WebSocket security risks: missing auth, missing CORS origin check, missing rate limiting</li>
+        <li>Backpressure: socket.bufferedAmount tells you how much data is queued — pause if too high</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>1M connections, SSE vs WS vs polling, pub/sub design, protocol design</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>Demonstrate you think beyond "just use Socket.IO": discuss the connection model (each WebSocket = a file descriptor, OS limits), fanout patterns, Redis pub/sub vs Kafka for real-time, and when NOT to use WebSockets (SSE is simpler for server-push, polling is fine for low-frequency updates). Mention graceful shutdown and the thundering herd problem.</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>Each WebSocket connection = 1 file descriptor; Linux default: 1024 (increase with ulimit)</li>
+        <li>At 1M connections: horizontal scaling + connection registry (Redis) + stateless message routing</li>
+        <li>SSE = simpler, HTTP/2 multiplexed, auto-reconnect, text only — great for server-push</li>
+        <li>Graceful shutdown: stop accepting new connections, drain existing, close after timeout</li>
+      </ul></div>
+    </div>
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const QA = {
+1:[
+  {id:'ws1_1',q:'What is a WebSocket? How does it differ from HTTP?',imp:true,
+   a:`<div class="ans"><table><tr><th></th><th>HTTP</th><th>WebSocket</th></tr>
+   <tr><td>Connection</td><td>Request-response, then closes</td><td>Persistent, stays open</td></tr>
+   <tr><td>Direction</td><td>Client initiates always</td><td>Full-duplex — either side can send</td></tr>
+   <tr><td>Overhead</td><td>Headers on every request (~500B)</td><td>2-10 byte frame header after handshake</td></tr>
+   <tr><td>Latency</td><td>New connection per request (or keep-alive)</td><td>Near-zero after connection established</td></tr>
+   <tr><td>Use case</td><td>REST APIs, page loads</td><td>Chat, live data, games, collaboration</td></tr>
+   </table></div>
+   WebSocket starts as HTTP (GET with <code>Upgrade: websocket</code> header), upgrades to its own protocol on the same port (80/443), and stays open until explicitly closed.`,
+   followup:[{q:'How does WebSocket compare to HTTP/2 server push?',a:'HTTP/2 server push (now largely deprecated in favour of 103 Early Hints) lets a server proactively push resources like CSS/JS during page load, but cannot send arbitrary messages after load and is unidirectional. WebSocket is a persistent full-duplex channel for arbitrary data at any time — HTTP/2 push is not a real-time messaging mechanism.'},{q:'What is long polling?',a:'Long polling is a technique where the client sends an HTTP request and the server holds it open until data is available, then responds and the client immediately sends another request. It simulates server push over regular HTTP at the cost of higher latency and more connections than WebSocket.'}]},
+
+  {id:'ws1_2',q:'What is the WebSocket handshake process?',
+   a:`<div class="cb"><pre>// 1. Client sends HTTP upgrade request
+GET /ws HTTP/1.1
+Host: api.example.com
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==  // random base64
+Sec-WebSocket-Version: 13
+
+// 2. Server responds 101 Switching Protocols
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+// Accept = SHA1(client_key + GUID) base64 — proves server understood upgrade
+
+// 3. Protocol switches — raw TCP frames now used directly
+// No more HTTP headers — just WebSocket frames</pre><span class="cbl">HTTP</span></div>
+   The <code>Sec-WebSocket-Accept</code> key prevents cache poisoning attacks — it proves the server is a real WebSocket server.`,
+   followup:[{q:'Why is Sec-WebSocket-Key used?',a:'It prevents cross-protocol attacks and cache poisoning. The server must compute SHA-1(key + fixed GUID) and return the result as Sec-WebSocket-Accept — proving the server explicitly understands WebSocket and is not blindly proxying HTTP traffic.'}]},
+
+  {id:'ws1_3',q:'What are the main use cases for WebSockets?',
+   a:`Use WebSockets when you need <strong>low-latency, bidirectional, or high-frequency</strong> data:<br><br>
+   • <strong>Chat applications</strong> — real-time message delivery<br>
+   • <strong>Live notifications</strong> — push alerts without polling<br>
+   • <strong>Collaborative editing</strong> — Google Docs, Figma — cursor positions, edits<br>
+   • <strong>Live dashboards</strong> — stock prices, analytics, monitoring<br>
+   • <strong>Multiplayer games</strong> — position updates, game state sync<br>
+   • <strong>Live auctions/bidding</strong> — real-time price changes<br><br>
+   <span class="r">When NOT to use WebSockets:</span> Simple REST CRUD, one-time data fetches, infrequent server updates (use SSE or polling instead — simpler).`,
+   followup:[{q:'When should you use SSE instead of WebSocket?',a:'Use SSE when only the server needs to push data to the client (notifications, AI token streaming, live scores). SSE uses plain HTTP so it works with standard load balancers and CDNs without sticky sessions, and HTTP/2 multiplexes multiple SSE streams over one connection for free.'}]},
+
+  {id:'ws1_4',q:'What is Socket.IO and how does it differ from raw WebSockets?',
+   a:`Socket.IO is a library built on top of WebSocket that adds:<br><br>
+   <div class="ans"><table><tr><th>Feature</th><th>Raw WebSocket</th><th>Socket.IO</th></tr>
+   <tr><td>Fallback</td><td>❌ WS only</td><td>✅ Falls back to HTTP long-polling</td></tr>
+   <tr><td>Reconnection</td><td>Manual</td><td>✅ Automatic with backoff</td></tr>
+   <tr><td>Rooms/namespaces</td><td>Manual</td><td>✅ Built-in</td></tr>
+   <tr><td>Event system</td><td>Manual message parsing</td><td>✅ Named events</td></tr>
+   <tr><td>Acknowledgements</td><td>Manual</td><td>✅ Callback-based acks</td></tr>
+   <tr><td>Binary support</td><td>✅</td><td>✅</td></tr>
+   </table></div>
+   Socket.IO is NOT just a WebSocket wrapper — a plain WebSocket client cannot connect to a Socket.IO server.`,
+   followup:[{q:'When would you use raw ws over Socket.IO?',a:'Use raw ws when you need minimal footprint (smaller bundle, no overhead), you are building a non-browser client such as Node-to-Node microservice communication, or your protocol is well-defined and you do not need Socket.IO rooms, reconnection, or long-polling fallback.'}]},
+
+  {id:'ws1_5',q:'What are the WebSocket events? How do you handle them?',
+   a:`<strong>Client-side events (browser WebSocket API):</strong><br>
+   <div class="cb"><pre>const ws = new WebSocket('wss://api.example.com/ws');
+
+ws.onopen = (event) => {
+  console.log('Connected');
+  ws.send(JSON.stringify({ type: 'subscribe', channel: 'prices' }));
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log('Received:', data);
+};
+
+ws.onclose = (event) => {
+  // event.code, event.reason, event.wasClean
+  console.log('Closed:', event.code, event.reason);
+  // Reconnect logic here
+};
+
+ws.onerror = (error) => {
+  console.error('WebSocket error:', error);
+  // Note: error event fires before close
+};</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What WebSocket close codes should you know?',a:'Key codes: 1000 = normal closure, 1001 = endpoint going away (server restart or tab close), 1002 = protocol error, 1003 = unsupported data type, 1006 = abnormal closure (no close frame, network drop), 1008 = policy violation (auth failure), 1011 = server error, 1012 = server restarting. Codes 4000-4999 are reserved for application-defined use.'}]},
+
+  {id:'ws1_6',q:'How do you create a basic WebSocket server in Node.js?',
+   a:`<div class="cb"><pre>const { WebSocketServer } = require('ws');
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', (ws, req) => {
+  console.log('Client connected from:', req.socket.remoteAddress);
+
+  ws.on('message', (data) => {
+    const msg = JSON.parse(data.toString());
+    console.log('Received:', msg);
+    // Echo back
+    ws.send(JSON.stringify({ type: 'echo', data: msg }));
+  });
+
+  ws.on('close', (code, reason) => {
+    console.log('Client disconnected:', code, reason.toString());
+  });
+
+  ws.on('error', (err) => {
+    console.error('Socket error:', err);
+  });
+
+  // Send welcome message
+  ws.send(JSON.stringify({ type: 'welcome', message: 'Connected!' }));
+});
+
+console.log('WebSocket server running on ws://localhost:8080');</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you integrate ws with an existing Express HTTP server?',a:'Pass the existing http.Server to WebSocketServer via new WebSocketServer({ server: httpServer }). The ws library attaches to the upgrade event so both HTTP and WebSocket requests share the same port without needing a separate port.'}]},
+
+  {id:'ws1_7',q:'What is the difference between full-duplex and half-duplex communication?',
+   a:`<strong>Half-duplex</strong> — only one side can send at a time (like a walkie-talkie: "over").<br>
+   <strong>Full-duplex</strong> — both sides can send simultaneously (like a phone call).<br><br>
+   WebSockets are <strong>full-duplex</strong>: the server can push data to the client <em>at the same time</em> the client is sending to the server — no "turn-taking" needed.<br><br>
+   HTTP/1.1 (with keep-alive) is effectively half-duplex: client sends request, waits for response. HTTP/2 is multiplexed (multiple streams on one connection) but still request-response. Only WebSocket (and raw TCP) is truly full-duplex at the application layer.`,
+   followup:[{q:'Is HTTP/2 full-duplex?',a:'HTTP/2 is multiplexed — multiple streams share one TCP connection — but each stream is still request-response initiated by the client. HTTP/2 server push is largely deprecated. It is not truly full-duplex at the application level; WebSocket remains the standard for genuine bidirectional communication.'}]},
+
+  {id:'ws1_8',q:'What data formats can WebSockets send?',
+   a:`WebSocket supports two frame types:<br><br>
+   1. <strong>Text frames</strong> — UTF-8 string (most common: JSON)<br>
+   2. <strong>Binary frames</strong> — ArrayBuffer / Blob (images, files, Protobuf)<br><br>
+   <div class="cb"><pre>// Sending text (JSON)
+ws.send(JSON.stringify({ type: 'chat', message: 'Hello!' }));
+
+// Sending binary (ArrayBuffer)
+const buffer = new ArrayBuffer(16);
+const view = new DataView(buffer);
+view.setFloat32(0, 3.14);
+ws.send(buffer);
+
+// Server side — detecting type
+ws.on('message', (data, isBinary) => {
+  if (isBinary) {
+    // handle binary
+  } else {
+    const msg = JSON.parse(data.toString());
+  }
+});</pre><span class="cbl">JS</span></div>
+   JSON text is simpler; binary (Protobuf, MessagePack) is more efficient at scale.`}
+],
+2:[
+  {id:'ws2_1',q:'What are Socket.IO rooms and namespaces?',imp:true,
+   a:`<strong>Namespace</strong> — a separate communication channel on the same server. Like a different "URL" for WS connections.<br>
+   <strong>Room</strong> — a group of sockets within a namespace that can receive broadcasts together.<br><br>
+   <div class="cb"><pre>// Namespace (like a separate endpoint)
+const chatNS = io.of('/chat');     // ws://host/chat
+const gameNS = io.of('/game');     // ws://host/game
+
+chatNS.on('connection', socket => {
+  // Rooms (within the /chat namespace)
+  socket.on('join-room', (roomId) => {
+    socket.join(roomId);           // join a room
+    socket.to(roomId).emit('user-joined', socket.id); // tell others
+  });
+
+  socket.on('message', ({ roomId, text }) => {
+    io.of('/chat').to(roomId).emit('message', { text, from: socket.id });
+  });
+
+  socket.on('leave-room', (roomId) => {
+    socket.leave(roomId);
+  });
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the default namespace?',a:'The default namespace is "/" — clients that connect without specifying a namespace join it automatically. It is equivalent to io.of("/") and is always available even when custom namespaces are created.'},{q:'Can a socket be in multiple rooms?',a:'Yes. A socket can join any number of rooms simultaneously via multiple socket.join() calls. It is also automatically placed in its own private room keyed by its socket ID, enabling direct messaging via io.to(socket.id).emit().'}]},
+
+  {id:'ws2_2',q:'How do you broadcast messages in Socket.IO?',
+   a:`<div class="cb"><pre>// Send to specific socket only
+socket.emit('event', data);
+
+// Send to everyone in a room (excluding sender)
+socket.to('room-123').emit('event', data);
+
+// Send to everyone in a room (INCLUDING sender)
+io.to('room-123').emit('event', data);
+
+// Send to ALL connected clients (excluding sender)
+socket.broadcast.emit('event', data);
+
+// Send to ALL connected clients (including sender)
+io.emit('event', data);
+
+// Send to multiple rooms
+socket.to('room-1').to('room-2').emit('event', data);
+
+// Send to specific namespace
+io.of('/chat').to('room-123').emit('event', data);
+
+// With acknowledgement (callback when client receives)
+socket.emit('question', payload, (response) => {
+  console.log('Client acknowledged:', response);
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the difference between socket.emit and io.emit?',a:'socket.emit() sends only to that specific socket (the one you are calling it on). io.emit() sends to all connected clients in the default namespace including the sender. socket.broadcast.emit() sends to all clients except the sender.'}]},
+
+  {id:'ws2_3',q:'How do you handle authentication in WebSockets?',imp:true,
+   a:`Authenticate during the handshake or in the Socket.IO middleware — not inside event handlers.<br><br>
+   <div class="cb"><pre>// Socket.IO auth middleware (runs before connection established)
+io.use((socket, next) => {
+  const token = socket.handshake.auth.token
+              || socket.handshake.headers.authorization?.split(' ')[1];
+
+  if (!token) return next(new Error('Authentication required'));
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    socket.user = payload; // attach user to socket
+    next();
+  } catch (err) {
+    next(new Error('Invalid token'));
+  }
+});
+
+// Client sends token at connection time
+const socket = io('wss://api.example.com', {
+  auth: { token: localStorage.getItem('accessToken') }
+});
+
+// Raw WebSocket — send auth in first message
+ws.onopen = () => {
+  ws.send(JSON.stringify({ type: 'auth', token: getToken() }));
+};</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you handle token expiry during a long WebSocket session?',a:'On the client, listen for a token:expired event, call a token refresh endpoint via HTTP, then reconnect with the new token: socket.auth.token = newToken; socket.connect(). On the server, periodically re-validate the stored token and emit a session:expired event before closing the connection with a custom close code such as 4001.'}]},
+
+  {id:'ws2_4',q:'What is wss:// and why is it required in production?',
+   a:`<code>ws://</code> = WebSocket over plain TCP (unencrypted) — port 80.<br>
+   <code>wss://</code> = WebSocket over TLS (encrypted) — port 443.<br><br>
+   <strong>Why wss: is mandatory in production:</strong><br>
+   • Without TLS, all messages (including auth tokens) are plaintext — interceptable on any network<br>
+   • Many corporate proxies and firewalls block <code>ws://</code> connections<br>
+   • Browsers block mixed content — a HTTPS page cannot open a ws:// connection<br>
+   • WebSocket uses the same TLS certificate as your HTTPS site — no extra setup needed<br><br>
+   <div class="cb"><pre>// Always use wss: in production
+const socket = io('wss://api.example.com'); // secure
+
+// Behind a TLS-terminating proxy (nginx):
+// nginx handles TLS → passes ws:// to Node internally
+// Node sees ws://, but clients connect via wss://</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How does TLS termination work at a load balancer level?',a:'The load balancer (nginx, AWS ALB) holds the TLS certificate and decrypts incoming wss:// traffic, then forwards plain ws:// to backend servers over the internal network. Clients connect securely on port 443 while backends receive unencrypted traffic, offloading TLS CPU from application servers and centralising certificate management.'}]},
+
+  {id:'ws2_5',q:'How do you handle reconnection and connection drops?',
+   a:`<div class="cb"><pre>// Socket.IO handles reconnection automatically with config
+const socket = io('wss://api.example.com', {
+  reconnection: true,
+  reconnectionAttempts: 10,
+  reconnectionDelay: 1000,       // initial delay
+  reconnectionDelayMax: 30000,   // max delay
+  randomizationFactor: 0.5       // jitter to prevent thundering herd
+});
+
+socket.on('disconnect', (reason) => {
+  console.log('Disconnected:', reason);
+  // 'io server disconnect' = server initiated — won't auto-reconnect
+  // 'transport close' = network issue — will auto-reconnect
+  if (reason === 'io server disconnect') socket.connect();
+});
+
+socket.on('reconnect', (attempt) => {
+  console.log('Reconnected after', attempt, 'attempts');
+  // Re-sync missed data
+  socket.emit('sync', { lastEventId: lastReceived });
+});
+
+// Raw WebSocket reconnection
+function connect() {
+  const ws = new WebSocket('wss://api.example.com');
+  ws.onclose = () => setTimeout(connect, Math.min(1000 * 2 ** attempts++, 30000));
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is exponential backoff with jitter?',a:'Exponential backoff means each retry waits twice as long as the previous one (1s, 2s, 4s, 8s up to a maximum). Jitter adds a random offset of 30-50% to that delay so clients that all disconnect simultaneously reconnect at different times, preventing a thundering herd when a server restarts.'}]},
+
+  {id:'ws2_6',q:'What is a WebSocket heartbeat (ping/pong) and why is it needed?',
+   a:`Heartbeats detect "half-open" connections — where TCP reports connected but the remote end is actually gone (crashed, network dropped without FIN packet).<br><br>
+   <div class="cb"><pre>// Server-side ping/pong (ws library)
+const wss = new WebSocketServer({ port: 8080 });
+
+function heartbeat() { this.isAlive = true; }
+
+wss.on('connection', (ws) => {
+  ws.isAlive = true;
+  ws.on('pong', heartbeat); // browser responds automatically to pings
+});
+
+// Ping all clients every 30s, disconnect unresponsive ones
+const interval = setInterval(() => {
+  wss.clients.forEach(ws => {
+    if (!ws.isAlive) return ws.terminate();
+    ws.isAlive = false;
+    ws.ping(); // browser's WebSocket responds with pong automatically
+  });
+}, 30000);
+
+wss.on('close', () => clearInterval(interval));
+
+// Socket.IO uses its own ping/pong:
+const io = new Server(server, {
+  pingTimeout: 20000,  // close if no pong after 20s
+  pingInterval: 25000  // send ping every 25s
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the difference between TCP keepalive and WebSocket heartbeat?',a:'TCP keepalive is an OS-level probe sent after a long idle period (default 2 hours on Linux) to detect dead peers. WebSocket heartbeat (ping/pong) is an application-level probe sent every 25-30 seconds and detects half-open connections, NAT timeouts, and mobile network drops that TCP keepalive would miss due to its long default interval.'}]},
+
+  {id:'ws2_7',q:'How do you implement user presence (online/offline status)?',
+   a:`<div class="cb"><pre>// Server-side presence tracking
+const onlineUsers = new Map(); // userId → Set of socketIds
+
+io.on('connection', (socket) => {
+  const userId = socket.user.id;
+
+  // Add to presence
+  if (!onlineUsers.has(userId)) onlineUsers.set(userId, new Set());
+  onlineUsers.get(userId).add(socket.id);
+
+  // Notify others: user came online (only on first connection)
+  if (onlineUsers.get(userId).size === 1) {
+    socket.broadcast.emit('user:online', { userId });
+  }
+
+  socket.on('disconnect', () => {
+    onlineUsers.get(userId)?.delete(socket.id);
+
+    // Only mark offline when ALL their sockets disconnect (multi-tab)
+    if (!onlineUsers.get(userId)?.size) {
+      onlineUsers.delete(userId);
+      io.emit('user:offline', { userId });
+    }
+  });
+});
+
+// Get current online users
+app.get('/presence', (req, res) => {
+  res.json({ online: [...onlineUsers.keys()] });
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you scale presence tracking across multiple servers?',a:'Store presence in Redis instead of an in-memory Map: use SADD online:{userId} {socketId} on connect and SREM on disconnect, then check if the set is empty to broadcast offline status. Redis pub/sub or keyspace notifications propagate presence changes to all servers so any server can query who is online.'}]},
+
+  {id:'ws2_8',q:'What is the difference between emit and broadcast in Socket.IO?',
+   a:`<div class="ans"><table><tr><th>Method</th><th>Recipients</th><th>Includes sender?</th></tr>
+   <tr><td><code>socket.emit()</code></td><td>Only the calling socket</td><td>✅ (IS the sender)</td></tr>
+   <tr><td><code>socket.broadcast.emit()</code></td><td>All sockets except sender</td><td>❌</td></tr>
+   <tr><td><code>io.emit()</code></td><td>All sockets in default namespace</td><td>✅</td></tr>
+   <tr><td><code>socket.to(room).emit()</code></td><td>All in room except sender</td><td>❌</td></tr>
+   <tr><td><code>io.to(room).emit()</code></td><td>All in room including sender</td><td>✅</td></tr>
+   <tr><td><code>io.of(ns).emit()</code></td><td>All in a namespace</td><td>✅</td></tr>
+   </table></div>`}
+],
+3:[
+  {id:'ws3_1',q:'How do you scale WebSockets horizontally across multiple servers?',imp:true,
+   a:`The problem: Socket A is connected to Server 1. Socket B is connected to Server 2. If Server 1 wants to emit to Socket B, it can't — it doesn't know about it.<br><br>
+   <strong>Solutions:</strong><br>
+   1. <strong>Sticky sessions</strong> — load balancer routes a client to the same server always (by IP hash or cookie). Simple, but server failures break sessions.<br>
+   2. <strong>Pub/sub message bus (Redis)</strong> — when Server 1 emits to a room, it publishes to Redis; all servers subscribe and forward to their own sockets. Preferred for production.<br>
+   3. <strong>Shared state</strong> — connection registry in Redis: socket ID → server ID mapping.<br><br>
+   <div class="cb"><pre>// Socket.IO Redis adapter
+const { createAdapter } = require('@socket.io/redis-adapter');
+const { createClient } = require('redis');
+
+const pubClient = createClient({ url: process.env.REDIS_URL });
+const subClient = pubClient.duplicate();
+await Promise.all([pubClient.connect(), subClient.connect()]);
+
+io.adapter(createAdapter(pubClient, subClient));
+// Now io.to('room').emit() works across all servers!</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the Socket.IO Redis Streams adapter vs Redis Pub/Sub adapter?',a:'The Pub/Sub adapter uses Redis PUBLISH/SUBSCRIBE — messages are ephemeral and lost if a subscriber is briefly offline. The Streams adapter uses Redis Streams (XADD/XREAD) which persist messages and support consumer groups, so servers that momentarily lose their Redis connection can replay missed messages on reconnect making it more resilient.'}]},
+
+  {id:'ws3_2',q:'What are sticky sessions and when do you need them?',
+   a:`<strong>Sticky sessions</strong> (a.k.a. session affinity) = the load balancer always routes requests from the same client to the same server.<br><br>
+   <strong>Why WebSockets need sticky sessions:</strong><br>
+   Socket.IO falls back to HTTP long-polling if WebSocket is unavailable. During the polling phase, it sends multiple HTTP requests — if these hit different servers (each with no knowledge of the session), the upgrade fails.<br><br>
+   <strong>When NOT needed:</strong><br>
+   • If WebSocket upgrade succeeds on first connection — the persistent connection stays on one server<br>
+   • If you use the Redis adapter — events are routed via Redis regardless of which server holds the socket<br><br>
+   <strong>Nginx sticky session config:</strong>
+   <div class="cb"><pre>upstream websocket_servers {
+  ip_hash;  # stick by client IP
+  server backend1:3000;
+  server backend2:3000;
+}</pre><span class="cbl">nginx</span></div>`,
+   followup:[{q:'What happens to sticky sessions when a server restarts?',a:'All clients pinned to that server lose their connections and must reconnect. Depending on the load balancer hashing algorithm they may land on a different server and must re-authenticate and re-join rooms. This is why sticky sessions alone are fragile — combining them with the Redis adapter ensures clients function correctly even after landing on a different server.'}]},
+
+  {id:'ws3_3',q:'What are WebSocket-specific security vulnerabilities?',imp:true,
+   a:`<strong>1. Missing authentication</strong> — connecting without validating token in handshake. Fix: always authenticate in <code>io.use()</code>.<br>
+   <strong>2. Missing origin check</strong> — any website can open a WebSocket to your server (unlike CORS, browsers don't enforce origin for WS). Fix:<br>
+   <div class="cb"><pre>const io = new Server(server, {
+  cors: { origin: 'https://myapp.com', credentials: true }
+});
+// Or manually:
+wss.on('headers', (headers, req) => {
+  const origin = req.headers.origin;
+  if (origin !== 'https://myapp.com') {
+    // reject — but ws library doesn't support early rejection here easily
+  }
+});</pre><span class="cbl">JS</span></div>
+   <strong>3. No rate limiting</strong> — attacker spams events. Fix: track event count per socket.<br>
+   <strong>4. No input validation</strong> — treat WS messages as untrusted input (XSS, injection). Fix: validate every message.<br>
+   <strong>5. ws: in production</strong> — always use wss: (TLS).`,
+   followup:[{q:'Does CSRF apply to WebSockets?',a:'Not in the classic form-submission sense, but the WebSocket upgrade request does carry cookies, so a malicious page on another origin could initiate a connection to your server if you rely solely on session cookies. Mitigate by validating the Origin header on the server and using token-based auth via the auth object rather than cookies alone.'}]},
+
+  {id:'ws3_4',q:'How do you handle backpressure in WebSocket connections?',
+   a:`Backpressure occurs when you send data faster than the client can consume it — the server's send buffer fills up, causing out-of-memory or dropped messages.<br><br>
+   <div class="cb"><pre>// Check bufferedAmount before sending (browser client)
+function safeSend(ws, data) {
+  const MAX_BUFFER = 1024 * 1024; // 1MB
+  if (ws.bufferedAmount > MAX_BUFFER) {
+    console.warn('Buffer full — dropping message or pausing');
+    return false;
+  }
+  ws.send(data);
+  return true;
+}
+
+// Server side (ws library) — check if socket is writable
+wss.on('connection', (ws) => {
+  ws.on('message', (data) => {
+    // Pause reading from client while processing
+    ws.pause(); // only available in ws >= 7.5.0
+    processData(data).then(() => ws.resume());
+  });
+});
+
+// Socket.IO — check socket.conn.bufferedAmount
+// Or use acknowledgements to implement flow control</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the Node.js stream backpressure mechanism?',a:'When a writable stream buffer exceeds its highWaterMark, write() returns false. The producer should stop writing and wait for the drain event before resuming — this cooperative flow control prevents unbounded memory growth. The same principle applies to WebSocket send buffers checked via bufferedAmount on the client.'}]},
+
+  {id:'ws3_5',q:'How do you rate limit WebSocket connections and messages?',
+   a:`<div class="cb"><pre>// Rate limit connections per IP
+const connectionCounts = new Map();
+const MAX_CONNECTIONS_PER_IP = 10;
+
+wss.on('connection', (ws, req) => {
+  const ip = req.socket.remoteAddress;
+  const count = (connectionCounts.get(ip) || 0) + 1;
+
+  if (count > MAX_CONNECTIONS_PER_IP) {
+    ws.close(1008, 'Too many connections from this IP');
+    return;
+  }
+  connectionCounts.set(ip, count);
+  ws.on('close', () => connectionCounts.set(ip, connectionCounts.get(ip) - 1));
+
+  // Rate limit messages per socket (token bucket)
+  let tokens = 50; // max burst
+  const refillInterval = setInterval(() => { tokens = Math.min(tokens + 10, 50); }, 1000);
+
+  ws.on('message', (data) => {
+    if (tokens <= 0) {
+      ws.send(JSON.stringify({ error: 'Rate limited — slow down' }));
+      return;
+    }
+    tokens--;
+    handleMessage(ws, data);
+  });
+
+  ws.on('close', () => clearInterval(refillInterval));
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the token bucket vs leaky bucket algorithm?',a:'Token bucket: tokens accumulate at a fixed rate up to a capacity cap and each request consumes one token, allowing short bursts up to capacity before throttling. Leaky bucket: requests exit at a constant rate regardless of arrival, smoothing bursts entirely but preventing any burst. Token bucket is preferable for WebSocket clients that naturally send messages in short bursts.'}]},
+
+  {id:'ws3_6',q:'What happens to open WebSocket connections during a server deployment?',
+   a:`If you just kill the Node.js process, all connections drop immediately — clients get <code>close</code> events and reconnect. This is disruptive.<br><br>
+   <strong>Graceful shutdown:</strong><br>
+   <div class="cb"><pre>process.on('SIGTERM', async () => {
+  console.log('Graceful shutdown initiated');
+
+  // 1. Stop accepting new connections
+  server.close();
+  wss.close();
+
+  // 2. Notify clients to reconnect elsewhere (optional)
+  wss.clients.forEach(ws => {
+    ws.send(JSON.stringify({ type: 'server-restart', reconnectIn: 2000 }));
+  });
+
+  // 3. Wait for in-flight messages to drain (max 30s)
+  await new Promise(resolve => setTimeout(resolve, 30000));
+
+  // 4. Close remaining connections
+  wss.clients.forEach(ws => ws.close(1001, 'Server restarting'));
+
+  process.exit(0);
+});</pre><span class="cbl">JS</span></div>
+   With a load balancer: drain the server first (remove from rotation), then wait for existing connections to close naturally.`,
+   followup:[{q:'What is a drain period in load balancer terms?',a:'Drain (connection draining) is the period during which the load balancer stops routing new requests to a server being deregistered but keeps existing connections open until they close naturally. For WebSockets, the load balancer holds persistent connections open up to a configurable timeout (AWS ALB default: 300s) then force-closes any remaining.'}]},
+
+  {id:'ws3_7',q:'How do you debug WebSocket issues in production?',
+   a:`<strong>Browser DevTools:</strong> Network tab → WS filter → click connection → Messages tab shows every frame.<br><br>
+   <strong>Server-side logging:</strong>
+   <div class="cb"><pre>// Log all events with timing
+io.use((socket, next) => {
+  const originalEmit = socket.emit.bind(socket);
+  socket.emit = (...args) => {
+    console.log(\`[${socket.id}] EMIT \${args[0]}\`, args[1]);
+    return originalEmit(...args);
+  };
+
+  socket.onAny((event, ...args) => {
+    console.log(\`[${socket.id}] RECV \${event}\`, args);
+  });
+  next();
+});</pre><span class="cbl">JS</span></div>
+   <strong>Tools:</strong> <code>wscat</code> CLI for manual WebSocket connection, Wireshark for TCP-level analysis, Socket.IO debug mode: <code>DEBUG=socket.io* node server.js</code>`,
+   followup:[{q:'What are WebSocket close codes and what do they mean?',a:'RFC 6455 defines: 1000 = normal close, 1001 = going away (tab close or server restart), 1002 = protocol error, 1003 = unacceptable data type, 1006 = abnormal closure (no close frame received, usually a network drop), 1008 = policy violation (auth or rate limit), 1011 = server error, 1012 = server restarting. Codes 4000-4999 are reserved for application-defined meanings.'}]},
+
+  {id:'ws3_8',q:'What is the WebSocket binary framing protocol?',
+   a:`WebSocket protocol (RFC 6455) uses a compact binary frame format:<br><br>
+   <div class="cb"><pre>Frame structure:
+ 0 1 2 3 4 5 6 7 | 0 1 2 3 4 5 6 7 | ...
++-+-+-+-+-------+-+-------------+------...
+|F|R|R|R| opcode|M|  Payload    |Extended length / Masking key / Payload
+|I|S|S|S| (4b)  |A|  Length(7b)|
+|N|V|V|V|       |S|             |
+| |1|2|3|       |K|             |
+
+FIN = 1 for last (or only) fragment
+Opcode: 0x0=continuation, 0x1=text, 0x2=binary, 0x8=close, 0x9=ping, 0xA=pong
+MASK = 1 for client→server frames (always masked, security requirement)
+Payload length: 7 bits; if 126 → next 2 bytes; if 127 → next 8 bytes</pre><span class="cbl">Binary</span></div>
+   Client frames are always masked (XOR with 4-byte key) — prevents cache poisoning. Server frames are never masked.`}
+],
+4:[
+  {id:'ws4_1',q:'How do you design a system for 1 million concurrent WebSocket connections?',imp:true,
+   a:`<strong>Key constraints:</strong> Each WS connection = 1 file descriptor. Linux default ulimit = 1024. Set <code>ulimit -n 1000000</code>.<br><br>
+   <strong>Architecture:</strong><br>
+   1. <strong>Dedicated WS gateway tier</strong> — stateless Node.js/Go/Rust servers whose only job is managing connections<br>
+   2. <strong>Message bus</strong> — Kafka or Redis Streams for routing messages between WS servers<br>
+   3. <strong>Connection registry</strong> — Redis hash: <code>socketId → serverId</code> for targeted delivery<br>
+   4. <strong>Stateless message routing</strong> — business logic servers publish to Kafka; WS servers consume and forward<br><br>
+   <div class="cb"><pre>// WS server: forward to business tier, receive from Kafka
+consumer.on('message', (msg) => {
+  const { targetSocketId, event, data } = msg;
+  const socket = localSockets.get(targetSocketId);
+  if (socket) socket.emit(event, data);
+  // else: not on this server — ignore (another server will handle it)
+});</pre><span class="cbl">JS</span></div>
+   At 1M connections: RAM ~50-100MB per 10k connections → ~10GB for 1M (use Rust/Go for lower footprint).`,
+   followup:[{q:'How does Slack handle millions of WebSocket connections?',a:'Slack uses a dedicated gateway tier that holds only WebSocket connections and routes messages via an internal message bus to stateless application servers. Connections are sharded by workspace ID to co-locate team members, and a Redis connection registry maps socket IDs to servers so any application server can target any connected client.'}]},
+
+  {id:'ws4_2',q:'What is SSE? When should you use SSE vs WebSocket vs polling?',imp:true,
+   a:`<strong>Server-Sent Events (SSE)</strong> — HTTP/1.1 feature where the server streams events to the client over a persistent HTTP connection (one-directional, server→client only).<br><br>
+   <div class="ans"><table><tr><th></th><th>Polling</th><th>SSE</th><th>WebSocket</th></tr>
+   <tr><td>Direction</td><td>Client→Server</td><td>Server→Client only</td><td>Full-duplex</td></tr>
+   <tr><td>Protocol</td><td>HTTP</td><td>HTTP (text/event-stream)</td><td>WS</td></tr>
+   <tr><td>Auto-reconnect</td><td>Manual</td><td>✅ Built-in</td><td>Manual</td></tr>
+   <tr><td>Load balancer</td><td>✅ Easy</td><td>✅ Easy (HTTP)</td><td>⚠️ Sticky sessions needed</td></tr>
+   <tr><td>Use case</td><td>Low-freq updates</td><td>Notifications, live feed, AI streaming</td><td>Chat, games, collaboration</td></tr>
+   </table></div>
+   <strong>Use SSE when:</strong> server pushes data, client doesn't send much (notifications, AI token streaming, live scores, activity feeds). Use WebSocket when: true bidirectional needed (chat, games, collaborative editing).`,
+   followup:[{q:'How do you implement SSE in Express?',a:'Set Content-Type to text/event-stream, Cache-Control to no-cache, and Connection to keep-alive, then call res.flushHeaders(). Write each event as "data: " followed by JSON and two newlines. Send a colon-prefixed keepalive comment every 15s to prevent proxy timeouts, and clean up on the request close event. The browser uses the EventSource API with es.onmessage or named event listeners.'}]},
+
+  {id:'ws4_3',q:'How do you design a pub/sub system using WebSockets?',
+   a:`<div class="cb"><pre>// Server: subscription registry
+const subscriptions = new Map(); // topic → Set of socket IDs
+
+io.on('connection', (socket) => {
+  // Subscribe to a topic
+  socket.on('subscribe', ({ topic }) => {
+    if (!subscriptions.has(topic)) subscriptions.set(topic, new Set());
+    subscriptions.get(topic).add(socket.id);
+    socket.join(topic); // also join Socket.IO room
+    socket.emit('subscribed', { topic });
+  });
+
+  // Unsubscribe
+  socket.on('unsubscribe', ({ topic }) => {
+    subscriptions.get(topic)?.delete(socket.id);
+    socket.leave(topic);
+  });
+
+  // Auto-cleanup on disconnect
+  socket.on('disconnect', () => {
+    subscriptions.forEach((sockets, topic) => sockets.delete(socket.id));
+  });
+});
+
+// Publish event (from anywhere — HTTP API, another service, etc.)
+app.post('/publish', (req, res) => {
+  const { topic, event, data } = req.body;
+  io.to(topic).emit(event, data); // all subscribers receive it
+  res.json({ delivered: subscriptions.get(topic)?.size || 0 });
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you add message persistence (missed events on reconnect)?',a:'Assign each published event a sequential ID (Redis INCR or UUID) and store recent events in a Redis Stream with XADD and a MAXLEN cap. When a client reconnects it sends its lastEventId; the server replays all newer events before resuming live delivery. The browser EventSource API does this automatically via the Last-Event-ID header.'}]},
+
+  {id:'ws4_4',q:'How do you handle the "thundering herd" on WebSocket reconnection?',
+   a:`<strong>Thundering herd</strong>: a server restarts → all 50,000 clients try to reconnect simultaneously → server overwhelmed → crashes again → repeat.<br><br>
+   <strong>Solutions:</strong><br>
+   1. <strong>Jitter in reconnection delay</strong> — randomise backoff:<br>
+   <div class="cb"><pre>// Client: add randomization to backoff
+function getReconnectDelay(attempt) {
+  const base = Math.min(1000 * Math.pow(2, attempt), 30000);
+  const jitter = Math.random() * base * 0.5; // ±50% jitter
+  return base + jitter;
+}
+
+// Socket.IO config
+const socket = io({ reconnectionDelayMax: 30000, randomizationFactor: 0.5 });</pre><span class="cbl">JS</span></div>
+   2. <strong>Gradual drain</strong> — before restart, tell clients to spread reconnections: <code>{ reconnectIn: Math.random() * 30000 }</code><br>
+   3. <strong>Rate limit reconnections</strong> server-side — queue excess connections<br>
+   4. <strong>Circuit breaker</strong> — stop accepting connections if error rate is too high`,
+   followup:[{q:'How does Cloudflare handle WebSocket reconnection storms?',a:'Cloudflare Durable Objects act as a fan-out layer — reconnecting clients hit the same Durable Object instance rather than flooding all origin servers simultaneously. The edge network distributes connection setup load across hundreds of PoPs worldwide, and rate limiting at the edge rejects excess connection attempts before they reach origin.'}]},
+
+  {id:'ws4_5',q:'What is STOMP protocol over WebSocket?',
+   a:`STOMP (Simple Text Oriented Messaging Protocol) is a messaging protocol that runs on top of WebSocket — adds pub/sub, message acknowledgements, and transaction semantics.<br><br>
+   <div class="cb"><pre>// STOMP frame format (text-based)
+SUBSCRIBE
+destination:/topic/prices
+id:sub-0
+
+// Server sends:
+MESSAGE
+destination:/topic/prices
+content-type:application/json
+
+{"symbol":"AAPL","price":189.50}
+
+// Used with Spring WebSocket (Java) + @EnableWebSocketMessageBroker
+// Or StompJS on the client:
+const client = new StompJs.Client({ brokerURL: 'ws://localhost:8080/ws' });
+client.onConnect = () => {
+  client.subscribe('/topic/prices', (message) => {
+    console.log(JSON.parse(message.body));
+  });
+};
+client.activate();</pre><span class="cbl">JS</span></div>
+   Common in Java Spring apps. Provides semantics similar to message queues (RabbitMQ, ActiveMQ) over WebSocket.`,
+   followup:[{q:'When would you use STOMP over raw WebSocket messaging?',a:'Use STOMP when you need interoperability with Java Spring messaging infrastructure or message brokers like RabbitMQ and ActiveMQ that speak STOMP natively, or when you need built-in message acknowledgements and transaction semantics. For a pure Node.js stack, raw WebSocket with a JSON envelope or Socket.IO is simpler and more lightweight.'}]},
+
+  {id:'ws4_6',q:'How do you manage WebSocket connection lifecycle in microservices?',
+   a:`Problem: clients connect to WS gateway, but business logic lives in separate microservices.<br><br>
+   <strong>Pattern: Gateway + Event Bus</strong><br>
+   <div class="cb"><pre>// WS Gateway responsibilities:
+// 1. Manage raw connections (open/close/ping/pong)
+// 2. Authenticate connections
+// 3. Route incoming messages to correct service (via Kafka/RabbitMQ)
+// 4. Forward outgoing messages from services to correct sockets
+
+// Message routing (Kafka example):
+// Client → WS Gateway → Kafka topic 'chat.messages'
+//                     ← Kafka topic 'ws.outbound.{serverId}'
+
+// Service publishes to gateway:
+await kafka.produce('ws.outbound.server-1', {
+  socketId: 'abc123',
+  event: 'chat:message',
+  data: { text: 'Hello', from: 'alice' }
+});
+
+// Gateway consumes and delivers:
+consumer.on('ws.outbound.server-1', ({ socketId, event, data }) => {
+  const socket = connections.get(socketId);
+  if (socket) socket.emit(event, data);
+});</pre><span class="cbl">JS</span></div>`}
+],
+};
+
+const CODE = {
+1:[
+  {id:'wsc1_1',title:'Basic WebSocket Server + Client',diff:'easy',
+   desc:'Node.js WebSocket server with a browser client using the native WebSocket API.',
+   code:`// server.js
+const { WebSocketServer } = require('ws');
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+  res.end(\`&lt;!DOCTYPE html&gt;
+    &lt;h1&gt;WS Demo&lt;/h1&gt;
+    &lt;button onclick="send()"&gt;Send&lt;/button&gt;
+    &lt;div id="log"&gt;&lt;/div&gt;
+    &lt;script&gt;
+      const ws = new WebSocket('ws://localhost:8080');
+      ws.onopen = () => log('Connected');
+      ws.onmessage = e => log('Server: ' + e.data);
+      ws.onclose = () => log('Disconnected');
+      ws.onerror = e => log('Error: ' + e.message);
+      function send() { ws.send(JSON.stringify({ type: 'hello', ts: Date.now() })); }
+      function log(msg) { document.getElementById('log').innerHTML += msg + '&lt;br&gt;'; }
+    &lt;\/script&gt;\`);
+});
+
+const wss = new WebSocketServer({ server });
+
+wss.on('connection', (ws, req) => {
+  console.log('New client connected');
+  ws.send(JSON.stringify({ type: 'welcome', message: 'Hello from server!' }));
+
+  ws.on('message', (data) => {
+    const msg = JSON.parse(data);
+    console.log('Received:', msg);
+    ws.send(JSON.stringify({ type: 'ack', received: msg }));
+  });
+
+  ws.on('close', () => console.log('Client disconnected'));
+});
+
+server.listen(8080, () => console.log('Server on http://localhost:8080'));`,
+   complexity:'O(1) per connection and message'},
+
+  {id:'wsc1_2',title:'Echo Server with ws Library',diff:'easy',
+   desc:'WebSocket echo server that broadcasts each message to all connected clients.',
+   code:`const { WebSocketServer } = require('ws');
+const wss = new WebSocketServer({ port: 8080 });
+
+// Track all connections
+const clients = new Set();
+
+wss.on('connection', (ws) => {
+  clients.add(ws);
+  console.log(\`Connected. Total clients: \${clients.size}\`);
+
+  ws.on('message', (data) => {
+    const message = data.toString();
+    console.log(\`Broadcasting: \${message}\`);
+
+    // Broadcast to ALL connected clients including sender
+    clients.forEach(client => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(message);
+      }
+    });
+  });
+
+  ws.on('close', () => {
+    clients.delete(ws);
+    console.log(\`Disconnected. Total clients: \${clients.size}\`);
+  });
+
+  ws.on('error', (err) => {
+    clients.delete(ws);
+    console.error('Socket error:', err.message);
+  });
+});
+
+console.log('Echo server on ws://localhost:8080');`,
+   complexity:'O(n) broadcast where n = connected clients'},
+
+  {id:'wsc1_3',title:'Simple Chat with Socket.IO',diff:'easy',
+   desc:'Full real-time chat app with Socket.IO — server + HTML client.',
+   code:`// server.js
+const express = require('express');
+const { createServer } = require('http');
+const { Server } = require('socket.io');
+
+const app = express();
+const httpServer = createServer(app);
+const io = new Server(httpServer);
+
+const users = new Map(); // socketId → username
+
+app.get('/', (req, res) => res.sendFile(__dirname + '/chat.html'));
+
+io.on('connection', (socket) => {
+  socket.on('join', (username) => {
+    users.set(socket.id, username);
+    io.emit('system', \`\${username} joined\`);
+    io.emit('users', [...users.values()]);
+  });
+
+  socket.on('message', (text) => {
+    const username = users.get(socket.id) || 'Anonymous';
+    io.emit('message', { username, text, ts: new Date().toISOString() });
+  });
+
+  socket.on('disconnect', () => {
+    const username = users.get(socket.id);
+    users.delete(socket.id);
+    if (username) io.emit('system', \`\${username} left\`);
+    io.emit('users', [...users.values()]);
+  });
+});
+
+httpServer.listen(3000, () => console.log('Chat on http://localhost:3000'));`,
+   complexity:'O(n) for io.emit() where n = connected clients'}
+],
+2:[
+  {id:'wsc2_1',title:'Socket.IO Rooms (Join/Leave/Message)',diff:'medium',
+   desc:'Full rooms implementation: join, leave, room-scoped messaging.',
+   code:`const io = new Server(httpServer, { cors: { origin: '*' } });
+
+io.on('connection', (socket) => {
+  console.log('Connected:', socket.id);
+
+  // Join a room
+  socket.on('room:join', async ({ roomId, username }) => {
+    socket.data.username = username;
+    await socket.join(roomId);
+
+    // Notify others in room
+    socket.to(roomId).emit('room:user-joined', { userId: socket.id, username });
+
+    // Send current room members to the new joiner
+    const roomSockets = await io.in(roomId).fetchSockets();
+    socket.emit('room:members', roomSockets.map(s => ({
+      id: s.id,
+      username: s.data.username
+    })));
+
+    console.log(\`\${username} joined room \${roomId}\`);
+  });
+
+  // Send message to room
+  socket.on('room:message', ({ roomId, text }) => {
+    const username = socket.data.username || 'Anonymous';
+    // Send to everyone in room INCLUDING sender
+    io.to(roomId).emit('room:message', {
+      from: socket.id,
+      username,
+      text,
+      ts: Date.now()
+    });
+  });
+
+  // Leave room
+  socket.on('room:leave', async (roomId) => {
+    await socket.leave(roomId);
+    socket.to(roomId).emit('room:user-left', { userId: socket.id });
+  });
+
+  // Auto-leave all rooms on disconnect
+  socket.on('disconnect', () => {
+    const rooms = [...socket.rooms]; // snapshot before cleanup
+    rooms.forEach(room => {
+      if (room !== socket.id) {
+        socket.to(room).emit('room:user-left', { userId: socket.id });
+      }
+    });
+  });
+});`,
+   complexity:'O(1) per room operation; O(n) for room broadcast'},
+
+  {id:'wsc2_2',title:'Socket.IO Auth Middleware',diff:'medium',
+   desc:'JWT authentication middleware that runs before connection is established.',
+   code:`const jwt = require('jsonwebtoken');
+const { Server } = require('socket.io');
+
+const io = new Server(httpServer, {
+  cors: { origin: process.env.CLIENT_URL, credentials: true }
+});
+
+// Auth middleware — runs for EVERY new connection
+io.use(async (socket, next) => {
+  try {
+    // Token can come from: auth object, query param, or cookie
+    const token = socket.handshake.auth?.token
+                || socket.handshake.query?.token
+                || parseCookie(socket.handshake.headers.cookie)?.token;
+
+    if (!token) return next(new Error('AUTH_REQUIRED'));
+
+    const payload = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256']
+    });
+
+    // Load user from DB (optional — you may trust JWT claims)
+    const user = await User.findById(payload.sub);
+    if (!user || user.status !== 'active') return next(new Error('USER_INACTIVE'));
+
+    socket.user = user; // attach to socket for use in handlers
+    next(); // ← allow connection
+  } catch (err) {
+    if (err.name === 'TokenExpiredError') return next(new Error('TOKEN_EXPIRED'));
+    next(new Error('AUTH_FAILED'));
+  }
+});
+
+// Client-side:
+const socket = io('wss://api.example.com', {
+  auth: { token: getAccessToken() }
+});
+socket.on('connect_error', (err) => {
+  if (err.message === 'TOKEN_EXPIRED') refreshAndReconnect();
+});`,
+   complexity:'O(1) JWT verification; O(1) DB lookup with indexed userId'},
+
+  {id:'wsc2_3',title:'Reconnection with Exponential Backoff',diff:'medium',
+   desc:'Client-side WebSocket reconnection with exponential backoff and jitter.',
+   code:`class ReconnectingWebSocket {
+  constructor(url, options = {}) {
+    this.url = url;
+    this.maxAttempts = options.maxAttempts || 10;
+    this.baseDelay = options.baseDelay || 1000;
+    this.maxDelay = options.maxDelay || 30000;
+    this.attempts = 0;
+    this.ws = null;
+    this.listeners = {};
+    this.connect();
+  }
+
+  connect() {
+    this.ws = new WebSocket(this.url);
+
+    this.ws.onopen = (e) => {
+      this.attempts = 0; // reset on successful connection
+      this.emit('open', e);
+    };
+
+    this.ws.onmessage = (e) => this.emit('message', e);
+
+    this.ws.onclose = (e) => {
+      this.emit('close', e);
+      if (this.attempts < this.maxAttempts) this.scheduleReconnect();
+      else this.emit('give-up');
+    };
+
+    this.ws.onerror = (e) => this.emit('error', e);
+  }
+
+  scheduleReconnect() {
+    const exp = Math.min(this.baseDelay * Math.pow(2, this.attempts), this.maxDelay);
+    const jitter = Math.random() * exp * 0.3; // 30% jitter
+    const delay = exp + jitter;
+    this.attempts++;
+    console.log(\`Reconnecting in \${Math.round(delay)}ms (attempt \${this.attempts})\`);
+    setTimeout(() => this.connect(), delay);
+  }
+
+  send(data) { if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(data); }
+  on(event, fn) { this.listeners[event] = fn; }
+  emit(event, data) { this.listeners[event]?.(data); }
+}
+
+const ws = new ReconnectingWebSocket('wss://api.example.com/ws');
+ws.on('message', e => console.log(JSON.parse(e.data)));`,
+   complexity:'O(1) reconnect scheduling; delay bounded by maxDelay'}
+],
+3:[
+  {id:'wsc3_1',title:'Socket.IO Redis Pub/Sub Adapter',diff:'hard',
+   desc:'Scale Socket.IO across multiple servers using Redis adapter.',
+   code:`// server.js — works identically on all servers
+const { createServer } = require('http');
+const { Server } = require('socket.io');
+const { createAdapter } = require('@socket.io/redis-adapter');
+const { createClient } = require('redis');
+
+async function startServer(port) {
+  const httpServer = createServer();
+  const io = new Server(httpServer, {
+    cors: { origin: process.env.CLIENT_URL }
+  });
+
+  // Redis pub/sub adapter
+  const pubClient = createClient({ url: process.env.REDIS_URL });
+  const subClient = pubClient.duplicate();
+  await Promise.all([pubClient.connect(), subClient.connect()]);
+  io.adapter(createAdapter(pubClient, subClient));
+
+  io.on('connection', (socket) => {
+    socket.on('join', (room) => socket.join(room));
+
+    // This emit reaches ALL sockets in the room across ALL servers
+    socket.on('message', ({ room, text }) => {
+      io.to(room).emit('message', { text, from: socket.id, server: port });
+    });
+  });
+
+  httpServer.listen(port, () => console.log(\`Server on port \${port}\`));
+}
+
+// Run multiple instances: each handles its own sockets
+// But io.to(room).emit() works cross-server via Redis
+startServer(3001);
+startServer(3002); // in production, these are on different machines`,
+   complexity:'O(n) delivery where n = room members; Redis pub/sub adds ~1ms latency'},
+
+  {id:'wsc3_2',title:'WebSocket Rate Limiter (Token Bucket)',diff:'medium',
+   desc:'Per-socket rate limiting using the token bucket algorithm.',
+   code:`// Token bucket rate limiter per WebSocket connection
+class TokenBucket {
+  constructor({ capacity = 50, refillRate = 10, refillInterval = 1000 } = {}) {
+    this.tokens = capacity;
+    this.capacity = capacity;
+    this.interval = setInterval(() => {
+      this.tokens = Math.min(this.capacity, this.tokens + refillRate);
+    }, refillInterval);
+  }
+  consume(n = 1) {
+    if (this.tokens < n) return false;
+    this.tokens -= n;
+    return true;
+  }
+  destroy() { clearInterval(this.interval); }
+}
+
+// Apply to WebSocket connections
+wss.on('connection', (ws) => {
+  const bucket = new TokenBucket({ capacity: 50, refillRate: 10 });
+
+  ws.on('message', (data) => {
+    if (!bucket.consume(1)) {
+      ws.send(JSON.stringify({ error: 'RATE_LIMITED', retryAfter: 1000 }));
+      return;
+    }
+    handleMessage(ws, JSON.parse(data.toString()));
+  });
+
+  ws.on('close', () => bucket.destroy());
+});
+
+// Socket.IO version
+io.use((socket, next) => {
+  socket.bucket = new TokenBucket({ capacity: 30, refillRate: 5 });
+  next();
+});
+
+io.on('connection', (socket) => {
+  socket.onAny((event, ...args) => {
+    if (!socket.bucket.consume(1)) {
+      socket.emit('error', { code: 'RATE_LIMITED' });
+      return false; // prevent event from propagating
+    }
+  });
+  socket.on('disconnect', () => socket.bucket.destroy());
+});`,
+   complexity:'O(1) per message check'},
+
+  {id:'wsc3_3',title:'Heartbeat / Ping-Pong Implementation',diff:'medium',
+   desc:'Server-side ping-pong to detect and clean up stale WebSocket connections.',
+   code:`const { WebSocketServer } = require('ws');
+
+const wss = new WebSocketServer({ port: 8080 });
+const PING_INTERVAL = 30000; // 30s
+const PONG_TIMEOUT = 10000;  // 10s to respond
+
+wss.on('connection', (ws, req) => {
+  ws.isAlive = true;
+  ws.pingTimeout = null;
+
+  // Browser WebSocket API automatically responds to ping with pong
+  ws.on('pong', () => {
+    ws.isAlive = true;
+    clearTimeout(ws.pingTimeout);
+    console.log(\`Pong received from \${req.socket.remoteAddress}\`);
+  });
+
+  ws.on('close', () => clearTimeout(ws.pingTimeout));
+});
+
+// Ping all clients every PING_INTERVAL
+const heartbeat = setInterval(() => {
+  wss.clients.forEach(ws => {
+    if (!ws.isAlive) {
+      console.log('Terminating stale connection');
+      return ws.terminate(); // force-close without graceful handshake
+    }
+
+    ws.isAlive = false; // reset — will be set back to true on pong
+
+    // If no pong within PONG_TIMEOUT, connection is stale
+    ws.pingTimeout = setTimeout(() => {
+      if (!ws.isAlive) ws.terminate();
+    }, PONG_TIMEOUT);
+
+    ws.ping(); // send ping frame
+  });
+}, PING_INTERVAL);
+
+wss.on('close', () => clearInterval(heartbeat));
+console.log('WebSocket server with heartbeat on ws://localhost:8080');`,
+   complexity:'O(n) per heartbeat cycle where n = connected clients'}
+],
+4:[
+  {id:'wsc4_1',title:'SSE Implementation for Server Push',diff:'medium',
+   desc:'Server-Sent Events as a simpler alternative to WebSocket for one-directional streaming.',
+   code:`const express = require('express');
+const app = express();
+
+// In-memory client store (use Redis in production)
+const clients = new Map();
+
+// SSE endpoint
+app.get('/events', (req, res) => {
+  // SSE headers
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.flushHeaders(); // send headers immediately
+
+  const clientId = Date.now().toString();
+  clients.set(clientId, res);
+
+  // Send initial connected event
+  res.write(\`data: \${JSON.stringify({ type: 'connected', id: clientId })}\\n\\n\`);
+
+  // SSE keepalive comment every 15s (prevents proxy timeouts)
+  const keepAlive = setInterval(() => res.write(':keepalive\\n\\n'), 15000);
+
+  // Cleanup on disconnect
+  req.on('close', () => {
+    clients.delete(clientId);
+    clearInterval(keepAlive);
+    console.log(\`Client \${clientId} disconnected. Total: \${clients.size}\`);
+  });
+});
+
+// Publish to all SSE clients (e.g. from a webhook or DB change)
+function broadcast(event, data) {
+  const payload = \`event: \${event}\\ndata: \${JSON.stringify(data)}\\n\\n\`;
+  clients.forEach(res => res.write(payload));
+}
+
+app.post('/publish', (req, res) => {
+  broadcast(req.body.event, req.body.data);
+  res.json({ sent: clients.size });
+});
+
+// Client-side — browser EventSource API
+// const es = new EventSource('/events');
+// es.addEventListener('price-update', e => console.log(JSON.parse(e.data)));
+
+app.listen(3000);`,
+   complexity:'O(n) broadcast where n = SSE clients; much simpler than WS for server-push'},
+
+  {id:'wsc4_2',title:'WebSocket Pub/Sub with Redis Streams',diff:'hard',
+   desc:'Durable pub/sub system using Redis Streams — messages persisted, missed events recoverable.',
+   code:`const { createClient } = require('redis');
+const { Server } = require('socket.io');
+
+const redis = createClient({ url: process.env.REDIS_URL });
+await redis.connect();
+
+io.on('connection', (socket) => {
+  socket.on('subscribe', async ({ topic, lastEventId }) => {
+    socket.join(topic);
+
+    // Replay missed events since last received ID
+    if (lastEventId) {
+      const missed = await redis.xRange(
+        \`topic:\${topic}\`,
+        lastEventId,  // from (exclusive)
+        '+'           // to end
+      );
+      missed.forEach(({ id, message }) => {
+        socket.emit('event', { id, topic, ...JSON.parse(message.data) });
+      });
+    }
+  });
+});
+
+// Publisher (can be called from any service)
+async function publish(topic, event, data) {
+  const id = await redis.xAdd(
+    \`topic:\${topic}\`,
+    '*',  // auto-generate ID
+    { data: JSON.stringify({ event, data }) },
+    { TRIM: { strategy: 'MAXLEN', threshold: 10000 } } // keep last 10k events
+  );
+  // Also notify live WebSocket clients
+  io.to(topic).emit('event', { id, topic, event, data });
+  return id;
+}
+
+// Consumer group for processing (separate from WS delivery)
+await redis.xGroupCreate('topic:orders', 'order-processor', '0', { MKSTREAM: true });`,
+   complexity:'O(1) publish; O(missed) replay on reconnect'},
+
+  {id:'wsc4_3',title:'Graceful WebSocket Server Shutdown',diff:'hard',
+   desc:'Drain connections gracefully on SIGTERM — tell clients to reconnect, then exit.',
+   code:`const { WebSocketServer } = require('ws');
+const { Server } = require('socket.io');
+
+const wss = new WebSocketServer({ server: httpServer });
+
+// Track connections
+const connections = new Set();
+wss.on('connection', ws => {
+  connections.add(ws);
+  ws.on('close', () => connections.delete(ws));
+});
+
+async function gracefulShutdown(signal) {
+  console.log(\`\${signal} received — starting graceful shutdown\`);
+
+  // 1. Stop accepting new HTTP requests
+  httpServer.close(() => console.log('HTTP server closed'));
+
+  // 2. Notify all WebSocket clients to reconnect
+  const reconnectDelay = Date.now() + 3000;
+  connections.forEach(ws => {
+    if (ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({
+        type: 'server:shutdown',
+        reconnectAfter: reconnectDelay + Math.floor(Math.random() * 5000) // jitter
+      }));
+    }
+  });
+
+  // 3. Wait for clients to initiate close (max 10s)
+  const deadline = Date.now() + 10000;
+  while (connections.size > 0 && Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 500));
+  }
+
+  // 4. Force-close any remaining connections
+  connections.forEach(ws => ws.terminate());
+
+  // 5. Exit
+  console.log('All connections drained — exiting');
+  process.exit(0);
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));`,
+   complexity:'O(n) drain where n = connections; bounded by drain timeout'}
+]
+};
+
+const TRICKY = {
+3:[
+  {q:'Can you use HTTP caching with WebSockets?',
+   a:'No. HTTP caching (Cache-Control, ETags, CDN) only applies to HTTP request-response cycles. Once the WebSocket upgrade handshake completes, the protocol switches to raw TCP frames — no HTTP semantics, no caching. This is a key design difference: REST APIs get free caching at multiple layers; WebSocket data is always "live" and must be managed at the application level (e.g. client-side state, reconnect-and-replay patterns).'},
+  {q:'Why don\'t WebSockets work behind some proxies and load balancers?',
+   a:'Many older proxies (Squid, some corporate firewalls) don\'t understand the <code>Upgrade: websocket</code> header and either drop the connection or buffer the data (thinking it\'s a long HTTP response). Solutions: (1) Use wss:// on port 443 — most proxies pass TLS traffic through, (2) Use Socket.IO\'s HTTP long-polling fallback, (3) Configure the proxy to allow WebSocket upgrades (nginx: <code>proxy_http_version 1.1; proxy_set_header Upgrade $http_upgrade;</code>).'},
+  {q:'What happens if two WebSocket servers both emit to the same room without a Redis adapter?',
+   a:'Only the clients connected to <em>that specific server</em> receive the event. Example: 2 servers, 100 clients each. Server 1 does <code>io.to("room").emit("msg")</code> — only the clients on Server 1 that are in "room" receive it. The 50 clients in "room" on Server 2 never see it. This is the fundamental scaling problem: without a shared message bus (Redis adapter, Kafka), events are local to the server. This causes split-brain behaviour in production that is very hard to debug.'}
+],
+4:[
+  {q:'What is the difference between WebSocket and HTTP/2 server push?',
+   a:'HTTP/2 server push (now mostly deprecated in favour of 103 Early Hints) lets the server proactively push resources (CSS, JS) before the client requests them — but only during page load, only for resource hints, and cannot send arbitrary data after the page loads. WebSocket is a persistent, full-duplex channel that remains open for the application\'s lifetime and can send arbitrary data at any time. HTTP/2 push ≠ real-time messaging. For real server-push of data, SSE (over HTTP/1.1 or HTTP/2) or WebSocket is the right tool.'},
+  {q:'Can WebSockets replace REST entirely?',
+   a:'Not practically. REST has: HTTP caching (CDN, browser cache), statelessness (easy load balancing), standard tooling (curl, Postman), broad proxy/firewall support, simple authentication (Authorization header on each request). WebSockets are great for real-time needs but add complexity: connection state management, scaling (sticky sessions or Redis), reconnection logic, auth token refresh mid-session, and debugging is harder. The pragmatic answer: use REST for CRUD and standard API calls, use WebSocket only where real-time bidirectional communication adds real value.'},
+  {q:'How does the C10K (or C1M) problem relate to WebSockets?',
+   a:'C10K: "can a server handle 10,000 concurrent connections?" — a problem in the late 1990s solved by epoll/kqueue event loops (what Node.js uses). C1M: 1 million connections. Each WebSocket connection consumes: 1 file descriptor, ~1-10KB RAM (kernel TCP buffer), and CPU for occasional messages. Node.js can hold 100k+ idle connections per process (limited by fd limit — set ulimit -n). For 1M connections: horizontal scaling across ~10-50 servers, each handling 20-100k connections. The bottleneck is usually memory (TCP buffers) and the connection registry (knowing which socket is on which server), not CPU.'}
+]
+};
+
+const DONE_KEY = 'ws_prep_done';
+const BK_KEY   = 'ws_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(DONE_KEY)||'[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(BK_KEY)||'[]'));
+
+function renderQA(cid, level) {
+  const el = document.getElementById(cid); if (!el) return;
+  el.innerHTML = QA[level].map(item => {
+    const isDone=done.has(item.id), isBkd=bkd.has(item.id);
+    return `<div class="qc${isDone?' done':''}${isBkd?' bkd':''}" data-level="${level}" id="qc_${item.id}">
+      <div class="qh" onclick="toggleQ('${item.id}')">
+        <span class="qn">${QA[level].indexOf(item)+1}</span>
+        <span class="qq">${item.q}</span>
+        <div class="qacts">
+          ${item.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${item.id}')">${isBkd?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${item.id}')">${isDone?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${item.a}</div>
+        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCoding(cid, level) {
+  const el = document.getElementById(cid); if (!el) return;
+  el.innerHTML = CODE[level].map(item => `
+    <div class="cp" id="cp_${item.id}">
+      <div class="cph" onclick="toggleCP('${item.id}')">
+        <h3>${item.title}</h3>
+        <span class="diff-badge ${item.diff==='easy'?'easy':item.diff==='medium'?'med':'hard'}">${item.diff}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px">${item.desc}</p>
+        <div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>
+        <span class="cx">⚡ ${item.complexity}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderTricky(cid, level) {
+  const el = document.getElementById(cid); if (!el||!TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(item => `
+    <div class="trk"><div class="tq">❓ ${item.q}</div><div>${item.a}</div></div>`).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id); if (!el) return;
+  const qa=QA[level]||[], cd=CODE[level]||[], tr=TRICKY[level]||[];
+  const dc = qa.filter(q=>done.has(q.id)).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qa.length}</span><span class="sl">Questions</span></div>
+    <div class="sc"><span class="sn">${cd.length}</span><span class="sl">Coding</span></div>
+    <div class="sc"><span class="sn">${tr.length}</span><span class="sl">Tricky</span></div>
+    <div class="sc"><span class="sn">${dc}/${qa.length}</span><span class="sl">Done</span></div>`;
+}
+
+function updateProgress() {
+  const all=Object.values(QA).flat(), total=all.length, dc=all.filter(q=>done.has(q.id)).length;
+  document.getElementById('pb').style.width = total?(dc/total*100)+'%':'0%';
+  document.getElementById('ptxt').textContent = `${dc} / ${total} done`;
+  [1,2,3,4].forEach(l=>{
+    const qs=QA[l]||[], d=qs.filter(q=>done.has(q.id)).length;
+    const e=document.getElementById('pct'+l); if(e) e.textContent=qs.length?`${Math.round(d/qs.length*100)}%`:'';
+  });
+  [1,2,3,4].forEach(l=>renderStats('st'+l,l));
+}
+
+function toggleQ(id){const e=document.getElementById('qc_'+id);if(e)e.classList.toggle('open');}
+function toggleCP(id){const e=document.getElementById('cp_'+id);if(e)e.classList.toggle('open');}
+function toggleDone(id){
+  done.has(id)?done.delete(id):done.add(id);
+  localStorage.setItem(DONE_KEY,JSON.stringify([...done]));
+  const e=document.getElementById('qc_'+id);
+  if(e){e.classList.toggle('done',done.has(id));const b=e.querySelector('.dnbtn');if(b)b.textContent=done.has(id)?'✅':'⬜';}
+  updateProgress();
+}
+function toggleBk(id){
+  bkd.has(id)?bkd.delete(id):bkd.add(id);
+  localStorage.setItem(BK_KEY,JSON.stringify([...bkd]));
+  const e=document.getElementById('qc_'+id);
+  if(e){e.classList.toggle('bkd',bkd.has(id));const b=e.querySelector('.bkbtn');if(b)b.textContent=bkd.has(id)?'🔖':'🏷️';}
+}
+function go(level){
+  document.querySelectorAll('.lc').forEach(e=>e.classList.remove('on'));
+  const lc=document.getElementById('lc'+level); if(lc)lc.classList.add('on');
+  document.querySelectorAll('.lbtn').forEach((b,i)=>b.classList.toggle('on',i+1===level));
+}
+function resetProg(){
+  if(!confirm('Reset all progress?'))return;
+  done.clear();bkd.clear();
+  localStorage.removeItem(DONE_KEY);localStorage.removeItem(BK_KEY);
+  document.querySelectorAll('.qc').forEach(e=>{
+    e.classList.remove('done','bkd');
+    const dn=e.querySelector('.dnbtn');if(dn)dn.textContent='⬜';
+    const bk=e.querySelector('.bkbtn');if(bk)bk.textContent='🏷️';
+  });
+  updateProgress();
+}
+(function init(){
+  [1,2,3,4].forEach(l=>{renderQA('qa'+l,l);renderCoding('cp'+l,l);renderTricky('trk'+l,l);});
+  updateProgress();
+})();
+</script>
+</body>
+</html>

@@ -21,6 +21,8 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🌐 RESTful APIs | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/restapi.html) |
 | 🔧 Microservices | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/microservices.html) |
 | 🔐 Authentication | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/authentication.html) |
+| 🛡️ RBAC | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/rbac.html) |
+| 🔌 WebSockets | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/websockets.html) |
 
 ---
 

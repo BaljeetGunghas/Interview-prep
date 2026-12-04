@@ -237,7 +237,7 @@ const QA = {
 <tr><td>Failure blast radius</td><td>One bug can down everything</td><td>Isolated failures</td></tr>
 <tr><td>Team ownership</td><td>Shared codebase</td><td>Small teams own services end-to-end</td></tr></table>
 <p>Key rule: each microservice owns its data, its deployment pipeline, and its runtime.</p>`,
-      followup: ['What is a bounded context?', 'When would you stay with a monolith?']
+      followup: [{q:'What is a bounded context?',a:'A bounded context is a DDD concept defining an explicit boundary within which a domain model applies with consistent meaning. Each microservice typically maps to one bounded context, ensuring terms like "Customer" or "Order" have precise, unambiguous definitions within that service\'s scope.'},{q:'When would you stay with a monolith?',a:'Stay with a monolith when your team is small (under ~10 engineers), the domain is not yet well-understood, or you don\'t yet feel the pain of scaling or deployment coupling. Microservices add significant operational overhead — only justify that cost when a well-structured monolith has become genuinely limiting.'}]
     },
     {
       q: 'What are the main advantages and disadvantages of microservices?',
@@ -258,7 +258,7 @@ const QA = {
 <li><strong>Testing complexity</strong> — integration and contract testing across service versions</li>
 <li><strong>Latency</strong> — in-process calls become network calls</li>
 </ul>`,
-      followup: ['How do you decide service boundaries?', 'What is "distributed monolith"?']
+      followup: [{q:'How do you decide service boundaries?',a:'Service boundaries should align with bounded contexts from DDD — where the domain model, language, and team ownership are self-contained. A practical test: if two things change together frequently and require coordinated deploys, they belong in one service; if they change independently and are owned by different teams, they\'re candidates for separation.'},{q:'What is "distributed monolith"?',a:'A distributed monolith is a system split into multiple deployed services that are still tightly coupled — sharing databases, requiring coordinated deploys, or having deep synchronous dependency chains. It combines the worst of both worlds: the operational overhead of microservices with the tight coupling of a monolith.'}]
     },
     {
       q: 'What is a bounded context in Domain-Driven Design (DDD)?',
@@ -276,7 +276,7 @@ const QA = {
             └──────────────────────────────┘
               async integration at context boundary
 </pre></div>`,
-      followup: ['How do you map bounded contexts to teams?', 'What is an anti-corruption layer?']
+      followup: [{q:'How do you map bounded contexts to teams?',a:'Each bounded context should be owned by a single team with full-stack responsibility — from code to deployment to on-call. This is the Reverse Conway Manoeuvre: design team boundaries to match desired service boundaries so the architecture emerges naturally from team structure rather than being imposed.'},{q:'What is an anti-corruption layer?',a:'An Anti-Corruption Layer (ACL) is a translation boundary between two bounded contexts with incompatible models. It prevents one context\'s concepts from bleeding into another by adapting or transforming data at the boundary. For example, when integrating a legacy system, the ACL translates legacy models into your clean domain model so internals stay uncontaminated.'}]
     },
     {
       q: 'How do microservices communicate with each other?',
@@ -299,7 +299,7 @@ GET /products/:id
 Content-Type: application/json
 </pre></div>
 <p>Rule of thumb: use <strong>sync</strong> when you need a result to continue; use <strong>async</strong> when you can proceed without waiting.</p>`,
-      followup: ['What is service coupling?', 'How do you avoid a distributed monolith?']
+      followup: [{q:'What is service coupling?',a:'Service coupling is the degree to which one service depends on the internals of another. Tight coupling (shared DB, synchronous dependency chains, shared libraries) forces services to change and deploy together. Loose coupling (event-driven, versioned APIs, database per service) allows independent evolution and deployment.'},{q:'How do you avoid a distributed monolith?',a:'Enforce: database per service (never shared tables), asynchronous communication for state changes, versioned and backward-compatible APIs, and bounded context alignment for service boundaries. If teams must coordinate deploys across services or a schema change in one service breaks another, that is hidden coupling that needs to be eliminated.'}]
     },
     {
       q: 'What is an API Gateway and why do you need one?',
@@ -327,7 +327,7 @@ Client
 Order Svc  Product Svc  User Svc
 </pre></div>
 <p>Popular tools: <strong>Kong, AWS API Gateway, NGINX, Traefik, KrakenD</strong>.</p>`,
-      followup: ['What is Backend-for-Frontend (BFF)?', 'How do you handle auth in a gateway?']
+      followup: [{q:'What is Backend-for-Frontend (BFF)?',a:'The BFF pattern creates a dedicated gateway (or backend service) for each client type — mobile, web, third-party. Each BFF aggregates and adapts data from multiple microservices to exactly what that client needs, avoiding over-fetching and keeping client logic thin. Different clients have different data shapes and performance requirements, so separate BFFs let each evolve independently.'},{q:'How do you handle auth in a gateway?',a:'The gateway validates the JWT (or opaque token via introspection) on every inbound request, extracts user claims, and forwards them as trusted internal headers (e.g., X-User-Id, X-Roles) to downstream services. Downstream services trust these gateway-issued headers without re-validating the token, keeping auth logic centralised at the edge and reducing per-service latency.'}]
     },
     {
       q: 'What is service discovery? Name two tools.',
@@ -355,7 +355,7 @@ PUT /v1/agent/service/register
   }
 }
 </pre></div>`,
-      followup: ['What is Kubernetes Service?', 'How does DNS-based service discovery work in K8s?']
+      followup: [{q:'What is Kubernetes Service?',a:'A Kubernetes Service is a stable virtual IP and DNS name that load-balances traffic across a set of pods matching a label selector. It decouples clients from individual pod IPs, which change as pods restart or scale — giving consumers a stable network endpoint that survives pod churn.'},{q:'How does DNS-based service discovery work in K8s?',a:'Kubernetes CoreDNS assigns each Service a DNS name in the format service-name.namespace.svc.cluster.local. When a pod queries this name, CoreDNS resolves it to the Service\'s ClusterIP, and kube-proxy distributes traffic to healthy backend pods via iptables or IPVS rules. Services find each other by name with no manual registry or hardcoded IPs.'}]
     },
     {
       q: 'What is Docker and how does it relate to microservices?',
@@ -379,7 +379,7 @@ CMD ["node", "server.js"]
 </pre></div>
 <p><strong>Key concepts:</strong> <code>Dockerfile</code> (build instructions) → <code>docker build</code> → Image → <code>docker run</code> → Container.</p>
 <p>In production you don't run containers with docker directly — you use an orchestrator like <strong>Kubernetes</strong>.</p>`,
-      followup: ['What is the difference between a container and a VM?', 'What is a multi-stage build?']
+      followup: [{q:'What is the difference between a container and a VM?',a:'A VM runs a full guest OS on a hypervisor, isolating at the hardware level (seconds to start, GB of overhead). A container shares the host OS kernel, isolating only at the process level using Linux namespaces and cgroups (milliseconds to start, MB of overhead). Containers are lighter and faster but share the kernel — VMs provide stronger isolation.'},{q:'What is a multi-stage build?',a:'A multi-stage Dockerfile uses multiple FROM stages: an earlier stage compiles or builds the application (with build tools installed), and the final stage copies only the compiled artefact into a minimal base image. This produces small, secure production images without build tools or source code, reducing attack surface and image size significantly.'}]
     },
     {
       q: 'What is Kubernetes and what problem does it solve?',
@@ -400,7 +400,7 @@ CMD ["node", "server.js"]
 <tr><td>Service</td><td>Stable network endpoint for a set of pods</td></tr>
 <tr><td>Ingress</td><td>HTTP routing rules (like API Gateway at the cluster edge)</td></tr>
 <tr><td>ConfigMap/Secret</td><td>Inject config/secrets without rebuilding images</td></tr></table>`,
-      followup: ['What is the difference between a Deployment and a StatefulSet?', 'How does HPA work?']
+      followup: [{q:'What is the difference between a Deployment and a StatefulSet?',a:'A Deployment manages stateless pods — pods are interchangeable, can be replaced freely, and get random names. A StatefulSet manages stateful pods that need stable network identities (pod-0, pod-1), stable persistent volumes, and ordered startup/shutdown — required for databases, Kafka brokers, and other stateful workloads.'},{q:'How does HPA work?',a:'The Horizontal Pod Autoscaler queries the Metrics Server (or custom metrics adapter) at regular intervals, compares current utilisation to the configured target threshold (e.g., 70% CPU), and scales the replica count up or down accordingly. It uses cooldown periods to prevent rapid thrashing and can scale on custom metrics like queue depth or HTTP request rate in addition to CPU and memory.'}]
     }
   ],
   2: [
@@ -427,7 +427,7 @@ CMD ["node", "server.js"]
           Kafka / RabbitMQ
 </pre></div>
 <p><span class="r">Anti-pattern:</span> two services querying the same table = tight schema coupling. Schema change in one service breaks the other.</p>`,
-      followup: ['How do you query data that spans multiple services?', 'What is CQRS read model?']
+      followup: [{q:'How do you query data that spans multiple services?',a:'Use API composition: a query service or BFF calls each service synchronously and merges results in memory. For complex cross-service queries at scale, build a CQRS read model — a dedicated query-optimised database populated by consuming events from multiple services and projecting a denormalised view tailored to the query pattern.'},{q:'What is CQRS read model?',a:'The CQRS read model is a denormalised, query-optimised projection built by consuming domain events from the write side. Unlike the normalised write model, it is shaped exactly for query needs — joining data from multiple aggregates into one document or table, optimised for fast reads at the cost of eventual consistency.'}]
     },
     {
       q: 'What is the Saga pattern? Explain choreography vs orchestration.',
@@ -458,7 +458,7 @@ OrderSagaOrchestrator:
 <tr><td>Coupling</td><td>Loose</td><td>Orchestrator knows all services</td></tr>
 <tr><td>Visibility</td><td>Hard to track flow</td><td>Saga state is explicit</td></tr>
 <tr><td>Complexity</td><td>Grows with participants</td><td>Central place to debug</td></tr></table>`,
-      followup: ['How do you handle compensating transactions?', 'What is the outbox pattern in context of sagas?']
+      followup: [{q:'How do you handle compensating transactions?',a:'For every forward saga step (reserve stock), define a compensating action (release stock). Compensations must be idempotent — safe to run multiple times. Store the saga state so compensations can be retried on failure. Compensations are undo operations, not rollbacks — they are forward-progressing actions that reverse the effect of a prior step.'},{q:'What is the outbox pattern in context of sagas?',a:'In a saga, each service must atomically persist its local state change and publish the next event or command. The Outbox pattern achieves this by writing the domain record and the outbox event in the same local DB transaction. A relay then publishes the event to the broker. If the service crashes after the DB write but before publishing, the relay picks it up on recovery — no lost events.'}]
     },
     {
       q: 'What is a circuit breaker? How does it work?',
@@ -479,7 +479,7 @@ OrderSagaOrchestrator:
                                   probe request
 </pre></div>
 <p>Libraries: <strong>Resilience4j</strong> (Java), <strong>opossum</strong> (Node.js), <strong>Polly</strong> (.NET), or built into service mesh (Istio).</p>`,
-      followup: ['What is a bulkhead pattern?', 'How do retries interact with a circuit breaker?']
+      followup: [{q:'What is a bulkhead pattern?',a:'The bulkhead pattern isolates different parts of a system into separate resource pools (thread pools, connection pools, semaphores) so a failure or slowdown in one doesn\'t exhaust resources needed by others. Named after ship compartments — if one floods, others stay dry. In practice: separate thread pools per downstream service so a slow dependency only blocks its own pool, not the entire application.'},{q:'How do retries interact with a circuit breaker?',a:'Retries and circuit breakers must be coordinated carefully. Aggressive retries amplify load on a failing service (retry storms), making recovery harder. The circuit breaker prevents this by fast-failing after the failure threshold is crossed — retries are only attempted while the circuit is Closed or Half-Open. Use exponential backoff with jitter on retries to avoid synchronized retry bursts.'}]
     },
     {
       q: 'Explain synchronous vs asynchronous communication in microservices.',
@@ -492,7 +492,7 @@ OrderSagaOrchestrator:
 <tr><td>Use case</td><td>Price lookup, auth check, read queries</td><td>Order events, notifications, audit logs</td></tr></table>
 <p><strong>Golden rule:</strong> prefer <strong>async</strong> for state changes (commands/events that mutate data). Use <strong>sync</strong> only when the calling flow truly can't continue without the answer.</p>
 <p>Avoid chains of synchronous calls: Service A → B → C → D. Each hop adds latency and a failure point. If D fails, A gets an error 3 hops away.</p>`,
-      followup: ['What is request-reply over a message bus?', 'How do you do async request-response?']
+      followup: [{q:'What is request-reply over a message bus?',a:'Request-reply over a message bus is a pattern where the caller sends a message with a reply-to topic/queue and a correlation ID, then subscribes to the reply topic waiting for a matching response. It enables asynchronous decoupling while still getting a result — but adds latency and complexity compared to a direct HTTP call, so only use it when broker-level decoupling is genuinely needed.'},{q:'How do you do async request-response?',a:'Send the request as a message with a unique correlation ID and a reply-to queue. The consumer processes the request and publishes the response to the reply-to queue with the same correlation ID. The original caller, subscribed to that reply queue, matches the response by correlation ID. RabbitMQ supports this natively via the AMQP reply-to property; Kafka requires a manually managed reply topic.'}]
     },
     {
       q: 'What is a message broker? Compare RabbitMQ vs Kafka.',
@@ -507,7 +507,7 @@ OrderSagaOrchestrator:
 <tr><td>Use case</td><td>Task queues, RPC, work distribution</td><td>Event streaming, audit log, event sourcing</td></tr>
 <tr><td>Routing</td><td>Exchanges + binding keys (flexible)</td><td>Topics + consumer groups</td></tr></table>
 <p><strong>When to pick which:</strong> Use <strong>RabbitMQ</strong> for complex routing and task queues. Use <strong>Kafka</strong> when you need high throughput, replay, or event sourcing.</p>`,
-      followup: ['What is a dead-letter queue?', 'What is a consumer group in Kafka?']
+      followup: [{q:'What is a dead-letter queue?',a:'A Dead Letter Queue (DLQ) is a special queue where messages are routed after failing to be processed a configured number of times (e.g., after 3 retries). It prevents poison messages from blocking the main queue, allows manual inspection and alerting on failures, and enables replaying fixed messages back to the original queue once the underlying bug is resolved.'},{q:'What is a consumer group in Kafka?',a:'A consumer group is a set of consumers that jointly consume a Kafka topic\'s partitions. Each partition is assigned to exactly one consumer in the group at a time, enabling parallel processing. If a consumer fails, its partitions are reassigned to other members via rebalancing. Different consumer groups each receive a full independent copy of all messages, so multiple services can consume the same topic independently.'}]
     },
     {
       q: 'What is load balancing in microservices? Client-side vs server-side?',
@@ -524,7 +524,7 @@ const target = roundRobin(instances);
 await fetch(\`http://\${target.address}:\${target.port}/orders\`);
 </pre></div>
 <p><strong>Kubernetes</strong> uses kube-proxy (iptables/IPVS) — this is server-side from the app's perspective, but the Service VIP is resolved inside the cluster.</p>`,
-      followup: ['What is consistent hashing?', 'How does K8s Service load balance?']
+      followup: [{q:'What is consistent hashing?',a:'Consistent hashing is a technique for distributing requests or data across nodes where adding or removing a node only remaps a small fraction of keys rather than all of them. It is used in distributed caches (Redis Cluster) and load balancers to minimise cache invalidation and avoid thundering-herd effects when the cluster topology changes.'},{q:'How does K8s Service load balance?',a:'Kubernetes Services use kube-proxy on each node, which programs iptables (or IPVS) rules to intercept traffic to the Service\'s ClusterIP and distribute it across ready pod endpoints. IPVS mode supports more algorithms (least connections, random, round-robin) and is more performant at scale than iptables for clusters with many services and endpoints.'}]
     },
     {
       q: 'What is a health check endpoint and why is it critical?',
@@ -549,7 +549,7 @@ app.get('/health', async (req, res) => {
   });
 });
 </pre></div>`,
-      followup: ['What is a startup probe in Kubernetes?', 'How do you gracefully handle readiness during deployment?']
+      followup: [{q:'What is a startup probe in Kubernetes?',a:'A startup probe runs only during container startup and delays the liveness probe from firing until the startup probe succeeds. This prevents Kubernetes from killing a slow-starting container before it has had time to initialise. It is essential for services with long startup sequences such as JVM apps, containers loading large datasets, or services waiting for schema migrations to complete.'},{q:'How do you gracefully handle readiness during deployment?',a:'Configure readinessProbe with appropriate initialDelaySeconds and failureThreshold so new pods only enter load-balancer rotation after they pass readiness checks. Use minReadySeconds to ensure a pod stays ready before proceeding to the next replica in a rolling update. During a preStop hook add a sleep to allow in-flight requests to drain before the pod is removed from endpoints.'}]
     },
     {
       q: 'How do you handle authentication/authorization across microservices?',
@@ -581,7 +581,7 @@ function authMiddleware(req, res, next) {
   }
 }
 </pre></div>`,
-      followup: ['What is RBAC vs ABAC?', 'How does service-to-service auth differ from user auth?']
+      followup: [{q:'What is RBAC vs ABAC?',a:'RBAC (Role-Based Access Control) grants permissions based on a user\'s assigned role (Admin, Viewer, Editor) — simple to manage but coarse-grained. ABAC (Attribute-Based Access Control) evaluates arbitrary attributes of the user, resource, and environment at request time (e.g., user.department == resource.owner) — more flexible and fine-grained but harder to audit and reason about at scale.'},{q:'How does service-to-service auth differ from user auth?',a:'User auth verifies a human identity via a JWT issued by an Identity Provider. Service-to-service auth verifies a service\'s machine identity — typically using mutual TLS (mTLS) where each service has a certificate managed by a service mesh or SPIFFE/SPIRE, or short-lived JWT service tokens issued by an internal auth service. Services should authenticate each other independently, not propagate user tokens for internal calls.'}]
     }
   ],
   3: [
@@ -616,7 +616,7 @@ events table:
 <li>High storage volume — infinite history</li>
 <li>Learning curve — developers must shift mental model</li>
 </ul>`,
-      followup: ['How do snapshots help with event sourcing?', 'What event stores can you use?']
+      followup: [{q:'How do snapshots help with event sourcing?',a:'As the event log grows, replaying thousands of events to rebuild aggregate state becomes slow. Snapshots periodically capture the current state at a specific event sequence number. To load state, you restore the latest snapshot and replay only events that occurred after it — dramatically reducing replay time for long-lived aggregates without sacrificing auditability.'},{q:'What event stores can you use?',a:'Purpose-built event stores include EventStoreDB (open-source, native projections and stream subscriptions) and Marten (.NET library on Postgres). Kafka works well as an event log (append-only, replay via consumer offsets). A regular relational DB with an events table is the simplest option — it lacks stream-native features but is easy to get started with and sufficient for many use cases.'}]
     },
     {
       q: 'What is CQRS (Command Query Responsibility Segregation)?',
@@ -646,7 +646,7 @@ Client ──GET /orders/1──▶ OrderQueryService
 </ul>
 <p><strong>Trade-off:</strong> eventual consistency between write and read models. Users may read stale data for milliseconds/seconds after a write.</p>
 <p>CQRS doesn't <em>require</em> event sourcing, but they pair naturally.</p>`,
-      followup: ['How do you handle consistency in CQRS?', 'What is a projection in CQRS?']
+      followup: [{q:'How do you handle consistency in CQRS?',a:'CQRS read models are eventually consistent — there is a lag (milliseconds to seconds) between a write being committed and the read model being updated. Handle this by designing UIs to show optimistic updates immediately, using WebSockets or polling for near-real-time refresh, and for critical reads querying the write model directly. Document and communicate to stakeholders that brief staleness is expected.'},{q:'What is a projection in CQRS?',a:'A projection is the process (or its resulting data) that transforms a stream of domain events into a query-optimised read model. The projector subscribes to events (OrderPlaced, OrderShipped) and updates a denormalised store each time an event arrives. Multiple projections can build different views of the same event stream — one for order history, another for a customer dashboard — each optimised independently.'}]
     },
     {
       q: 'What is distributed tracing and how do correlation IDs work?',
@@ -679,7 +679,7 @@ await fetch('http://inventory/reserve', {
 <li><strong>Zipkin</strong> — Twitter-originated, lightweight</li>
 <li><strong>OpenTelemetry</strong> — vendor-neutral SDK; exports to Jaeger, Datadog, Honeycomb</li>
 </ul>`,
-      followup: ['What is a span vs a trace?', 'How do you instrument a Node.js app with OpenTelemetry?']
+      followup: [{q:'What is a span vs a trace?',a:'A trace is the complete end-to-end record of a single request as it flows through multiple services. A span is a single unit of work within that trace — one operation in one service (a DB query, an HTTP call, a Kafka consume). Spans form a parent-child tree: the root span is the trace entry point, and child spans represent downstream calls. All spans in a request share the same trace ID.'},{q:'How do you instrument a Node.js app with OpenTelemetry?',a:'Install @opentelemetry/sdk-node and @opentelemetry/auto-instrumentations-node plus an exporter (e.g., @opentelemetry/exporter-jaeger). Create a tracing.js that initialises the NodeSDK with auto-instrumentation (automatically patches HTTP, Express, pg, Redis clients) and configures the exporter endpoint. Import this file before any other module in your app entrypoint. Auto-instrumentation gives you traces for all inbound and outbound calls with no manual span creation needed.'}]
     },
     {
       q: 'How do you handle distributed transactions without 2PC?',
@@ -705,7 +705,7 @@ async function releaseInventory(orderId) {
 }
 </pre></div>
 <p><strong>Key rule:</strong> design operations to be <strong>idempotent</strong> — running them twice has the same effect as once. Use idempotency keys on all API and event handlers.</p>`,
-      followup: ['What is TCC (Try-Confirm-Cancel)?', 'How does idempotency help with retries?']
+      followup: [{q:'What is TCC (Try-Confirm-Cancel)?',a:'TCC is an application-level distributed transaction pattern with three phases: Try (reserve resources and check preconditions), Confirm (commit the reservation — assumed infallible), and Cancel (release the reservation if another participant failed). Unlike 2PC it holds no database locks between phases, making it more scalable. Each participating service must expose Try, Confirm, and Cancel endpoints with idempotency guarantees.'},{q:'How does idempotency help with retries?',a:'When a service retries a failed request (due to a timeout or network error), the downstream service may have already processed it successfully. Idempotency ensures that re-processing the same request (identified by an idempotency key or event ID) produces the same result without duplicate side effects — no double charges, double-shipped orders, or double-decremented inventory. This makes retries safe and allows at-least-once delivery.'}]
     },
     {
       q: 'What is the Outbox pattern and when do you use it?',
@@ -745,7 +745,7 @@ async function publishPendingEvents() {
 }
 </pre></div>
 <p><strong>CDC alternative:</strong> Use Debezium to watch Postgres WAL — zero polling overhead, near real-time.</p>`,
-      followup: ['What is Debezium?', 'What is Change Data Capture (CDC)?']
+      followup: [{q:'What is Debezium?',a:'Debezium is an open-source CDC platform that reads the database transaction log (Postgres WAL, MySQL binlog, MongoDB oplog) and streams every insert, update, and delete as an event to Kafka. It eliminates the need for polling outbox tables — changes are captured at the DB level in near-real-time with minimal overhead, making it the preferred relay for the Outbox pattern in production systems.'},{q:'What is Change Data Capture (CDC)?',a:'CDC is a technique for tracking and streaming changes (inserts, updates, deletes) made to a database in real-time by reading the database\'s transaction log rather than polling tables. CDC is used to replicate data to downstream systems, populate CQRS read models, implement the Outbox relay, and build event streams — all without polling overhead or modifying application code.'}]
     },
     {
       q: 'What is a service mesh? What does Istio provide?',
@@ -777,7 +777,7 @@ spec:
         subset: v2
       weight: 10
 </pre></div>`,
-      followup: ['How does Istio compare to Linkerd?', 'What is the sidecar injection model?']
+      followup: [{q:'How does Istio compare to Linkerd?',a:'Istio is feature-rich — fine-grained traffic management, fault injection, Wasm extensions — but has a heavier control plane (Istiod) and steeper learning curve. Linkerd is simpler, lighter, and more opinionated — faster to deploy and operate, with excellent mTLS and observability, but fewer advanced traffic routing features. Use Linkerd for simpler security/observability needs; Istio when you need advanced canary routing and traffic shaping.'},{q:'What is the sidecar injection model?',a:'In a service mesh, a sidecar proxy (Envoy in Istio, linkerd-proxy in Linkerd) is automatically injected as an additional container into each application pod at deploy time via a Kubernetes MutatingAdmissionWebhook. The sidecar intercepts all inbound and outbound network traffic for the application container, applying mTLS, retries, circuit breaking, and distributed tracing — with zero application code changes required.'}]
     },
     {
       q: 'How do you implement idempotency in event-driven microservices?',
@@ -814,7 +814,7 @@ async function handleOrderPlaced(event) {
   });
 }
 </pre></div>`,
-      followup: ['What is exactly-once semantics in Kafka?', 'How do idempotency keys work in REST APIs?']
+      followup: [{q:'What is exactly-once semantics in Kafka?',a:'Kafka\'s exactly-once semantics (EOS) ensures each message is processed exactly once end-to-end by combining idempotent producers (no duplicate writes on retry), transactional producers (atomic writes across multiple partitions or topics), and reading offsets atomically with business state changes in Kafka Streams. EOS has throughput overhead and is complex to configure — at-least-once delivery with idempotent consumers is the more common and practical pattern.'},{q:'How do idempotency keys work in REST APIs?',a:'The client generates a unique key (UUID) for each logical operation and sends it in a request header (e.g., Idempotency-Key: uuid). The server stores the result of the first successful request keyed by that value. On a retry with the same key, the server returns the cached result without re-executing the operation — preventing duplicate charges, double-created orders, or other repeated side effects caused by network-level retries.'}]
     },
     {
       q: 'What is the Strangler Fig pattern?',
@@ -842,7 +842,7 @@ location /api/products {
 location / { proxy_pass http://monolith; }
 </pre></div>
 <p><strong>Key benefit:</strong> you migrate incrementally, keeping the system live and reversible.</p>`,
-      followup: ['How do you handle the data migration in Strangler Fig?', 'What comes after Strangler Fig is complete?']
+      followup: [{q:'How do you handle the data migration in Strangler Fig?',a:'Use the Dual Write pattern: during the transition, writes go to both the monolith\'s DB and the new service\'s DB. Use CDC (Debezium) or a backfill script to migrate historical data. Once the new service\'s data is in sync and reads are routing correctly, stop writes to the old store and decommission it. Never do a hard cutover — migrate reads and writes independently with the ability to roll back.'},{q:'What comes after Strangler Fig is complete?',a:'Once all bounded contexts are extracted and the monolith is hollowed out, decommission the remaining shell and its database. At that point focus shifts to: hardening event-driven boundaries, standardising CI/CD and observability across all services, enforcing contract tests between service consumers and providers, and potentially merging any micro-services that proved too granular — service boundaries are not permanent and should evolve with the domain.'}]
     }
   ],
   4: [
@@ -859,7 +859,7 @@ location / { proxy_pass http://monolith; }
 <p><strong>7. CI/CD pipelines</strong> — each service has its own pipeline. Feature flags for safe rollouts. Canary or blue-green deployments.</p>
 <p><strong>8. Operational readiness</strong> — SLOs per service, runbooks, alerting on error rates/latency/saturation, on-call rotation aligned to service ownership.</p>
 <p>I always start with the most critical user journey and extract services bottom-up from there.</p>`,
-      followup: ['How do you deal with cross-service queries at design time?', 'What is team topology?']
+      followup: [{q:'How do you deal with cross-service queries at design time?',a:'Design a dedicated query service or BFF that calls multiple services and aggregates in memory (API composition). For complex queries at scale, plan CQRS read models upfront — dedicated query-optimised stores populated by consuming events from multiple services. Design the event contracts first so projectors can build the read model; retrofitting cross-service queries onto a system not designed for them is expensive.'},{q:'What is team topology?',a:'Team Topologies (Skelton and Pais) defines four team types: stream-aligned teams own a product end-to-end; platform teams provide self-service infrastructure reducing cognitive load; enabling teams help others adopt new practices; complicated-subsystem teams own components requiring deep expertise. The model prescribes how teams interact (collaboration, X-as-a-Service, facilitation) to minimize cognitive load and enable fast flow of change.'}]
     },
     {
       q: "How does Conway's Law affect microservices architecture?",
@@ -874,7 +874,7 @@ location / { proxy_pass http://monolith; }
 <li>Large organisations should use <strong>Team Topologies</strong> model: stream-aligned teams, platform teams, enabling teams, complicated-subsystem teams</li>
 </ul>
 <p>A microservices architecture maintained by a team structured as a monolith will drift back toward a monolith (or become a distributed monolith).</p>`,
-      followup: ["What is Inverse Conway Manoeuvre?", 'What are the four team types in Team Topologies?']
+      followup: [{q:'What is Inverse Conway Manoeuvre?',a:'The Inverse (Reverse) Conway Manoeuvre deliberately restructures the organisation to match the desired software architecture. Instead of letting team structure dictate architecture, you first define the target architecture (Order Service, Product Service, User Service) and then create teams with matching ownership boundaries. The theory: autonomous teams with clear ownership naturally produce autonomous, loosely-coupled services.'},{q:'What are the four team types in Team Topologies?',a:'(1) Stream-aligned teams — own a continuous flow of work for a product or service area end-to-end; (2) Platform teams — build and maintain a self-service internal platform that reduces cognitive load for stream-aligned teams; (3) Enabling teams — help stream-aligned teams overcome obstacles and adopt new practices without doing the work for them; (4) Complicated-subsystem teams — build and maintain components requiring deep specialist expertise (e.g., a real-time ML inference engine or custom encryption library).'}]
     },
     {
       q: 'What is the difference between orchestration and choreography at scale?',
@@ -887,7 +887,7 @@ location / { proxy_pass http://monolith; }
 <tr><td>Error handling</td><td>Compensations are themselves events — hard to track</td><td>Compensations are explicit in orchestrator logic</td></tr>
 <tr><td>At scale</td><td>Can create "event storms"; hard to trace end-to-end</td><td>Orchestrator becomes a bottleneck / SPOF if not designed carefully</td></tr></table>
 <p><strong>At scale recommendation:</strong> Use a durable workflow engine (Temporal, Conductor, AWS Step Functions) for orchestration. This gives you: state persistence, retries with backoff, human-in-the-loop steps, versioning, and built-in observability — without building a bespoke orchestrator.</p>`,
-      followup: ['What is Temporal.io?', 'How do you version a saga orchestrator?']
+      followup: [{q:'What is Temporal.io?',a:'Temporal is an open-source durable workflow engine for orchestrating long-running fault-tolerant distributed workflows. Workflow state is persisted automatically — if a worker crashes mid-workflow, Temporal replays the event history to resume exactly where it left off. It supports versioning of workflow logic, human-in-the-loop steps, timers, signals, and child workflows. It is far more robust than a hand-rolled saga orchestrator for complex business flows.'},{q:'How do you version a saga orchestrator?',a:'Store the saga version in the saga state at creation. Dispatch to the correct handler function based on the version — never modify a running saga\'s definition in place because in-flight instances must complete on the version they started with. In Temporal, use workflow.getVersion() to branch on version at decision points. New instances start on the latest version; old instances complete on their original version.'}]
     },
     {
       q: 'How do you manage schema evolution in event-driven microservices?',
@@ -920,7 +920,7 @@ function handleOrderPlaced(event) {
 }
 </pre></div>
 <p><strong>Protobuf advantage:</strong> fields are numbered, not named — adding a new field number is always backward compatible. Removing requires deprecation policy.</p>`,
-      followup: ['What is Confluent Schema Registry?', 'What is the double-publish pattern for schema migration?']
+      followup: [{q:'What is Confluent Schema Registry?',a:'Confluent Schema Registry stores and manages Avro, Protobuf, or JSON Schema schemas for Kafka topics. Producers register schemas before publishing; the registry validates that new schemas are compatible with existing ones (backward, forward, or full compatibility mode). Consumers retrieve the schema by ID embedded in each message header. It prevents breaking schema changes from silently reaching production consumers.'},{q:'What is the double-publish pattern for schema migration?',a:'When migrating to an incompatible new schema, publish events to both the old topic/schema (for existing consumers) and a new topic with the new schema simultaneously. Run old and new consumers in parallel until all consumers have migrated to the new schema, then stop publishing to the old topic. This zero-downtime pattern avoids forcing all consumers to migrate simultaneously and allows independent migration at each consumer\'s pace.'}]
     },
     {
       q: 'What observability pillars are needed in a microservices system?',
@@ -943,7 +943,7 @@ function handleOrderPlaced(event) {
 <li><strong>Synthetic monitoring</strong> — probe critical user journeys end-to-end from outside</li>
 </ul>
 <p><strong>Stack example:</strong> OpenTelemetry SDK → Prometheus (metrics) + Jaeger (traces) + Loki (logs) → Grafana (dashboards).</p>`,
-      followup: ['What are SLOs, SLAs, and SLIs?', 'How do you alert on error budgets?']
+      followup: [{q:'What are SLOs, SLAs, and SLIs?',a:'An SLI (Service Level Indicator) is a metric measuring service behaviour — e.g., request success rate or p99 latency. An SLO (Service Level Objective) is a target value for an SLI — e.g., 99.9% of requests succeed within 500ms. An SLA (Service Level Agreement) is a formal contract with customers that includes SLOs plus penalties for violations. SLOs are internal engineering targets; SLAs are external commitments.'},{q:'How do you alert on error budgets?',a:'Alert on burn rate — how fast the error budget is being consumed — rather than on raw error or latency thresholds. A common pattern: page immediately if the burn rate is 14x (consuming 2% of the monthly budget in 1 hour); open a ticket if the burn rate is 2x (consuming 5% of the budget in 6 hours). This reduces alert fatigue by focusing on trends that actually threaten the SLO rather than noisy individual spikes.'}]
     },
     {
       q: 'How do you handle secrets management across microservices?',
@@ -971,7 +971,7 @@ spec:
       property: password
 </pre></div>
 <p><strong>Never:</strong> commit secrets to git, store in Docker images, or log them.</p>`,
-      followup: ['How do you rotate secrets without downtime?', 'What is SPIFFE/SPIRE for service identity?']
+      followup: [{q:'How do you rotate secrets without downtime?',a:'Use short-lived dynamic secrets where possible — Vault generates a new DB credential with a TTL and services refresh before expiry. For manual rotation: activate the new secret while keeping the old one valid, then gradually roll out pods that read the new value (rolling restart), and deactivate the old secret once all pods are updated. External Secrets Operator automates this by syncing rotated secrets into K8s Secrets and triggering rolling restarts.'},{q:'What is SPIFFE/SPIRE for service identity?',a:'SPIFFE (Secure Production Identity Framework for Everyone) is an open standard for issuing cryptographic service identities (SVIDs) in dynamic environments. SPIRE is the reference implementation. Each workload gets a short-lived X.509 certificate or JWT SVID identifying it by a URI (e.g., spiffe://cluster.example.com/order-service). mTLS between services uses these certificates for mutual authentication — no manually managed PKI or hardcoded service credentials required.'}]
     }
   ]
 };
@@ -1916,8 +1916,8 @@ function renderQA(level) {
     div.id = id;
 
     const followupHtml = item.followup
-      ? '<div class="fu"><p>Follow-up questions:</p><ul>' +
-        item.followup.map(f => '<li>' + f + '</li>').join('') +
+      ? '<div class="fu"><p>🔁 Follow-ups:</p><ul>' +
+        item.followup.map(f => typeof f === 'string' ? '<li>' + f + '</li>' : '<li><strong>' + f.q + '</strong> — ' + f.a + '</li>').join('') +
         '</ul></div>'
       : '';
 

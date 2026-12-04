@@ -383,7 +383,7 @@ const QA = {
       • <b>Self-documenting code</b> — types are live documentation<br>
       • <b>Safer refactoring</b> — the compiler tells you what broke<br>
       • Compiles to any JS version (ES3–ESNext) via <code>tsc</code>`,
-      followup:['What is the TypeScript compiler (tsc)?','Can you use TypeScript with Node.js?','What is tsconfig.json?']
+      followup:[{q:'What is the TypeScript compiler (tsc)?',a:"tsc is the TypeScript compiler that transpiles .ts files to JavaScript. Run tsc to compile, tsc --watch for watch mode, or tsc --strict to enable all strict checks. It reads tsconfig.json for project-level settings."},{q:'Can you use TypeScript with Node.js?',a:"Yes. Install TypeScript and ts-node or tsx for direct execution. For production, compile with tsc and run the output JS. Many Node frameworks like NestJS are built on TypeScript."},{q:'What is tsconfig.json?',a:"tsconfig.json configures the TypeScript compiler: target JS version, module system, strictness flags, paths, include/exclude patterns, and output directory. Run tsc --init to generate a default configuration."}]
     },
     {
       id:'ts1_2', imp:true,
@@ -399,7 +399,7 @@ let active: boolean = true;
 let tags: string[] = ['ts', 'js'];
 let pair: [string, number] = ['score', 99];
 let anything: unknown = fetchData(); // must narrow before use`,
-      followup:['What is the difference between null and undefined in TypeScript?','When would you use the never type?']
+      followup:[{q:'What is the difference between null and undefined in TypeScript?',a:"undefined means a variable was declared but not assigned a value. null is an intentional absence of value. With strictNullChecks enabled, they are distinct types and must be explicitly handled before use."},{q:'When would you use the never type?',a:"never is used for functions that always throw or loop forever, as the impossible branch in exhaustive type checks (the assertNever pattern), and in conditional types to filter out unwanted union members."}]
     },
     {
       id:'ts1_3', imp:true,
@@ -421,7 +421,7 @@ type AdminUser = User & { role: string }; // intersection
 
 // Declaration merging (interface only)
 interface Window { myLib: MyLib }  // adds to existing Window`,
-      followup:['When would you choose interface over type?','Can a class implement a type alias?','What is declaration merging?']
+      followup:[{q:'When would you choose interface over type?',a:"Use interface for object shapes that may be extended or augmented — for public APIs, class contracts, and when declaration merging is needed. Use type for unions, intersections, mapped types, and computed types."},{q:'Can a class implement a type alias?',a:"Yes, a class can implement a type alias as long as the alias describes an object shape (not a union or primitive). For example: type Serializable = { serialize(): string }; class Model implements Serializable { ... }."},{q:'What is declaration merging?',a:"Declaration merging lets multiple declarations with the same name merge into one. Only interfaces (not type aliases) support it. It is used to extend existing types — for example augmenting the Express Request interface or extending the Window global."}]
     },
     {
       id:'ts1_4', imp:true,
@@ -437,7 +437,7 @@ const arr = [1, 2, 3]; // inferred: number[]
 function add(a: number, b: number) {
   return a + b; // return type inferred as number
 }`,
-      followup:['What is contextual typing?','When does TypeScript infer `any`?','What is the difference between widening and narrowing?']
+      followup:[{q:'What is contextual typing?',a:"Contextual typing occurs when TypeScript uses the surrounding context to infer the type of an expression — for example, inferring the parameter type of an inline arrow function from the callback signature it is passed to."},{q:'When does TypeScript infer `any`?',a:"TypeScript infers any when it cannot determine a type — for untyped function parameters, empty array literals, or projects with noImplicitAny: false. Enabling noImplicitAny: true turns these into compile errors."},{q:'What is the difference between widening and narrowing?',a:"Widening expands an inferred type to a broader one — a let variable assigned a string literal widens to string rather than the specific literal. Narrowing is the opposite: using control flow such as typeof, instanceof, or in to refine a broad type to a specific one within a block."}]
     },
     {
       id:'ts1_5',
@@ -450,7 +450,7 @@ enum Status { Active = 'ACTIVE', Inactive = 'INACTIVE' }
 
 const enum Color { Red = 1, Green, Blue } // inlined — no JS object
 let c: Color = Color.Green; // compiles to: let c = 2`,
-      followup:['What is the difference between enum and union of string literals?','Why do some teams avoid enums in favor of const objects?']
+      followup:[{q:'What is the difference between enum and union of string literals?',a:"A union of string literals is simpler, tree-shakeable, and has no runtime overhead. Enums generate a JS object at runtime; numeric enums allow reverse mapping. Most modern TS codebases prefer union literals for simplicity."},{q:'Why do some teams avoid enums in favor of const objects?',a:"const objects declared with as const are plain JS, produce smaller bundles, work in runtime code, and avoid enum pitfalls like implicit numeric assignment and lack of tree-shaking. They also behave consistently across module systems."}]
     },
     {
       id:'ts1_6', imp:true,
@@ -465,7 +465,7 @@ type Named = { name: string };
 type Aged  = { age: number };
 type Person = Named & Aged; // must have both name AND age
 const p: Person = { name: 'Baljeet', age: 30 };`,
-      followup:['How do you narrow a union type?','What is a discriminated union?','Can you intersect primitive types?']
+      followup:[{q:'How do you narrow a union type?',a:"Use typeof for primitives, instanceof for class instances, the in operator for property presence, or a discriminant field in a switch/if statement. TypeScript control flow analysis tracks these narrowings automatically."},{q:'What is a discriminated union?',a:"A discriminated union is a union of types sharing a common literal-typed field (kind or type). TypeScript uses the discriminant value in switch/if statements to narrow to the exact member type, enabling exhaustive checks."},{q:'Can you intersect primitive types?',a:"Technically yes, but intersecting incompatible primitives results in never. For example, string &amp; number evaluates to never. Intersections are most useful for combining object types — combining two incompatible primitives produces an unusable type."}]
     },
     {
       id:'ts1_7', imp:true,
@@ -478,7 +478,7 @@ a.toFixed(); // TS allows — no error, but crashes at runtime!
 let u: unknown = fetchData();
 // u.toFixed(); // Error! Must narrow first:
 if (typeof u === 'number') u.toFixed(); // OK after narrowing`,
-      followup:['When would you legitimately use any?','What is the never type and how does it relate to unknown?']
+      followup:[{q:'When would you legitimately use any?',a:"Use any sparingly when migrating a JS codebase incrementally, when typing a third-party library without types, or in certain metaprogramming patterns. Always aim to replace any with unknown plus type guards or proper generics."},{q:'What is the never type and how does it relate to unknown?',a:"never is the bottom type — no value can have type never. unknown is the top type — all values are assignable to it. They are opposites in the type hierarchy. unknown requires narrowing before use; never signals an impossible code path."}]
     },
     {
       id:'ts1_8',
@@ -493,7 +493,7 @@ if (typeof u === 'number') u.toFixed(); // OK after narrowing`,
 
 const cfg: Config = { host: 'localhost', apiKey: 'abc' };
 // cfg.apiKey = 'new'; // Error: Cannot assign to 'apiKey'`,
-      followup:['What is the difference between readonly and const?','How do you make all properties of a type optional?']
+      followup:[{q:'What is the difference between readonly and const?',a:"const prevents a variable binding from being reassigned but does not make the object contents immutable. readonly is a type-level constraint on a property that prevents its reassignment. Neither provides deep immutability at runtime."},{q:'How do you make all properties of a type optional?',a:"Use the built-in Partial&lt;T&gt; utility type, which is implemented as { [K in keyof T]?: T[K] }. For deeply optional properties at all nesting levels, use a custom recursive DeepPartial&lt;T&gt; type."}]
     }
   ],
 
@@ -514,7 +514,7 @@ interface ApiResponse<T> {
   error: string | null;
   loading: boolean;
 }`,
-      followup:['What is a generic constraint?','Can you have multiple type parameters?','What is the difference between generics and any?']
+      followup:[{q:'What is a generic constraint?',a:"A generic constraint uses extends to restrict what types T can be. For example, T extends { length: number } ensures T always has a length property. Without constraints, T is unrestricted and you cannot safely access any properties on it."},{q:'Can you have multiple type parameters?',a:"Yes. function merge&lt;A, B&gt;(a: A, b: B): A &amp; B — multiple type parameters are separated by commas. Each can have its own constraint, e.g. &lt;T extends object, K extends keyof T&gt;."},{q:'What is the difference between generics and any?',a:"Generics preserve the type relationship between inputs and outputs — the return type is linked to the input type. any discards that relationship entirely. With generics you get full type safety and IDE support; with any you get none."}]
     },
     {
       id:'ts2_2', imp:true,
@@ -534,7 +534,7 @@ type PartialUser = Partial<User>;         // all optional
 type UserPreview = Pick<User, 'id'|'name'>; // only id & name
 type NoEmail    = Omit<User, 'email'>;    // everything except email
 type UserMap    = Record<string, User>;   // { [key: string]: User }`,
-      followup:['How is Partial<T> implemented internally?','What is the difference between Omit and Exclude?','How do you get the return type of a function?']
+      followup:[{q:'How is Partial<T> implemented internally?',a:"Partial&lt;T&gt; is defined as { [P in keyof T]?: T[P] } — a mapped type that iterates over all keys of T and makes each one optional. It is not magic; it is a standard mapped type you can replicate yourself."},{q:'What is the difference between Omit and Exclude?',a:"Omit&lt;T, K&gt; removes keys from an object type (removes named properties from a type shape). Exclude&lt;T, U&gt; removes members from a union type (filters out certain union variants). Omit operates on object shapes; Exclude operates on union types."},{q:'How do you get the return type of a function?',a:"Use the built-in ReturnType&lt;T&gt; utility: type R = ReturnType&lt;typeof myFn&gt;. It is implemented using conditional types with infer to capture the return type from the function signature."}]
     },
     {
       id:'ts2_3', imp:true,
@@ -552,7 +552,7 @@ type UserMap    = Record<string, User>;   // { [key: string]: User }`,
 function isUser(x: unknown): x is User {
   return typeof x === 'object' && x !== null && 'name' in x;
 }`,
-      followup:['What is a discriminated union?','How does the in operator narrow types?','What is the difference between type assertion and type guard?']
+      followup:[{q:'What is a discriminated union?',a:"A discriminated union is a union of object types sharing a common literal-typed field. TypeScript narrows to the exact member when you check that field in a switch or if statement. It is the idiomatic way to model sum types in TypeScript."},{q:'How does the in operator narrow types?',a:"The in operator checks for property existence and TypeScript uses this to narrow to only those union members that have the checked property. It works with both required and optional properties and is especially useful with discriminated-like unions."},{q:'What is the difference between type assertion and type guard?',a:"A type assertion (as Type) overrides TypeScript inference at compile time with no runtime check — unsafe. A type guard is a runtime check (typeof, instanceof, or a custom is-predicate) that TypeScript uses to narrow the type in subsequent code — safe."}]
     },
     {
       id:'ts2_4',
@@ -565,7 +565,7 @@ function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key]; // fully type-safe, return type is T[K]
 }
 const name = getProperty(user, 'name'); // string`,
-      followup:['What is the difference between keyof and Object.keys()?','What is T[K] (indexed access type)?']
+      followup:[{q:'What is the difference between keyof and Object.keys()?',a:"keyof T is a compile-time type operator that produces a union of string literal types representing all keys of T. Object.keys() is a runtime function that always returns string[]. keyof gives specific literal types that enable type-safe property access; Object.keys() does not."},{q:'What is T[K] (indexed access type)?',a:"T[K] is an indexed access type that looks up the type of a specific property in T. For example, User['name'] gives string. With generics, T[K extends keyof T] returns the type of that property, enabling fully type-safe property accessors where the return type depends on the key passed."}]
     },
     {
       id:'ts2_5', imp:true,
@@ -583,7 +583,7 @@ interface Config {
   host: string;           // known key
   [key: string]: unknown; // any other keys
 }`,
-      followup:['What is the difference between Record<K,V> and an index signature?','Can you mix index signatures with specific properties?']
+      followup:[{q:'What is the difference between Record<K,V> and an index signature?',a:"Record&lt;K, V&gt; constrains keys to a specific union, so Record&lt;'a'|'b', number&gt; only allows keys 'a' and 'b'. An index signature allows any key of the given type. Use Record when you know the exact keys; use index signatures for truly dynamic keys."},{q:'Can you mix index signatures with specific properties?',a:"Yes, but specific properties must have types assignable to the index signature value type. Using unknown as the index signature value type is a common workaround since all types are assignable to unknown."}]
     },
     {
       id:'ts2_6',
@@ -598,7 +598,7 @@ function format(x: string | number): string {
 }
 const s = format('hello '); // return type: string
 const n = format(3.14159);  // return type: string`,
-      followup:['When are overloads better than union types?','How do overloads work with methods in classes?']
+      followup:[{q:'When are overloads better than union types?',a:"Overloads are better when the return type depends on the specific argument type — a string input gives a string output, a number input gives a number output. Union parameter types cannot encode this relationship; overloads can."},{q:'How do overloads work with methods in classes?',a:"Class methods support the same overload syntax: declare multiple signatures before the implementation. TypeScript only exposes the overload signatures to callers, not the implementation signature. The implementation must be compatible with all declared overloads."}]
     },
     {
       id:'ts2_7', imp:true,
@@ -618,7 +618,7 @@ function area(s: Shape) {
   if (s === 'square') return 1;
   return assertExhaustive(s); // TS error if Shape gains a new member
 }`,
-      followup:['How is never used in conditional types?','What is the bottom type?']
+      followup:[{q:'How is never used in conditional types?',a:"In conditional types, never acts as a filter — Exclude&lt;T, U&gt; is implemented as T extends U ? never : T. When a condition produces never for a union member, that member is removed from the result. Never is also the result of impossible intersections like string &amp; number."},{q:'What is the bottom type?',a:"The bottom type is a type that is a subtype of every type — no value can inhabit it. In TypeScript, never is the bottom type. It appears in exhaustive checks, unreachable code branches, and as the result of impossible type operations."}]
     },
     {
       id:'ts2_8',
@@ -634,7 +634,7 @@ import 'express';
 declare module 'express' {
   interface Request { userId?: string }
 }`,
-      followup:['What is module augmentation?','How do you add properties to global objects like Window?']
+      followup:[{q:'What is module augmentation?',a:"Module augmentation lets you add new exports or extend existing types in a third-party module. Use declare module 'module-name' { } to merge new declarations with the existing module types. The file must be a module (must contain an import or export statement)."},{q:'How do you add properties to global objects like Window?',a:"Use declare global { interface Window { myProp: string } } inside a module file. This merges with the existing Window interface via declaration merging. Place it in a global.d.ts or types.d.ts file and include it in your tsconfig."}]
     }
   ],
 
@@ -650,7 +650,7 @@ type Mutable<T>  = { -readonly [K in keyof T]: T[K] }; // remove readonly
 
 type Flags<T> = { [K in keyof T]: boolean };
 type UserFlags = Flags<User>; // { id: boolean; name: boolean; ... }`,
-      followup:['How do you remap keys in a mapped type (as clause)?','What is the difference between mapped types and index signatures?']
+      followup:[{q:'How do you remap keys in a mapped type (as clause)?',a:"Use the as clause to rename keys: { [K in keyof T as Capitalize&lt;string &amp; K&gt;]: T[K] }. The as clause evaluates a template literal or conditional type to produce the new key name. Keys that map to never are excluded from the result."},{q:'What is the difference between mapped types and index signatures?',a:"A mapped type iterates over a known set of keys (keyof T) and can produce specific types for each key. An index signature allows any key of a given type. Mapped types are more precise — they preserve and transform the structure of an existing type rather than just describing a pattern."}]
     },
     {
       id:'ts3_2', imp:true,
@@ -666,7 +666,7 @@ type B = IsString<number>; // false
 type ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
 type Fn = () => string;
 type R = ReturnType<Fn>; // string`,
-      followup:['How do you prevent distribution in conditional types?','What is the infer keyword?','How do you flatten an array type?']
+      followup:[{q:'How do you prevent distribution in conditional types?',a:"Wrap the type parameter in a tuple: [T] extends [U] ? X : Y instead of T extends U ? X : Y. This prevents TypeScript from distributing over union members individually, treating the union as a single type."},{q:'What is the infer keyword?',a:"infer declares a type variable inside the extends clause of a conditional type, capturing the matched part of the type. It is only valid inside conditional type extends clauses. Example: T extends Promise&lt;infer U&gt; ? U : T extracts the resolved type of a Promise."},{q:'How do you flatten an array type?',a:"Use a conditional type with infer: type Flatten&lt;T&gt; = T extends (infer U)[] ? U : T. If T is an array, U is captured as the element type and returned; otherwise T is returned as-is. For deep flattening, make it recursive."}]
     },
     {
       id:'ts3_3', imp:true,
@@ -681,7 +681,7 @@ type FnName = Getter<'name'>; // 'getName'
 
 type Actions = 'create' | 'update' | 'delete';
 type ApiRoute = \`/api/\${Actions}\`; // '/api/create' | '/api/update' | ...`,
-      followup:['How do template literal types help with event handler typing?','What are the string manipulation utility types?']
+      followup:[{q:'How do template literal types help with event handler typing?',a:"They let you generate handler names from event names at the type level, automatically deriving onClick, onChange etc. from union members like 'click' | 'change'. The Capitalize utility combined with template literals enables this pattern without manual enumeration."},{q:'What are the string manipulation utility types?',a:"TypeScript provides four intrinsic string manipulation types: Uppercase&lt;S&gt; converts to uppercase, Lowercase&lt;S&gt; to lowercase, Capitalize&lt;S&gt; capitalizes the first letter, and Uncapitalize&lt;S&gt; lowercases the first letter. They operate only on string literal types."}]
     },
     {
       id:'ts3_4',
@@ -699,7 +699,7 @@ function area(s: Shape): number {
     case 'rectangle': return s.w * s.h;
   }
 }`,
-      followup:['How does discriminated union help with exhaustive checks?','What is a tagged union?']
+      followup:[{q:'How does discriminated union help with exhaustive checks?',a:"When you switch on the discriminant and TypeScript narrows to never in the default branch, adding a new union member causes a compile error because the new variant is unhandled. Using assertNever in the default case makes this error explicit at compile time."},{q:'What is a tagged union?',a:"Tagged union is another name for discriminated union. The common literal field is the tag that identifies which variant you have. The pattern comes from functional programming (also called a sum type or algebraic data type) and is the standard TypeScript approach for exhaustive type-safe branching."}]
     },
     {
       id:'ts3_5', imp:true,
@@ -714,7 +714,7 @@ const palette: ColorMap = { red: [255,0,0], green: '#00ff00' };
 // With satisfies — TS validates shape but keeps narrow types
 const p = { red: [255,0,0], green: '#00ff00' } satisfies ColorMap;
 p.red.map(v => v * 2); // OK — TS knows red is number[]`,
-      followup:['How is satisfies different from a type annotation?','What problem does satisfies solve that as does not?']
+      followup:[{q:'How is satisfies different from a type annotation?',a:"A type annotation widens the variable type to the annotated type, losing narrow inferred types. satisfies validates the value matches the type but keeps the narrow inferred type. With satisfies you get both the type check and full access to the specific structure TypeScript inferred."},{q:'What problem does satisfies solve that as does not?',a:"as is an unsafe override — it skips type checking and can hide real errors. satisfies is a type check — it verifies the value is compatible, so type errors are still caught. satisfies gives you validation without widening; as gives you neither validation nor narrowing."}]
     },
     {
       id:'ts3_6',
@@ -733,7 +733,7 @@ class Service {
   @Log
   fetchUser(id: number) { /* ... */ }
 }`,
-      followup:['What is the difference between class and method decorators?','How do decorators work in Angular vs NestJS?']
+      followup:[{q:'What is the difference between class and method decorators?',a:"A class decorator receives the constructor and can replace or modify the class. A method decorator receives the target object, method name, and property descriptor — it typically wraps the method. Both run at class definition time, not when the method is called."},{q:'How do decorators work in Angular vs NestJS?',a:"Angular uses decorators like @Component and @Injectable to annotate classes with metadata, consumed by the Angular DI system via reflect-metadata. NestJS follows the same approach with @Controller, @Get, and @Injectable. Both require experimentalDecorators: true in tsconfig."}]
     },
     {
       id:'ts3_7',
@@ -749,7 +749,7 @@ function render(p: Printable) { p.print(); }
 render(new Document()); // OK — has print()
 render(new Photo());    // OK — has print()
 render({ print: () => {} }); // OK — anonymous object also works`,
-      followup:['How is structural typing different from nominal typing?','What is excess property checking?']
+      followup:[{q:'How is structural typing different from nominal typing?',a:"In nominal typing (Java, C#), two types are compatible only if they share the same name or inheritance chain. In structural typing (TypeScript), compatibility is based solely on shape — if the properties match, the types are compatible regardless of their names."},{q:'What is excess property checking?',a:"When assigning an object literal directly to a typed variable, TypeScript errors on properties not present in the target type. This check is bypassed when assigning through an intermediate variable. It is a convenience feature to catch typos in object literals, not a full structural check."}]
     },
     {
       id:'ts3_8', imp:true,
@@ -763,7 +763,7 @@ type E = UnpackArray<number[]>; // number
 
 type FirstArg<T> = T extends (first: infer A, ...rest: any[]) => any ? A : never;
 type FA = FirstArg<(x: string, y: number) => void>; // string`,
-      followup:['How is infer used to implement Parameters<T>?','Can you use infer multiple times in one conditional type?']
+      followup:[{q:'How is infer used to implement Parameters<T>?',a:"Parameters&lt;T&gt; is implemented as T extends (...args: infer P) =&gt; any ? P : never. The infer P captures the tuple type of all function parameters. For example, applying it to (x: string, y: number) =&gt; void gives [string, number]."},{q:'Can you use infer multiple times in one conditional type?',a:"Yes. For example, T extends Map&lt;infer K, infer V&gt; ? [K, V] : never uses two infer variables in one extends clause. Each infer variable captures a different part of the matched type independently."}]
     }
   ],
 
@@ -786,7 +786,7 @@ let fn: GetAnimal = (() => ({ name:'Rex', breed:'Lab' })); // OK
 type HandleAnimal = (a: Animal) => void;
 type HandleDog    = (d: Dog) => void;
 // let h: HandleDog = ((a: Animal) => {}); // Error with strictFunctionTypes`,
-      followup:['What is strictFunctionTypes and what does it enable?','Why are method signatures bivariant in TypeScript?']
+      followup:[{q:'What is strictFunctionTypes and what does it enable?',a:"strictFunctionTypes enables contravariant checking of function parameter types. Without it, function types are bivariant (both covariant and contravariant), which is unsound. With it, you cannot assign a function expecting a subtype where a function expecting a supertype is needed. It is included in --strict."},{q:'Why are method signatures bivariant in TypeScript?',a:"Method signatures (the shorthand method form) remain bivariant even with strictFunctionTypes, for backward compatibility with common patterns like Array forEach. This is a known unsoundness in TypeScript. Prefer property-style function types in new code for stricter checking."}]
     },
     {
       id:'ts4_2', imp:true,
@@ -808,7 +808,7 @@ declare global {
 
 // typing CSS modules
 declare module '*.css' { const styles: Record<string, string>; export default styles; }`,
-      followup:['What is the @types npm scope?','How do you create ambient declarations?','What is skipLibCheck in tsconfig?']
+      followup:[{q:'What is the @types npm scope?',a:"The @types scope hosts community-maintained TypeScript declaration files for untyped JavaScript libraries, managed by the DefinitelyTyped project. Install them with npm install -D @types/lodash. TypeScript automatically picks them up from node_modules/@types."},{q:'How do you create ambient declarations?',a:"Ambient declarations use the declare keyword to describe types without implementation — declare function fetch(url: string): Promise&lt;Response&gt; or declare const __DEV__: boolean. Place them in .d.ts files to tell TypeScript that these values exist at runtime, provided by the environment."},{q:'What is skipLibCheck in tsconfig?',a:"skipLibCheck: true tells the compiler to skip type-checking of all .d.ts files. It speeds up compilation and avoids errors from third-party @types packages with minor type issues. The tradeoff is you may miss errors in declaration files."}]
     },
     {
       id:'ts4_3',
@@ -828,7 +828,7 @@ declare module '*.css' { const styles: Record<string, string>; export default st
 { "compilerOptions": { "composite": true, "outDir": "./dist" } }
 
 // Build: tsc --build (builds in dependency order)`,
-      followup:['What is composite: true in tsconfig?','How do project references compare to monorepo tools like Turborepo?']
+      followup:[{q:'What is composite: true in tsconfig?',a:"composite: true is required for a project that is referenced by another. It enforces that declaration files (.d.ts) are generated, that rootDir is set, and enables incremental builds. Without it, tsc --build cannot reference the project."},{q:'How do project references compare to monorepo tools like Turborepo?',a:"Project references are a TypeScript-specific incremental build mechanism that understands type dependencies between packages. Turborepo and Nx are build orchestration tools that cache and parallelize arbitrary tasks across packages. They are complementary — use project references for type-checking and Turborepo for overall build orchestration."}]
     },
     {
       id:'ts4_4', imp:true,
@@ -847,7 +847,7 @@ interface TreeNode<T> {
   value: T;
   children: TreeNode<T>[]; // OK — interface is lazily resolved
 }`,
-      followup:['What is the TS recursion depth limit?','How do you use accumulator pattern in types?']
+      followup:[{q:'What is the TS recursion depth limit?',a:"TypeScript limits recursive type instantiation to around 100 levels to prevent infinite loops and compiler hangs. Beyond this limit you get a Type instantiation is excessively deep error. Workarounds include the accumulator/tail-recursion pattern and using interface instead of type for self-referential nodes."},{q:'How do you use accumulator pattern in types?',a:"Add an accumulator type parameter that collects results as the recursion proceeds: type BuildTuple&lt;N extends number, A extends unknown[] = []&gt; = A['length'] extends N ? A : BuildTuple&lt;N, [...A, unknown]&gt;. This simulates tail recursion and helps TypeScript optimize recursive type instantiation."}]
     },
     {
       id:'ts4_5',
@@ -867,7 +867,7 @@ for (const sourceFile of program.getSourceFiles()) {
     }
   });
 }`,
-      followup:['How is the TS compiler API used in ts-morph?','What is an AST transformer?']
+      followup:[{q:'How is the TS compiler API used in ts-morph?',a:"ts-morph wraps the TypeScript compiler API in a higher-level, more ergonomic API. It manages the program and source files for you, provides simple methods to find and modify AST nodes, and saves changes back to disk. It is used to write codemods, code generators, and refactoring tools without directly managing LanguageService and Program objects."},{q:'What is an AST transformer?',a:"An AST transformer is a function passed to the TypeScript compiler that visits and rewrites AST nodes before emit. It receives a TransformationContext and returns a transformed SourceFile. Used to implement custom compile-time transforms like removing debug code or rewriting decorators."}]
     },
     {
       id:'ts4_6',
@@ -891,7 +891,7 @@ for (const sourceFile of program.getSourceFiles()) {
     return { fields: this.fields, filters: this.filters };
   }
 }`,
-      followup:['How do you make a builder pattern that enforces required steps at compile time?']
+      followup:[{q:'How do you make a builder pattern that enforces required steps at compile time?',a:"Use phantom types — track which steps have been completed as a generic type parameter. Each step returns a new builder type with the completed step marked. The final build() method has a constraint that only resolves when all required step markers are present, making it a compile error to call build() before completing required steps."}]
     }
   ]
 };
@@ -1176,7 +1176,7 @@ function renderQA(containerId, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${q.a}</div>
         ${q.code?`<div class="cb"><div class="cbl">TypeScript</div><pre>${esc(q.code)}</pre></div>`:''}
-        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${q.followup.map(f=>typeof f==='string'?`<li>${esc(f)}</li>`:`<li><strong>${esc(f.q)}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>
   `).join('');

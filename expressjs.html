@@ -301,7 +301,10 @@ app.use(express.static('public', {
   maxAge: '1d',
   index: 'index.html'
 }));`,
-      fu: "Files in 'public' are accessible at root URL. /public/style.css → GET /style.css"
+      followup: [
+        {q: "How does the virtual path prefix work with express.static?", a: "Using app.use('/assets', express.static('public')) maps /assets/style.css to public/style.css — the prefix is stripped before the file lookup, so the directory structure is not exposed in the URL."},
+        {q: "What cache-control options does express.static support?", a: "Pass a maxAge option (e.g. '1d') to set Cache-Control max-age. You can also configure etag, lastModified, and index to control conditional GETs and the default index file."}
+      ]
     },
     {
       q: "What is the difference between app.listen() and http.createServer()?",
@@ -440,7 +443,10 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true  // allow cookies
 }));`,
-      fu: "CORS headers are set by the SERVER, not the browser. The browser enforces them.",
+      followup: [
+        {q: "Who sets CORS headers — the client or the server?", a: "The server sets CORS response headers such as Access-Control-Allow-Origin. The browser reads those headers and either allows or blocks the script from accessing the response — the server itself never blocks the request at the network level."},
+        {q: "What is a CORS preflight request?", a: "For non-simple requests (PUT, DELETE, or requests with custom headers), the browser first sends an OPTIONS request to check if the actual request is allowed. The server must respond with Access-Control-Allow-Methods and Access-Control-Allow-Headers headers for the preflight to succeed."}
+      ],
       imp: true
     },
     {
@@ -505,7 +511,10 @@ const validateUser = [
 ];
 
 app.post('/register', validateUser, createUser);`,
-      fu: "Validation should be in a middleware array BEFORE the route handler.",
+      followup: [
+        {q: "Where should validation middleware be placed in the route definition?", a: "Validation middleware must appear before the route handler in the middleware array. Express runs middleware in registration order, so placing validation first ensures invalid requests are rejected before any business logic or database calls execute."},
+        {q: "What is the difference between Joi and express-validator?", a: "Joi is a standalone schema-based validation library often used in service layers; express-validator wraps validator.js as Express-specific middleware that integrates checks directly into route definitions and collects errors via validationResult(req)."}
+      ],
       imp: true
     }
   ],
@@ -1230,7 +1239,8 @@ function renderQA(lvl) {
     const isBk = bkSet.has(id);
     let body = `<div class="al ans">${item.a}</div>`;
     if (item.code) body += `<div class="cb"><pre>${esc(item.code)}</pre></div>`;
-    if (item.fu) body += `<div class="fu">${item.fu}</div>`;
+    body += `${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}`;
+
     return `<div class="qc" id="${id}">
       <div class="qh" onclick="toggleQ('${id}')">
         <span class="qq">${item.q}</span>

@@ -917,7 +917,11 @@ const QA = {
       • <b>Prototype-based OOP</b> (not classical class-based)<br>
       • First-class functions — functions are objects<br>
       • Dynamic typing — no type declarations needed`,
-      followup:['What is the difference between JavaScript and ECMAScript?','Why is JavaScript single-threaded? What are the implications?','How does JavaScript run in a browser?']
+      followup:[
+        {q:'What is the difference between JavaScript and ECMAScript?',a:'ECMAScript is the language specification maintained by ECMA International (TC39 committee). JavaScript is the implementation. Each ES version (ES6, ES2020, etc.) defines new features that JS engines then implement.'},
+        {q:'Why is JavaScript single-threaded? What are the implications?',a:'JS was designed for simple UI interactions where multi-threading would create complex DOM race conditions. The implication is that long-running tasks block the UI — mitigated by async APIs, Web Workers, and the event loop.'},
+        {q:'How does JavaScript run in a browser?',a:'The browser\'s JS engine (e.g. V8 in Chrome) parses code into an AST, compiles it to bytecode, and JIT-compiles hot paths to machine code. The engine works alongside browser Web APIs (DOM, fetch, timers) and an event loop to handle async operations.'}
+      ]
     },
     {
       id:'j1_2', imp:true,
@@ -935,7 +939,11 @@ let obj1 = { x: 1 };
 let obj2 = obj1; // copy of REFERENCE
 obj2.x = 99;
 console.log(obj1.x); // 99 — CHANGED! same object`,
-      followup:['How do you check the type of a value?','What does typeof null return and why?','How is an array different from an object in JS?']
+      followup:[
+        {q:'How do you check the type of a value?',a:'Use typeof for primitives (typeof "x" === "string"), instanceof for class instances ([] instanceof Array), and Array.isArray() for arrays. The most reliable check for any type is Object.prototype.toString.call(value).'},
+        {q:'What does typeof null return and why?',a:'typeof null returns "object" — a historic bug from JS\'s original implementation where null\'s binary tag was 000, same as objects. It was never fixed to avoid breaking backward compatibility.'},
+        {q:'How is an array different from an object in JS?',a:'Arrays are objects with integer-keyed properties and a length property. typeof [] returns "object". Use Array.isArray() to distinguish them. Arrays inherit from Array.prototype which provides push, map, filter, etc.'}
+      ]
     },
     {
       id:'j1_3', imp:true,
@@ -949,7 +957,11 @@ console.log(obj1.x); // 99 — CHANGED! same object`,
       code:`const user = { name: 'Baljeet' };
 user.name = 'Singh'; // ✅ allowed — mutating property
 user = {};           // ❌ TypeError — reassigning const`,
-      followup:['When would you use var in modern JS?','Can you freeze a const object?','What is the temporal dead zone?']
+      followup:[
+        {q:'When would you use var in modern JS?',a:'Almost never. var is kept for backward compatibility only. let and const are always preferred in modern code for their block scoping and clearer semantics.'},
+        {q:'Can you freeze a const object?',a:'Yes. const only prevents rebinding the variable reference; Object.freeze(obj) prevents mutation of its properties. For deep immutability you must recursively freeze all nested objects.'},
+        {q:'What is the temporal dead zone?',a:'The TDZ is the period between entering a block scope (where let/const are hoisted but not initialized) and the actual declaration line. Accessing the variable during TDZ throws a ReferenceError. It encourages declaring variables before use.'}
+      ]
     },
     {
       id:'j1_4', imp:true,
@@ -970,7 +982,10 @@ function greet() { return 'hi'; }
 
 sayHi(); // ❌ TypeError — sayHi is undefined at this point
 var sayHi = () => 'hi';`,
-      followup:['Is function hoisting always safe to rely on?','What happens when a var and function share the same name?']
+      followup:[
+        {q:'Is function hoisting always safe to rely on?',a:'Technically yes for function declarations, but it is considered bad practice as it hurts readability. Calling a function before its declaration makes code harder to follow; best practice is to always declare before calling.'},
+        {q:'What happens when a var and function share the same name?',a:'The function declaration wins during hoisting — it takes precedence over var. However if a var assignment appears after in the code and executes at runtime, it overrides the function reference with the assigned value.'}
+      ]
     },
     {
       id:'j1_5',
@@ -992,7 +1007,11 @@ console.log(null === undefined); // false
 
 // Always use ===
 console.log(0 === false);   // false (correct)`,
-      followup:['What is the Abstract Equality Comparison algorithm?','Why is NaN !== NaN?','How do you check for NaN safely?']
+      followup:[
+        {q:'What is the Abstract Equality Comparison algorithm?',a:'The spec\'s multi-step algorithm for ==: if types match it uses strict comparison; otherwise it converts types (null == undefined is true; objects are coerced to primitives via valueOf/toString). This is why 0 == false is true.'},
+        {q:'Why is NaN !== NaN?',a:'NaN is the only IEEE 754 value not equal to itself, by design. Two NaN results (e.g. 0/0 and Infinity - Infinity) represent different indeterminate operations so they should not be considered equal.'},
+        {q:'How do you check for NaN safely?',a:'Use Number.isNaN(value) — it only returns true if the value is literally NaN without coercion. The older global isNaN() coerces first, so isNaN("hello") is true; Number.isNaN("hello") is false.'}
+      ]
     },
     {
       id:'j1_6',
@@ -1003,7 +1022,10 @@ console.log(0 === false);   // false (correct)`,
       <code>typeof null === 'object'</code> ← historical bug in JS<br><br>
       <code>null == undefined</code> → <b>true</b> (loose)<br>
       <code>null === undefined</code> → <b>false</b> (strict)`,
-      followup:['How do you check if a variable is null or undefined?','Why does typeof null return "object"?']
+      followup:[
+        {q:'How do you check if a variable is null or undefined?',a:'Use value == null (loose equality) — the one valid use of ==, as it returns true for both null and undefined and nothing else. Alternatively check both explicitly: value === null || value === undefined.'},
+        {q:'Why does typeof null return "object"?',a:'It is a known JS bug from the original implementation where null was represented with the same zero bit pattern as objects. It was never corrected to preserve backward compatibility with existing code.'}
+      ]
     },
     {
       id:'j1_7', imp:true,
@@ -1020,7 +1042,10 @@ null === undefined // false
 
 NaN == NaN   // false (NaN is never equal to anything)
 NaN === NaN  // false`,
-      followup:['What is Object.is() and how does it differ from ===?','How does == handle objects?']
+      followup:[
+        {q:'What is Object.is() and how does it differ from ===?',a:'Object.is(a, b) is like === but handles two edge cases: Object.is(NaN, NaN) returns true (unlike ===), and Object.is(+0, -0) returns false (unlike === which treats them as equal).'},
+        {q:'How does == handle objects?',a:'When comparing objects with ==, they are converted to primitives via valueOf() then toString(). Two different object references always return false unless pointing to the same object. For example [] == "" is true because [].toString() is "".'}
+      ]
     },
     {
       id:'j1_8',
@@ -1048,7 +1073,10 @@ const obj = {
   getVal: function() { return this.val; }, // ✅ 42
   getValArrow: () => this.val,             // ❌ undefined
 };`,
-      followup:['When should you use arrow functions vs regular functions?','Can you use `arguments` in an arrow function?']
+      followup:[
+        {q:'When should you use arrow functions vs regular functions?',a:'Use arrow functions for callbacks and array methods where you want lexical this. Use regular functions for object/class methods (need their own this), generators, constructors, and when you need the arguments object.'},
+        {q:'Can you use `arguments` in an arrow function?',a:'No. Arrow functions do not have their own arguments object — they inherit it from the nearest enclosing non-arrow function scope. Use rest parameters (...args) instead, which work correctly in both arrow and regular functions.'}
+      ]
     }
   ],
 
@@ -1086,7 +1114,11 @@ for (var i = 0; i < 3; i++) {
 for (let i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 0); // prints 0,1,2 ✅
 }`,
-      followup:['What is the difference between closure and scope?','Can closures cause memory leaks? How?','What is the closure over a closure?']
+      followup:[
+        {q:'What is the difference between closure and scope?',a:'Scope is the region of code where a variable is accessible (lexical scoping rules). A closure is a function that captures and retains access to its outer scope variables even after the outer function has returned. Every closure uses scope, but scope is a broader concept.'},
+        {q:'Can closures cause memory leaks? How?',a:'Yes. If a closure retains a reference to a large outer variable (e.g. a large array or DOM element) and the closure itself is kept alive (via event listener or timer), the outer data cannot be GC\'d. Fix: set variables to null when done, or clean up listeners.'},
+        {q:'What is the closure over a closure?',a:'This refers to nested closures — an inner function that closes over variables from multiple enclosing scopes. Each function in the chain forms a closure over all outer variables, creating a closure chain. Used in currying and function composition patterns.'}
+      ]
     },
     {
       id:'j2_2', imp:true,
@@ -1112,7 +1144,11 @@ class Dog extends Animal {
 }
 const d = new Dog('Rex');
 // d → Dog.prototype → Animal.prototype → Object.prototype → null`,
-      followup:['What is the difference between __proto__ and prototype?','How does Object.create() work?','How is prototypal inheritance different from classical?']
+      followup:[
+        {q:'What is the difference between __proto__ and prototype?',a:'prototype is a property on constructor functions used to set up the chain for instances. __proto__ (or Object.getPrototypeOf()) is the actual link on an instance pointing to its prototype object. instance.__proto__ === Constructor.prototype is true.'},
+        {q:'How does Object.create() work?',a:'Object.create(proto) creates a new object whose [[Prototype]] is set to proto, without invoking a constructor. Object.create(null) creates an object with no prototype at all — useful for a plain dictionary with no inherited properties.'},
+        {q:'How is prototypal inheritance different from classical?',a:'Classical inheritance (Java/C++) uses classes as blueprints; objects are instances of classes. Prototypal (JS) has no true classes — objects inherit directly from other objects via the prototype chain. ES6 class syntax is syntactic sugar; the underlying mechanism is still prototypal.'}
+      ]
     },
     {
       id:'j2_3', imp:true,
@@ -1134,7 +1170,11 @@ Promise.resolve()
 console.log('2');
 
 // Output: 1 → 2 → 3 → 4`,
-      followup:['What happens if the microtask queue never empties?','How does async/await interact with the event loop?','What is starvation in event loop context?']
+      followup:[
+        {q:'What happens if the microtask queue never empties?',a:'The event loop is blocked (starved) — macrotasks like setTimeout and UI rendering never execute. This would freeze the browser tab. For example, recursively scheduling microtasks with Promise.resolve().then() in a tight loop would cause this.'},
+        {q:'How does async/await interact with the event loop?',a:'async/await is built on Promises. When you await a Promise, the async function suspends and its continuation is queued as a microtask. The call stack returns to the caller immediately. When the awaited Promise resolves, the microtask queue runs the continuation.'},
+        {q:'What is starvation in event loop context?',a:'Starvation occurs when microtasks keep generating more microtasks, preventing macrotasks from ever running. Since all microtasks must drain before any macrotask executes, an endless microtask chain starves setTimeout callbacks, I/O events, and UI rendering.'}
+      ]
     },
     {
       id:'j2_4', imp:true,
@@ -1161,7 +1201,11 @@ introduce.call(user, 'Hello');   // Hello, Baljeet
 introduce.apply(user, ['Hey']);  // Hey, Baljeet
 const bound = introduce.bind(user);
 bound('Hi');                     // Hi, Baljeet`,
-      followup:['What does `new` do internally?','Can you change this in an arrow function?','What is implicit vs explicit binding?']
+      followup:[
+        {q:'What does `new` do internally?',a:'new Constructor(): 1) creates a new empty object, 2) sets its __proto__ to Constructor.prototype, 3) calls the constructor with this pointing to the new object, 4) returns the new object (or the explicit return value if it is an object).'},
+        {q:'Can you change this in an arrow function?',a:'No. Arrow functions have no own this — it is permanently bound to the lexical scope at creation time. call(), apply(), and bind() have no effect on this in arrow functions (though they can still pass arguments).'},
+        {q:'What is implicit vs explicit binding?',a:'Implicit binding: this is set by the context object before the dot (obj.method() — this is obj). Explicit binding: this is manually set using call(), apply(), or bind(). Explicit binding always takes precedence over implicit.'}
+      ]
     },
     {
       id:'j2_5', imp:true,
@@ -1196,7 +1240,11 @@ async function loadData(id) {
     console.error(err);
   }
 }`,
-      followup:['What happens if you forget await?','How do you run async calls in parallel?','What is Promise.allSettled vs Promise.all?']
+      followup:[
+        {q:'What happens if you forget await?',a:'Without await, the code continues synchronously with the unresolved Promise object instead of its value — a silent bug. Errors from that Promise become unhandled rejections. TypeScript with strict settings can catch this via the no-floating-promises rule.'},
+        {q:'How do you run async calls in parallel?',a:'Use Promise.all([p1, p2, p3]) — all Promises start immediately and run concurrently. Sequential awaits run one after another (slower for independent operations). Promise.all is the idiomatic way to parallelize independent async work.'},
+        {q:'What is Promise.allSettled vs Promise.all?',a:'Promise.all rejects immediately if any promise rejects (fail-fast). Promise.allSettled waits for all to finish regardless of outcome and returns an array of {status, value|reason} objects. Use allSettled when you need all results even with partial failures.'}
+      ]
     },
     {
       id:'j2_6',
@@ -1218,7 +1266,11 @@ document.getElementById('list').addEventListener('click', (e) => {
   }
 });
 // Works even for items added after the listener is set up!`,
-      followup:['What is event bubbling vs capturing?','How do you stop event propagation?','When would delegation NOT work?']
+      followup:[
+        {q:'What is event bubbling vs capturing?',a:'Bubbling (default): event fires on the target first then propagates up through ancestors. Capturing (phase 1): event travels down from document to target. addEventListener(event, fn, true) registers in capture phase; false/omitted is bubble phase.'},
+        {q:'How do you stop event propagation?',a:'event.stopPropagation() prevents bubbling further up (or capturing further down). event.stopImmediatePropagation() also prevents other listeners on the same element. event.preventDefault() does not stop propagation — it only cancels the default browser action.'},
+        {q:'When would delegation NOT work?',a:'Delegation fails when events do not bubble (focus, blur — use focusin/focusout instead), when stopPropagation() is called by a child element, or when you need to target specific elements that do not share a common accessible ancestor in the DOM.'}
+      ]
     },
     {
       id:'j2_7', imp:true,
@@ -1250,7 +1302,11 @@ function throttle(fn, limit) {
   };
 }
 window.addEventListener('scroll', throttle(updateScroll, 200));`,
-      followup:['How would you implement a leading-edge debounce?','What are real-world differences in UX?','Can you combine both?']
+      followup:[
+        {q:'How would you implement a leading-edge debounce?',a:'Track a "called" flag: on first invocation execute immediately and set the flag, ignore subsequent calls during the delay, reset the flag after the timeout. This gives instant feedback on first trigger with subsequent calls suppressed.'},
+        {q:'What are real-world differences in UX?',a:'Debounce: search inputs — user finishes typing then results appear (fewer API calls). Throttle: scroll/resize handlers — UI updates at a steady rate without overwhelming the browser. The choice affects how responsive the UI feels vs how much load is generated.'},
+        {q:'Can you combine both?',a:'Yes — throttle with a trailing call combines both behaviors: fires immediately (throttle behavior) and also fires one final time after the trailing period (debounce-like). Lodash _.throttle and _.debounce both support leading/trailing options for this.'}
+      ]
     },
     {
       id:'j2_8',
@@ -1273,7 +1329,10 @@ boundGreet('Hello', '!');            // Hello, Baljeet!
 function multiply(a, b) { return a * b; }
 const double = multiply.bind(null, 2);
 double(5); // 10`,
-      followup:['What is partial application?','How does Function.prototype.bind work internally?']
+      followup:[
+        {q:'What is partial application?',a:'Partial application pre-fills some arguments of a function, returning a new function that accepts the remaining arguments. bind(ctx, arg1) is the simplest approach. It differs from currying: partial application can fix multiple args at once, currying always fixes exactly one.'},
+        {q:'How does Function.prototype.bind work internally?',a:'bind creates a new function that, when called, executes the original function with this fixed to the provided context and any pre-filled arguments prepended to the call. It is essentially a closure holding the original function reference, the context, and partial args.'}
+      ]
     },
     {
       id:'j2_9',
@@ -1299,7 +1358,11 @@ const result = nums
   .filter(n => n > 2)   // [3,4,5]
   .map(n => n ** 2)      // [9,16,25]
   .reduce((a, b) => a + b, 0); // 50`,
-      followup:['What is the difference between map and forEach?','When would you use reduce over a loop?','What does flatMap do?']
+      followup:[
+        {q:'What is the difference between map and forEach?',a:'map returns a new array of transformed values and is chainable. forEach returns undefined and is used for side effects only. Use map when you need the resulting data; use forEach when just iterating without building a new array.'},
+        {q:'When would you use reduce over a loop?',a:'When transforming an array into a single accumulated value (sum, object, nested structure). reduce is functional and composable. A for loop may be preferred when logic is complex or early exits (break) are needed, since reduce cannot break early.'},
+        {q:'What does flatMap do?',a:'flatMap applies a mapping function to each element then flattens the result by one level. Equivalent to .map(...).flat(1) but more efficient in a single pass. Useful when each element maps to an array and you want a flat result.'}
+      ]
     },
     {
       id:'j2_10',
@@ -1323,7 +1386,11 @@ console.log(original.nested.b); // 99 — unchanged ✅
 // JSON method (limitations)
 const json = JSON.parse(JSON.stringify(original));
 // ❌ loses: functions, undefined, Date, Symbol, circular refs`,
-      followup:['How would you implement a deep clone from scratch?','What are the limitations of JSON.parse/stringify?','When does structuredClone fail?']
+      followup:[
+        {q:'How would you implement a deep clone from scratch?',a:'Recursively copy each property: return primitives directly; map array elements recursively; for plain objects iterate keys and deep-copy each value. Handle edge cases: null, Date, RegExp, and circular references (track visited objects with a WeakMap).'},
+        {q:'What are the limitations of JSON.parse/stringify?',a:'Loses undefined values, functions, Symbol keys; Date objects become strings; Infinity/NaN become null; and it throws on circular references. Only safe for plain data with JSON-compatible types (string, number, boolean, object, array, null).'},
+        {q:'When does structuredClone fail?',a:'structuredClone throws on functions, DOM nodes, class instances with methods, Symbols, and WeakMap/WeakSet. It correctly handles circular references, Date, Map, Set, ArrayBuffer, and most built-in types that the structured clone algorithm supports.'}
+      ]
     }
   ],
 
@@ -1356,7 +1423,11 @@ function process(el) {
   if (!cache.has(el)) cache.set(el, computeExpensive(el));
   return cache.get(el);
 }`,
-      followup:['How do you detect memory leaks in Chrome DevTools?','What is the difference between WeakMap and Map regarding GC?','How does reference counting differ from mark-and-sweep?']
+      followup:[
+        {q:'How do you detect memory leaks in Chrome DevTools?',a:'Use the Memory panel: take heap snapshots before and after a suspected operation and compare retained object counts. The Allocation Timeline shows memory growth over time. A steadily rising sawtooth in the Performance memory graph indicates a leak.'},
+        {q:'What is the difference between WeakMap and Map regarding GC?',a:'Map holds strong references to its keys, preventing GC of key objects. WeakMap holds weak references — if the key object has no other references it can be garbage collected and the WeakMap entry disappears automatically, preventing memory leaks.'},
+        {q:'How does reference counting differ from mark-and-sweep?',a:'Reference counting tracks how many references point to each object; when count reaches 0 it is freed. It fails on circular references. Mark-and-sweep starts from roots, marks all reachable objects, and sweeps the rest — handling cycles correctly. Modern JS engines use mark-and-sweep.'}
+      ]
     },
     {
       id:'j3_2', imp:true,
@@ -1385,7 +1456,11 @@ const double = multiply(2);
 const triple = multiply(3);
 double(5);  // 10
 triple(5);  // 15`,
-      followup:['What is the difference between currying and partial application?','How does currying relate to functional composition?','Why is fn.length used in curry?']
+      followup:[
+        {q:'What is the difference between currying and partial application?',a:'Currying transforms f(a,b,c) into f(a)(b)(c) — always one argument at a time. Partial application fixes some arguments upfront returning a function that accepts the rest — it can fix multiple args at once. Currying is a strict form of partial application.'},
+        {q:'How does currying relate to functional composition?',a:'Currying enables point-free style and makes functions easier to compose. Partially applied curried functions become single-argument functions that pipe cleanly together: compose(formatDate, parseDate)(input). Libraries like Ramda are built on curried, composable functions.'},
+        {q:'Why is fn.length used in curry?',a:'fn.length returns the number of declared parameters (arity) of a function. The curry implementation uses this as the threshold to determine when enough arguments have been accumulated to invoke the original function instead of returning another wrapper.'}
+      ]
     },
     {
       id:'j3_3', imp:true,
@@ -1414,7 +1489,11 @@ const fastFib = memoize(function(n) {
 });
 
 fastFib(40); // very fast vs ~1 second without`,
-      followup:['What are the limitations of JSON.stringify as a cache key?','How would you add a max cache size (LRU)?','When should you NOT use memoization?']
+      followup:[
+        {q:'What are the limitations of JSON.stringify as a cache key?',a:'JSON.stringify does not distinguish object argument order ({a:1,b:2} vs {b:2,a:1} stringify differently), loses undefined/function arguments, and throws on circular references. For object arguments, consider a WeakMap keyed by the object reference instead.'},
+        {q:'How would you add a max cache size (LRU)?',a:'Track insertion order with a Map. On cache hit: delete and re-insert the entry to move it to the most-recent end. When cache is full on a miss: delete cache.keys().next().value (oldest/LRU entry) before inserting the new one. Both operations are O(1).'},
+        {q:'When should you NOT use memoization?',a:'Avoid it for impure functions (with side effects or external state), functions called rarely (overhead not worthwhile), functions with many unique inputs causing unbounded cache growth, or when memory is constrained and trading space for speed is not acceptable.'}
+      ]
     },
     {
       id:'j3_4', imp:true,
@@ -1437,7 +1516,11 @@ console.log('sync 2');
 
 // Output: sync 1 → sync 2 → micro 1 → micro 2 → macro 1 → macro 2
 // Note: micro 2 runs BEFORE any macro!`,
-      followup:['What is queueMicrotask()?','What is the difference between Promise.resolve().then() and setTimeout(fn, 0)?','In Node.js, where does process.nextTick fit?']
+      followup:[
+        {q:'What is queueMicrotask()?',a:'queueMicrotask(fn) schedules a function to run as a microtask — after current synchronous code and before the next macrotask, alongside Promise callbacks. It is the low-level API that Promises use internally, useful when you need microtask timing without creating a resolved Promise.'},
+        {q:'What is the difference between Promise.resolve().then() and setTimeout(fn, 0)?',a:'Promise.resolve().then() queues a microtask — runs before the next macrotask and before any UI rendering. setTimeout(fn, 0) queues a macrotask — runs after all microtasks drain and potentially after a repaint. Microtasks have strictly higher priority.'},
+        {q:'In Node.js, where does process.nextTick fit?',a:'process.nextTick is not part of the event loop — it runs after the current operation completes and before the event loop continues to the next phase, even before Promise microtasks. It is a Node.js-specific higher-priority queue above all event loop phases.'}
+      ]
     },
     {
       id:'j3_5',
@@ -1466,7 +1549,11 @@ function* fibonacci() {
 const fib = fibonacci();
 Array.from({ length: 8 }, () => fib.next().value);
 // [0,1,1,2,3,5,8,13]`,
-      followup:['What is the difference between return and yield in a generator?','What is yield*?','How do generators relate to async/await internally?']
+      followup:[
+        {q:'What is the difference between return and yield in a generator?',a:'yield pauses the generator and passes a value to the caller, allowing resumption later with next(). return ends the generator permanently, setting done: true. After return, calling next() always returns {value: undefined, done: true}.'},
+        {q:'What is yield*?',a:'yield* delegates to another iterable (array, string, or generator) and yields each of its values one by one. Used to compose generators: function* combined() { yield* gen1(); yield* gen2(); } to chain sequences together.'},
+        {q:'How do generators relate to async/await internally?',a:'async/await is syntax sugar over generators plus Promises. The JS compiler transforms async functions into generator-like state machines where await behaves like yield. An underlying runner automatically resumes the generator when the awaited Promise resolves.'}
+      ]
     },
     {
       id:'j3_6',
@@ -1488,7 +1575,11 @@ const data = new Proxy({}, handler);
 data.score = 95;      // ✅
 data.score = 'high';  // ❌ TypeError
 data.missing;         // 'Property not found'`,
-      followup:['What is the difference between Proxy and Object.defineProperty?','How does Vue 3 use Proxy for reactivity?','What are the performance implications of Proxy?']
+      followup:[
+        {q:'What is the difference between Proxy and Object.defineProperty?',a:'Object.defineProperty intercepts one specific property with a getter/setter and cannot detect property additions or deletions. Proxy wraps the entire object and intercepts any operation (get, set, delete, has, apply, etc.) dynamically. Vue 2 used defineProperty; Vue 3 migrated to Proxy.'},
+        {q:'How does Vue 3 use Proxy for reactivity?',a:'Vue 3 wraps reactive objects in a Proxy with get/set traps. The get trap tracks which effect is currently running by adding it as a dependency. The set trap notifies all dependents when a property changes — more flexible than Vue 2\'s defineProperty which could not detect property additions.'},
+        {q:'What are the performance implications of Proxy?',a:'Proxy adds a layer of indirection on every property access, making individual operations slightly slower (~10-50% overhead in benchmarks). For hot code paths with millions of operations avoid Proxy; for typical app-level reactivity the overhead is negligible compared to the developer-experience benefits.'}
+      ]
     },
     {
       id:'j3_7',
@@ -1513,7 +1604,10 @@ class Person {
 const p = new Person('Baljeet', 28);
 p.getAge(); // 28
 p.age;      // undefined — truly private`,
-      followup:['Why can\'t you iterate a WeakMap?','When would you use WeakMap over a closure for privacy?']
+      followup:[
+        {q:'Why can\'t you iterate a WeakMap?',a:'WeakMap keys are held weakly and can be garbage collected at any time. If iteration were possible, the GC would need to defer collection while iterating, defeating the purpose. The non-iterable design is intentional to allow GC to work freely.'},
+        {q:'When would you use WeakMap over a closure for privacy?',a:'Use WeakMap when you have multiple instances and want shared private data storage without attaching it to this directly. When an instance is GC\'d, WeakMap entries are automatically cleaned up. With closures each instance holds a separate copy and manual cleanup is required.'}
+      ]
     },
     {
       id:'j3_8', imp:true,
@@ -1549,7 +1643,11 @@ function Dog2(name, breed) {
 }
 Dog2.prototype = Object.create(Animal2.prototype);
 Dog2.prototype.constructor = Dog2;`,
-      followup:['What does super() do internally?','Can you extend built-in classes like Array?','What is the difference between class and function constructor?']
+      followup:[
+        {q:'What does super() do internally?',a:'In a subclass constructor, super() calls the parent class constructor with this bound to the new instance. Until super() is called, this is uninitialized and accessing it throws a ReferenceError. Under the hood, super() delegates object creation to the parent\'s [[Construct]] method.'},
+        {q:'Can you extend built-in classes like Array?',a:'Yes, with ES6 class MyArr extends Array. Built-in species (Symbol.species) ensure methods like map and filter return instances of the subclass. There are some edge cases with methods that create new instances — they use Symbol.species to determine the constructor.'},
+        {q:'What is the difference between class and function constructor?',a:'Classes must be called with new (throw without it), support extends/super for inheritance, and class bodies run in strict mode. Function constructors can be called without new (binding this to global), inheritance is set up manually via prototype chain, and they are not strict by default.'}
+      ]
     }
   ],
 
@@ -1584,7 +1682,11 @@ obj.x = 1; // hidden class 1 → 2
 obj.y = 2; // hidden class 2 → 3
 
 // FAST — declare all properties in constructor upfront`,
-      followup:['What is deoptimization in V8?','What are inline caches?','How does V8 handle polymorphic vs monomorphic call sites?']
+      followup:[
+        {q:'What is deoptimization in V8?',a:'Deoptimization (bailout) occurs when TurboFan-compiled machine code makes type assumptions that later prove wrong (e.g. a variable expected to be a number receives a string). V8 discards the optimized code and falls back to Ignition bytecode. Causes include type changes, dynamic property additions, and use of the arguments object.'},
+        {q:'What are inline caches?',a:'Inline caches (ICs) are V8\'s mechanism for speeding up repeated property lookups. After the first access of obj.x, V8 remembers the hidden class and property offset. On subsequent calls with the same hidden class (monomorphic), the lookup is O(1) constant-time without a full property search.'},
+        {q:'How does V8 handle polymorphic vs monomorphic call sites?',a:'Monomorphic: a function always receives the same type/shape — V8 compiles a fast direct path. Polymorphic: 2–4 different shapes — V8 generates a small check table. Megamorphic: 5+ shapes — V8 falls back to a slow generic runtime lookup. Keep functions monomorphic for best JIT performance.'}
+      ]
     },
     {
       id:'j4_2', imp:true,
@@ -1609,7 +1711,11 @@ console.log('1b sync');
 
 // Output:
 // 1 sync → 1b sync → 2 nextTick → 3 Promise → 5/6 (order depends on I/O)`,
-      followup:['When would you use process.nextTick?','What is the danger of recursive process.nextTick?','How is Node.js event loop different from browser event loop?']
+      followup:[
+        {q:'When would you use process.nextTick?',a:'Use it when you need a callback to run after the current operation but before any I/O events or timers — e.g. allowing a constructor to finish before emitting events, or deferring a callback to avoid synchronous errors becoming asynchronous. Use sparingly to avoid starving I/O.'},
+        {q:'What is the danger of recursive process.nextTick?',a:'Recursively calling process.nextTick within a nextTick callback creates an infinite high-priority queue that never yields to the event loop. I/O callbacks, timers, and setImmediate are completely starved. Node.js does not rate-limit nextTick depth — it is a real deadlock risk.'},
+        {q:'How is Node.js event loop different from browser event loop?',a:'Node.js has multiple explicit phases (timers, pending callbacks, idle/prepare, poll, check, close callbacks) with setImmediate in the check phase. Browsers have a simpler macro/microtask model with requestAnimationFrame for rendering. Node adds process.nextTick as a super-high-priority queue that runs above all event loop phases.'}
+      ]
     },
     {
       id:'j4_3', imp:true,
@@ -1640,7 +1746,11 @@ function safeSet(obj, key, value) {
   }
   obj[key] = value;
 }`,
-      followup:['What is CSRF and how do you prevent it?','How does HttpOnly prevent XSS cookie theft?','What is a nonce in CSP?']
+      followup:[
+        {q:'What is CSRF and how do you prevent it?',a:'CSRF (Cross-Site Request Forgery) tricks an authenticated user\'s browser into making unwanted requests to a trusted site. Prevention: use CSRF tokens (server validates a hidden unique token with each state-changing request), set cookies with SameSite=Strict or Lax, and verify Origin/Referer headers.'},
+        {q:'How does HttpOnly prevent XSS cookie theft?',a:'HttpOnly cookies cannot be accessed via JavaScript (document.cookie does not see them). Even if an XSS attack injects malicious script, it cannot steal session cookies marked HttpOnly. They are still sent automatically with HTTP requests so server-side session auth continues to work.'},
+        {q:'What is a nonce in CSP?',a:'A nonce (number used once) in Content Security Policy is a random base64 value added to the CSP header (script-src \'nonce-abc123\') and to each trusted script tag (<script nonce="abc123">). The browser only executes scripts whose nonce matches the header, blocking injected inline scripts.'}
+      ]
     },
     {
       id:'j4_4', imp:true,
@@ -1666,7 +1776,11 @@ self.onmessage = (e) => {
   const result = data.sort((a, b) => a - b); // heavy work, won't block UI
   self.postMessage({ result });
 };`,
-      followup:['What is the difference between SharedWorker and Web Worker?','How do you share memory between worker and main thread?','What is an OffscreenCanvas?']
+      followup:[
+        {q:'What is the difference between SharedWorker and Web Worker?',a:'A dedicated Web Worker is owned by one script/tab. A SharedWorker can be shared across multiple tabs, iframes, or windows from the same origin — they all connect via a MessagePort. SharedWorkers are useful for shared state like a WebSocket connection or a shared cache.'},
+        {q:'How do you share memory between worker and main thread?',a:'Use SharedArrayBuffer to allocate a shared memory region, then Atomics for thread-safe read/write operations. Without Atomics, concurrent writes cause race conditions. SharedArrayBuffer also requires COOP and COEP HTTP headers for security.'},
+        {q:'What is an OffscreenCanvas?',a:'OffscreenCanvas transfers canvas rendering to a Web Worker, offloading 2D/WebGL drawing from the main thread. This keeps complex canvas animations from blocking UI. The main thread creates it via canvas.transferControlToOffscreen() then passes it to the worker via postMessage.'}
+      ]
     },
     {
       id:'j4_5',
@@ -1684,7 +1798,11 @@ export function subtract(a, b) { return a - b; }
 
 // If consumer only uses add, subtract is removed in bundle
 import { add } from './math.js';`,
-      followup:['How do you use ESM in Node.js?','What is static vs dynamic import()?','Why do some libraries ship both CJS and ESM builds?']
+      followup:[
+        {q:'How do you use ESM in Node.js?',a:'Use .mjs file extension, or set "type": "module" in package.json for .js files. ESM supports top-level await, has no __dirname/__filename (use import.meta.url instead), and cannot use require(). Node.js 12+ supports ESM natively.'},
+        {q:'What is static vs dynamic import()?',a:'Static import at the top of a file is analyzed at parse time, enabling tree shaking and circular dependency detection. Dynamic import() returns a Promise at runtime — useful for code splitting, lazy loading, and conditional imports. Only dynamic import can appear inside conditionals or functions.'},
+        {q:'Why do some libraries ship both CJS and ESM builds?',a:'For compatibility — many Node.js projects still use CommonJS (require), while modern bundlers and browsers prefer ESM for tree shaking. Libraries use the exports field in package.json to map "import" to the ESM build and "require" to the CJS build, letting each consumer use the appropriate format.'}
+      ]
     },
     {
       id:'j4_6',
@@ -1714,7 +1832,11 @@ import { add } from './math.js';`,
     this.cache.set(key, value);
   }
 }`,
-      followup:['How would you add TTL expiry?','What are the time complexities?','How would you make it thread-safe?']
+      followup:[
+        {q:'How would you add TTL expiry?',a:'Store each entry as {value, expiresAt: Date.now() + ttl}. In get(), check if Date.now() > entry.expiresAt and return -1 (or delete the entry) if expired. Optionally run a periodic setInterval to evict all stale entries and prevent unbounded memory growth.'},
+        {q:'What are the time complexities?',a:'Both get and put are O(1) because Map operations (get, set, delete, keys().next()) are all O(1) in JS. The LRU ordering is maintained by delete+set which preserves Map\'s insertion order — no additional data structure is needed.'},
+        {q:'How would you make it thread-safe?',a:'JavaScript is single-threaded so a standard LRU cache is inherently thread-safe on the main thread. For multi-worker scenarios with SharedArrayBuffer, you would need Atomics.wait()/Atomics.notify() for synchronization, though implementing a complex LRU in shared memory is non-trivial.'}
+      ]
     }
   ]
 };
@@ -2165,7 +2287,7 @@ function renderQA(containerId, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${q.a}</div>
         ${q.code?`<div class="cb"><div class="cbl">JavaScript</div><pre>${esc(q.code)}</pre></div>`:''}
-        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${q.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>
   `).join('');

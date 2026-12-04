@@ -235,7 +235,11 @@ const QA = {
 <tr><td>Global object</td><td><code>window</code></td><td><code>global</code> / <code>globalThis</code></td></tr>
 <tr><td>Security</td><td>Sandboxed</td><td>Full OS access</td></tr>
 </table></div>`,
-      fu: ["Node adds modules: fs, path, http, crypto, cluster, worker_threads", "No DOM or browser APIs in Node", "Same V8 engine means same JS syntax/semantics"]
+      fu: [
+        {q: "What additional built-in modules does Node.js provide that browser JS doesn't?", a: "Node adds server-side modules: fs (file system), path, http/https, crypto, os, cluster, child_process, and worker_threads — none of which exist in the browser."},
+        {q: "Are DOM or browser APIs like window/document available in Node.js?", a: "No — Node has no DOM, window, localStorage, or browser-specific APIs. Instead it has process, os, fs, and other server-side APIs. globalThis is the global object (equivalent to window in browsers)."},
+        {q: "Does Node.js use the same JavaScript engine as Chrome?", a: "Yes, both use V8. This means the same JS syntax, closures, Promises, classes, and ES2022+ language features work identically — only the runtime environment and available APIs differ."}
+      ]
     },
     {
       q: "What is the event loop in Node.js?",
@@ -250,7 +254,11 @@ const QA = {
 // 6. check phase: run setImmediate callbacks
 // 7. close phase: run close event callbacks
 // Repeat forever until no more work</pre></div>`,
-      fu: ["libuv implements the event loop in C", "JS is single-threaded; event loop enables concurrency", "process.nextTick fires before I/O, before setImmediate"]
+      fu: [
+        {q: "What implements the event loop in Node.js?", a: "libuv, a cross-platform C library, implements the event loop. It abstracts OS-level async I/O primitives — epoll on Linux, kqueue on macOS, IOCP on Windows — into a single unified API that Node.js uses."},
+        {q: "If Node.js is single-threaded, how does it handle concurrent requests?", a: "The event loop enables concurrency by offloading I/O operations to the OS or libuv thread pool. The JS thread never blocks — it registers a callback, then resumes other work while I/O completes in the background."},
+        {q: "In what order do process.nextTick, I/O callbacks, and setImmediate execute?", a: "process.nextTick fires first (before the event loop continues), then I/O callbacks run in the poll phase, then setImmediate runs in the check phase — always after I/O in the same loop iteration."}
+      ]
     },
     {
       q: "What is CommonJS vs ES Modules?",
@@ -262,7 +270,11 @@ const QA = {
 <tr><td>Tree shaking</td><td>No</td><td>Yes (static analysis)</td></tr>
 <tr><td>Top-level await</td><td>No</td><td>Yes</td></tr>
 </table></div>`,
-      fu: ["Set \"type\": \"module\" in package.json to use ESM everywhere", "ESM imports are hoisted and statically resolved", "CJS require() is cached after first load"]
+      fu: [
+        {q: "How do you enable ESM for all .js files in a project?", a: "Add \"type\": \"module\" to package.json. All .js files become ESM. Files that must stay CommonJS should use the .cjs extension. Alternatively, use .mjs extension per file without changing package.json."},
+        {q: "Are ESM import statements hoisted?", a: "Yes — ESM imports are hoisted and statically resolved at parse time, before any code runs. This enables tree shaking and circular dependency detection. Dynamic import() is the exception — it's evaluated at runtime and returns a Promise."},
+        {q: "Does require() cache modules after the first load?", a: "Yes — after the first require() call, the exported value is stored in require.cache keyed by the resolved file path. All subsequent require() calls return the same cached object without re-executing the module file."}
+      ]
     },
     {
       q: "What is npm and package.json?",
@@ -274,7 +286,11 @@ const QA = {
   "dependencies": { "express": "^4.18.0" },
   "devDependencies": { "jest": "^29.0.0" }
 }</pre></div>`,
-      fu: ["package-lock.json locks exact versions for reproducible installs", "npm ci installs exact versions from lock file (CI use)", "npx runs a package without global install"]
+      fu: [
+        {q: "What is package-lock.json and why does it exist?", a: "package-lock.json records the exact resolved version of every installed package including transitive dependencies. It ensures all developers and CI environments get identical dependency trees regardless of when they run npm install."},
+        {q: "What is the difference between npm install and npm ci?", a: "npm ci installs exact versions from package-lock.json (faster, deterministic, fails if lock file is out of sync with package.json) and is preferred in CI. npm install may update the lock file and resolves version ranges, which can produce different results over time."},
+        {q: "What is npx used for?", a: "npx executes a CLI tool from npm without installing it globally (e.g., npx create-react-app my-app). It downloads the package, runs it, then discards it — keeping your global npm environment clean and ensuring you always use the latest version."}
+      ]
     },
     {
       q: "What is the difference between require() and import?",
@@ -287,7 +303,11 @@ if (condition) { const x = require('./x'); }
 import mod from './mod.mjs';
 // Dynamic import() returns a Promise:
 const { fn } = await import('./mod.mjs');</pre></div>`,
-      fu: ["Cannot use require() in .mjs files", "Can use dynamic import() in both CJS and ESM", "ESM named exports are live bindings; CJS exports are copies"]
+      fu: [
+        {q: "Can you use require() in .mjs files?", a: "No — .mjs files are always treated as ESM where require is not defined. You must use import statements or dynamic import() instead. You also cannot mix require() and import in the same file."},
+        {q: "Does dynamic import() work in both CommonJS and ESM files?", a: "Yes — dynamic import() is a universal async API that works in both CJS and ESM. It returns a Promise resolving to the module's namespace object, enabling lazy loading and conditional imports from either module system."},
+        {q: "What is the difference between ESM live bindings and CJS export copies?", a: "ESM named exports are live bindings — if the exporting module updates an exported variable, all importers see the updated value. CJS exports are plain object properties copied at require() time, so mutations in the exporter are not reflected in already-imported references."}
+      ]
     },
     {
       q: "How does Node handle async operations (callbacks, promises, async/await)?",
@@ -309,7 +329,11 @@ async function read() {
   const data = await fs.promises.readFile('file.txt');
   return data;
 }</pre></div>`,
-      fu: ["util.promisify() converts callback-style functions to Promises", "async/await makes async code read like sync code", "Always handle rejected promises to avoid UnhandledPromiseRejection"]
+      fu: [
+        {q: "How do you convert an error-first callback function into a Promise?", a: "Use util.promisify(fn) — it wraps any Node-style error-first callback (err, data) into a function that returns a Promise. Example: const readFile = util.promisify(fs.readFile). The fs.promises namespace already provides promisified versions of all fs methods."},
+        {q: "What is async/await and what problem does it solve?", a: "async/await is syntactic sugar over Promises that lets you write async code that reads like synchronous code, eliminating .then() chains. An async function always returns a Promise; await pauses execution inside the function until the Promise resolves. Errors are caught with try/catch."},
+        {q: "What happens if you don't handle a rejected Promise?", a: "In Node 15+, an unhandled rejection crashes the process by default (--unhandled-rejections=throw). In earlier versions it emits a warning. Always add .catch() on Promise chains or use try/catch in async functions to prevent UnhandledPromiseRejectionWarning or process termination."}
+      ]
     },
     {
       q: "What is the fs module? Sync vs async methods?",
@@ -325,7 +349,11 @@ fs.readFile('file.txt', 'utf8', (err, data) => { ... });
 const data2 = await fs.promises.readFile('file.txt', 'utf8');
 await fs.promises.writeFile('out.txt', 'hello');
 await fs.promises.unlink('out.txt');</pre></div>`,
-      fu: ["Sync methods are OK in startup scripts, not in request handlers", "fs.watch() watches for file changes", "fs/promises module available in Node 14+"]
+      fu: [
+        {q: "When is it safe to use synchronous fs methods?", a: "In startup or initialization scripts that run once before the server begins accepting requests. Never use them inside request handlers or event callbacks — they block the entire event loop, stalling all concurrent requests for the duration of the I/O operation."},
+        {q: "How do you watch a file or directory for changes in Node.js?", a: "Use fs.watch(path, callback) which uses OS-native file watching (inotify on Linux, FSEvents on macOS). fs.watchFile() uses polling and is slower. For production use, the chokidar npm package wraps these with better reliability and cross-platform consistency."},
+        {q: "How do you use the Promise-based fs API?", a: "Import it as require('fs/promises') (dedicated module since Node 14) or access require('fs').promises (available since Node 10). This gives you async functions like fs.readFile(), fs.writeFile(), fs.mkdir() etc. that return Promises, fully compatible with async/await."}
+      ]
     },
     {
       q: "What is the http module? How do you create a basic server?",
@@ -343,7 +371,11 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(3000, () => console.log('Server on :3000'));</pre></div>`,
-      fu: ["req is a Readable stream; res is a Writable stream", "Use https module for TLS; or put Node behind nginx/ALB", "Express/Fastify wrap this for routing convenience"]
+      fu: [
+        {q: "What are req and res objects in Node's http module?", a: "req (IncomingMessage) is a Readable stream containing the incoming request — headers, URL, method, and body chunks. res (ServerResponse) is a Writable stream you write response data to. Because they are streams, you can pipe data directly to/from them."},
+        {q: "How do you add TLS/HTTPS to a Node.js server?", a: "Use the https module with a cert and key: https.createServer({ key, cert }, handler). In production, it's more common to terminate TLS at a reverse proxy (nginx) or cloud load balancer (AWS ALB), which handles certs and forwards plain HTTP to Node internally."},
+        {q: "Why use Express or Fastify instead of the raw http module?", a: "The raw http module has no routing, body parsing, or middleware system. Express and Fastify add a router, middleware pipeline, parameter extraction, and utilities — reducing boilerplate dramatically. Fastify is 3-4x faster than Express and has a built-in schema validation system."}
+      ]
     }
   ],
   2: [
@@ -363,7 +395,11 @@ await pipeline(
   zlib.createGzip(),
   fs.createWriteStream('big.csv.gz')
 ); // Memory-efficient: processes chunk by chunk</pre></div>`,
-      fu: ["pipe() automatically handles backpressure", "Use pipeline() (promise version) for error handling", "stream.Readable.from(iterable) creates readable from async generator"]
+      fu: [
+        {q: "How does pipe() handle backpressure automatically?", a: "pipe() monitors the return value of writable.write(). When it returns false (buffer full), pipe() pauses the Readable via readable.pause(). When the Writable's drain event fires, pipe() calls readable.resume() — all without manual coordination."},
+        {q: "Why use pipeline() instead of pipe() for error handling?", a: "pipe() does not propagate errors — if any stream in a chain errors, you must attach a separate error handler to each stream or they leak. pipeline() (from stream/promises) propagates errors to a single catch and automatically destroys all streams in the chain on failure."},
+        {q: "How do you create a Readable stream from an array or async generator?", a: "Use stream.Readable.from(iterable) — it accepts any synchronous or asynchronous iterable (arrays, Sets, generators, async generators) and wraps it in a Readable stream. This makes it easy to feed static or lazily-generated data into a pipeline."}
+      ]
     },
     {
       q: "What is EventEmitter? How does it work?",
@@ -379,7 +415,11 @@ ee.once('connect', () => console.log('connected!'));  // fires once
 ee.emit('data', 'hello');  // triggers all 'data' listeners
 ee.emit('connect');        // fires, then auto-removed
 ee.off('data', handler);   // remove specific listener</pre></div>`,
-      fu: ["Always attach 'error' listener — unhandled error events crash the process", "setMaxListeners(n) to suppress memory leak warnings (default: 10)", "emitter.eventNames() returns all registered event names"]
+      fu: [
+        {q: "What happens if an EventEmitter emits 'error' with no listener attached?", a: "Node re-throws the error as an uncaught exception, crashing the process. This is intentional — silent errors are dangerous. Always attach emitter.on('error', handler) on any EventEmitter that may emit errors, especially streams, net.Socket, and servers."},
+        {q: "Why does Node warn about adding more than 10 listeners to one event?", a: "Node prints a 'possible memory leak' warning when over 10 listeners are added to the same event, as forgetting to remove listeners is a common leak. Call emitter.setMaxListeners(n) to raise the threshold when you intentionally need more than 10 listeners."},
+        {q: "How do you inspect which events an EventEmitter has listeners for?", a: "emitter.eventNames() returns an array of all registered event names. emitter.listenerCount('event') returns the count for a specific event. emitter.listeners('event') returns the actual listener function array — useful for debugging listener accumulation."}
+      ]
     },
     {
       q: "What is the difference between process.nextTick, setImmediate, setTimeout?",
@@ -395,7 +435,11 @@ setImmediate(() => console.log('immediate'));
 process.nextTick(() => console.log('nextTick'));
 Promise.resolve().then(() => console.log('promise'));
 // Output: nextTick → promise → timeout/immediate (order varies)</pre></div>`,
-      fu: ["nextTick fires before any I/O, even before Promises — use sparingly", "setImmediate is preferred over setTimeout(fn,0) for post-I/O work", "Excessive nextTick calls can starve the event loop"]
+      fu: [
+        {q: "Should process.nextTick be used frequently in application code?", a: "Use it sparingly. nextTick fires before any I/O callbacks and before Promise microtasks, so overusing it delays I/O processing. It's appropriate when you need to emit an event or call a callback asynchronously before any I/O, such as ensuring setup completes before emitting 'ready'."},
+        {q: "Why prefer setImmediate over setTimeout(fn, 0) for scheduling after I/O?", a: "Inside I/O callbacks, setImmediate always fires in the check phase of the same loop iteration — before the timers phase of the next iteration. setTimeout(fn, 0) has a minimum ~1ms OS delay, and outside I/O context its order vs setImmediate is non-deterministic."},
+        {q: "What is event loop starvation and how can nextTick cause it?", a: "If a nextTick callback schedules another nextTick recursively, the nextTick queue never empties. Node always drains the full nextTick queue before advancing the event loop, so a recursive loop permanently blocks I/O, timers, and all other phases from ever running."}
+      ]
     },
     {
       q: "What is the cluster module? Why use it?",
@@ -411,7 +455,11 @@ if (cluster.isPrimary) {
 } else {
   require('./server'); // each worker runs the server
 }</pre></div>`,
-      fu: ["Workers share server port via IPC — OS load-balances connections", "Better approach today: use PM2 or Docker with multiple containers", "Workers don't share memory — use Redis/DB for shared state"]
+      fu: [
+        {q: "How do cluster workers share the same port without conflicts?", a: "The primary process creates the server socket and distributes incoming connections to workers via IPC. On non-Windows systems Node uses round-robin scheduling; on Windows the OS handles distribution. Only the primary owns the socket — workers receive connection handles."},
+        {q: "What are modern alternatives to Node's built-in cluster module?", a: "PM2 (process manager) with cluster mode is the most common, adding automatic restarts and monitoring. Docker + Kubernetes with multiple container replicas is preferred in production — it provides better isolation, independent restarts, and horizontal scaling without in-process complexity."},
+        {q: "Can cluster workers share in-memory state like sessions or caches?", a: "No — each worker is a separate OS process with its own heap. Any shared state (user sessions, rate-limit counters, caches) must live in an external store accessible to all workers, such as Redis, Memcached, or a database. Never assume worker-local memory is globally visible."}
+      ]
     },
     {
       q: "What are child processes (spawn/exec/fork)?",
@@ -427,7 +475,11 @@ exec('ls -la', (err, stdout) => console.log(stdout));
 // spawn: streaming, good for large/real-time output
 const ls = spawn('ls', ['-la']);
 ls.stdout.on('data', chunk => process.stdout.write(chunk));</pre></div>`,
-      fu: ["exec runs in a shell (security risk with user input)", "spawn does NOT use a shell by default — safer", "fork creates a full Node process with IPC channel for messaging"]
+      fu: [
+        {q: "Why is exec() a security risk when used with user-provided input?", a: "exec() passes the command string to /bin/sh, so a user-supplied string can inject shell metacharacters (;, |, &&) to run arbitrary commands — shell injection. Always use execFile() or spawn() with a separate args array when any input is user-controlled, as they bypass the shell entirely."},
+        {q: "Does spawn() use a shell to execute commands?", a: "No — spawn(cmd, args) executes the binary directly as a new process without a shell, making shell injection impossible. Set { shell: true } only if you explicitly need shell features like globbing, pipes, or env variable expansion in the command string."},
+        {q: "What is special about child_process.fork() compared to spawn()?", a: "fork() spawns a new Node.js process and automatically creates an IPC channel between parent and child, enabling bidirectional message passing with process.send() and process.on('message'). It's ideal for distributing compute-heavy work to a separate Node module with structured messaging."}
+      ]
     },
     {
       q: "What is Buffer in Node.js?",
@@ -443,7 +495,11 @@ console.log(buf1.length);           // 5 bytes
 
 // Copy / slice
 const slice = buf1.slice(0, 3);     // hel</pre></div>`,
-      fu: ["Buffer.allocUnsafe is faster but may contain old memory — zero it if security matters", "Buffers are Uint8Array — compatible with TypedArray APIs", "TextEncoder/TextDecoder now preferred for string encoding"]
+      fu: [
+        {q: "When should you use Buffer.allocUnsafe vs Buffer.alloc?", a: "Buffer.allocUnsafe skips zero-filling for speed, but the allocated memory may contain old data from previous operations. Use Buffer.alloc for security-sensitive buffers (tokens, keys, passwords). Use Buffer.allocUnsafe only for buffers you will immediately overwrite with your own data."},
+        {q: "Is Node.js Buffer compatible with TypedArray APIs?", a: "Yes — Buffer extends Uint8Array, so it's accepted anywhere a Uint8Array or ArrayBuffer is expected. You can pass a Buffer to crypto functions, streams, WebSockets, or any Web API expecting binary data without conversion. Buffer.from(arrayBuffer) and buf.buffer give you the underlying ArrayBuffer."},
+        {q: "Should you use Buffer for string encoding in modern Node.js code?", a: "TextEncoder/TextDecoder (global since Node 11) are preferred for new code as they follow the WHATWG Encoding standard and work in both Node and browsers. Buffer APIs remain fully supported and are not deprecated — existing code using Buffer.from(str, 'utf8') is perfectly fine."}
+      ]
     },
     {
       q: "What is the crypto module? How to hash passwords?",
@@ -464,7 +520,11 @@ const token = crypto.randomBytes(32).toString('hex');
 
 // For passwords: use bcrypt (npm install bcrypt)
 // await bcrypt.hash(password, 12);</pre></div>`,
-      fu: ["crypto.randomBytes() is cryptographically secure (use for tokens)", "Use scrypt/bcrypt/argon2 for password hashing — they are slow by design", "AES-256-GCM for symmetric encryption (authenticated)"]
+      fu: [
+        {q: "How do you generate a cryptographically secure random token in Node?", a: "Use crypto.randomBytes(n) which pulls entropy from the OS CSPRNG (/dev/urandom on Linux). Convert to a string: crypto.randomBytes(32).toString('hex') gives 64 hex chars. Never use Math.random() for security-sensitive values — it is not cryptographically random."},
+        {q: "Why use bcrypt/argon2 instead of SHA-256 for password hashing?", a: "SHA-256 is designed to be fast — an attacker with a GPU can compute billions of hashes per second, making brute-force feasible. bcrypt, scrypt, and argon2 are intentionally slow (configurable cost factor) and memory-hard, making brute-force and rainbow table attacks computationally impractical."},
+        {q: "What cipher should you use for symmetric encryption in Node?", a: "Use AES-256-GCM via crypto.createCipheriv('aes-256-gcm', key, iv). GCM (Galois/Counter Mode) provides authenticated encryption — it detects any ciphertext tampering. Always generate a random IV per encryption with crypto.randomBytes(12) and store it alongside the ciphertext."}
+      ]
     },
     {
       q: "What is middleware pattern in Node.js?",
@@ -485,7 +545,11 @@ function auth(req, res, next) {
 app.use(logger);
 app.use('/api', auth);
 app.get('/api/data', (req, res) => res.json({ ok: true }));</pre></div>`,
-      fu: ["Error middleware takes (err, req, res, next) — 4 params", "Order matters — middleware executes in registration order", "Common middleware: body-parser, cors, helmet, morgan, compression"]
+      fu: [
+        {q: "How does Express recognize an error-handling middleware?", a: "By its function signature — exactly 4 parameters: (err, req, res, next). Express only invokes it when next(err) is called with an argument. Place error middleware after all routes; Express skips it for normal requests and routes to it only when an error is passed to next()."},
+        {q: "Does the order of app.use() calls matter in Express?", a: "Yes — middleware and routes execute in registration order. Auth middleware must be registered before protected routes. Body-parsing middleware must come before handlers that read req.body. Logging middleware should be first. Incorrect order causes undefined req.body or unauthenticated access to protected routes."},
+        {q: "What are the most commonly used middleware packages in Express APIs?", a: "helmet (security headers), cors (cross-origin resource sharing), express.json() / body-parser (parse JSON/form bodies), morgan (HTTP request logging), compression (gzip responses), and express-rate-limit (rate limiting). Most production REST APIs register all of these in the middleware pipeline."}
+      ]
     }
   ],
   3: [
@@ -509,7 +573,11 @@ if (isMainThread) {
     parentPort.postMessage(result);
   });
 }</pre></div>`,
-      fu: ["Worker threads are ideal for CPU-bound work: image processing, compression, ML inference", "Use workerData to pass initial data at creation", "SharedArrayBuffer + Atomics for shared mutable state between threads"]
+      fu: [
+        {q: "What types of tasks are Worker Threads designed to handle?", a: "CPU-bound JavaScript tasks that would otherwise block the event loop: image resizing/processing, video transcoding, data compression, cryptographic computations, ML inference with onnxruntime-node, or any tight computation loop. For I/O-bound work, the event loop itself is sufficient."},
+        {q: "How do you pass initial data to a Worker Thread on creation?", a: "Pass a workerData option to the Worker constructor: new Worker('./worker.js', { workerData: { input } }). The worker reads it synchronously via require('worker_threads').workerData at startup. For subsequent messages after creation, use worker.postMessage() / parentPort.on('message')."},
+        {q: "How can Worker Threads share memory without copying via postMessage?", a: "Use SharedArrayBuffer as a shared memory region — both main and worker threads read/write the same buffer. Use Atomics for synchronized operations (atomic read-modify-write, compare-exchange, wait/notify) to prevent race conditions. postMessage with Transferable objects also moves ArrayBuffers to a thread without copying."}
+      ]
     },
     {
       q: "How to prevent memory leaks in Node.js?",
@@ -531,7 +599,11 @@ const snap = v8.writeHeapSnapshot(); // writes heapsnap file
 
 // WeakMap: keys GC'd when no other references
 const cache = new WeakMap(); // won't prevent GC of keys</pre></div>`,
-      fu: ["node --max-old-space-size=512 to cap heap", "clinic.js heapProfiler detects leaks over time", "process.memoryUsage() shows rss, heapTotal, heapUsed, external"]
+      fu: [
+        {q: "How do you limit Node.js heap memory usage?", a: "Use the --max-old-space-size=<MB> flag: node --max-old-space-size=512 app.js caps V8's old-generation heap at 512MB and throws 'JavaScript heap out of memory' if exceeded. The default is ~1.5GB on 64-bit. Setting it explicitly helps catch leaks early and prevents Node from consuming all server RAM."},
+        {q: "What tools help detect memory leaks in a Node.js application?", a: "clinic.js heapProfiler records allocation sites over time to pinpoint where memory accumulates. Chrome DevTools heap snapshots let you compare before/after and find retained objects. The heapdump npm package writes snapshots on demand. node --expose-gc lets you force GC in tests to verify objects are freed."},
+        {q: "How do you programmatically monitor Node.js memory usage?", a: "process.memoryUsage() returns: rss (total Resident Set Size), heapTotal (V8 heap allocated), heapUsed (V8 heap currently used), external (C++ objects bound to JS), and arrayBuffers. Watch for heapUsed trending upward across requests without settling — the hallmark of a leak."}
+      ]
     },
     {
       q: "What is backpressure in streams?",
@@ -550,7 +622,11 @@ readable.on('data', (chunk) => {
     writable.once('drain', () => readable.resume());
   }
 });</pre></div>`,
-      fu: ["pipe() pauses readable when writable buffer is full", "highWaterMark sets the buffer size (default 16KB for buffers, 16 objects for objectMode)", "Transform streams automatically handle backpressure in both directions"]
+      fu: [
+        {q: "How does pipe() implement backpressure automatically?", a: "pipe() checks the return value of writable.write() — false means the internal buffer has exceeded highWaterMark. pipe() then calls readable.pause() to stop data flow. When writable's drain event fires (buffer cleared), pipe() calls readable.resume(). This is the entire backpressure cycle, handled automatically."},
+        {q: "What is highWaterMark in a stream and what does it control?", a: "highWaterMark is the target buffer size that triggers backpressure. For byte streams (default), it's 16KB — write() returns false once the buffer holds 16KB. For object-mode streams, it's 16 objects. It's configurable per stream: new Readable({ highWaterMark: 64 * 1024 }) for 64KB."},
+        {q: "Do Transform streams handle backpressure on both their input and output sides?", a: "Yes — Transform extends Duplex, so it has both a Readable side (output) and a Writable side (input). If the downstream consumer is slow, the Transform's output buffer fills, which causes pipe() to pause reading from the upstream source — backpressure propagates through the entire pipeline automatically."}
+      ]
     },
     {
       q: "How to debug a Node.js application?",
@@ -569,7 +645,11 @@ node --prof-process isolate-*.log > profile.txt</pre></div>
 Error.stackTraceLimit = 50;
 // 5. Diagnostic reports
 process.report.writeReport(); // writes JSON diagnostic report</pre></div>`,
-      fu: ["Chrome DevTools: open chrome://inspect and click your Node process", "clinic.js doctor gives an overview of event loop, memory, CPU", "NODE_DEBUG=http,fs node app.js enables module-level debug logs"]
+      fu: [
+        {q: "How do you attach Chrome DevTools to a running Node.js process?", a: "Start Node with node --inspect app.js (or --inspect-brk to pause on the first line). Then open chrome://inspect in Chrome and click 'Open dedicated DevTools for Node'. You get full breakpoints, call stack inspection, watch expressions, the Console, and CPU/heap profilers."},
+        {q: "What does clinic.js doctor analyze and when should you use it?", a: "clinic.js doctor instruments your app under load and produces an HTML report showing event loop delay, CPU flame data, GC frequency, and memory trends. Use it when diagnosing slow response times or high CPU — it auto-detects patterns like event loop blocking, memory leaks, and I/O bottlenecks."},
+        {q: "How do you enable debug logging for specific Node.js core modules?", a: "Set the NODE_DEBUG environment variable to a comma-separated list of module names before running: NODE_DEBUG=http,fs node app.js. Core modules (http, net, fs, tls, stream, cluster, child_process) emit internal debug output when listed — no code changes needed, great for diagnosing connection or file issues."}
+      ]
     },
     {
       q: "What is async_hooks? What problem does it solve?",
@@ -587,7 +667,11 @@ function logSomething() {
   const ctx = store.getStore();
   console.log('Request:', ctx?.requestId); // just works!
 }</pre></div>`,
-      fu: ["AsyncLocalStorage is the high-level API (prefer over raw async_hooks)", "Used by OpenTelemetry, logging frameworks for trace context propagation", "Slight performance overhead — benchmark before using in hot paths"]
+      fu: [
+        {q: "What is AsyncLocalStorage and why is it preferred over raw async_hooks?", a: "AsyncLocalStorage (Node 12.17+) is a high-level, stable API built on async_hooks for storing request-scoped context without passing it through every function. Raw async_hooks requires implementing init/before/after/destroy lifecycle callbacks — complex, error-prone, and with higher overhead. Use AsyncLocalStorage for request context; use raw hooks only for custom resource tracking."},
+        {q: "What real-world frameworks use async_hooks or AsyncLocalStorage?", a: "OpenTelemetry uses AsyncLocalStorage to propagate distributed trace context (traceId, spanId) through all async calls without threading it through every function parameter. Structured logging libraries like pino use it to automatically attach a request ID to every log line emitted anywhere during a request's lifecycle."},
+        {q: "Does AsyncLocalStorage have a measurable performance cost?", a: "Yes — there is a 2–10% overhead in I/O-heavy workloads because every Promise, timer, and async callback must carry the storage context through its lifecycle. This is acceptable for per-request context storage. Avoid using it in tight inner loops or hot computation paths where the overhead accumulates."}
+      ]
     },
     {
       q: "What is the difference between AbortController and timeout in fetch?",
@@ -606,7 +690,11 @@ try {
 const res = await fetch(url, {
   signal: AbortSignal.timeout(5000) // throws TimeoutError
 });</pre></div>`,
-      fu: ["One AbortController can cancel multiple fetch requests simultaneously", "AbortSignal.any([sig1, sig2]) aborts when any signal fires (Node 20+)", "Also works with streams, EventTarget, and fs.readFile"]
+      fu: [
+        {q: "Can one AbortController cancel multiple requests simultaneously?", a: "Yes — pass the same signal to multiple fetch calls. When controller.abort() is called, all requests using that signal are cancelled at once. This is useful for cancelling a group of related parallel requests when a user navigates away or when one request in a waterfall fails."},
+        {q: "What is AbortSignal.any() and when would you use it?", a: "AbortSignal.any([sig1, sig2]) (Node 20+) creates a composite signal that aborts as soon as any of the provided signals abort. The classic use case: combine a user-initiated cancel signal with a timeout signal — the fetch request aborts on whichever condition triggers first, with no manual race logic needed."},
+        {q: "Does AbortSignal work with Node.js APIs beyond fetch?", a: "Yes — AbortSignal is integrated throughout Node.js: fs.readFile/writeFile, readline, stream.pipeline, and timers/promises (setTimeout, setImmediate, setInterval all accept a signal option). This provides a unified cancellation API across file I/O, streams, timers, and network operations."}
+      ]
     },
     {
       q: "How does Node.js handle uncaught exceptions?",
@@ -627,7 +715,11 @@ process.on('unhandledRejection', (reason, promise) => {
 process.on('SIGTERM', () => {
   server.close(() => process.exit(0));
 });</pre></div>`,
-      fu: ["Never swallow uncaughtException without exiting — process state is corrupt", "Use domains (deprecated) or Zone.js for per-request error handling", "PM2 / Kubernetes will restart the process — make restarts fast"]
+      fu: [
+        {q: "Why must you call process.exit() after logging an uncaughtException?", a: "After an uncaught exception the application state is undefined — in-flight requests may be half-completed, database transactions may be open, internal buffers may be corrupted. Node.js docs explicitly state the handler should only perform synchronous cleanup (flush logs, close connections) then exit immediately. Continuing risks cascading data corruption."},
+        {q: "How can you handle errors on a per-request basis without crashing the server?", a: "In Express, wrap each async handler with try/catch and pass errors to next(err), then add an error middleware (4-param signature). Fastify catches async errors automatically. For true per-request isolation, AsyncLocalStorage + per-request error boundaries are more reliable than the deprecated domains API."},
+        {q: "What is the recommended restart strategy after a Node.js process crash?", a: "Design for fast clean restarts — use PM2 (with cluster mode and exponential backoff), systemd, or Kubernetes with restartPolicy:Always. Minimize startup time by deferring non-critical initialization. Crash-and-restart is an acceptable production pattern when restarts are fast and the external state (DB, cache) is consistent."}
+      ]
     },
     {
       q: "What are Node.js security best practices?",
@@ -640,7 +732,12 @@ process.on('SIGTERM', () => {
 <tr><td>Secrets in code</td><td>Use env vars + dotenv or secrets manager</td></tr>
 <tr><td>Outdated deps</td><td>npm audit; Snyk; dependabot</td></tr>
 </table></div>`,
-      fu: ["helmet middleware sets secure HTTP headers", "Rate limiting: express-rate-limit or nginx upstream", "NODE_ENV=production disables stack traces in Express errors", "Run Node with --permission flag (Node 20+) to restrict fs/net access"]
+      fu: [
+        {q: "What security HTTP headers does the helmet middleware set?", a: "helmet sets Content-Security-Policy (XSS mitigation), X-Frame-Options (clickjacking), X-Content-Type-Options (MIME sniffing), Strict-Transport-Security (force HTTPS), Referrer-Policy, and several others. It disables the X-Powered-By header that reveals Express. One app.use(helmet()) replaces manually setting a dozen headers."},
+        {q: "How do you implement rate limiting for a Node.js API?", a: "express-rate-limit provides per-IP limiting for single-process deployments. For distributed setups across multiple Node instances, use rate-limiter-flexible with a Redis backend to share counters. For highest scale, offload to nginx (limit_req_zone directive) or a cloud API gateway upstream, before requests reach Node."},
+        {q: "Why should NODE_ENV be set to 'production' in production environments?", a: "Express hides full error stack traces in HTTP responses when NODE_ENV=production, preventing internal path/dependency disclosure. Many libraries also enable performance optimizations, disable dev-only warnings, and reduce verbosity. Always set it explicitly in deployment configs — never rely on defaults."},
+        {q: "What is the --permission flag in Node.js 20+ and when would you use it?", a: "The --permission flag enables the experimental Permission Model, letting you restrict what the Node process can access: --allow-fs-read=./public, --allow-net=api.example.com, --allow-child-process. Similar to Deno's permission system, it limits blast radius if third-party code or a compromised dependency attempts unauthorized access."}
+      ]
     }
   ],
   4: [
@@ -656,7 +753,11 @@ process.on('SIGTERM', () => {
 <tr><td>6. Close callbacks</td><td>socket.on('close'), server.close() callbacks</td><td>closing_handles</td></tr>
 </table>
 <p style="margin-top:8px"><span class="g">Between each phase</span>: process.nextTick queue runs first, then Promise microtask queue.</p></div>`,
-      fu: ["Poll phase blocks if no timers/immediates pending — OS-level blocking I/O wait", "process.nextTick starves phases if called recursively", "setImmediate always fires after I/O in the same iteration; setTimeout(0) may fire in next iteration"]
+      fu: [
+        {q: "What happens during the poll phase when there are no pending timers or immediates?", a: "The event loop blocks in the poll phase, calling the OS-level blocking I/O wait (epoll_wait on Linux, kevent on macOS). It unblocks when: a new I/O event arrives, a timer threshold is reached, or setImmediate has been queued — whichever comes first. This blocking is intentional and efficient."},
+        {q: "How can process.nextTick starve the event loop phases?", a: "If a nextTick callback schedules another nextTick, Node drains the entire queue before moving to the next phase. A recursive loop means the nextTick queue never empties, permanently preventing the poll phase (I/O), timers phase, and check phase from executing — the entire server becomes unresponsive."},
+        {q: "How does setImmediate differ from setTimeout(fn, 0) with respect to I/O callbacks?", a: "Inside an I/O callback, setImmediate always fires in the check phase of the SAME loop iteration, right after I/O processing. setTimeout(fn, 0) is delayed to the NEXT iteration's timers phase because the timers phase was already processed earlier in the current iteration — setImmediate always wins inside I/O."}
+      ]
     },
     {
       q: "What is libuv and what does the thread pool do?",
@@ -672,7 +773,11 @@ process.on('SIGTERM', () => {
 <div class="cb"><span class="cbl">bash</span><pre># Increase thread pool size (up to 1024)
 UV_THREADPOOL_SIZE=16 node server.js
 # Useful when doing lots of parallel fs or crypto ops</pre></div>`,
-      fu: ["Thread pool default is 4 — concurrent fs.readFile > 4 will queue", "Network sockets use OS async (epoll/kqueue) — not the thread pool", "libuv also handles signals, timers, child processes, pipes"]
+      fu: [
+        {q: "What is the default libuv thread pool size and what happens when it's exhausted?", a: "The default is 4 threads. If you make 10 concurrent fs.readFile() calls, 4 start immediately on worker threads and 6 queue waiting for a free thread. Set UV_THREADPOOL_SIZE=16 (up to 1024) before starting Node to increase parallelism for services doing heavy parallel fs, dns, or crypto operations."},
+        {q: "Does TCP/HTTP networking in Node.js use the libuv thread pool?", a: "No — network I/O uses OS-level non-blocking sockets with event notification (epoll on Linux, kqueue on macOS, IOCP on Windows). These are truly asynchronous with no thread needed. Only fs operations, dns.lookup(), and some crypto ops (like pbkdf2) use the thread pool."},
+        {q: "What does libuv manage beyond the thread pool and async I/O?", a: "libuv handles the full async platform layer: timers (setTimeout/setInterval heap), OS signal handling (SIGTERM, SIGINT, SIGUSR1), child process creation and stdio pipes, named pipes and Unix domain sockets, UDP sockets, and TTY streams — abstracting all these uniformly across Linux, macOS, and Windows."}
+      ]
     },
     {
       q: "How does V8 optimize JavaScript (JIT, hidden classes, inline caching)?",
@@ -690,7 +795,11 @@ function Point(x, y) { this.x = x; this.y = y; }
 // Bad: different property order = different hidden classes
 const a = { x: 1, y: 2 }; // shape A
 const b = { y: 2, x: 1 }; // shape B — different hidden class!</pre></div>`,
-      fu: ["Avoid adding properties after object creation (breaks hidden class)", "Monomorphic call sites (always same type) → maximally optimized", "node --print-opt-code shows TurboFan output for a function"]
+      fu: [
+        {q: "Why should you initialize all object properties in the constructor?", a: "V8 assigns a hidden class (shape) based on the order properties are added. Adding properties after construction (or dynamically in different orders) forces V8 to transition to new hidden classes, invalidating inline caches and falling back to slower dictionary-mode property lookup instead of fast offset-based access."},
+        {q: "What is a monomorphic vs polymorphic vs megamorphic call site in V8?", a: "Monomorphic: a call site always sees the same object shape — V8 inlines a single fast lookup (maximally optimized). Polymorphic: 2–4 shapes — V8 caches several lookups, still fast. Megamorphic: 5+ shapes — V8 gives up on caching and falls back to a generic hash-table lookup. Keep hot call sites monomorphic."},
+        {q: "How do you inspect whether V8 is optimizing a specific function?", a: "Run node --trace-opt --trace-deopt app.js to see which functions TurboFan optimizes and deoptimizes (and why). node --print-opt-code dumps the generated machine code. In test scripts, %OptimizeFunctionOnNextCall(fn) followed by calling fn forces TurboFan compilation for direct inspection."}
+      ]
     },
     {
       q: "How to profile and diagnose Node.js performance issues?",
@@ -709,7 +818,11 @@ performance.mark('end');
 performance.measure('work', 'start', 'end');
 const [entry] = performance.getEntriesByName('work');
 console.log(entry.duration + 'ms');</pre></div>`,
-      fu: ["Event loop lag > 100ms is noticeable; > 500ms is a problem", "clinic.js bubbleprof visualizes async context time", "Use --heap-prof and --cpu-prof flags in Node 12+ for built-in profiles"]
+      fu: [
+        {q: "How do you measure event loop lag in a Node.js application?", a: "Schedule a timer and measure how late it fires: const start = Date.now(); setTimeout(() => console.log(Date.now() - start - 100 + 'ms lag'), 100). Libraries like @pm2/io and clinic.js measure this continuously. Lag over 100ms is user-noticeable; over 500ms indicates a serious blocking operation on the main thread."},
+        {q: "What is clinic.js bubbleprof and when should you use it?", a: "bubbleprof visualizes time spent between async operations — it shows which async contexts (DB queries, timers, external I/O) hold the most elapsed time. Use it when your app is slow but a CPU flame graph shows low CPU usage, meaning time is being lost waiting for async operations rather than computing."},
+        {q: "How do you generate CPU and heap profiles without installing external tools?", a: "Node 12+ has built-in profilers: node --cpu-prof app.js generates a .cpuprofile loadable in Chrome DevTools; node --heap-prof app.js generates a .heapprofile with allocation sampling. Both files can be dragged into Chrome DevTools Memory/Performance tabs — no npm packages required, ideal for restricted production environments."}
+      ]
     },
     {
       q: "What is N-API and why use it over native addons?",
@@ -719,7 +832,11 @@ console.log(entry.duration + 'ms');</pre></div>`,
 <tr><td>Language</td><td>C++ (via nan)</td><td>C (or napi C++ wrapper)</td></tr>
 <tr><td>Error handling</td><td>Exceptions</td><td>Return codes (safer)</td></tr>
 </table></div>`,
-      fu: ["node-addon-api is the C++ wrapper for N-API (friendlier API)", "Use WebAssembly (WASM) as a portable alternative to native addons", "N-API is part of Node.js core since Node 8 (LTS stable since Node 10)"]
+      fu: [
+        {q: "What is node-addon-api and how does it relate to N-API?", a: "node-addon-api is an npm package providing a C++ object-oriented wrapper around the C-based N-API. It offers RAII handles, C++ exceptions, and a cleaner syntax — far more ergonomic than raw N-API C calls. It's the recommended way to write native addons in C++ while retaining ABI stability across Node versions."},
+        {q: "When should you use WebAssembly instead of a native addon?", a: "WASM is portable (same binary works on any OS and CPU architecture), runs in a sandbox (a crash cannot take down Node), and can be compiled from C/C++/Rust. Prefer WASM when portability and safety matter. Use native addons when you need OS-level APIs, raw memory access, or maximum performance that WASM's sandboxing overhead prevents."},
+        {q: "When was N-API stabilized and what Node.js versions support it?", a: "N-API was introduced as experimental in Node 6, stabilized (non-experimental) in Node 8, and declared LTS-stable in Node 10. All current LTS Node.js versions (14, 16, 18, 20, 22) fully support it, so a native addon compiled against N-API works across all those versions without recompilation — unlike pre-N-API nan addons."}
+      ]
     },
     {
       q: "How would you architect a Node.js microservice for high throughput?",
@@ -734,7 +851,11 @@ console.log(entry.duration + 'ms');</pre></div>`,
 <tr><td>Observability</td><td>OpenTelemetry traces + Prometheus metrics</td></tr>
 <tr><td>Graceful shutdown</td><td>SIGTERM → drain connections → exit</td></tr>
 </table></div>`,
-      fu: ["Keep handlers thin — push CPU work to worker threads or separate services", "Use HTTP/2 or gRPC for internal service communication", "Tune UV_THREADPOOL_SIZE for fs/crypto-heavy services"]
+      fu: [
+        {q: "How should request handlers be structured in a high-throughput Node service?", a: "Handlers should be thin orchestrators: validate input, call the service layer, return the response. Any CPU-intensive work (parsing large payloads, complex computation, encryption beyond built-in async) must be offloaded to worker threads or a dedicated compute service to prevent blocking the event loop for concurrent requests."},
+        {q: "Why use gRPC or HTTP/2 for internal microservice communication?", a: "gRPC uses HTTP/2 (multiplexed connections over one TCP socket, header compression, binary framing) and Protocol Buffers (compact binary serialization), delivering lower latency and higher throughput than REST+JSON. It also auto-generates typed client and server stubs from .proto files, eliminating serialization bugs and mismatched API contracts."},
+        {q: "When should you increase UV_THREADPOOL_SIZE for a Node microservice?", a: "Increase it when your service does many concurrent file I/O, dns.lookup(), or crypto operations (bcrypt, pbkdf2). With the default of 4, more than 4 concurrent such operations queue, adding latency. Set UV_THREADPOOL_SIZE to roughly the number of CPU cores (or higher for I/O-bound services) and measure event loop lag to find the right value."}
+      ]
     }
   ]
 };
@@ -1255,7 +1376,7 @@ function renderQA(level) {
   <div class="qb">
     <span class="al">Answer:</span>
     <div class="ans">${q.a}</div>
-    ${q.fu ? `<div class="fu"><p>Follow-up / deeper:</p><ul>${q.fu.map(f => `<li>${f}</li>`).join('')}</ul></div>` : ''}
+    ${q.fu ? `<div class="fu"><p>Follow-up / deeper:</p><ul>${q.fu.map(f => typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>` : ''}
   </div>
 </div>`;
   }).join('');

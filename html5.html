@@ -325,7 +325,7 @@ const QA = {
       • <b>APIs</b> — Geolocation, Drag &amp; Drop, WebSocket, History API<br>
       • <b>Forms</b> — new input types: email, number, date, range, color, search, tel, url<br><br>
       <b>vs HTML4:</b> Cleaner DOCTYPE (<code>&lt;!DOCTYPE html&gt;</code>), no need for XHTML strictness, native multimedia.`,
-      followup:['What DOCTYPE declaration does HTML5 use?','What features were deprecated from HTML4?','What browsers support HTML5?']
+      followup:[{q:'What DOCTYPE declaration does HTML5 use?',a:'HTML5 uses <code>&lt;!DOCTYPE html&gt;</code> — a simplified declaration compared to HTML4\'s long DTD-based DOCTYPE. It is case-insensitive and must be the very first line of the document.'},{q:'What features were deprecated from HTML4?',a:'Presentational elements like <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;big&gt;</code>, <code>&lt;strike&gt;</code>, <code>&lt;frame&gt;</code>, <code>&lt;frameset&gt;</code>, and <code>&lt;basefont&gt;</code> were deprecated. Use CSS for all visual styling instead.'},{q:'What browsers support HTML5?',a:'All modern browsers (Chrome, Firefox, Safari, Edge) fully support HTML5. For legacy IE support, polyfills like html5shiv were used. Use caniuse.com to check support for specific features.'}]
     },
     {
       id:'h1_2', imp:true,
@@ -356,7 +356,7 @@ const QA = {
   <aside><p>Related links</p></aside>
 </main>
 <footer><p>&copy; 2024</p></footer>`,
-      followup:['What is the difference between article and section?','Can you have multiple main elements?','How do semantic elements help screen readers?']
+      followup:[{q:'What is the difference between article and section?',a:'<code>&lt;article&gt;</code> is self-contained content that makes sense on its own (a blog post, news story, comment). <code>&lt;section&gt;</code> is a thematic grouping of related content, typically with a heading. Use <code>&lt;article&gt;</code> if the content could be syndicated independently.'},{q:'Can you have multiple main elements?',a:'No. The spec allows only one visible <code>&lt;main&gt;</code> per page. Additional <code>&lt;main&gt;</code> elements must have the <code>hidden</code> attribute. Using multiple visible <code>&lt;main&gt;</code> elements is invalid HTML and breaks landmark navigation for screen reader users.'},{q:'How do semantic elements help screen readers?',a:'Screen readers expose semantic elements as landmark regions. Users can jump directly to <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;header&gt;</code> without reading every element, dramatically speeding up page navigation for visually impaired users.'}]
     },
     {
       id:'h1_3', imp:true,
@@ -370,7 +370,7 @@ const QA = {
         <tr><td>class</td><td>0,0,1,0 (10)</td><td>.nav-item</td></tr>
         <tr><td>element</td><td>0,0,0,1 (1)</td><td>div</td></tr>
       </table>`,
-      followup:['Can you have multiple IDs on one element?','What happens if you use the same id twice on a page?','When should you prefer class over id?']
+      followup:[{q:'Can you have multiple IDs on one element?',a:'No — an element can have only one <code>id</code>. The attribute takes a single token value. To apply multiple identifiers or styles, use the <code>class</code> attribute, which accepts a space-separated list.'},{q:'What happens if you use the same id twice on a page?',a:'It is invalid HTML. <code>document.getElementById()</code> returns only the first match. CSS will style both elements, but anchor links, <code>aria-labelledby</code>, and JS targeting become unreliable. HTML validators and linters will flag duplicates.'},{q:'When should you prefer class over id?',a:'Use <code>class</code> for styling and when the same style or behavior applies to multiple elements. Reserve <code>id</code> for unique page landmarks needed by anchor links, <code>aria-labelledby</code>/<code>aria-describedby</code> references, or single-element JS targeting.'}]
     },
     {
       id:'h1_4',
@@ -395,7 +395,7 @@ const QA = {
   </fieldset>
   <button type="submit">Send</button>
 </form>`,
-      followup:['What is the difference between GET and POST form methods?','How do you prevent form resubmission on page refresh?','What is the enctype attribute used for?']
+      followup:[{q:'What is the difference between GET and POST form methods?',a:'GET appends data to the URL as query parameters (visible, bookmarkable, cacheable) — suitable for search/filter. POST sends data in the request body (not visible in URL) — required for sensitive data, file uploads, or large payloads.'},{q:'How do you prevent form resubmission on page refresh?',a:'Use the Post/Redirect/Get (PRG) pattern: after a successful POST, redirect the server response to a GET URL. This means refreshing re-fetches the GET page, not the POST. In JS SPAs, navigate away after submission.'},{q:'What is the enctype attribute used for?',a:'<code>enctype</code> specifies how form data is encoded before sending. <code>application/x-www-form-urlencoded</code> (default) URL-encodes text fields; <code>multipart/form-data</code> is required for file uploads; <code>text/plain</code> is rarely used and not recommended for production.'}]
     },
     {
       id:'h1_5', imp:true,
@@ -415,7 +415,7 @@ const QA = {
   <!-- span: highlights a word inline -->
   <p>Price: <span class="highlight">$29.99</span></p>
 </div>`,
-      followup:['Can you make a div behave like inline? Can you make span block?','What is the difference between block and inline-block?']
+      followup:[{q:'Can you make a div behave like inline? Can you make span block?',a:'Yes — set <code>display: inline</code> on a <code>&lt;div&gt;</code> to make it flow inline, or <code>display: block</code> on a <code>&lt;span&gt;</code> to make it block-level. CSS <code>display</code> completely overrides the default rendering model of any element.'},{q:'What is the difference between block and inline-block?',a:'<code>inline-block</code> elements flow inline with text (no forced line breaks) but respect <code>width</code>, <code>height</code>, <code>margin-top</code>, and <code>margin-bottom</code> like block elements. Pure <code>inline</code> elements ignore explicit width/height and vertical margins.'}]
     },
     {
       id:'h1_6',
@@ -435,7 +435,7 @@ const QA = {
   console.log(li.dataset.role);   // "admin"
   li.dataset.role = 'moderator';  // set
 <\/script>`,
-      followup:['Are data attributes visible to CSS?','When would you use data attributes vs hidden inputs?','Can data attributes store objects?']
+      followup:[{q:'Are data attributes visible to CSS?',a:'Yes. CSS can target them with attribute selectors: <code>[data-role="admin"] { color: red; }</code>. You can also use the value with <code>content: attr(data-label)</code> in pseudo-elements like <code>::before</code>.'},{q:'When would you use data attributes vs hidden inputs?',a:'Use data attributes to pass read-only configuration from server-rendered HTML to JavaScript on elements already in the DOM. Use hidden inputs (<code>&lt;input type="hidden"&gt;</code>) when the value must be submitted as part of a form payload.'},{q:'Can data attributes store objects?',a:'Only as strings. Stringify an object before storing: <code>el.dataset.config = JSON.stringify({x:1})</code>, then parse when reading: <code>JSON.parse(el.dataset.config)</code>. For large or complex state, prefer a JavaScript data structure rather than encoding it in the DOM.'}]
     },
     {
       id:'h1_7', imp:true,
@@ -450,7 +450,7 @@ const QA = {
       <b>async:</b> Good for independent scripts (analytics, ads) — may execute out of order.<br>
       <b>defer:</b> Good for scripts that need the DOM — execute in order after parse completes.<br>
       Both only work on external scripts (<code>src</code> required).`,
-      followup:['Can you use async and defer together?','What is the difference between DOMContentLoaded and load event?','Where should you place scripts for best performance?']
+      followup:[{q:'Can you use async and defer together?',a:'You can write both attributes, but browsers that support <code>async</code> will use it and ignore <code>defer</code>. The combination was intended as a fallback for very old browsers that understood only <code>defer</code>. In modern projects, choose one — prefer <code>defer</code> for scripts that must run in order.'},{q:'What is the difference between DOMContentLoaded and load event?',a:'<code>DOMContentLoaded</code> fires when HTML is fully parsed and the DOM is ready, before stylesheets, images, and iframes finish loading. The <code>load</code> event fires when the entire page including all dependent resources has fully loaded.'},{q:'Where should you place scripts for best performance?',a:'Best practice: place in <code>&lt;head&gt;</code> with <code>defer</code> — downloads in parallel while parsing, executes in order after parse. Alternative: before <code>&lt;/body&gt;</code> for scripts without <code>defer</code>. Avoid blocking <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> without defer/async.'}]
     },
     {
       id:'h1_8',
@@ -470,7 +470,7 @@ const QA = {
 <meta property="og:title" content="Page Title">
 <meta property="og:image" content="https://example.com/img.png">
 <meta name="twitter:card" content="summary_large_image">`,
-      followup:['What is the viewport meta tag and why is it needed?','What is the difference between og: and twitter: meta tags?','How does robots meta tag differ from robots.txt?']
+      followup:[{q:'What is the viewport meta tag and why is it needed?',a:'Without it, mobile browsers render pages at a desktop width (~980px) and scale them down, making text tiny and links hard to tap. <code>width=device-width</code> sets the viewport to the actual device width and <code>initial-scale=1.0</code> prevents default zoom, enabling responsive CSS breakpoints to work correctly.'},{q:'What is the difference between og: and twitter: meta tags?',a:'Open Graph (<code>og:</code>) is the standard used by Facebook, LinkedIn, and WhatsApp for social share previews. Twitter uses its own <code>twitter:</code> tags but falls back to Open Graph when Twitter tags are absent. Set both for maximum compatibility across all social platforms.'},{q:'How does robots meta tag differ from robots.txt?',a:'<code>robots.txt</code> instructs crawlers which URL paths to visit or skip — it prevents the page from being downloaded entirely. The <code>&lt;meta name="robots"&gt;</code> tag controls indexing and link-following for a specific page after the crawler has downloaded it. Use robots.txt for broad access control and the meta tag for per-page index/follow directives.'}]
     }
   ],
 
@@ -496,7 +496,7 @@ ctx.fillRect(10, 10, 100, 60);
 ctx.font = '16px sans-serif';
 ctx.fillStyle = '#fff';
 ctx.fillText('Hello Canvas', 20, 45);`,
-      followup:['Can Canvas content be indexed by search engines?','What is WebGL in relation to Canvas?','When would you choose D3.js over Canvas?']
+      followup:[{q:'Can Canvas content be indexed by search engines?',a:'No. Canvas renders pixels with no semantic DOM structure — search engines cannot read text or understand shapes drawn on it. Provide accessible fallback content between the <code>&lt;canvas&gt;</code> tags and ensure indexable text exists in the DOM.'},{q:'What is WebGL in relation to Canvas?',a:'WebGL is a JavaScript API for GPU-accelerated 2D and 3D graphics accessed via <code>canvas.getContext("webgl")</code> or <code>"webgl2"</code>. It exposes OpenGL ES through the Canvas element, enabling shader-based rendering for games, 3D visualizations, and complex effects.'},{q:'When would you choose D3.js over Canvas?',a:'Use D3.js (SVG-based) when individual data points need hover tooltips, click events, smooth transitions, and screen-reader accessibility. Use raw Canvas when rendering thousands of objects where SVG DOM overhead causes performance issues (e.g. real-time particle systems, game loops).'}]
     },
     {
       id:'h2_2', imp:true,
@@ -519,7 +519,7 @@ sessionStorage.setItem('draft', JSON.stringify({text:'hello'}));
 
 // Cookie (sent with requests)
 document.cookie = 'user=alice; expires=Fri, 31 Dec 2024 23:59:59 GMT; path=/';`,
-      followup:['Why should you not store JWT tokens in localStorage?','What is the difference between HttpOnly and Secure cookie flags?','How do you share data between browser tabs?']
+      followup:[{q:'Why should you not store JWT tokens in localStorage?',a:'localStorage is accessible by any JavaScript on the page, making tokens vulnerable to XSS attacks — a malicious injected script can read and exfiltrate them. Prefer <code>HttpOnly</code> cookies for auth tokens: JavaScript cannot read them, eliminating that XSS attack vector.'},{q:'What is the difference between HttpOnly and Secure cookie flags?',a:'<code>HttpOnly</code> prevents JavaScript from accessing the cookie via <code>document.cookie</code> (XSS protection). <code>Secure</code> ensures the cookie is only transmitted over HTTPS connections (protects against network interception). Both should be set on sensitive session and auth cookies.'},{q:'How do you share data between browser tabs?',a:'Use <code>localStorage</code> combined with the <code>storage</code> event — it fires in <em>other</em> tabs on the same origin when localStorage is modified. The modern alternative is the BroadcastChannel API, which provides a cleaner message-passing channel between tabs without polling.'}]
     },
     {
       id:'h2_3',
@@ -540,7 +540,7 @@ self.onmessage = e => {
   const result = e.data.data.reduce((a, b) => a + b, 0);
   self.postMessage(result);
 };`,
-      followup:['Can a worker access the DOM?','What is the difference between a Worker and a Service Worker?','How do you terminate a web worker?']
+      followup:[{q:'Can a worker access the DOM?',a:'No. Web Workers run in a separate global context (<code>DedicatedWorkerGlobalScope</code>) with no access to <code>document</code>, <code>window</code>, or any DOM APIs. They communicate with the main thread exclusively via <code>postMessage()</code> and can use Fetch, IndexedDB, and timers.'},{q:'What is the difference between a Worker and a Service Worker?',a:'A Dedicated Worker is tied to a single page, terminated when the page closes, used for CPU-heavy computation. A Service Worker is independent of any page, persists between sessions, intercepts network requests, and enables offline functionality and push notifications for PWAs.'},{q:'How do you terminate a web worker?',a:'From the main thread: <code>worker.terminate()</code> — immediately stops the worker. From inside the worker: <code>self.close()</code>. After termination the worker cannot be restarted; create a new instance if needed. Always terminate idle workers to free memory.'}]
     },
     {
       id:'h2_4', imp:true,
@@ -564,7 +564,7 @@ zone.addEventListener('drop', e => {
   const id = e.dataTransfer.getData('text/plain');
   zone.appendChild(document.getElementById(id));
 });`,
-      followup:['What is the dataTransfer object?','How do you provide visual feedback during dragging?','How do you restrict where something can be dropped?']
+      followup:[{q:'What is the dataTransfer object?',a:'<code>dataTransfer</code> is part of the DragEvent and carries data between the drag source and drop target. Use <code>setData(type, value)</code> in <code>dragstart</code> and <code>getData(type)</code> in <code>drop</code>. The <code>effectAllowed</code> and <code>dropEffect</code> properties control the drag cursor appearance.'},{q:'How do you provide visual feedback during dragging?',a:'In <code>dragstart</code> reduce the dragged element\'s opacity. Add a highlight CSS class in <code>dragenter</code>/<code>dragover</code> and remove it in <code>dragleave</code> and <code>drop</code>. Use <code>dataTransfer.setDragImage(element, x, y)</code> to provide a custom ghost image during the drag.'},{q:'How do you restrict where something can be dropped?',a:'Only call <code>event.preventDefault()</code> in <code>dragover</code> on valid drop targets — the browser refuses the drop if <code>preventDefault()</code> is not called. Inspect the dragged data type or ID inside <code>dragover</code> to conditionally allow or reject the drop.'}]
     },
     {
       id:'h2_5',
@@ -588,7 +588,7 @@ zone.addEventListener('drop', e => {
   <source src="audio.ogg" type="audio/ogg">
   <source src="audio.mp3" type="audio/mpeg">
 </audio>`,
-      followup:['How do you control media via JavaScript?','What is the MediaStream API?','How do you implement custom video controls?']
+      followup:[{q:'How do you control media via JavaScript?',a:'The HTMLMediaElement API provides: <code>video.play()</code>, <code>video.pause()</code>, <code>video.currentTime = 30</code>, <code>video.volume = 0.5</code>, <code>video.muted</code>, <code>video.playbackRate</code>. Key events: <code>play</code>, <code>pause</code>, <code>ended</code>, <code>timeupdate</code>, <code>loadedmetadata</code>.'},{q:'What is the MediaStream API?',a:'The MediaStream API (<code>navigator.mediaDevices.getUserMedia()</code>) captures live audio/video from the user\'s camera and microphone after permission. It returns a <code>MediaStream</code> that can be assigned to <code>video.srcObject</code> for a live preview or piped into the MediaRecorder API for recording.'},{q:'How do you implement custom video controls?',a:'Omit the <code>controls</code> attribute from <code>&lt;video&gt;</code>. Build HTML buttons and use the HTMLMediaElement JS API: <code>play()</code>, <code>pause()</code>, and <code>currentTime</code>. Listen to <code>timeupdate</code> to update a progress bar and <code>loadedmetadata</code> to get the total <code>duration</code>.'}]
     },
     {
       id:'h2_6', imp:true,
@@ -608,7 +608,7 @@ zone.addEventListener('drop', e => {
   err => console.error('Error:', err.message),
   { enableHighAccuracy: true, timeout: 10000 }
 );`,
-      followup:['How do you handle geolocation permission denial?','What is the difference between getCurrentPosition and watchPosition?','How accurate is the Geolocation API?']
+      followup:[{q:'How do you handle geolocation permission denial?',a:'The error callback receives a <code>GeolocationPositionError</code>. Check <code>error.code</code>: <code>1</code> = PERMISSION_DENIED, <code>2</code> = POSITION_UNAVAILABLE, <code>3</code> = TIMEOUT. Show a fallback UI (e.g. manual address input) on denial, and always explain why location is needed before requesting it.'},{q:'What is the difference between getCurrentPosition and watchPosition?',a:'<code>getCurrentPosition()</code> retrieves the location once and completes. <code>watchPosition()</code> continuously monitors and fires the success callback whenever position changes, returning a watch ID. Call <code>clearWatch(id)</code> to stop monitoring and conserve battery.'},{q:'How accurate is the Geolocation API?',a:'Accuracy depends on the positioning method used. GPS provides metres of accuracy but is slow and battery-intensive. Wi-Fi triangulation gives 10–100m. IP-based fallback may only provide city-level accuracy. The <code>accuracy</code> field on the result gives the precision radius in metres.'}]
     },
     {
       id:'h2_7',
@@ -630,7 +630,7 @@ zone.addEventListener('drop', e => {
   srcset="image-400.jpg 400w, image-800.jpg 800w, image-1600.jpg 1600w"
   sizes="(max-width:600px) 100vw, 800px"
   alt="Description">`,
-      followup:['What is the difference between srcset with w descriptors vs x descriptors?','How does loading="lazy" work with picture?','What is WebP and why use it?']
+      followup:[{q:'What is the difference between srcset with w descriptors vs x descriptors?',a:'<code>w</code> descriptors specify the image\'s intrinsic width in pixels and are used with the <code>sizes</code> attribute for viewport-based selection — the browser picks the best fit. <code>x</code> descriptors specify device pixel ratio (1x, 2x, 3x) for fixed-size images like logos and avatars.'},{q:'How does loading="lazy" work with picture?',a:'<code>loading="lazy"</code> is set on the <code>&lt;img&gt;</code> element, not on <code>&lt;picture&gt;</code>. It defers loading of the entire picture element (all sources) until the image approaches the viewport. The browser picks the appropriate <code>&lt;source&gt;</code> after deciding to load. Never lazy-load your LCP image.'},{q:'What is WebP and why use it?',a:'WebP is a modern image format developed by Google offering 25–35% smaller file sizes than JPEG/PNG at equivalent visual quality. It supports both lossy and lossless compression plus transparency. Use <code>&lt;picture&gt;</code> with a WebP <code>&lt;source&gt;</code> and a JPEG/PNG <code>&lt;img&gt;</code> fallback for broad compatibility.'}]
     },
     {
       id:'h2_8',
@@ -654,7 +654,7 @@ zone.addEventListener('drop', e => {
 <div aria-live="polite" aria-atomic="true" id="status">
   Form submitted successfully
 </div>`,
-      followup:['What is the first rule of ARIA?','What is the difference between aria-label and aria-labelledby?','How do you test for accessibility?']
+      followup:[{q:'What is the first rule of ARIA?',a:'"If you can use a native HTML element or attribute with the semantics and behavior you require already built in, do so rather than re-purposing an element and adding an ARIA role." Native elements like <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;input&gt;</code> have built-in keyboard handling and AT support that ARIA cannot fully replicate.'},{q:'What is the difference between aria-label and aria-labelledby?',a:'<code>aria-label</code> provides an accessible name as a direct string on the element. <code>aria-labelledby</code> references the <code>id</code> of another visible element that acts as the label — keeping the visible label in sync. Prefer <code>aria-labelledby</code> when a visible label already exists on the page.'},{q:'How do you test for accessibility?',a:'Automated tools: Lighthouse accessibility audit, axe DevTools, WAVE extension. Manual testing: keyboard-only navigation (Tab, Enter, arrow keys), screen reader testing (NVDA/JAWS on Windows, VoiceOver on Mac/iOS). Check color contrast ratios (WCAG AA requires 4.5:1 for normal text).'}]
     }
   ],
 
@@ -680,7 +680,7 @@ zone.addEventListener('drop', e => {
 }
 customElements.define('my-card', MyCard);
 // <my-card>Hello</my-card>  → "Hello" projected via slot`,
-      followup:['What is the difference between open and closed shadow mode?','Can shadow DOM styles affect the light DOM?','What are CSS custom properties and how do they pierce shadow boundaries?']
+      followup:[{q:'What is the difference between open and closed shadow mode?',a:'With <code>mode: "open"</code> the shadow root is accessible from outside via <code>element.shadowRoot</code>. With <code>mode: "closed"</code>, <code>element.shadowRoot</code> returns <code>null</code>, making it inaccessible from external JS. Closed mode provides stronger encapsulation but DevTools and most frameworks can still bypass it.'},{q:'Can shadow DOM styles affect the light DOM?',a:'No — styles defined inside the shadow root are scoped to the shadow DOM and cannot leak out. External styles cannot bleed in either. However, CSS custom properties (variables) defined on the host element <em>do</em> cross the shadow boundary, enabling theming.'},{q:'What are CSS custom properties and how do they pierce shadow boundaries?',a:'CSS custom properties (e.g. <code>--primary-color</code>) are inherited properties that cross shadow boundaries. Define them on <code>:root</code> or the host element in the outer document, and reference them inside the shadow DOM with <code>var(--primary-color)</code>. This is the standard pattern for theming Web Components.'}]
     },
     {
       id:'h3_2', imp:true,
@@ -705,7 +705,7 @@ customElements.define('my-card', MyCard);
   }
 }
 customElements.define('user-card', UserCard);`,
-      followup:['What lifecycle callbacks do custom elements have?','What is observedAttributes and attributeChangedCallback?','How do Web Components compare to React components?']
+      followup:[{q:'What lifecycle callbacks do custom elements have?',a:'Four callbacks: <code>connectedCallback()</code> — element added to the DOM; <code>disconnectedCallback()</code> — element removed; <code>attributeChangedCallback(name, oldVal, newVal)</code> — observed attribute changed; <code>adoptedCallback()</code> — element moved to a new document. The <code>constructor</code> runs at element creation.'},{q:'What is observedAttributes and attributeChangedCallback?',a:'<code>observedAttributes</code> is a static getter returning an array of attribute names to monitor. <code>attributeChangedCallback(name, oldVal, newVal)</code> fires when any listed attribute changes. Without <code>observedAttributes</code>, <code>attributeChangedCallback</code> is never called — it is an opt-in mechanism for performance.'},{q:'How do Web Components compare to React components?',a:'Web Components are framework-agnostic, browser-native, and work in any HTML context. React components exist only within React\'s rendering model and have a richer ecosystem, JSX syntax, and unidirectional data flow. Web Components are better for shareable, framework-independent UI; React is better for complex app-level state management.'}]
     },
     {
       id:'h3_3', imp:true,
@@ -728,7 +728,7 @@ window.addEventListener('popstate', event => {
 
 // Replace current URL (no new history entry)
 history.replaceState({ page: 'login' }, '', '/login');`,
-      followup:['What is the difference between pushState and replaceState?','How does the popstate event work?','What was used before the History API (hash-based routing)?']
+      followup:[{q:'What is the difference between pushState and replaceState?',a:'<code>pushState</code> adds a new entry to the history stack, so the Back button navigates to the previous state. <code>replaceState</code> modifies the current history entry without adding a new one — useful for redirects or canonicalizing a URL without polluting history.'},{q:'How does the popstate event work?',a:'<code>popstate</code> fires on <code>window</code> when the user clicks Back or Forward, or when <code>history.go()</code> is called. The event\'s <code>state</code> property contains the state object passed to <code>pushState</code>/<code>replaceState</code>. It does NOT fire for the initial page load or for <code>pushState</code> itself.'},{q:'What was used before the History API (hash-based routing)?',a:'Hash-based routing used the URL fragment (<code>#/path</code>) which the browser never sends to the server. Changing <code>location.hash</code> triggers <code>hashchange</code> events without page reloads. It still works without server configuration but produces less clean URLs and can conflict with in-page anchor links.'}]
     },
     {
       id:'h3_4',
@@ -749,7 +749,7 @@ history.replaceState({ page: 'login' }, '', '/login');`,
 
 document.querySelectorAll('.animate-on-scroll')
   .forEach(el => observer.observe(el));`,
-      followup:['How is IntersectionObserver better than scroll event listeners?','What is the threshold option?','How do you use IntersectionObserver for lazy loading?']
+      followup:[{q:'How is IntersectionObserver better than scroll event listeners?',a:'Scroll listeners fire on every scroll tick on the main thread and require manual throttling and <code>getBoundingClientRect()</code> calls that force layout recalculation. IntersectionObserver runs off the main thread, batches callbacks asynchronously, and causes no layout thrashing — far more performant.'},{q:'What is the threshold option?',a:'<code>threshold</code> is a number (0–1) or array of numbers representing the fraction of the target element that must be visible to trigger the callback. <code>0</code> fires when any pixel enters the viewport; <code>1</code> fires only when the element is fully visible. An array triggers at multiple visibility levels.'},{q:'How do you use IntersectionObserver for lazy loading?',a:'Give <code>&lt;img&gt;</code> tags a <code>data-src</code> attribute instead of <code>src</code>. Observe them with IntersectionObserver. When <code>entry.isIntersecting</code> is true, copy <code>data-src</code> to <code>src</code> and call <code>observer.unobserve(el)</code>. Use <code>rootMargin: "200px"</code> to start loading before the image enters the viewport.'}]
     },
     {
       id:'h3_5', imp:true,
@@ -779,7 +779,7 @@ self.addEventListener('fetch', e => {
     caches.match(e.request).then(r => r || fetch(e.request))
   );
 });`,
-      followup:['What is the difference between Service Worker and Web Worker?','How does cache invalidation work with Service Workers?','What is Workbox?']
+      followup:[{q:'What is the difference between Service Worker and Web Worker?',a:'A Web Worker is a background thread for a specific page, terminated when the page closes, used for CPU-heavy computation. A Service Worker is independent of any page, persists between sessions, intercepts network requests, and enables offline functionality and push notifications for PWAs.'},{q:'How does cache invalidation work with Service Workers?',a:'Version your cache name (e.g. <code>static-v2</code>). In the <code>activate</code> event, delete all cache keys that do not match the current version. The old SW continues serving the old cache until all tabs using it are closed, then the new SW activates and clears stale caches.'},{q:'What is Workbox?',a:'Workbox is a Google library that simplifies Service Worker authoring. It provides pre-built caching strategies (CacheFirst, NetworkFirst, StaleWhileRevalidate), route matching, versioned precaching, and background sync — eliminating the boilerplate of writing cache management logic by hand.'}]
     },
     {
       id:'h3_6',
@@ -799,7 +799,7 @@ self.addEventListener('fetch', e => {
   }
 });
 observer.observe(document.getElementById('sidebar'));`,
-      followup:['What is the difference between ResizeObserver and window resize event?','What are CSS container queries and how do they compare?','How do you stop observing with ResizeObserver?']
+      followup:[{q:'What is the difference between ResizeObserver and window resize event?',a:'<code>window.resize</code> only fires when the viewport dimensions change. ResizeObserver fires when any observed element changes size — including due to CSS changes, dynamic content insertion, or parent layout shifts — with no throttling or viewport dependency needed.'},{q:'What are CSS container queries and how do they compare?',a:'CSS container queries (<code>@container</code>) style elements based on their container\'s size rather than the viewport width. They are a pure CSS alternative to ResizeObserver-driven JS class toggling for responsive components. Use ResizeObserver for complex JS behavior; container queries for style-only responsive changes.'},{q:'How do you stop observing with ResizeObserver?',a:'Call <code>observer.unobserve(element)</code> to stop watching a specific element while keeping the observer active for others. Call <code>observer.disconnect()</code> to stop watching all elements and free the observer\'s resources entirely.'}]
     },
     {
       id:'h3_7',
@@ -826,7 +826,7 @@ observer.observe(document.getElementById('sidebar'));`,
   <h2 slot="title">Hello</h2>
   <p>Body text here</p>
 </my-card>`,
-      followup:['What is the difference between named and default slots?','Can you have multiple default slots?','How does template content get activated?']
+      followup:[{q:'What is the difference between named and default slots?',a:'A default slot (<code>&lt;slot&gt;</code>) captures all children of the host element not assigned to a named slot. A named slot (<code>&lt;slot name="title"&gt;</code>) captures only children with a matching <code>slot="title"</code> attribute. Named slots give precise control over content projection layout.'},{q:'Can you have multiple default slots?',a:'No. Only one unnamed (default) slot is allowed per shadow root; additional unnamed slots are ignored. You can have multiple named slots, each with a unique <code>name</code> attribute. If no children match a slot, the slot\'s own inner content renders as the fallback.'},{q:'How does template content get activated?',a:'Template content lives in an inert <code>DocumentFragment</code> — not rendered, scripts do not run, and images are not fetched. Activate it by cloning with <code>template.content.cloneNode(true)</code> and appending the clone to a live document node. Only then does the content become live.'}]
     },
     {
       id:'h3_8',
@@ -848,7 +848,7 @@ ws.onclose   = () => console.log('Connection closed');
 
 // Server-side Node.js (ws library)
 // wss.on('connection', ws => { ws.on('message', msg => {}); });`,
-      followup:['What is the difference between WebSocket and Server-Sent Events?','How do you handle WebSocket reconnection?','What is Socket.IO and why is it used over raw WebSocket?']
+      followup:[{q:'What is the difference between WebSocket and Server-Sent Events?',a:'WebSocket is full-duplex — both client and server can send messages at any time over one persistent TCP connection. Server-Sent Events (SSE) is one-way (server → client only), uses plain HTTP, and auto-reconnects. Use SSE for feeds/notifications; use WebSocket for chat or anything requiring client-to-server messages after connection.'},{q:'How do you handle WebSocket reconnection?',a:'Listen for the <code>onclose</code> event and implement exponential backoff: start with a 1s delay, double it on each failure up to a cap (e.g. 30s). Clear the reconnect timer on successful <code>onopen</code>. Libraries like ReconnectingWebSocket handle this pattern automatically.'},{q:'What is Socket.IO and why is it used over raw WebSocket?',a:'Socket.IO wraps WebSocket with automatic fallback to HTTP long-polling for environments where WS is blocked, automatic reconnection, rooms and namespaces for grouping clients, and acknowledgements. It adds reliability and developer convenience at the cost of a small library dependency — widely used in Node.js real-time apps.'}]
     }
   ],
 
@@ -878,7 +878,7 @@ ws.onclose   = () => console.log('Connection closed');
 
 <!-- Defer non-critical JS -->
 <script src="app.js" defer><\/script>`,
-      followup:['What is Time to First Byte (TTFB) and how does it affect CRP?','What is the difference between preload, prefetch, and preconnect?','What is render-blocking vs parser-blocking?']
+      followup:[{q:'What is Time to First Byte (TTFB) and how does it affect CRP?',a:'TTFB is the time from the request being sent until the first byte of the response arrives. It is the first bottleneck in the CRP — a high TTFB (>600ms) delays everything downstream including HTML parsing and resource discovery. Improve it with CDN proximity, server-side caching, and faster backend processing.'},{q:'What is the difference between preload, prefetch, and preconnect?',a:'<code>preload</code> fetches a resource for the current page at high priority immediately (critical fonts, hero images, LCP element). <code>prefetch</code> downloads resources needed for future navigations at low priority during idle time. <code>preconnect</code> establishes the TCP/TLS handshake to an origin early without fetching anything, saving 100–500ms for third-party CDN requests.'},{q:'What is render-blocking vs parser-blocking?',a:'Render-blocking resources (CSS files) prevent the browser from constructing the render tree and displaying anything until downloaded and parsed. Parser-blocking resources (synchronous <code>&lt;script&gt;</code> without defer/async) halt HTML parsing entirely until the script downloads and executes, blocking both DOM construction and rendering.'}]
     },
     {
       id:'h4_2', imp:true,
@@ -910,7 +910,7 @@ window.addEventListener('beforeinstallprompt', e => {
   deferredPrompt = e;
   showInstallButton();
 });`,
-      followup:['What is the difference between standalone and fullscreen display mode?','How do you update a Service Worker in production?','What is a Web Share API?']
+      followup:[{q:'What is the difference between standalone and fullscreen display mode?',a:'<code>standalone</code> removes the browser address bar and navigation buttons, displaying the app in its own window like a native app — the OS status bar remains visible. <code>fullscreen</code> hides all browser chrome and OS UI, covering the entire screen. <code>standalone</code> is used for most PWAs; <code>fullscreen</code> for immersive games.'},{q:'How do you update a Service Worker in production?',a:'Change a byte in the SW file (or update the cache version name). The browser detects the new SW, installs it alongside the old one in <code>waiting</code> state. Call <code>self.skipWaiting()</code> in the new SW to activate immediately, then use <code>clients.claim()</code> to take over all open tabs. Show a UI prompt asking the user to reload.'},{q:'What is a Web Share API?',a:'<code>navigator.share({ title, text, url })</code> invokes the native OS share sheet, letting users share content to any installed app (email, messaging, social media). It requires a user gesture and HTTPS. It provides a native sharing experience without custom share button UIs or tracking pixels.'}]
     },
     {
       id:'h4_3',
@@ -934,7 +934,7 @@ console.log(result); // 30
 
 // Rust compiled to WASM via wasm-pack
 // npm: @wasm/my-lib`,
-      followup:['What is Emscripten?','What is the difference between WebAssembly.compile and WebAssembly.instantiate?','Can WebAssembly replace JavaScript?']
+      followup:[{q:'What is Emscripten?',a:'Emscripten is a compiler toolchain that compiles C/C++ (and other LLVM-based languages) to WebAssembly. It also generates the JavaScript glue code needed to load and interact with the WASM module, and can emulate POSIX APIs, making it possible to port large native codebases to the browser.'},{q:'What is the difference between WebAssembly.compile and WebAssembly.instantiate?',a:'<code>WebAssembly.compile()</code> compiles WASM bytes into a <code>WebAssembly.Module</code> without linking imports — useful for caching the compiled module. <code>WebAssembly.instantiate()</code> compiles AND instantiates in one step, returning the module and a ready-to-call instance. <code>WebAssembly.instantiateStreaming()</code> is preferred as it compiles while streaming the response.'},{q:'Can WebAssembly replace JavaScript?',a:'No. WASM has no direct DOM access and cannot replace JS for UI orchestration. It excels at compute-intensive tasks (image processing, physics, audio codecs, cryptography). The two are complementary — JS manages the page and calls into WASM for performance-critical hot paths.'}]
     },
     {
       id:'h4_4', imp:true,
@@ -960,7 +960,7 @@ performance.mark('api-start');
 await fetchData();
 performance.mark('api-end');
 performance.measure('api-duration', 'api-start', 'api-end');`,
-      followup:['What are the Core Web Vitals?','What is the difference between FCP and LCP?','How do you send performance data to your analytics backend?']
+      followup:[{q:'What are the Core Web Vitals?',a:'Three metrics Google uses as ranking signals: <b>LCP</b> (Largest Contentful Paint) — loading performance, target &lt;2.5s; <b>INP</b> (Interaction to Next Paint, replaced FID in 2024) — responsiveness to user input, target &lt;200ms; <b>CLS</b> (Cumulative Layout Shift) — visual stability, target &lt;0.1.'},{q:'What is the difference between FCP and LCP?',a:'FCP (First Contentful Paint) measures when the first piece of any content (text, image, SVG) is rendered — answers "is it happening?". LCP measures when the <em>largest</em> visible content element finishes rendering — answers "is the main content usable?". LCP is a Core Web Vital; FCP is a diagnostic signal.'},{q:'How do you send performance data to your analytics backend?',a:'Collect metrics via <code>PerformanceObserver</code> (LCP, CLS, INP) and send them using <code>navigator.sendBeacon(url, JSON.stringify(data))</code> in a <code>visibilitychange</code> handler when <code>document.visibilityState === "hidden"</code>. <code>sendBeacon</code> guarantees delivery even as the page unloads without blocking navigation.'}]
     },
     {
       id:'h4_5',
@@ -983,7 +983,7 @@ Content-Security-Policy:
 <script nonce="abc123">
   /* This inline script is allowed */
 <\/script>`,
-      followup:['What is the difference between CSP and CORS?','How do you deploy CSP without breaking the site?','What does unsafe-inline mean in CSP?']
+      followup:[{q:'What is the difference between CSP and CORS?',a:'CSP (Content Security Policy) is a server directive that restricts what resources the <em>browser</em> is allowed to load on a page — it protects against XSS. CORS (Cross-Origin Resource Sharing) restricts cross-origin JavaScript from reading API responses — it protects the server. They solve different security problems and are used together.'},{q:'How do you deploy CSP without breaking the site?',a:'Start with <code>Content-Security-Policy-Report-Only</code> mode — policies are evaluated and violations logged to <code>report-uri</code> but nothing is blocked. Analyze violation reports to identify all legitimate resource origins. Incrementally tighten the policy over days, then switch to the enforcing <code>Content-Security-Policy</code> header.'},{q:'What does unsafe-inline mean in CSP?',a:'<code>unsafe-inline</code> allows inline <code>&lt;script&gt;</code> tags, inline event handlers (<code>onclick="..."</code>), and <code>javascript:</code> URLs. It significantly weakens CSP against XSS since any injected inline script would run. Use nonces (<code>nonce-xyz</code>) or hashes to allow specific inline scripts without blanket unsafe-inline permission.'}]
     },
     {
       id:'h4_6',
@@ -1007,7 +1007,7 @@ result.addEventListener('change', () => {
 if (result.state !== 'denied') {
   navigator.geolocation.getCurrentPosition(success, error);
 }`,
-      followup:['How is Permissions API different from actually requesting a permission?','Can you use the Permissions API to request camera?','What happens when a user denies a permission?']
+      followup:[{q:'How is Permissions API different from actually requesting a permission?',a:'The Permissions API only reads the current state — it never shows a browser permission prompt. Use it to decide <em>whether</em> to request. The actual prompt is triggered by calling the specific API (e.g. <code>getUserMedia</code> for camera, <code>Notification.requestPermission()</code> for notifications).'},{q:'Can you use the Permissions API to request camera?',a:'No. <code>navigator.permissions.query({ name: "camera" })</code> only checks the state without requesting. To actually request camera access, call <code>navigator.mediaDevices.getUserMedia({ video: true })</code> — that triggers the browser prompt. Use the Permissions API first to avoid prompting users who already denied.'},{q:'What happens when a user denies a permission?',a:'The state becomes <code>"denied"</code>. Future calls to <code>navigator.permissions.query()</code> return <code>"denied"</code> immediately with no prompt. The user must manually reset the permission in browser site settings. Best practice: explain the value clearly before requesting, and always provide a graceful fallback when denied.'}]
     }
   ]
 };
@@ -1586,7 +1586,7 @@ function renderQA(containerId, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${q.a}</div>
         ${q.code?`<div class="cb"><div class="cbl">HTML</div><pre>${esc(q.code)}</pre></div>`:''}
-        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${q.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>
   `).join('');

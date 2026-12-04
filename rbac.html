@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RBAC – Interview Prep | Baljeet Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fffbf0;--surface:#ffffff;--border:#fed7aa;
+  --text:#431407;--text2:#7c2d12;
+  --l1:#0f9d58;--l1s:#d4f5e9;--l2:#ea580c;--l2s:#ffedd5;
+  --l3:#ca8a04;--l3s:#fef9c3;--l4:#7c3aed;--l4s:#ede9fe;
+  --gold:#d97706;--red:#dc2626;--green:#0f9d58;--blue:#2563eb;
+  --code:#0a1628;--sb:#1c0a00;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --shadow-h:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+}
+body{font-family:'Patrick Hand','Comic Sans MS',cursive;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:16px;line-height:1.78}
+#sb{width:260px;min-width:260px;background:var(--sb);color:#e2e8f0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06)}
+#sb::-webkit-scrollbar{width:4px}
+#sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo h2{font-family:'Caveat',cursive;font-size:22px;color:#fb923c;display:flex;align-items:center;gap:8px}
+.sb-logo p{font-size:12px;color:rgba(255,255,255,.35);margin-top:3px}
+.sb-sec{padding:14px 16px 6px}
+.sb-sec label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px;font-weight:600}
+.skill-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.25);border-radius:8px;font-size:14px;color:#fb923c;font-family:'Patrick Hand',cursive;margin-bottom:4px}
+.skill-pill a{color:rgba(255,255,255,.35);font-size:12px;text-decoration:none;margin-left:auto}
+.skill-pill a:hover{color:rgba(255,255,255,.6)}
+.lbtn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:none;border:none;border-radius:8px;color:rgba(255,255,255,.65);font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;margin-bottom:3px;transition:all .2s;text-align:left}
+.lbtn:hover,.lbtn.on{background:rgba(255,255,255,.08);color:#fff}
+.badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.lbtn-pct{margin-left:auto;font-size:11px;color:rgba(255,255,255,.3)}
+.prog-wrap{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+.prog-wrap label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);display:block;margin-bottom:8px}
+.pbar-bg{background:rgba(255,255,255,.08);border-radius:10px;height:6px;margin-bottom:6px}
+.pbar{height:100%;background:#fb923c;border-radius:10px;transition:width .4s;width:0%}
+#ptxt{font-size:12px;color:rgba(255,255,255,.4)}
+.reset-btn{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Patrick Hand',cursive;transition:all .2s}
+.reset-btn:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+#main{margin-left:260px;flex:1;min-height:100vh;overflow-x:hidden}
+#cont{padding:28px 36px 60px;max-width:100%;overflow:hidden}
+.lc{display:none}.lc.on{display:block}
+.lvl-banner{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;margin-bottom:24px;border:1.5px solid}
+.lvl-banner[data-l="1"]{border-color:var(--l1);background:var(--l1s);color:var(--l1)}
+.lvl-banner[data-l="2"]{border-color:var(--l2);background:var(--l2s);color:var(--l2)}
+.lvl-banner[data-l="3"]{border-color:var(--l3);background:var(--l3s);color:var(--l3)}
+.lvl-banner[data-l="4"]{border-color:var(--l4);background:var(--l4s);color:var(--l4)}
+.lvl-banner h2{font-family:'Caveat',cursive;font-size:22px}
+.lvl-banner p{font-size:13px;color:var(--text2);margin-top:2px}
+.stats{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;min-width:88px;box-shadow:var(--shadow)}
+.sn{font-family:'Caveat',cursive;font-size:26px;color:var(--text);display:block}
+.sl{font-size:12px;color:var(--text2)}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.sec-hdr h2{font-family:'Caveat',cursive;font-size:22px;color:var(--text);padding-bottom:3px;border-bottom:2.5px solid var(--text)}
+.sec-hdr .ic{font-size:20px}
+.r{color:var(--red);font-weight:600}.g{color:var(--green);font-weight:600}.b{color:var(--blue);font-weight:600}
+.hy{background:#fef08a;padding:1px 4px;border-radius:3px}
+.qc{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.qc:hover{transform:translateX(3px);box-shadow:var(--shadow-h)}
+.qc[data-level="1"]{border-left:4px solid var(--l1)}.qc[data-level="2"]{border-left:4px solid var(--l2)}
+.qc[data-level="3"]{border-left:4px solid var(--l3)}.qc[data-level="4"]{border-left:4px solid var(--l4)}
+.qc.bkd{box-shadow:0 0 0 2px var(--gold),var(--shadow)}
+.qc.done .qq{text-decoration:line-through;opacity:.55}
+.qc.hidden{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none}
+.qn{width:28px;height:28px;border-radius:7px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-family:'Caveat',cursive;font-weight:600}
+.qc[data-level="1"] .qn{background:var(--l1)}.qc[data-level="2"] .qn{background:var(--l2)}
+.qc[data-level="3"] .qn{background:var(--l3)}.qc[data-level="4"] .qn{background:var(--l4)}
+.qq{font-family:'Caveat',cursive;font-size:17px;flex:1;line-height:1.4}
+.qacts{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.imp-tag{background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Patrick Hand',cursive;white-space:nowrap}
+.bkbtn,.dnbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .2s}
+.bkbtn:hover,.dnbtn:hover{transform:scale(1.3)}
+.arr{font-size:11px;color:var(--text2);transition:transform .3s;margin-left:2px}
+.qc.open .arr{transform:rotate(90deg)}
+.qb{display:none;padding:4px 16px 16px;border-top:1px solid var(--border)}
+.qc.open .qb{display:block}
+.al{display:block;font-family:'Caveat',cursive;font-size:14px;color:var(--green);margin:10px 0 6px;font-weight:600}
+.ans{margin-bottom:8px;overflow-x:auto}
+.ans table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;min-width:360px}
+.ans th,.ans td{padding:7px 10px;border:1px solid var(--border);text-align:left}
+.ans th{background:rgba(0,0,0,.04)}
+.ans code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.cb{background:var(--code);border-radius:10px;padding:16px 18px;margin:10px 0;overflow-x:auto;position:relative;max-width:100%}
+.cb pre{font-family:'Courier New',Courier,monospace;font-size:13px;color:#abb2bf;white-space:pre;line-height:1.65;display:inline-block;min-width:100%}
+.cbl{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);font-size:11px;padding:2px 9px;border-radius:8px;font-family:'Patrick Hand',cursive;pointer-events:none}
+.fu{margin-top:10px;padding:10px 14px;background:rgba(234,88,12,.05);border-left:3px solid var(--l2);border-radius:0 8px 8px 0}
+.fu p{font-family:'Caveat',cursive;font-size:14px;color:#ea580c;margin-bottom:5px;font-weight:600}
+.fu li{font-size:14px;margin-bottom:3px;color:var(--text2)}
+.cp{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--text);color:#fff;cursor:pointer}
+.cph h3{font-family:'Caveat',cursive;font-size:17px}
+.diff-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-family:'Patrick Hand',cursive;font-weight:600}
+.easy{background:#0f9d58;color:#fff}.med{background:#d97706;color:#fff}.hard{background:#c0392b;color:#fff}
+.cpb{display:none;padding:16px;overflow:hidden}
+.cp.open .cpb{display:block}
+.cx{display:inline-block;background:rgba(0,0,0,.06);border-radius:5px;padding:3px 10px;font-size:13px;margin:5px 3px 0 0}
+.trk{background:var(--surface);border:1.5px solid #fed7aa;border-left:4px solid #ea580c;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.trk .tq{font-family:'Caveat',cursive;font-size:17px;color:#c2410c;margin-bottom:6px;font-weight:600}
+.rem{background:var(--surface);border:1.5px solid #bbf7d0;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.rem h3{font-family:'Caveat',cursive;font-size:19px;color:var(--green);margin-bottom:10px}
+.rem li{margin-bottom:5px}
+.rem code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.mst{background:var(--surface);border:1.5px dashed #fca5a5;border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.mst h3{font-family:'Caveat',cursive;font-size:19px;color:var(--red);margin-bottom:10px}
+.mst li{margin-bottom:5px}
+.mst code{font-family:'Courier New',monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:13px}
+.tip{background:var(--surface);border:1.5px solid #fde68a;border-radius:10px;padding:14px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.tip h3{font-family:'Caveat',cursive;font-size:17px;color:var(--gold);margin-bottom:6px}
+#nores{text-align:center;padding:48px;font-family:'Caveat',cursive;font-size:22px;color:var(--text2);display:none}
+@media(max-width:768px){#sb{transform:translateX(-260px);transition:transform .3s}#sb.open{transform:translateX(0)}#main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--text);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{#sb,#mob,.qacts,.arr{display:none!important}#main{margin-left:0}.qb,.cpb{display:block!important}body{background:#fff}.qc{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sb-logo"><h2>🛡️ Interview Prep</h2><p>Baljeet Singh · Senior Engineer</p></div>
+  <div class="sb-sec">
+    <label>Skill</label>
+    <div class="skill-pill">🛡️ RBAC <a href="authentication.html">← Auth</a></div>
+  </div>
+  <div class="sb-sec">
+    <label>Levels</label>
+    <button class="lbtn on" onclick="go(1)"><span class="badge b1">1</span>Beginner<span class="lbtn-pct" id="pct1"></span></button>
+    <button class="lbtn" onclick="go(2)"><span class="badge b2">2</span>Intermediate<span class="lbtn-pct" id="pct2"></span></button>
+    <button class="lbtn" onclick="go(3)"><span class="badge b3">3</span>Advanced<span class="lbtn-pct" id="pct3"></span></button>
+    <button class="lbtn" onclick="go(4)"><span class="badge b4">4</span>Expert<span class="lbtn-pct" id="pct4"></span></button>
+  </div>
+  <div class="prog-wrap">
+    <label>Overall Progress</label>
+    <div class="pbar-bg"><div class="pbar" id="pb"></div></div>
+    <div id="ptxt">0 / 0 done</div>
+    <button class="reset-btn" onclick="resetProg()">↺ Reset Progress</button>
+  </div>
+</nav>
+<main id="main">
+  <div id="cont">
+    <div class="lc on" id="lc1">
+      <div class="lvl-banner" data-l="1"><span style="font-size:28px">🌱</span><div><h2>Level 1 – Beginner</h2><p>Roles, permissions, users, ACL vs RBAC, least privilege</p></div></div>
+      <div class="stats" id="st1"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa1"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp1"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Hardcoding roles in <code>if</code> statements throughout the codebase</li>
+        <li>Checking roles instead of permissions (should check <em>what</em>, not <em>who</em>)</li>
+        <li>Not applying least privilege — giving admin role because it's "easier"</li>
+        <li>Forgetting to check authorization after authentication (401 vs 403)</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>RBAC = Users → Roles → Permissions (not Users → Permissions directly)</li>
+        <li>Check permissions, not roles: <code>can('delete', 'post')</code> not <code>if role === 'admin'</code></li>
+        <li>Principle of least privilege: grant minimum access needed</li>
+        <li>401 = not authenticated; 403 = authenticated but not authorized</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc2">
+      <div class="lvl-banner" data-l="2"><span style="font-size:28px">⚙️</span><div><h2>Level 2 – Intermediate</h2><p>Role inheritance, permission scopes, DB schema, multi-tenancy</p></div></div>
+      <div class="stats" id="st2"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa2"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp2"></div>
+      <div class="mst"><h3>⚠️ Common Mistakes</h3><ul>
+        <li>Storing permissions in JWT — stale after role changes (use short expiry or DB check)</li>
+        <li>No permission caching — hitting DB on every request</li>
+        <li>Shared roles across tenants in multi-tenant apps</li>
+        <li>Not testing authorization logic — it's as important as business logic</li>
+      </ul></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>DB schema: users ↔ roles (many-to-many), roles ↔ permissions (many-to-many)</li>
+        <li>Scope: <code>read:own</code> vs <code>read:any</code> — user can only do it to their own resources vs all</li>
+        <li>Hierarchical RBAC: child roles inherit parent permissions</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc3">
+      <div class="lvl-banner" data-l="3"><span style="font-size:28px">🔥</span><div><h2>Level 3 – Advanced</h2><p>ABAC, row-level security, CASL, Casbin, ReBAC, permission caching</p></div></div>
+      <div class="stats" id="st3"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa3"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp3"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Interview Questions</h2></div>
+      <div id="trk3"></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>ABAC = policies on attributes (user.dept === resource.dept) — more flexible than RBAC</li>
+        <li>Row-Level Security enforces data access at the DB layer, not just API layer</li>
+        <li>CASL = isomorphic authorization library for JS (works in browser and Node)</li>
+        <li>ReBAC (Zanzibar) = permissions based on relationships in a graph (owner, editor, viewer)</li>
+      </ul></div>
+    </div>
+    <div class="lc" id="lc4">
+      <div class="lvl-banner" data-l="4"><span style="font-size:28px">🏆</span><div><h2>Level 4 – Expert / Senior Engineer</h2><p>OPA, Zanzibar, audit logging, fine-grained authz at scale</p></div></div>
+      <div class="stats" id="st4"></div>
+      <div class="sec-hdr"><span class="ic">❓</span><h2>Interview Q &amp; A</h2></div>
+      <div id="qa4"></div>
+      <div class="sec-hdr"><span class="ic">💻</span><h2>Coding Problems</h2></div>
+      <div id="cp4"></div>
+      <div class="sec-hdr"><span class="ic">🎯</span><h2>Tricky Senior Engineer Questions</h2></div>
+      <div id="trk4"></div>
+      <div class="tip"><h3>💡 Senior Interview Tip</h3><p>Distinguish authorization models by complexity: RBAC for most apps, ABAC when context matters (time, location, attributes), ReBAC (Zanzibar/SpiceDB) for collaborative/social systems. Know OPA for infrastructure policy. Always think about auditability — who changed what permission, when, and why.</p></div>
+      <div class="rem"><h3>✅ Remember</h3><ul>
+        <li>OPA = Open Policy Agent — policy-as-code (Rego language), decoupled from application logic</li>
+        <li>Google Zanzibar = tuple-based ReBAC used by Google Drive, YouTube, Maps</li>
+        <li>Coarse-grained: can user access this endpoint? Fine-grained: can user edit this specific row?</li>
+        <li>Audit log every authz decision: principal, action, resource, outcome, timestamp</li>
+      </ul></div>
+    </div>
+    <div id="nores">No questions match your search 🔍</div>
+  </div>
+</main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+<script>
+const QA = {
+1:[
+  {id:'rb1_1',q:'What is RBAC (Role-Based Access Control)?',imp:true,
+   a:`RBAC is an access control model where permissions are assigned to <strong>roles</strong>, and users are assigned to roles — not given permissions directly.<br><br>
+   <div class="cb"><pre>Users → Roles → Permissions
+  Baljeet → [admin, editor]
+  admin   → [create, read, update, delete]
+  editor  → [create, read, update]</pre><span class="cbl">Model</span></div>
+   <strong>Benefits:</strong><br>
+   • Easier to manage — change a role's permissions, all users update automatically<br>
+   • Auditable — clear who has what access<br>
+   • Scales — adding a new user = assign role(s), not rebuild permissions<br>
+   • Separation of duties — no single role has all permissions`,
+   followup:[{q:'What are the RBAC models (flat, hierarchical, constrained)?',a:'NIST defines 4 levels: Flat RBAC (users, roles, permissions — no hierarchy), Hierarchical RBAC (roles inherit from parent roles), Constrained RBAC (adds separation-of-duty constraints so conflicting roles cannot be held together), and Symmetric Constrained RBAC (adds both static and dynamic constraints). Most real applications implement flat or hierarchical RBAC.'}]},
+
+  {id:'rb1_2',q:'What is the difference between authentication and authorization?',imp:true,
+   a:`<strong>Authentication</strong> — <span class="b">Who are you?</span> Verify identity (login, JWT, session).<br>
+   <strong>Authorization</strong> — <span class="r">What can you do?</span> Verify permissions after identity is confirmed.<br><br>
+   RBAC is purely an <em>authorization</em> mechanism — it assumes authentication has already happened.<br><br>
+   HTTP status codes: <code>401 Unauthorized</code> = not authenticated. <code>403 Forbidden</code> = authenticated but not authorized.<br><br>
+   Always authenticate first, then authorize. Never skip the authorization step just because someone is logged in.`,
+   followup:[{q:'What is ABAC?',a:'ABAC (Attribute-Based Access Control) grants access based on attributes of the user, resource, and environment — not just roles. Example: "allow if user.department === resource.department AND current time is business hours." It is more expressive than RBAC but more complex to manage.'},{q:'What is a policy decision point (PDP)?',a:'A PDP is the component that evaluates an authorization request against policies and returns a permit/deny decision. In simple RBAC it is middleware or a function; in OPA/XACML it is a dedicated service. The PDP is separate from the Policy Enforcement Point (PEP), which enforces the decision at the application boundary.'}]},
+
+  {id:'rb1_3',q:'What are roles and permissions? How do they differ?',
+   a:`<strong>Permission</strong> — a specific action on a specific resource: <code>post:delete</code>, <code>user:read</code>, <code>invoice:approve</code>.<br>
+   <strong>Role</strong> — a named collection of permissions: <code>admin</code>, <code>editor</code>, <code>viewer</code>.<br><br>
+   <div class="ans"><table><tr><th>Concept</th><th>Example</th><th>Who assigns it</th></tr>
+   <tr><td>Permission</td><td><code>article:publish</code></td><td>Developer (in code/DB)</td></tr>
+   <tr><td>Role</td><td><code>editor</code> = [article:read, article:write, article:publish]</td><td>Admin/developer</td></tr>
+   <tr><td>User-Role assignment</td><td>Baljeet → editor</td><td>Admin at runtime</td></tr>
+   </table></div>
+   Key principle: check <span class="g">permissions</span> in code, not roles — it makes the system more flexible and testable.`,
+   followup:[{q:'How granular should permissions be?',a:'Granular enough to support least privilege without causing role explosion. A good rule: one permission per distinct action on a resource (e.g. article:read, article:write, article:delete). Avoid mega-permissions like article:all that bypass least privilege, but also avoid micro-permissions that require hundreds of separate checks per request.'}]},
+
+  {id:'rb1_4',q:'What is the difference between RBAC and ACL (Access Control Lists)?',
+   a:`<div class="ans"><table><tr><th></th><th>ACL</th><th>RBAC</th></tr>
+   <tr><td>Structure</td><td>Permission per user per resource</td><td>Permission via roles</td></tr>
+   <tr><td>Scales to N users?</td><td>❌ N×M entries</td><td>✅ N roles, M users</td></tr>
+   <tr><td>Use case</td><td>File systems (Unix permissions), fine-grained object access</td><td>Application-level access, enterprise systems</td></tr>
+   <tr><td>Example</td><td>user_123 can READ file_456</td><td>user_123 has role editor; editors can read files</td></tr>
+   </table></div>
+   ACL = per-object permissions (great for Google Drive "share with specific person"). RBAC = role-based (great for apps with defined user types).`,
+   followup:[{q:'When would you combine RBAC with ACL?',a:'Combine them when you need coarse-grained role control AND fine-grained per-resource access. Example: an admin role (RBAC) can share any document, but specific documents can be shared with specific users (ACL). Google Drive uses this pattern — workspace roles set coarse access, per-file ACL entries control individual sharing.'}]},
+
+  {id:'rb1_5',q:'What is the principle of least privilege?',imp:true,
+   a:`Every user, process, or system should have the <strong>minimum access</strong> required to do its job — nothing more.<br><br>
+   <strong>In RBAC:</strong><br>
+   • Don't assign admin role because it's "convenient"<br>
+   • Create specific roles for specific tasks<br>
+   • Time-limited elevated access (just-in-time privilege)<br>
+   • Regular access reviews — remove unused permissions<br><br>
+   <strong>Examples of violations:</strong><br>
+   • Giving all developers write access to production DB<br>
+   • Single service account with admin rights to all services<br>
+   • App user with <code>DROP TABLE</code> permission when it only needs <code>SELECT</code>`,
+   followup:[{q:'What is just-in-time (JIT) access?',a:'JIT access grants elevated permissions only when needed and for a limited time — then revokes them automatically. Example: a developer requests production DB access for a 1-hour incident investigation, it is approved, used, and auto-revoked. Tools include AWS IAM temporary credentials, HashiCorp Vault, and PagerDuty break-glass access.'},{q:'What is privilege creep?',a:'Privilege creep is the gradual accumulation of access rights beyond what is currently needed, usually because permissions are granted and never removed. A developer joins one team (gets role A), moves to another (gets role B), and retains both. Regular access reviews (quarterly) catch and remove stale permissions.'}]},
+
+  {id:'rb1_6',q:'How do you implement basic role checks in Express.js?',
+   a:`<div class="cb"><pre>// Middleware: check user has required role
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ error: 'Not authenticated' });
+    const hasRole = roles.some(r => req.user.roles.includes(r));
+    if (!hasRole) return res.status(403).json({ error: 'Insufficient permissions' });
+    next();
+  };
+}
+
+// Middleware: check user has required permission
+function can(permission) {
+  return (req, res, next) => {
+    const userPerms = req.user?.permissions || [];
+    if (!userPerms.includes(permission)) {
+      return res.status(403).json({ error: \`Missing permission: \${permission}\` });
+    }
+    next();
+  };
+}
+
+// Routes
+app.delete('/posts/:id', authenticate, can('post:delete'), deletePost);
+app.get('/admin', authenticate, requireRole('admin', 'superadmin'), adminPanel);</pre><span class="cbl">JS</span></div>
+   Prefer checking <strong>permissions</strong> over roles — it's more flexible and testable.`,
+   followup:[{q:'How do you load permissions without hitting the DB on every request?',a:'Cache user permissions in Redis on first lookup (key: perms:{userId}, TTL 5-15 min). Optionally embed a compact permissions list in the JWT (keep tokens short-lived to avoid stale data). On role changes, explicitly delete the cache key. This converts an expensive multi-join SQL query into a single O(1) Redis GET on every subsequent request.'}]},
+
+  {id:'rb1_7',q:'What is the difference between RBAC and ABAC (Attribute-Based Access Control)?',
+   a:`<div class="ans"><table><tr><th></th><th>RBAC</th><th>ABAC</th></tr>
+   <tr><td>Decision based on</td><td>User's role</td><td>Attributes of user, resource, environment</td></tr>
+   <tr><td>Flexibility</td><td>Moderate</td><td>Very high</td></tr>
+   <tr><td>Complexity</td><td>Low-Medium</td><td>High</td></tr>
+   <tr><td>Example rule</td><td>admin can delete posts</td><td>user can read record if user.dept === record.dept AND time is business hours</td></tr>
+   </table></div>
+   ABAC can express: "managers can approve expense reports under £500 during business hours from the UK" — RBAC cannot express this cleanly without many roles.`,
+   followup:[{q:'What is PBAC (Policy-Based Access Control)?',a:'PBAC uses explicit, auditable policy rules (if-then over any combination of attributes) managed centrally rather than scattered through application code. OPA (Open Policy Agent) with the Rego language is the leading PBAC implementation. It is better than RBAC when rules change frequently, need independent versioning, or must be audited by compliance teams.'}]},
+
+  {id:'rb1_8',q:'What are common roles in a typical web application?',
+   a:`<strong>Typical role hierarchy (least to most privileged):</strong><br>
+   • <strong>Guest/Anonymous</strong> — public read access, no auth required<br>
+   • <strong>User/Member</strong> — can read/create/edit their own content<br>
+   • <strong>Moderator</strong> — can review/approve/reject others' content<br>
+   • <strong>Editor</strong> — full content management, no user admin<br>
+   • <strong>Admin</strong> — user management, role assignment, settings<br>
+   • <strong>Super Admin</strong> — platform-level config, can't be locked out<br><br>
+   SaaS apps add: <strong>Owner</strong> (billing, org settings), <strong>Billing Admin</strong>, custom roles per workspace.`,
+   followup:[{q:'How do you handle the "super admin" bootstrap problem (first user)?',a:'Common approaches: (1) seed the DB with a default admin user during deployment using an env var for the hashed password, (2) use a BOOTSTRAP_ADMIN_EMAIL env var — the first registration with that email is auto-promoted to super admin, (3) run a one-time CLI script server-side: node scripts/create-admin.js. Always disable the bootstrap mechanism after first use to prevent exploitation.'}]}
+],
+2:[
+  {id:'rb2_1',q:'What is hierarchical RBAC? How does role inheritance work?',
+   a:`Hierarchical RBAC allows roles to inherit permissions from parent roles — no need to duplicate permissions.<br><br>
+   <div class="cb"><pre>// Role hierarchy
+guest     → [read]
+user      → [read, write] (inherits guest + adds write)
+editor    → [read, write, publish] (inherits user + adds publish)
+admin     → [read, write, publish, delete, manage_users] (inherits editor + adds more)
+
+// Implementation
+const ROLE_HIERARCHY = {
+  guest:  ['read'],
+  user:   ['read', 'write'],
+  editor: ['read', 'write', 'publish'],
+  admin:  ['read', 'write', 'publish', 'delete', 'manage_users']
+};
+
+function getPermissions(role) {
+  return ROLE_HIERARCHY[role] || [];
+}
+
+// Or computed inheritance:
+function getAllPermissions(role) {
+  const direct = ROLE_HIERARCHY[role] || [];
+  const parentRole = ROLE_PARENTS[role]; // e.g. editor → user
+  return parentRole ? [...getAllPermissions(parentRole), ...direct] : direct;
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is NIST RBAC Level 2 (Hierarchical RBAC)?',a:'NIST RBAC Level 2 formalizes role hierarchies where senior roles inherit all permissions of junior roles. There are two variants: General Hierarchy (a DAG — a role can inherit from multiple parents) and Limited Hierarchy (a tree — each role has at most one parent). This maps naturally to org charts: a manager role inherits all employee permissions plus additional management ones.'}]},
+
+  {id:'rb2_2',q:'What are permission scopes? Explain read:own vs read:any.',imp:true,
+   a:`Scopes add ownership context to permissions — allowing users to operate on their own resources vs any resource.<br><br>
+   <div class="cb"><pre>// Permission format: action:scope
+const PERMISSIONS = {
+  viewer:  ['read:any'],
+  author:  ['read:any', 'write:own', 'delete:own'],
+  editor:  ['read:any', 'write:any', 'delete:own'],
+  admin:   ['read:any', 'write:any', 'delete:any']
+};
+
+// Middleware using scope
+function can(action) {
+  return async (req, res, next) => {
+    const perms = req.user.permissions;
+    const anyPerm = \`\${action}:any\`;
+    const ownPerm = \`\${action}:own\`;
+
+    if (perms.includes(anyPerm)) return next(); // can do to anything
+
+    if (perms.includes(ownPerm)) {
+      // Must verify ownership
+      const resource = await loadResource(req.params.id);
+      if (resource.userId !== req.user.id) {
+        return res.status(403).json({ error: 'You can only modify your own resources' });
+      }
+      return next();
+    }
+    res.status(403).json({ error: 'Missing permission' });
+  };
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you handle group ownership (not just individual)?',a:'Add a group_id to resources and check group membership: resource.groupId IN (SELECT group_id FROM group_members WHERE user_id = req.user.id). Or use a collaborators table that links resources to both individual users and groups. Libraries like CASL and ReBAC systems (SpiceDB) support group-based ownership natively via usersets.'}]},
+
+  {id:'rb2_3',q:'How do you design a database schema for RBAC?',
+   a:`Classic RBAC uses 5 tables with many-to-many relationships:<br><br>
+   <div class="cb"><pre>-- Core tables
+CREATE TABLE users (id SERIAL PRIMARY KEY, email TEXT UNIQUE, ...);
+CREATE TABLE roles (id SERIAL PRIMARY KEY, name TEXT UNIQUE, description TEXT);
+CREATE TABLE permissions (id SERIAL PRIMARY KEY, action TEXT, resource TEXT,
+  UNIQUE(action, resource)); -- e.g. action='delete', resource='post'
+
+-- Junction tables
+CREATE TABLE user_roles (user_id INT REFERENCES users, role_id INT REFERENCES roles,
+  PRIMARY KEY(user_id, role_id));
+CREATE TABLE role_permissions (role_id INT REFERENCES roles, permission_id INT REFERENCES permissions,
+  PRIMARY KEY(role_id, permission_id));
+
+-- Query: get all permissions for a user
+SELECT DISTINCT p.action, p.resource
+FROM users u
+JOIN user_roles ur ON u.id = ur.user_id
+JOIN roles r ON ur.role_id = r.id
+JOIN role_permissions rp ON r.id = rp.role_id
+JOIN permissions p ON rp.permission_id = p.id
+WHERE u.id = $1;</pre><span class="cbl">SQL</span></div>`,
+   followup:[{q:'How do you cache this query result?',a:'Cache the flat permission array in Redis using perms:{userId} as the key with a TTL of 5-15 minutes. On cache miss, run the multi-join query and store the result. Invalidate the key whenever the user\'s roles change. For even faster access, embed the permissions array in the JWT payload using short-lived tokens (5-15 min) to prevent stale data.'}]},
+
+  {id:'rb2_4',q:'What is resource-based authorization vs role-based?',
+   a:`<strong>Role-based:</strong> Decision based on the user's role — "is this user an admin?"<br>
+   <strong>Resource-based:</strong> Decision based on the user's relationship to a specific resource — "is this user the owner of this post?"<br><br>
+   <div class="cb"><pre>// Role-based check (coarse)
+if (user.role === 'admin') allowDelete();
+
+// Resource-based check (fine-grained)
+const post = await Post.findById(postId);
+if (post.authorId === user.id || user.role === 'admin') allowDelete();
+
+// Best practice: combine both
+function canDeletePost(user, post) {
+  if (user.permissions.includes('post:delete:any')) return true;
+  if (user.permissions.includes('post:delete:own') && post.authorId === user.id) return true;
+  return false;
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is PBAC?',a:'PBAC (Policy-Based Access Control) uses explicit if-then policy rules over any combination of attributes, managed centrally. OPA with Rego is the leading PBAC tool. Compared to RBAC, PBAC is better for complex, frequently-changing rules that need to be versioned and audited independently of application code.'}]},
+
+  {id:'rb2_5',q:'How do you handle RBAC in a multi-tenant SaaS application?',
+   a:`Multi-tenant RBAC: users have roles <em>within an organisation</em>, not globally.<br><br>
+   <div class="cb"><pre>-- Multi-tenant schema
+CREATE TABLE org_members (
+  org_id INT REFERENCES organisations,
+  user_id INT REFERENCES users,
+  role TEXT, -- 'owner', 'admin', 'member', 'viewer'
+  PRIMARY KEY(org_id, user_id)
+);
+
+-- Permission check includes org context
+async function canInOrg(userId, orgId, permission) {
+  const { role } = await db.query(
+    'SELECT role FROM org_members WHERE user_id=$1 AND org_id=$2',
+    [userId, orgId]
+  );
+  return getPermissions(role).includes(permission);
+}
+
+// Middleware
+function requireOrgPerm(permission) {
+  return async (req, res, next) => {
+    const { orgId } = req.params;
+    if (!await canInOrg(req.user.id, orgId, permission)) {
+      return res.status(403).json({ error: 'Insufficient org permissions' });
+    }
+    next();
+  };
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How do you handle cross-org admin (platform super admin)?',a:'Add a platform_admin boolean or a separate platform_roles table on the user record. In the permission check middleware, before checking org membership, check if the user is a platform admin and short-circuit to allow. Never mix platform-admin checks with org-role logic — keep them in separate code paths to avoid privilege escalation bugs.'}]},
+
+  {id:'rb2_6',q:'How do you implement RBAC permission checks in a React frontend?',
+   a:`Frontend checks are for <strong>UX only</strong> — the real enforcement always happens on the server.<br><br>
+   <div class="cb"><pre>// Permission context hook
+const PermissionContext = createContext(null);
+
+export function PermissionProvider({ user, children }) {
+  const permissions = useMemo(() => new Set(user?.permissions || []), [user]);
+
+  const can = useCallback((action, scope = 'any') => {
+    return permissions.has(\`\${action}:\${scope}\`) || permissions.has(\`\${action}:any\`);
+  }, [permissions]);
+
+  return &lt;PermissionContext.Provider value={{ can }}&gt;{children}&lt;/PermissionContext.Provider&gt;;
+}
+
+export const useCan = () => useContext(PermissionContext);
+
+// Usage in components
+function DeleteButton({ post }) {
+  const { can } = useCan();
+  const isOwner = post.authorId === currentUser.id;
+  const allowed = can('delete', isOwner ? 'own' : 'any');
+
+  if (!allowed) return null; // Hide button entirely
+  return &lt;button onClick={handleDelete}&gt;Delete&lt;/button&gt;;
+}</pre><span class="cbl">JSX</span></div>`,
+   followup:[{q:'Should you show/hide UI elements or just disable them?',a:'Best practice: hide unauthorized elements entirely — do not render them. Disabling them still reveals the feature exists and can confuse users. Exception: if an action is contextually unavailable (not a permissions issue), disable it with a tooltip explaining why. Always enforce authorization on the server regardless — frontend hiding is UX only and not a security control.'}]},
+
+  {id:'rb2_7',q:'What is the difference between static and dynamic roles?',
+   a:`<strong>Static roles</strong> — defined at deploy time in code/config. Fast, simple, inflexible.<br>
+   <div class="cb"><pre>const ROLES = { admin: ['*'], editor: ['read', 'write'] }; // hardcoded</pre><span class="cbl">JS</span></div>
+   <strong>Dynamic roles</strong> — stored in the database, editable at runtime by admins. Flexible, requires DB lookup.<br>
+   <div class="cb"><pre>// Roles and permissions stored in DB
+// Admin can create role "content-moderator" with custom permissions
+// No code deploy required</pre><span class="cbl">JS</span></div>
+   <strong>Recommendation:</strong> Use static roles for core system roles (admin, user), dynamic roles for custom/tenant-specific roles in SaaS platforms.`,
+   followup:[{q:'What is a custom role in Stripe/GitHub? How do they implement it?',a:'Custom roles let organization admins compose a role from a menu of available permissions, stored in the DB at runtime (no code deploy needed). GitHub fine-grained PATs and Stripe custom roles store a permissions JSON array per custom role. The permission check loads the custom role\'s permission set from cache and checks if the required permission is present — identical to static roles, just DB-defined.'}]},
+
+  {id:'rb2_8',q:'What is a permission matrix and how do you design one?',
+   a:`A permission matrix maps roles (rows) to permissions (columns) — a visual and analytical tool.<br><br>
+   <div class="ans"><table><tr><th>Permission</th><th>Guest</th><th>User</th><th>Editor</th><th>Admin</th></tr>
+   <tr><td>article:read</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+   <tr><td>article:write</td><td>❌</td><td>own</td><td>any</td><td>any</td></tr>
+   <tr><td>article:publish</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+   <tr><td>article:delete</td><td>❌</td><td>own</td><td>own</td><td>any</td></tr>
+   <tr><td>user:manage</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+   </table></div>
+   Build this matrix before coding — it's your authorization contract. Store it in DB for dynamic RBAC.`}
+],
+3:[
+  {id:'rb3_1',q:'What is ABAC? When should you use it over RBAC?',imp:true,
+   a:`ABAC (Attribute-Based Access Control) makes decisions based on <strong>attributes</strong> of the subject (user), resource, action, and environment — not just roles.<br><br>
+   <div class="cb"><pre>// RBAC can't express this easily:
+// "Doctors can read patient records only for patients in their department,
+//  and only during their shift hours"
+
+// ABAC policy (pseudo-code):
+allow if:
+  user.role == 'doctor'
+  AND resource.department == user.department
+  AND currentTime >= user.shiftStart
+  AND currentTime <= user.shiftEnd
+
+// In code (ABAC-style check):
+function canReadRecord(user, record, now) {
+  return user.role === 'doctor'
+    && record.department === user.department
+    && now >= user.shiftStart
+    && now <= user.shiftEnd;
+}</pre><span class="cbl">JS</span></div>
+   Use ABAC when: access depends on context (time, location), resource attributes, or complex conditions RBAC can't express with reasonable role count.`,
+   followup:[{q:'What is PBAC (Policy-Based Access Control)?',a:'PBAC uses explicit policy rules (if-then over any attributes) managed centrally rather than in application code. OPA with Rego is the standard implementation — policies are version-controlled files deployed independently of the app. PBAC sits above ABAC conceptually: ABAC describes what attributes to evaluate, PBAC describes the full policy language and evaluation engine.'}]},
+
+  {id:'rb3_2',q:'What is Row-Level Security (RLS) and how is it implemented?',
+   a:`RLS enforces data access at the <strong>database layer</strong> — users can only see/modify rows they have access to, even if they query the full table.<br><br>
+   <div class="cb"><pre>-- PostgreSQL RLS
+ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
+
+-- Policy: users can only read their own posts
+CREATE POLICY posts_select_own ON posts
+  FOR SELECT
+  USING (author_id = current_setting('app.current_user_id')::int);
+
+-- Policy: admins can read all
+CREATE POLICY posts_select_admin ON posts
+  FOR SELECT
+  USING (current_setting('app.user_role') = 'admin');
+
+-- In Node.js, set context before queries:
+await db.query("SET LOCAL app.current_user_id = $1", [userId]);
+await db.query("SET LOCAL app.user_role = $1", [userRole]);
+const { rows } = await db.query('SELECT * FROM posts'); // RLS applied automatically</pre><span class="cbl">SQL</span></div>
+   RLS is a safety net — even a buggy API layer can't bypass it.`,
+   followup:[{q:'Does RLS affect performance?',a:'Yes, RLS adds a small overhead (typically 5-15%) because the DB evaluates policy conditions on every row scan. Using indexed columns in RLS policies (e.g. author_id) keeps this minimal. Avoid RLS policies that call functions or run subqueries on large unindexed tables.'},{q:'What is Supabase RLS?',a:'Supabase is a Postgres-based BaaS that encourages RLS as the primary authorization layer. It provides an auth.uid() function to reference the authenticated user inside RLS policies, integrated with its JWT-based auth. This allows safe direct client-to-Postgres connections — RLS policies ensure each user can only read and write their own data.'}]},
+
+  {id:'rb3_3',q:'What is CASL? How does it differ from manual permission checks?',
+   a:`CASL is an isomorphic JavaScript authorization library — define abilities once, use in Node.js and React.<br><br>
+   <div class="cb"><pre>const { AbilityBuilder, createMongoAbility } = require('@casl/ability');
+
+// Define abilities based on user role
+function defineAbilityFor(user) {
+  const { can, cannot, build } = new AbilityBuilder(createMongoAbility);
+
+  if (user.role === 'admin') {
+    can('manage', 'all'); // admin can do everything
+  } else if (user.role === 'editor') {
+    can('read', 'Article');
+    can('update', 'Article', { authorId: user.id }); // own articles only
+    cannot('delete', 'Article'); // explicit deny
+  } else {
+    can('read', 'Article');
+  }
+
+  return build();
+}
+
+// Usage
+const ability = defineAbilityFor(user);
+ability.can('update', article); // true/false
+ability.can('delete', 'Article'); // false for editor
+ability.throwUnlessCan('update', article); // throws if cannot</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'How does CASL work in React with @casl/react?',a:'@casl/react provides a Can component and useAbility hook. Wrap the app in AbilityContext.Provider, then use &lt;Can I="update" this={article}&gt; to conditionally render UI. The ability instance is shared via context so server-computed permissions flow to every component. When the user\'s role changes (e.g. after login), rebuild and re-provide the ability instance.'}]},
+
+  {id:'rb3_4',q:'What is Casbin and what policy models does it support?',
+   a:`Casbin is a powerful authorization library supporting multiple access control models via a model file and policy file.<br><br>
+   <div class="cb"><pre>// Model file (rbac_model.conf)
+[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[role_definition]
+g = _, _  // role inheritance
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act
+
+// Policy file (policy.csv)
+p, admin, article, delete
+p, editor, article, write
+g, alice, admin  // alice has admin role
+g, bob, editor   // bob has editor role
+
+// Node.js usage
+const enforcer = await newEnforcer('model.conf', 'policy.csv');
+await enforcer.enforce('alice', 'article', 'delete'); // true
+await enforcer.enforce('bob', 'article', 'delete');   // false</pre><span class="cbl">JS</span></div>
+   Supports: ACL, RBAC, ABAC, RESTful, priority models.`,
+   followup:[{q:'How does Casbin store policies in a DB?',a:'Casbin uses adapters (typeorm-adapter, sequelize-adapter, pg-adapter) to persist policies as rows in a casbin_rule table with columns (ptype, v0, v1, v2, ...). On startup, Casbin loads all rules into memory. For large policy sets, use filtered adapters (load only the relevant tenant\'s rules) and enable auto-save to persist runtime changes immediately.'}]},
+
+  {id:'rb3_5',q:'How do you implement permission caching to avoid DB hits on every request?',
+   a:`Permission lookups are expensive — cache per user, invalidate on role changes.<br><br>
+   <div class="cb"><pre>const redis = require('redis');
+const client = redis.createClient();
+
+const PERM_TTL = 300; // 5 minutes
+
+async function getUserPermissions(userId) {
+  const cacheKey = \`perms:\${userId}\`;
+
+  // Try cache first
+  const cached = await client.get(cacheKey);
+  if (cached) return JSON.parse(cached);
+
+  // Load from DB
+  const { rows } = await db.query(\`
+    SELECT DISTINCT p.action || ':' || p.scope as permission
+    FROM user_roles ur
+    JOIN role_permissions rp ON ur.role_id = rp.role_id
+    JOIN permissions p ON rp.permission_id = p.id
+    WHERE ur.user_id = $1
+  \`, [userId]);
+
+  const permissions = rows.map(r => r.permission);
+  await client.setEx(cacheKey, PERM_TTL, JSON.stringify(permissions));
+  return permissions;
+}
+
+// Invalidate when role changes
+async function assignRole(userId, roleId) {
+  await db.query('INSERT INTO user_roles (user_id, role_id) VALUES ($1,$2)', [userId, roleId]);
+  await client.del(\`perms:\${userId}\`); // bust cache immediately
+}</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is the cache invalidation problem in distributed systems?',a:'In a distributed system (multiple app servers), when server A updates a user\'s role and deletes their Redis cache key, server B\'s local in-memory cache (if any) may still hold stale permissions until TTL expires. Solution: use only Redis (no local in-memory caches), use pub/sub to broadcast invalidation events across nodes, or accept eventual consistency with short TTLs (e.g. 5 min).'}]},
+
+  {id:'rb3_6',q:'What is ReBAC (Relationship-Based Access Control) and Google Zanzibar?',
+   a:`ReBAC = permissions are based on <strong>relationships</strong> between users and resources in a graph.<br><br>
+   <strong>Google Zanzibar</strong> (2019 paper) is Google's global authorization system (used by Drive, Docs, YouTube).<br><br>
+   <div class="cb"><pre>// Zanzibar-style tuples: (object, relation, user)
+doc:readme  #viewer  @alice         // alice is viewer of readme
+doc:readme  #editor  @bob           // bob is editor of readme
+folder:engineering  #viewer  @group:eng  // eng group can view folder
+doc:readme  #parent  folder:engineering  // readme is in engineering folder
+
+// Check: can alice view readme?
+// 1. Direct: (doc:readme, viewer, alice) → YES
+// Or via hierarchy:
+// 2. alice member of eng group?
+// 3. eng group has viewer on folder?
+// 4. readme inherits viewer from folder?</pre><span class="cbl">Model</span></div>
+   Open source implementations: <strong>SpiceDB</strong> (Authzed), <strong>OpenFGA</strong> (Auth0/Okta).`,
+   followup:[{q:'What is SpiceDB?',a:'SpiceDB is an open-source, Zanzibar-inspired authorization database by Authzed. It stores relationship tuples, evaluates permission checks via a schema language (Zed), and exposes a gRPC/HTTP API. It handles eventual consistency via a ZedToken (like Zanzibar\'s zookie). Used in production by Carta, Duolingo, and others as a dedicated authorization service.'},{q:'When would you use ReBAC over RBAC?',a:'Use ReBAC when permissions depend on relationships in a graph that change frequently at runtime — e.g. collaborative document sharing (Alice can edit because Bob shared the folder with her team), organizational hierarchies, or social graphs. RBAC is sufficient when access is fully determined by user type; ReBAC handles the case where the specific relationship between a user and a resource matters.'}]},
+
+  {id:'rb3_7',q:'What is the OWASP Broken Access Control vulnerability?',imp:true,
+   a:`Broken Access Control is OWASP #1 (2021) — the most common security vulnerability in web apps.<br><br>
+   <strong>Common examples:</strong><br>
+   • <strong>IDOR</strong> (Insecure Direct Object Reference) — <code>GET /users/123/documents</code> — change 123 to 124 and see another user's docs<br>
+   • Accessing admin routes without admin role<br>
+   • Privilege escalation — regular user assigning themselves admin role<br>
+   • Missing function-level access control — API endpoint not checking permissions even if UI hides the button<br><br>
+   <div class="cb"><pre>// VULNERABLE — no ownership check
+app.get('/invoices/:id', authenticate, async (req, res) => {
+  const invoice = await Invoice.findById(req.params.id); // anyone's invoice!
+  res.json(invoice);
+});
+
+// SECURE
+app.get('/invoices/:id', authenticate, async (req, res) => {
+  const invoice = await Invoice.findOne({ _id: req.params.id, userId: req.user.id });
+  if (!invoice) return res.status(404).json({ error: 'Not found' });
+  res.json(invoice);
+});</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What is IDOR?',a:'IDOR (Insecure Direct Object Reference) is a vulnerability where an attacker manipulates a resource ID in a URL or request to access another user\'s data — e.g. changing /invoices/123 to /invoices/124. Prevention: always filter DB queries by both the resource ID AND the authenticated user\'s ID, or check ownership explicitly before returning data. Never rely on IDs being unguessable — treat all IDs as public.'}]},
+
+  {id:'rb3_8',q:'How do you handle permission delegation in RBAC?',
+   a:`Permission delegation allows users to grant some of their permissions to others — temporarily or permanently.<br><br>
+   <div class="cb"><pre>// Delegation model
+CREATE TABLE delegations (
+  id SERIAL PRIMARY KEY,
+  grantor_id INT REFERENCES users,  -- who is delegating
+  grantee_id INT REFERENCES users,  -- who receives the delegation
+  permission TEXT,                  -- specific permission being delegated
+  resource_id INT,                  -- optional: scope to specific resource
+  expires_at TIMESTAMP,             -- time-limited delegation
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+// Constraint: can only delegate permissions you actually have
+async function delegate(grantorId, granteeId, permission, expiresAt) {
+  const hasPermission = await userHasPermission(grantorId, permission);
+  if (!hasPermission) throw new Error('Cannot delegate permissions you do not have');
+  await db.query(
+    'INSERT INTO delegations (grantor_id, grantee_id, permission, expires_at) VALUES ($1,$2,$3,$4)',
+    [grantorId, granteeId, permission, expiresAt]
+  );
+}</pre><span class="cbl">JS</span></div>`}
+],
+4:[
+  {id:'rb4_1',q:'How do you design an RBAC system that scales to millions of users?',imp:true,
+   a:`At scale, permission lookups must be fast — the authorization path is on every request.<br><br>
+   <strong>Architecture:</strong><br>
+   1. <strong>Cache aggressively</strong> — Redis cache per user, TTL 5-15 min, invalidate on role change<br>
+   2. <strong>Denormalise permissions</strong> — precompute user→permissions set, store in Redis<br>
+   3. <strong>JWT with short-lived permissions claim</strong> — embed permissions in token (5-15 min TTL)<br>
+   4. <strong>Dedicated auth service</strong> — microservice handles all permission checks, backed by read replica<br>
+   5. <strong>Eventual consistency</strong> — accept slight delay in permission propagation (seconds, not hours)<br><br>
+   <strong>Read replica for permission queries</strong> — write role changes to primary, serve permission checks from replica.<br>
+   <strong>Permission bitmap</strong> — represent permissions as bit flags (uint64) for O(1) bitwise checks.`,
+   followup:[{q:'What is a permission bitmap?',a:'A permission bitmap maps each permission to a bit position in an integer (e.g. READ=1, WRITE=2, DELETE=4, ADMIN=8). A user\'s permissions are stored as a single integer (e.g. 7 = READ+WRITE+DELETE). Checking permission is a bitwise AND: userBits &amp; REQUIRED_BIT !== 0 — O(1) and extremely cache-efficient. Easily serialized into a JWT claim. Best suited for a fixed, small set of known permissions.'}]},
+
+  {id:'rb4_2',q:'What is Open Policy Agent (OPA) and when would you use it?',
+   a:`OPA is a general-purpose policy engine that decouples policy decisions from application code. Policies are written in <strong>Rego</strong> language.<br><br>
+   <div class="cb"><pre># rego policy (example.rego)
+package authz
+
+# Allow if user has the required permission
+allow {
+  permission := input.permission
+  user_permissions := data.users[input.user].permissions
+  user_permissions[_] == permission
+}
+
+# Allow admin access to everything
+allow {
+  data.users[input.user].role == "admin"
+}
+
+# In Node.js, query OPA via HTTP:
+const response = await fetch('http://opa-service:8181/v1/data/authz/allow', {
+  method: 'POST',
+  body: JSON.stringify({
+    input: { user: userId, permission: 'invoice:approve', resource: invoiceId }
+  })
+});
+const { result } = await response.json(); // true or false</pre><span class="cbl">Rego</span></div>
+   Use OPA when: policy logic is complex/frequently changed, policy needs to be audited, or multiple services share policy.`,
+   followup:[{q:'How does OPA integrate with Kubernetes (Gatekeeper)?',a:'OPA Gatekeeper is a Kubernetes admission controller. It intercepts API server requests (create/update resource) and evaluates Rego policies to allow or deny them — e.g. preventing containers from running as root. Gatekeeper uses CRDs: ConstraintTemplate defines the policy, Constraint enforces a specific instance of it. This enforces security and compliance rules at the infrastructure layer without touching application code.'}]},
+
+  {id:'rb4_3',q:'How do you implement audit logging for all authorization decisions?',
+   a:`Every authorization decision (allow AND deny) should be logged for security audit and compliance.<br><br>
+   <div class="cb"><pre>// Authorization audit middleware
+function auditedCan(permission) {
+  return async (req, res, next) => {
+    const allowed = req.user?.permissions?.includes(permission);
+    const auditEntry = {
+      timestamp: new Date().toISOString(),
+      requestId: req.requestId,
+      userId: req.user?.id,
+      action: permission,
+      resource: req.path,
+      resourceId: req.params?.id,
+      outcome: allowed ? 'ALLOWED' : 'DENIED',
+      ip: req.ip,
+      userAgent: req.headers['user-agent']
+    };
+
+    // Write to audit log (async, don't block request)
+    setImmediate(() => auditLog.write(auditEntry));
+
+    if (!allowed) return res.status(403).json({ error: 'Forbidden' });
+    next();
+  };
+}
+
+// Audit log should be:
+// - Append-only (no updates/deletes)
+// - Written to separate storage (not main DB)
+// - Include who, what, where, when, outcome</pre><span class="cbl">JS</span></div>`,
+   followup:[{q:'What compliance standards require authorization audit logs?',a:'SOC 2 (Type II) requires logging access to production systems. GDPR requires logging access to personal data for data subject requests. HIPAA requires audit trails for all PHI access. PCI-DSS requires logging all access to cardholder data. ISO 27001 requires access control audit trails. In practice: log every authorization decision (allow and deny), retain for 1-7 years depending on the standard, and ensure logs are tamper-evident (write-once storage).'}]},
+
+  {id:'rb4_4',q:'What is Google Zanzibar? Why is it influential?',
+   a:`Zanzibar is Google's global authorization system (published 2019) handling <strong>trillions of ACL checks/day</strong> with <10ms latency.<br><br>
+   <strong>Key concepts:</strong><br>
+   • <strong>Namespace</strong> — object type (doc, folder, project)<br>
+   • <strong>Tuple</strong> — (object, relation, user) e.g. <code>doc:readme#viewer@alice</code><br>
+   • <strong>Userset</strong> — a set of users, can reference other relations (recursive)<br>
+   • <strong>Consistency token (zookie)</strong> — prevents "new enemy" problem (stale reads)<br><br>
+   <strong>Influence:</strong> Spawned open-source implementations — <strong>SpiceDB</strong> (Authzed), <strong>OpenFGA</strong> (Auth0), <strong>Warrant</strong>, <strong>Ory Keto</strong>.<br><br>
+   Best suited for collaborative apps (Notion, Google Docs, GitHub) where access depends on relationships in a graph.`,
+   followup:[{q:'What is the "new enemy" problem in distributed authorization?',a:'After revoking user B\'s access to a resource, B could still read a cached (stale) authorization response that says "allowed." In Zanzibar, this is solved by the zookie (consistency token) — a token encoding the minimum DB timestamp that must be observed before evaluating a check, ensuring the check sees the revocation. Without it, a recently-revoked user may briefly continue to access data they should no longer see.'}]},
+
+  {id:'rb4_5',q:'What is the difference between coarse-grained and fine-grained authorization?',
+   a:`<div class="ans"><table><tr><th></th><th>Coarse-Grained</th><th>Fine-Grained</th></tr>
+   <tr><td>Granularity</td><td>Endpoint/feature level</td><td>Row/field/resource level</td></tr>
+   <tr><td>Example</td><td>"Can user access /admin?"</td><td>"Can user edit row 456 in invoices table?"</td></tr>
+   <tr><td>Implementation</td><td>Role check in middleware</td><td>CASL, RLS, Zanzibar, OPA</td></tr>
+   <tr><td>Performance</td><td>Fast (simple role check)</td><td>Slower (resource lookup needed)</td></tr>
+   </table></div>
+   Most applications need <strong>both</strong>: coarse-grained at the route/feature level (API gateway), fine-grained at the data level (application/DB layer). Never rely on coarse-grained alone — it doesn't protect individual records.`,
+   followup:[{q:'How does fine-grained authz affect database query design?',a:'Authorization must be pushed into queries — not applied after fetching — to avoid loading unauthorized rows. Instead of SELECT * FROM posts then filtering in code, use SELECT * FROM posts WHERE author_id = $userId OR id IN (SELECT post_id FROM shares WHERE user_id = $userId). This keeps unauthorized data off the wire entirely. ORM libraries like Prisma support injecting where-clause conditions for this, and RLS handles it automatically at the DB layer.'}]},
+
+  {id:'rb4_6',q:'How do you evolve an RBAC system without breaking existing integrations?',
+   a:`Authorization systems are notoriously hard to change — clients depend on specific roles/permissions.<br><br>
+   <strong>Strategies:</strong><br>
+   1. <strong>Additive changes only</strong> — add new roles/permissions, never remove (alias old names)<br>
+   2. <strong>Permission versioning</strong> — <code>article:delete:v2</code> alongside <code>article:delete</code><br>
+   3. <strong>Deprecation period</strong> — log usage of old permissions, notify integrations, remove after sunset date<br>
+   4. <strong>Shadow mode</strong> — run new policy alongside old, compare decisions, alert on differences<br>
+   5. <strong>Feature flags</strong> — roll out new RBAC logic to percentage of users first<br>
+   6. <strong>Canary deployments</strong> — deploy new policy to 1% of traffic, monitor for 403 spike`}
+],
+};
+
+const CODE = {
+1:[
+  {id:'rbc1_1',title:'Role & Permission Middleware',diff:'easy',
+   desc:'Express middleware for role checks and permission checks.',
+   code:`// Check role (coarse-grained)
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ error: 'Not authenticated' });
+    const hasRole = roles.some(r => (req.user.roles || []).includes(r));
+    if (!hasRole) return res.status(403).json({
+      error: 'Forbidden', required: roles, yours: req.user.roles
+    });
+    next();
+  };
+}
+
+// Check permission (fine-grained — preferred)
+function can(permission) {
+  return (req, res, next) => {
+    const perms = new Set(req.user?.permissions || []);
+    if (!perms.has(permission)) {
+      return res.status(403).json({ error: \`Missing permission: \${permission}\` });
+    }
+    next();
+  };
+}
+
+// Combined: check role OR specific permission
+function canOrRole(permission, ...roles) {
+  return (req, res, next) => {
+    const hasRole = roles.some(r => (req.user?.roles || []).includes(r));
+    const hasPerm = (req.user?.permissions || []).includes(permission);
+    if (!hasRole && !hasPerm) return res.status(403).json({ error: 'Forbidden' });
+    next();
+  };
+}
+
+// Routes
+app.delete('/posts/:id', authenticate, can('post:delete'), deletePost);
+app.get('/admin/users', authenticate, requireRole('admin'), listUsers);
+app.post('/publish', authenticate, canOrRole('article:publish', 'admin'), publish);`,
+   complexity:'O(n) where n = number of roles/permissions (usually tiny)'},
+
+  {id:'rbc1_2',title:'Permission Enum + hasPermission Function',diff:'easy',
+   desc:'Type-safe permissions using constants and a central hasPermission checker.',
+   code:`// Define all permissions as constants (prevents typos)
+const PERMISSIONS = Object.freeze({
+  // Article
+  ARTICLE_READ:    'article:read',
+  ARTICLE_WRITE:   'article:write',
+  ARTICLE_PUBLISH: 'article:publish',
+  ARTICLE_DELETE:  'article:delete',
+  // User
+  USER_READ:       'user:read',
+  USER_MANAGE:     'user:manage',
+  // Billing
+  BILLING_VIEW:    'billing:view',
+  BILLING_MANAGE:  'billing:manage',
+});
+
+// Role to permissions mapping
+const ROLE_PERMISSIONS = {
+  guest:   [PERMISSIONS.ARTICLE_READ],
+  user:    [PERMISSIONS.ARTICLE_READ, PERMISSIONS.ARTICLE_WRITE],
+  editor:  [PERMISSIONS.ARTICLE_READ, PERMISSIONS.ARTICLE_WRITE, PERMISSIONS.ARTICLE_PUBLISH],
+  admin:   Object.values(PERMISSIONS), // all permissions
+};
+
+function getPermissionsForRole(role) {
+  return ROLE_PERMISSIONS[role] || [];
+}
+
+function hasPermission(user, permission) {
+  const perms = new Set(
+    (user.roles || []).flatMap(r => getPermissionsForRole(r))
+  );
+  return perms.has(permission);
+}
+
+// Usage
+const user = { roles: ['editor'] };
+console.log(hasPermission(user, PERMISSIONS.ARTICLE_PUBLISH)); // true
+console.log(hasPermission(user, PERMISSIONS.USER_MANAGE));     // false`,
+   complexity:'O(r×p) where r=roles, p=permissions per role — typically O(1) in practice'},
+
+  {id:'rbc1_3',title:'Route Guard with Ownership Check',diff:'easy',
+   desc:'Middleware that checks both permission and resource ownership.',
+   code:`async function requirePermissionOrOwner(permission, getResource) {
+  return async (req, res, next) => {
+    const user = req.user;
+    if (!user) return res.status(401).json({ error: 'Not authenticated' });
+
+    const perms = new Set(user.permissions || []);
+
+    // Admin / any-scope permission → allow immediately
+    if (perms.has(permission + ':any') || perms.has('*')) return next();
+
+    // Own-scope → check ownership
+    if (perms.has(permission + ':own')) {
+      const resource = await getResource(req);
+      if (!resource) return res.status(404).json({ error: 'Not found' });
+
+      if (String(resource.userId) !== String(user.id)) {
+        return res.status(403).json({ error: 'You do not own this resource' });
+      }
+      req.resource = resource; // attach for handler use
+      return next();
+    }
+
+    return res.status(403).json({ error: \`Missing permission: \${permission}\` });
+  };
+}
+
+// Usage
+app.patch('/posts/:id',
+  authenticate,
+  await requirePermissionOrOwner('post:update', req => Post.findById(req.params.id)),
+  updatePost
+);`,
+   complexity:'O(1) permission check + O(1) DB lookup for resource'}
+],
+2:[
+  {id:'rbc2_1',title:'RBAC Database Schema + Queries',diff:'medium',
+   desc:'Full PostgreSQL schema for RBAC with queries to load user permissions.',
+   code:`-- Schema
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE roles (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  parent_role TEXT REFERENCES roles(name) -- for inheritance
+);
+
+CREATE TABLE permissions (
+  id SERIAL PRIMARY KEY,
+  action TEXT NOT NULL,
+  resource TEXT NOT NULL,
+  scope TEXT DEFAULT 'any' CHECK (scope IN ('any', 'own')),
+  UNIQUE(action, resource, scope)
+);
+
+CREATE TABLE user_roles (
+  user_id INT REFERENCES users ON DELETE CASCADE,
+  role_id INT REFERENCES roles ON DELETE CASCADE,
+  PRIMARY KEY(user_id, role_id)
+);
+
+CREATE TABLE role_permissions (
+  role_id INT REFERENCES roles ON DELETE CASCADE,
+  permission_id INT REFERENCES permissions ON DELETE CASCADE,
+  PRIMARY KEY(role_id, permission_id)
+);
+
+-- Seed
+INSERT INTO roles(name) VALUES ('viewer'),('editor'),('admin');
+INSERT INTO permissions(action, resource, scope) VALUES
+  ('read','article','any'), ('write','article','own'),
+  ('delete','article','any'), ('manage','user','any');
+INSERT INTO role_permissions
+  SELECT r.id, p.id FROM roles r, permissions p
+  WHERE r.name='admin'; -- admin gets all
+
+-- Query: all permissions for a user (flat, includes inherited)
+SELECT DISTINCT p.action || ':' || p.resource || ':' || p.scope AS permission
+FROM users u
+JOIN user_roles ur ON u.id = ur.user_id
+JOIN roles r ON ur.role_id = r.id
+JOIN role_permissions rp ON r.id = rp.role_id
+JOIN permissions p ON rp.permission_id = p.id
+WHERE u.id = $1;`,
+   complexity:'O(r + p) with proper indexes on junction tables'},
+
+  {id:'rbc2_2',title:'Multi-Tenant RBAC Middleware',diff:'medium',
+   desc:'Authorization middleware that scopes permissions to the current organisation.',
+   code:`// Org-scoped permission check
+function requireOrgPermission(permission) {
+  return async (req, res, next) => {
+    const { orgId } = req.params;
+    const userId = req.user.id;
+
+    if (!orgId) return res.status(400).json({ error: 'orgId required' });
+
+    // Check org membership and role
+    const { rows } = await db.query(
+      \`SELECT om.role, r.permissions
+       FROM org_members om
+       JOIN org_roles r ON om.role = r.name AND om.org_id = r.org_id
+       WHERE om.user_id = $1 AND om.org_id = $2\`,
+      [userId, orgId]
+    );
+
+    if (!rows.length) {
+      return res.status(403).json({ error: 'Not a member of this organisation' });
+    }
+
+    const { permissions } = rows[0];
+    if (!permissions.includes(permission)) {
+      return res.status(403).json({ error: \`Missing permission: \${permission}\` });
+    }
+
+    // Attach org context for downstream handlers
+    req.orgId = orgId;
+    req.orgRole = rows[0].role;
+    next();
+  };
+}
+
+// Routes
+app.get('/orgs/:orgId/invoices',
+  authenticate,
+  requireOrgPermission('invoice:read'),
+  listOrgInvoices
+);`,
+   complexity:'O(1) with index on (user_id, org_id) in org_members'},
+
+  {id:'rbc2_3',title:'Frontend Permission Hook (React)',diff:'medium',
+   desc:'React context + hook for permission-based UI rendering.',
+   code:`import { createContext, useContext, useMemo, useCallback } from 'react';
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ user, children }) {
+  // Flatten all permissions from all roles
+  const permissions = useMemo(() => {
+    const perms = new Set(user?.permissions || []);
+    return perms;
+  }, [user]);
+
+  const can = useCallback((action, resource, scope = null) => {
+    if (!user) return false;
+    if (permissions.has('*')) return true; // super admin
+    if (scope) return permissions.has(\`\${action}:\${resource}:\${scope}\`);
+    // Check any scope: 'write:article:any' or 'write:article:own'
+    return permissions.has(\`\${action}:\${resource}:any\`) ||
+           permissions.has(\`\${action}:\${resource}:own\`);
+  }, [user, permissions]);
+
+  const canOwn = useCallback((action, resource, ownerId) => {
+    if (!user) return false;
+    if (permissions.has(\`\${action}:\${resource}:any\`)) return true;
+    return permissions.has(\`\${action}:\${resource}:own\`) && user.id === ownerId;
+  }, [user, permissions]);
+
+  return (
+    &lt;AuthContext.Provider value={{ user, can, canOwn }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+export const useAuth = () => useContext(AuthContext);
+
+// Usage
+function ArticleActions({ article }) {
+  const { can, canOwn } = useAuth();
+  return (
+    &lt;div&gt;
+      {canOwn('write', 'article', article.authorId) &amp;&amp; &lt;EditButton /&gt;}
+      {can('delete', 'article') &amp;&amp; &lt;DeleteButton /&gt;}
+    &lt;/div&gt;
+  );
+}`,
+   compact:true,complexity:'O(1) — Set lookup'}
+],
+3:[
+  {id:'rbc3_1',title:'CASL Ability Definition',diff:'medium',
+   desc:'Define and use CASL abilities for role-based access control in Node.js.',
+   code:`const { AbilityBuilder, createMongoAbility } = require('@casl/ability');
+
+function defineAbilityFor(user) {
+  const { can, cannot, build } = new AbilityBuilder(createMongoAbility);
+
+  switch (user.role) {
+    case 'admin':
+      can('manage', 'all'); // shortcut for any action on any subject
+      break;
+
+    case 'editor':
+      can('read', 'Article');
+      can('create', 'Article');
+      can('update', 'Article', { authorId: user.id }); // only own articles
+      can('delete', 'Article', { authorId: user.id });
+      can('publish', 'Article', { authorId: user.id });
+      cannot('manage', 'User'); // explicit deny
+      break;
+
+    case 'viewer':
+      can('read', 'Article', { status: 'published' }); // only published
+      break;
+
+    default:
+      can('read', 'Article', { status: 'published' });
+  }
+
+  return build({ detectSubjectType: item => item.__type });
+}
+
+// Usage
+const ability = defineAbilityFor({ id: 1, role: 'editor' });
+
+const myArticle = { __type: 'Article', authorId: 1, status: 'draft' };
+const otherArticle = { __type: 'Article', authorId: 99, status: 'published' };
+
+console.log(ability.can('update', myArticle));    // true
+console.log(ability.can('update', otherArticle)); // false
+ability.throwUnlessCan('publish', myArticle);     // OK
+ability.throwUnlessCan('manage', 'User');         // throws ForbiddenError`,
+   complexity:'O(n) where n = number of defined rules'},
+
+  {id:'rbc3_2',title:'Row-Level Security with PostgreSQL',diff:'hard',
+   desc:'PostgreSQL RLS policies that enforce data isolation at the DB layer.',
+   code:`-- Enable RLS on the table
+ALTER TABLE articles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE articles FORCE ROW LEVEL SECURITY; -- applies to table owner too
+
+-- Users can read published articles OR their own drafts
+CREATE POLICY articles_read ON articles FOR SELECT USING (
+  status = 'published'
+  OR author_id = current_setting('app.user_id', true)::int
+);
+
+-- Users can only insert articles where they are the author
+CREATE POLICY articles_insert ON articles FOR INSERT WITH CHECK (
+  author_id = current_setting('app.user_id', true)::int
+);
+
+-- Users can only update their own articles
+CREATE POLICY articles_update ON articles FOR UPDATE USING (
+  author_id = current_setting('app.user_id', true)::int
+);
+
+-- Admins bypass all policies (using a separate role)
+CREATE POLICY articles_admin ON articles USING (
+  current_setting('app.user_role', true) = 'admin'
+);
+
+-- Node.js: set context per transaction
+async function withUserContext(userId, role, fn) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SET LOCAL app.user_id = $1", [userId]);
+    await client.query("SET LOCAL app.user_role = $1", [role]);
+    const result = await fn(client);
+    await client.query('COMMIT');
+    return result;
+  } finally { client.release(); }
+}`,
+   complexity:'RLS adds ~5-10% query overhead; indexes still apply'},
+
+  {id:'rbc3_3',title:'Permission Cache with Redis',diff:'medium',
+   desc:'Cache user permissions in Redis with automatic invalidation on role change.',
+   code:`const redis = require('redis').createClient({ url: process.env.REDIS_URL });
+
+const CACHE_TTL = 300; // 5 minutes
+
+async function getUserPermissions(userId) {
+  const key = \`perms:v1:\${userId}\`;
+  const cached = await redis.get(key);
+  if (cached) return JSON.parse(cached);
+
+  const { rows } = await db.query(\`
+    SELECT DISTINCT p.action || ':' || p.resource AS perm
+    FROM user_roles ur
+    JOIN role_permissions rp ON ur.role_id = rp.role_id
+    JOIN permissions p ON rp.permission_id = p.id
+    WHERE ur.user_id = $1
+  \`, [userId]);
+
+  const perms = rows.map(r => r.perm);
+  await redis.setEx(key, CACHE_TTL, JSON.stringify(perms));
+  return perms;
+}
+
+// Invalidate on role assignment/removal
+async function assignRole(userId, roleId) {
+  await db.query(
+    'INSERT INTO user_roles (user_id,role_id) VALUES($1,$2) ON CONFLICT DO NOTHING',
+    [userId, roleId]
+  );
+  await redis.del(\`perms:v1:\${userId}\`);
+}
+
+async function removeRole(userId, roleId) {
+  await db.query('DELETE FROM user_roles WHERE user_id=$1 AND role_id=$2', [userId, roleId]);
+  await redis.del(\`perms:v1:\${userId}\`);
+}
+
+// Use in middleware
+app.use(async (req, res, next) => {
+  if (req.user) {
+    req.user.permissions = await getUserPermissions(req.user.id);
+  }
+  next();
+});`,
+   complexity:'O(1) Redis get; O(r×p) DB query on cache miss'}
+],
+4:[
+  {id:'rbc4_1',title:'OPA Policy + Node.js Integration',diff:'hard',
+   desc:'Open Policy Agent Rego policy with Node.js client for authorization decisions.',
+   code:`# authz.rego — OPA policy file
+package authz
+
+import future.keywords.if
+
+default allow := false
+
+# Admin can do anything
+allow if {
+  data.users[input.userId].role == "admin"
+}
+
+# Check specific permission
+allow if {
+  user := data.users[input.userId]
+  user.permissions[_] == input.permission
+}
+
+# Ownership check
+allow if {
+  input.permission == "article:update:own"
+  resource := data.resources[input.resourceId]
+  resource.authorId == input.userId
+}
+
+# --- Node.js client ---
+class OPAClient {
+  constructor(url = 'http://opa:8181') { this.url = url; }
+
+  async decide(input) {
+    const res = await fetch(\`\${this.url}/v1/data/authz/allow\`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input })
+    });
+    const { result } = await res.json();
+    return result === true;
+  }
+}
+
+const opa = new OPAClient();
+
+function opaGuard(permission) {
+  return async (req, res, next) => {
+    const allowed = await opa.decide({
+      userId: req.user.id,
+      permission,
+      resourceId: req.params.id
+    });
+    if (!allowed) return res.status(403).json({ error: 'Forbidden' });
+    next();
+  };
+}`,
+   complexity:'~5ms per OPA call locally; use sidecar for sub-1ms'},
+
+  {id:'rbc4_2',title:'Zanzibar-Style Tuple Store',diff:'hard',
+   desc:'Simple Zanzibar-inspired tuple store for relationship-based access control.',
+   code:`-- SpiceDB / Zanzibar tuple format
+CREATE TABLE relation_tuples (
+  namespace TEXT NOT NULL,   -- e.g. 'document'
+  object_id TEXT NOT NULL,   -- e.g. 'readme'
+  relation TEXT NOT NULL,    -- e.g. 'viewer', 'editor', 'owner'
+  user_namespace TEXT,       -- 'user' or another namespace
+  user_id TEXT NOT NULL,     -- user ID or group reference
+  PRIMARY KEY(namespace, object_id, relation, user_namespace, user_id)
+);
+
+-- Write tuples
+INSERT INTO relation_tuples VALUES
+  ('document', 'readme', 'owner', 'user', 'alice'),
+  ('document', 'readme', 'viewer', 'user', 'bob'),
+  ('folder', 'engineering', 'viewer', 'group', 'eng-team'),
+  ('document', 'readme', 'parent', 'folder', 'engineering');
+
+-- Check: can alice view document:readme?
+-- Direct check
+SELECT 1 FROM relation_tuples
+WHERE namespace='document' AND object_id='readme'
+  AND relation='viewer' AND user_id='alice';
+
+-- Node.js check function
+async function check(namespace, objectId, relation, userId) {
+  const { rowCount } = await db.query(
+    \`SELECT 1 FROM relation_tuples
+     WHERE namespace=$1 AND object_id=$2 AND relation=$3 AND user_id=$4\`,
+    [namespace, objectId, relation, userId]
+  );
+  return rowCount > 0;
+}
+
+// can alice view document:readme?
+await check('document', 'readme', 'viewer', 'alice'); // true if direct tuple exists`,
+   complexity:'O(1) with primary key lookup; O(depth) for inherited permissions'},
+
+  {id:'rbc4_3',title:'Authorization Audit Log Middleware',diff:'medium',
+   desc:'Middleware that logs every authorization decision for compliance and debugging.',
+   code:`const { createLogger, transports, format } = require('winston');
+
+const auditLogger = createLogger({
+  level: 'info',
+  format: format.json(),
+  transports: [
+    new transports.File({ filename: 'audit.log' }), // local
+    // new transports.Http({ ... }) — send to SIEM in production
+  ]
+});
+
+function auditedPermission(permission) {
+  return async (req, res, next) => {
+    const user = req.user;
+    const perms = new Set(user?.permissions || []);
+    const allowed = perms.has(permission) || perms.has('*');
+
+    // Log EVERY decision (allow AND deny)
+    auditLogger.info('authorization_decision', {
+      timestamp: new Date().toISOString(),
+      requestId: req.id,
+      userId: user?.id ?? 'anonymous',
+      userRoles: user?.roles ?? [],
+      permission,
+      resource: req.path,
+      resourceId: req.params?.id ?? null,
+      method: req.method,
+      outcome: allowed ? 'ALLOW' : 'DENY',
+      ip: req.ip,
+      userAgent: req.headers['user-agent']
+    });
+
+    if (!allowed) {
+      return res.status(403).json({
+        error: 'Forbidden',
+        requestId: req.id  // include so user can reference in support ticket
+      });
+    }
+    next();
+  };
+}
+
+app.delete('/posts/:id', authenticate, auditedPermission('post:delete'), deletePost);`,
+   complexity:'O(1) + async log write (non-blocking)'}
+]
+};
+
+const TRICKY = {
+3:[
+  {q:'What is wrong with storing roles or permissions in a JWT?',
+   a:'Stale data problem: if a user\'s role is revoked or changed, their existing JWT still contains the old role — until it expires. For short-lived tokens (15 min), this is usually acceptable. For long-lived tokens, it\'s dangerous. Solutions: (1) Keep JWT expiry very short + use refresh tokens, (2) Store only user ID in JWT, load permissions from DB/Redis on every request, (3) Include a <code>permissionsVersion</code> claim in JWT — if the DB version differs, force re-authentication.'},
+  {q:'Can a user have multiple roles? What complications does this create?',
+   a:'Yes — most RBAC systems support it (e.g. user has both "editor" and "billing-viewer"). Complications: (1) <strong>Permission union</strong> — combined permissions of all roles (most systems use this), (2) <strong>Conflict resolution</strong> — if one role allows and another denies, which wins? (deny overrides is safer), (3) <strong>Separation of duties</strong> — some roles should never coexist (e.g. "can approve expense" + "can submit expense"), (4) <strong>Cardinality</strong> — unlimited roles per user leads to unmanageable access reviews.'},
+  {q:'What\'s the difference between "deny overrides" and "permit overrides" in permission systems?',
+   a:'<strong>Deny overrides</strong>: if any policy says DENY, the final decision is DENY regardless of other ALLOW policies. Safer — explicit denials can\'t be circumvented. Used by XACML, AWS IAM (explicit deny always wins). <strong>Permit overrides</strong>: if any policy says ALLOW, the final decision is ALLOW. Easier to reason about ("does any role allow this?") but a single permissive policy can undermine all denials. CASL uses <code>cannot()</code> (deny) which overrides <code>can()</code> — so it\'s deny-overrides for explicit denials.'}
+],
+4:[
+  {q:'How do you prevent privilege escalation in an RBAC system?',
+   a:'Privilege escalation = a user grants themselves (or others) permissions/roles they don\'t already have. Prevention: (1) <strong>Delegation constraint</strong> — users can only grant roles/permissions they themselves possess, (2) <strong>Role hierarchy bounds</strong> — admins cannot create a role with more permissions than their own highest role, (3) <strong>Separation of duties</strong> — role creation and role assignment are separate permissions, ideally held by different people, (4) <strong>Audit logs</strong> — alert on any permission/role changes, (5) <strong>Admin approval</strong> — elevated role assignments require a second approver.'},
+  {q:'What is the confused deputy problem in authorization?',
+   a:'The confused deputy: a component with high privileges is manipulated by a less-privileged actor to perform an action on its behalf — the high-privileged component is the "confused deputy". Example: a service with DB write access receives a request from a user who doesn\'t have write access — if the service doesn\'t re-check permissions, it acts as the user\'s confused deputy. Prevention: always pass and validate the <em>user\'s identity and permissions</em> through every service call, never just the service-level identity. In OAuth, the <code>scope</code> claim on a token limits what even a legitimate token can do.'},
+  {q:'How would you migrate from a flat ACL system to RBAC without downtime?',
+   a:'Strangler Fig approach: (1) <strong>Analyse existing ACLs</strong> — group similar permission sets into role candidates, (2) <strong>Build RBAC layer alongside ACL</strong> — dual-write: when ACL changes, also update RBAC tables, (3) <strong>Shadow mode</strong> — run RBAC checks but don\'t enforce them yet; log any divergence between ACL and RBAC decisions, (4) <strong>Fix divergences</strong> — iterate until RBAC and ACL agree on all decisions, (5) <strong>Gradual rollout</strong> — enforce RBAC for new users first, then migrate existing users in batches, (6) <strong>Sunset ACL</strong> — remove old code after 100% migration and monitoring confirms no regressions.'}
+]
+};
+
+const DONE_KEY = 'rbac_prep_done';
+const BK_KEY   = 'rbac_prep_bkd';
+let done = new Set(JSON.parse(localStorage.getItem(DONE_KEY)||'[]'));
+let bkd  = new Set(JSON.parse(localStorage.getItem(BK_KEY)||'[]'));
+
+function renderQA(cid, level) {
+  const el = document.getElementById(cid); if (!el) return;
+  el.innerHTML = QA[level].map(item => {
+    const isDone=done.has(item.id), isBkd=bkd.has(item.id);
+    return `<div class="qc${isDone?' done':''}${isBkd?' bkd':''}" data-level="${level}" id="qc_${item.id}">
+      <div class="qh" onclick="toggleQ('${item.id}')">
+        <span class="qn">${QA[level].indexOf(item)+1}</span>
+        <span class="qq">${item.q}</span>
+        <div class="qacts">
+          ${item.imp?'<span class="imp-tag">★ Important</span>':''}
+          <button class="bkbtn" onclick="event.stopPropagation();toggleBk('${item.id}')">${isBkd?'🔖':'🏷️'}</button>
+          <button class="dnbtn" onclick="event.stopPropagation();toggleDone('${item.id}')">${isDone?'✅':'⬜'}</button>
+          <span class="arr">▶</span>
+        </div>
+      </div>
+      <div class="qb">
+        <span class="al">✍️ Answer:</span>
+        <div class="ans">${item.a}</div>
+        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCoding(cid, level) {
+  const el = document.getElementById(cid); if (!el) return;
+  el.innerHTML = CODE[level].map(item => `
+    <div class="cp" id="cp_${item.id}">
+      <div class="cph" onclick="toggleCP('${item.id}')">
+        <h3>${item.title}</h3>
+        <span class="diff-badge ${item.diff==='easy'?'easy':item.diff==='medium'?'med':'hard'}">${item.diff}</span>
+      </div>
+      <div class="cpb">
+        <p style="margin-bottom:10px">${item.desc}</p>
+        <div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>
+        <span class="cx">⚡ ${item.complexity}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderTricky(cid, level) {
+  const el = document.getElementById(cid); if (!el||!TRICKY[level]) return;
+  el.innerHTML = TRICKY[level].map(item => `
+    <div class="trk"><div class="tq">❓ ${item.q}</div><div>${item.a}</div></div>`).join('');
+}
+
+function renderStats(id, level) {
+  const el = document.getElementById(id); if (!el) return;
+  const qa=QA[level]||[], cd=CODE[level]||[], tr=TRICKY[level]||[];
+  const dc = qa.filter(q=>done.has(q.id)).length;
+  el.innerHTML = `
+    <div class="sc"><span class="sn">${qa.length}</span><span class="sl">Questions</span></div>
+    <div class="sc"><span class="sn">${cd.length}</span><span class="sl">Coding</span></div>
+    <div class="sc"><span class="sn">${tr.length}</span><span class="sl">Tricky</span></div>
+    <div class="sc"><span class="sn">${dc}/${qa.length}</span><span class="sl">Done</span></div>`;
+}
+
+function updateProgress() {
+  const all=Object.values(QA).flat(), total=all.length, dc=all.filter(q=>done.has(q.id)).length;
+  document.getElementById('pb').style.width = total?(dc/total*100)+'%':'0%';
+  document.getElementById('ptxt').textContent = `${dc} / ${total} done`;
+  [1,2,3,4].forEach(l=>{
+    const qs=QA[l]||[], d=qs.filter(q=>done.has(q.id)).length;
+    const e=document.getElementById('pct'+l); if(e) e.textContent=qs.length?`${Math.round(d/qs.length*100)}%`:'';
+  });
+  [1,2,3,4].forEach(l=>renderStats('st'+l,l));
+}
+
+function toggleQ(id){const e=document.getElementById('qc_'+id);if(e)e.classList.toggle('open');}
+function toggleCP(id){const e=document.getElementById('cp_'+id);if(e)e.classList.toggle('open');}
+function toggleDone(id){
+  done.has(id)?done.delete(id):done.add(id);
+  localStorage.setItem(DONE_KEY,JSON.stringify([...done]));
+  const e=document.getElementById('qc_'+id);
+  if(e){e.classList.toggle('done',done.has(id));const b=e.querySelector('.dnbtn');if(b)b.textContent=done.has(id)?'✅':'⬜';}
+  updateProgress();
+}
+function toggleBk(id){
+  bkd.has(id)?bkd.delete(id):bkd.add(id);
+  localStorage.setItem(BK_KEY,JSON.stringify([...bkd]));
+  const e=document.getElementById('qc_'+id);
+  if(e){e.classList.toggle('bkd',bkd.has(id));const b=e.querySelector('.bkbtn');if(b)b.textContent=bkd.has(id)?'🔖':'🏷️';}
+}
+function go(level){
+  document.querySelectorAll('.lc').forEach(e=>e.classList.remove('on'));
+  const lc=document.getElementById('lc'+level); if(lc)lc.classList.add('on');
+  document.querySelectorAll('.lbtn').forEach((b,i)=>b.classList.toggle('on',i+1===level));
+}
+function resetProg(){
+  if(!confirm('Reset all progress?'))return;
+  done.clear();bkd.clear();
+  localStorage.removeItem(DONE_KEY);localStorage.removeItem(BK_KEY);
+  document.querySelectorAll('.qc').forEach(e=>{
+    e.classList.remove('done','bkd');
+    const dn=e.querySelector('.dnbtn');if(dn)dn.textContent='⬜';
+    const bk=e.querySelector('.bkbtn');if(bk)bk.textContent='🏷️';
+  });
+  updateProgress();
+}
+(function init(){
+  [1,2,3,4].forEach(l=>{renderQA('qa'+l,l);renderCoding('cp'+l,l);renderTricky('trk'+l,l);});
+  updateProgress();
+})();
+</script>
+</body>
+</html>

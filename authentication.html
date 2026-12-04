@@ -232,7 +232,7 @@ const QA = {
    <tr><td>Examples</td><td>Login, JWT, API key</td><td>RBAC, ACL, scopes</td></tr>
    </table></div>
    Note: "401 Unauthorized" is a misnomer — it really means "unauthenticated".`,
-   followup:['What is RBAC?','What is the principle of least privilege?']},
+   followup:[{q:'What is RBAC?',a:'Role-Based Access Control assigns permissions to roles (admin, editor, viewer) rather than individual users. Users are assigned roles, and each role carries a set of allowed actions — far easier to manage at scale than per-user ACLs.'},{q:'What is the principle of least privilege?',a:'Grant a user or process only the minimum permissions needed to do its job. This limits blast radius if credentials are compromised — an attacker with a viewer token cannot write or delete.'}]},
 
   {id:'a1_2',q:'How should passwords be stored securely? Why not MD5 or SHA256?',imp:true,
    a:`<strong>Never store plain-text passwords</strong> — always use a password hashing function.<br><br>
@@ -247,7 +247,7 @@ const hash = await bcrypt.hash(password, 12);
 const isMatch = await bcrypt.compare(inputPassword, hash);
 // Returns true/false — constant-time comparison (no timing attacks)</pre><span class="cbl">JS</span></div>
    The salt is embedded in the hash — no need to store it separately.`,
-   followup:['What is a timing attack?','What is argon2 and when is it better than bcrypt?']},
+   followup:[{q:'What is a timing attack?',a:'A side-channel attack where an attacker infers information by measuring how long operations take. A naive string comparison returns early on the first mismatch — attackers detect which characters match via microsecond differences. bcrypt.compare and crypto.timingSafeEqual use constant-time algorithms to prevent this.'},{q:'What is argon2 and when is it better than bcrypt?',a:'Argon2 (winner of the Password Hashing Competition, 2015) is memory-hard — it requires a large configurable amount of RAM, defeating GPU/ASIC attacks far better than bcrypt which is CPU-hard only. Prefer argon2id for new systems; bcrypt remains solid if already deployed.'}]},
 
   {id:'a1_3',q:'What is a cookie? What is a session? How do they work together?',
    a:`<strong>Cookie</strong> — small key-value data stored in the browser, sent automatically with every HTTP request to the domain.<br>
@@ -258,7 +258,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    3. Browser sends cookie with every request<br>
    4. Server looks up session ID in store → gets user data<br><br>
    Key cookie flags: <code>HttpOnly</code> (no JS access), <code>Secure</code> (HTTPS only), <code>SameSite</code> (CSRF protection).`,
-   followup:['What is the difference between session and JWT auth?','What does SameSite=Strict do?']},
+   followup:[{q:'What is the difference between session and JWT auth?',a:'Sessions are stateful — the server stores session data (usually in Redis) and the client holds only an opaque session ID. JWTs are stateless — the token itself contains claims and the server verifies the signature without a DB lookup. Sessions are easier to revoke; JWTs scale better across multiple servers without shared storage.'},{q:'What does SameSite=Strict do?',a:'The browser only sends the cookie when the request originates from the exact same site — blocking it on all cross-site requests including top-level navigations. This completely eliminates CSRF but can break legitimate OAuth redirects. SameSite=Lax is the practical balance: it blocks cross-site subrequests while allowing top-level GET navigations.'}]},
 
   {id:'a1_4',q:'What is HTTPS and why is it required for authentication?',
    a:`HTTPS = HTTP over TLS (Transport Layer Security). It encrypts all data in transit using public-key cryptography.<br><br>
@@ -272,7 +272,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    3. Client verifies certificate against trusted CA<br>
    4. Session key derived → all further communication encrypted<br><br>
    HSTS header forces HTTPS: <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code>`,
-   followup:['What is a certificate authority (CA)?','What is HSTS?']},
+   followup:[{q:'What is a certificate authority (CA)?',a:'A trusted third party (e.g., Let\'s Encrypt, DigiCert) that digitally signs TLS certificates, vouching that a domain\'s public key is genuine. Browsers ship with a list of trusted root CAs and refuse connections whose certificates aren\'t signed by one.'},{q:'What is HSTS?',a:'HTTP Strict Transport Security instructs the browser to only connect via HTTPS for a specified duration (max-age). After the first visit the browser refuses any HTTP connection — even if the user types http:// it is upgraded silently — protecting against SSL-stripping attacks.'}]},
 
   {id:'a1_5',q:'What is the difference between hashing and encryption?',
    a:`<div class="ans"><table><tr><th>Aspect</th><th>Hashing</th><th>Encryption</th></tr>
@@ -283,7 +283,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    </table></div>
    For passwords: <span class="g">hash</span> (you never need to reverse it, just re-hash and compare).<br>
    For sensitive data you need to retrieve (credit cards, PII): <span class="b">encrypt</span>.`,
-   followup:['What is AES? What is RSA?','What is a rainbow table attack?']},
+   followup:[{q:'What is AES? What is RSA?',a:'AES (Advanced Encryption Standard) is a symmetric cipher — the same key encrypts and decrypts; AES-256 is the standard for data at rest. RSA is an asymmetric cipher — a public key encrypts or verifies, a private key decrypts or signs; used for key exchange, digital signatures, and TLS handshakes.'},{q:'What is a rainbow table attack?',a:'A rainbow table is a precomputed lookup of hash → password pairs. If passwords are stored as unsalted hashes, an attacker can instantly reverse common passwords. bcrypt and argon2 add a unique random salt per password, making rainbow tables useless — every hash would need its own table.'}]},
 
   {id:'a1_6',q:'What are common types of authentication methods?',
    a:`<strong>1. Password-based</strong> — user provides username + password<br>
@@ -294,7 +294,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    <strong>6. Magic Link</strong> — passwordless email link<br>
    <strong>7. Passkeys (WebAuthn)</strong> — FIDO2 standard, phishing-resistant, replaces passwords<br><br>
    <strong>MFA layers:</strong> Something you know (password) + Something you have (phone) + Something you are (biometric)`,
-   followup:['What is WebAuthn/Passkeys?','What is FIDO2?']},
+   followup:[{q:'What is WebAuthn/Passkeys?',a:'WebAuthn (W3C Web Authentication API) lets browsers authenticate users with public-key cryptography, eliminating passwords. A passkey stores the private key on the device (or password manager); the public key is registered with the server. Login requires a biometric or PIN — it is phishing-proof because credentials are bound to the domain.'},{q:'What is FIDO2?',a:'FIDO2 is the umbrella standard for passwordless authentication, combining the WebAuthn browser API and CTAP (Client-to-Authenticator Protocol) for hardware security keys like YubiKey. Together they enable strong, phishing-resistant authentication without shared secrets.'}]},
 
   {id:'a1_7',q:'What is two-factor authentication (2FA)? Name common 2FA methods.',
    a:`2FA requires a second factor beyond the password — if the password is stolen, the account is still protected.<br><br>
@@ -305,7 +305,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    • <strong>Hardware key</strong> — YubiKey (FIDO2/U2F) — most secure, phishing-proof<br>
    • <strong>Email OTP</strong> — code via email<br><br>
    TOTP uses HMAC-SHA1 with a shared secret + current time window (RFC 6238).`,
-   followup:['How does TOTP work mathematically?','What is a SIM swap attack?']},
+   followup:[{q:'How does TOTP work mathematically?',a:'TOTP (RFC 6238) derives a 6-digit code using HMAC-SHA1(shared_secret, floor(unix_time / 30)). The 30-second window is the time step. Both client and server know the shared secret and current time, so they compute the same code independently — no network round-trip needed.'},{q:'What is a SIM swap attack?',a:'An attacker social-engineers a mobile carrier into transferring the victim\'s phone number to a SIM they control. All SMS messages (including OTP codes) then go to the attacker, completely bypassing SMS-based 2FA. This is why SMS is the weakest 2FA option — hardware keys and TOTP apps are immune.'}]},
 
   {id:'a1_8',q:'What is a session token and how is it different from a password?',
    a:`A <strong>password</strong> is a secret the user knows — used only to authenticate once per login.<br>
@@ -317,7 +317,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
    • Invalidated on logout<br>
    • Transmitted via httpOnly Secure cookie<br><br>
    Unlike JWTs, session tokens are opaque — they reveal nothing about the user even if intercepted (but are still worthless without the server's session store).`,
-   followup:['How do you regenerate a session token to prevent session fixation?']}
+   followup:[{q:'How do you regenerate a session token to prevent session fixation?',a:'After successful login, immediately destroy the existing session and issue a brand new session ID before storing user data — in Express: req.session.regenerate(callback). Session fixation attacks rely on the server accepting an ID chosen by the attacker before login; regeneration makes that pre-login ID invalid.'}]}
 ],
 2:[
   {id:'a2_1',q:'What is JWT (JSON Web Token)? Explain its structure and how it works.',imp:true,
@@ -338,7 +338,7 @@ const isMatch = await bcrypt.compare(inputPassword, hash);
 // Signature (server-side)
 HMACSHA256(base64(header) + "." + base64(payload), secretKey)</pre><span class="cbl">JWT</span></div>
    Server verifies signature on each request — no DB lookup needed. Payload is <span class="r">base64, not encrypted</span> — never put secrets in it.`,
-   followup:['What is the difference between HS256 and RS256?','How do you revoke a JWT?']},
+   followup:[{q:'What is the difference between HS256 and RS256?',a:'HS256 uses a shared HMAC secret — anyone who can verify can also forge tokens. RS256 uses RSA key pairs — the auth service signs with a private key and other services verify with the public key. RS256 is better for distributed systems because the private key never leaves the auth service.'},{q:'How do you revoke a JWT?',a:'JWTs cannot be revoked without server-side state. Options: (1) Keep expiry very short (15 min) and revoke the refresh token, (2) Maintain a Redis blacklist of revoked JTI claims checked on every request, (3) Store a tokenVersion in the user DB record — a mismatch forces re-login. There is no perfect stateless revocation.'}]},
 
   {id:'a2_2',q:'What is OAuth 2.0? Explain the authorization code flow.',imp:true,
    a:`OAuth 2.0 is an <strong>authorization framework</strong> that lets users grant third-party apps limited access to their resources without sharing passwords.<br><br>
@@ -360,7 +360,7 @@ HMACSHA256(base64(header) + "." + base64(payload), secretKey)</pre><span class="
    → { access_token, refresh_token, id_token }
 
 5. Use access_token to call Google APIs</pre><span class="cbl">OAuth</span></div>`,
-   followup:['What is the implicit flow and why is it deprecated?','What is PKCE?']},
+   followup:[{q:'What is the implicit flow and why is it deprecated?',a:'The implicit flow returned the access token directly in the URL fragment after the redirect — no code exchange step. This made tokens visible in browser history, server logs, and referrer headers. OAuth 2.1 / RFC 9700 removed it; use the authorization code flow with PKCE instead, which never exposes tokens in the URL.'},{q:'What is PKCE?',a:'Proof Key for Code Exchange (RFC 7636) prevents authorization code interception. The client generates a code_verifier, hashes it to a code_challenge, sends the challenge with the auth request, then proves ownership by sending the original verifier during token exchange. An attacker who intercepts the code cannot use it without the verifier.'}]},
 
   {id:'a2_3',q:'What is the difference between OAuth 2.0 and OpenID Connect (OIDC)?',
    a:`<div class="ans"><table><tr><th></th><th>OAuth 2.0</th><th>OpenID Connect</th></tr>
@@ -370,7 +370,7 @@ HMACSHA256(base64(header) + "." + base64(payload), secretKey)</pre><span class="
    <tr><td>Built on</td><td>-</td><td>OAuth 2.0 + identity layer</td></tr>
    </table></div>
    OIDC adds: <code>/userinfo</code> endpoint, ID token with user claims (<code>sub</code>, <code>email</code>, <code>name</code>), and standard discovery (<code>/.well-known/openid-configuration</code>).`,
-   followup:['What is the sub claim in OIDC?']},
+   followup:[{q:'What is the sub claim in OIDC?',a:'The sub (subject) claim is a stable, unique identifier for the user within the identity provider. Use it as the primary key in your application — it will not change even if the user updates their email or name. Never use email as a primary key because it can change.'}]},
 
   {id:'a2_4',q:'What are the security risks of storing JWTs in localStorage vs httpOnly cookies?',imp:true,
    a:`<div class="ans"><table><tr><th></th><th>localStorage</th><th>httpOnly Cookie</th></tr>
@@ -379,7 +379,7 @@ HMACSHA256(base64(header) + "." + base64(payload), secretKey)</pre><span class="
    <tr><td>Recommendation</td><td>❌ Avoid for auth tokens</td><td>✅ Preferred</td></tr>
    </table></div>
    <strong>XSS + localStorage = account takeover</strong>: Any injected script on your domain can steal all tokens in localStorage. httpOnly cookies can't be read by JavaScript — this is the key protection.`,
-   followup:['What if you must use localStorage?','What is the SameSite cookie attribute?']},
+   followup:[{q:'What if you must use localStorage?',a:'Store only short-lived access tokens (5–15 min) in memory (a JS variable), not localStorage. Use an httpOnly cookie for the refresh token. If localStorage is unavoidable, enforce a strict Content-Security-Policy to block third-party scripts — your attack surface is larger and you must accept the trade-off.'},{q:'What is the SameSite cookie attribute?',a:'SameSite controls when the browser sends a cookie on cross-site requests. Strict: never sent cross-site. Lax: sent on top-level navigations (clicks) but not on subresource XHR — good default. None: always sent (requires Secure). Lax provides strong CSRF protection without breaking OAuth redirect flows.'}]},
 
   {id:'a2_5',q:'What is CSRF (Cross-Site Request Forgery)? How do you prevent it?',imp:true,
    a:`CSRF tricks a logged-in user's browser into making unwanted requests to your site using their cookies.<br><br>
@@ -395,7 +395,7 @@ app.use(csrf({ cookie: { httpOnly: true, secure: true } }));
 app.get('/form', (req, res) => {
   res.render('form', { csrfToken: req.csrfToken() });
 });</pre><span class="cbl">JS</span></div>`,
-   followup:['What is the Double Submit Cookie pattern?']},
+   followup:[{q:'What is the Double Submit Cookie pattern?',a:'The server sets a random token as a readable (non-httpOnly) cookie. The client reads it via JavaScript and sends it as a custom header (X-CSRF-Token). The server validates that the header matches the cookie. Cross-site requests cannot read the cookie value (Same-Origin Policy), so an attacker cannot replicate the header.'}]},
 
   {id:'a2_6',q:'What is XSS (Cross-Site Scripting)? How does it relate to auth token theft?',
    a:`XSS injects malicious scripts into pages viewed by other users. Three types: Stored, Reflected, DOM-based.<br><br>
@@ -410,7 +410,7 @@ app.get('/form', (req, res) => {
 Content-Security-Policy: default-src 'self'; script-src 'self'
 // 3. Use templating engines that auto-escape (React, Handlebars)
 // 4. Store auth tokens in httpOnly cookies</pre><span class="cbl">JS</span></div>`,
-   followup:['What is a Content Security Policy?']},
+   followup:[{q:'What is a Content Security Policy?',a:'CSP is an HTTP response header that tells the browser which sources of scripts, styles, images, etc. are allowed to load. By restricting scripts to \'self\', CSP prevents injected third-party scripts from executing — the most effective XSS mitigation layer after proper output escaping.'}]},
 
   {id:'a2_7',q:'What is a refresh token? How does the token refresh flow work?',
    a:`<strong>Access token</strong> — short-lived (15 min to 1 hour), used to authenticate API requests.<br>
@@ -427,7 +427,7 @@ POST /auth/refresh
 
 // Token rotation: old refresh token is invalidated
 // If attacker uses old refresh token → detect reuse → revoke all tokens for user</pre><span class="cbl">JS</span></div>`,
-   followup:['What is refresh token rotation and why is it important?']},
+   followup:[{q:'What is refresh token rotation and why is it important?',a:'On each use the server immediately invalidates the old refresh token and issues a new one. If a refresh token is stolen and used by an attacker, the legitimate user\'s next refresh attempt fails (old token already consumed), flagging the compromise and revoking all tokens for that user. Without rotation, a stolen refresh token is valid indefinitely.'}]},
 
   {id:'a2_8',q:'How do you invalidate/revoke a JWT before it expires?',imp:true,
    a:`JWTs are self-contained — the server doesn't store them, so revocation is non-trivial.<br><br>
@@ -437,7 +437,7 @@ POST /auth/refresh
    3. <strong>Token introspection</strong> — OAuth2 standard for server to verify token status in real-time (slower)<br>
    4. <strong>Version claim</strong> — store <code>tokenVersion</code> in DB. JWT includes version. Mismatch = revoked. (DB lookup on every request)<br><br>
    There is no perfect stateless revocation — always combine short expiry with refresh tokens.`,
-   followup:['What is the JTI claim?','What is token introspection?']}
+   followup:[{q:'What is the JTI claim?',a:'The JWT ID (jti) is a unique identifier for a specific token (typically a UUID). It is used for revocation — a server maintains a Redis blacklist of revoked JTI values and checks on each request, allowing you to invalidate specific tokens without invalidating all tokens for the user.'},{q:'What is token introspection?',a:'RFC 7662 defines an OAuth 2.0 endpoint where a resource server POSTs a token to the authorization server and receives active: true/false plus the token\'s claims. It allows real-time revocation checking at the cost of a network hop on every API call.'}]}
 ],
 3:[
   {id:'a3_1',q:'What is PKCE (Proof Key for Code Exchange) and why is it needed?',
@@ -459,7 +459,7 @@ POST /token { code, code_verifier: "original-secret" }
 // 5. Server recomputes hash — matches only if correct verifier
 // Attacker intercepted the code but doesn't have the verifier!</pre><span class="cbl">JS</span></div>
    PKCE is now required for all public OAuth clients (RFC 9700).`,
-   followup:['Why can a mobile app not keep a client_secret?']},
+   followup:[{q:'Why can a mobile app not keep a client_secret?',a:'A mobile app\'s binary is downloadable and can be reverse-engineered or strings-extracted. Any secret embedded in the APK/IPA is effectively public. That is why mobile apps are "public clients" in OAuth terminology — PKCE was designed specifically so they can participate in the auth code flow securely without a secret.'}]},
 
   {id:'a3_2',q:'What are security headers? Name and explain the most important ones.',imp:true,
    a:`Security headers instruct the browser on how to handle the page securely.<br><br>
@@ -471,7 +471,7 @@ POST /token { code, code_verifier: "original-secret" }
    <tr><td>Referrer-Policy</td><td>Controls Referer header leakage</td><td><code>strict-origin-when-cross-origin</code></td></tr>
    <tr><td>Permissions-Policy</td><td>Restricts browser features (camera, mic)</td><td><code>camera=(), microphone=()</code></td></tr>
    </table></div>`,
-   followup:['What is clickjacking?','How do you test security headers?']},
+   followup:[{q:'What is clickjacking?',a:'An attacker embeds your page in a hidden or transparent iframe and tricks the user into clicking buttons on your site while thinking they are clicking on the attacker\'s page. X-Frame-Options: DENY and frame-ancestors \'none\' in CSP prevent your page from being embedded in iframes.'},{q:'How do you test security headers?',a:'Use securityheaders.com (enter your URL for a graded report), Mozilla Observatory, or OWASP ZAP for automated scanning. Quick manual check: curl -I https://your-domain.com and inspect the response headers. These tools flag missing or misconfigured headers with explanations.'}]},
 
   {id:'a3_3',q:'What is the difference between HS256 and RS256 JWT signing?',
    a:`<div class="ans"><table><tr><th></th><th>HS256 (Symmetric)</th><th>RS256 (Asymmetric)</th></tr>
@@ -481,7 +481,7 @@ POST /token { code, code_verifier: "original-secret" }
    <tr><td>Use when</td><td>Single server, trusted internal</td><td>Multiple services, third parties</td></tr>
    </table></div>
    RS256 is better for microservices: auth service signs with private key, all other services verify with public key (published at <code>/.well-known/jwks.json</code>) — private key never leaves auth service.`,
-   followup:['What is JWKS (JSON Web Key Set)?','What is ES256 (ECDSA)?']},
+   followup:[{q:'What is JWKS (JSON Web Key Set)?',a:'JWKS is a JSON document published at a well-known URL (e.g., /.well-known/jwks.json) containing the public keys used to verify JWTs. Services fetch and cache the JWKS rather than needing a shared secret, enabling key rotation without coordinating secrets across services.'},{q:'What is ES256 (ECDSA)?',a:'ES256 is JWT signing using ECDSA with the P-256 curve and SHA-256. Like RS256 it is asymmetric, but elliptic curve cryptography produces much smaller signatures (64 bytes vs 256+ for RSA-2048) with equivalent or better security — preferred over RS256 for performance-sensitive systems.'}]},
 
   {id:'a3_4',q:'What is a credential stuffing attack? How do you defend against it?',
    a:`<strong>Credential stuffing</strong> — attackers use username/password lists from breached databases to try to log in to other sites (exploiting password reuse).<br><br>
@@ -493,7 +493,7 @@ POST /token { code, code_verifier: "original-secret" }
    • <strong>IP reputation</strong> — block known bot IPs<br>
    • <strong>Device fingerprinting</strong> — flag logins from new devices<br>
    • <strong>Passwordless/Passkeys</strong> — eliminate passwords entirely`,
-   followup:['What is the HaveIBeenPwned API?','What is brute force vs credential stuffing?']},
+   followup:[{q:'What is the HaveIBeenPwned API?',a:'A free API by Troy Hunt that checks whether a password appeared in known data breaches. It uses k-Anonymity: you send the first 5 hex characters of the SHA-1 hash of the password, the API returns all hashes starting with those characters, and you check locally — the full password never leaves the client.'},{q:'What is brute force vs credential stuffing?',a:'Brute force systematically tries every possible password against a single account — easily caught by rate limiting. Credential stuffing uses real username/password pairs from previous data breaches across many accounts — harder to block because attempts look like normal logins and can come from many IPs.'}]},
 
   {id:'a3_5',q:'What is SQL injection in authentication context and how do you prevent it?',
    a:`SQL injection occurs when user input is concatenated into SQL queries, allowing attackers to manipulate the query logic.<br><br>
@@ -508,7 +508,7 @@ const sql = \`SELECT * FROM users WHERE email='\${email}' AND password='\${passw
 const sql = 'SELECT * FROM users WHERE email = $1 AND password_hash = $2';
 const { rows } = await db.query(sql, [email, passwordHash]);
 // Inputs are treated as data, not SQL — injection impossible</pre><span class="cbl">JS</span></div>`,
-   followup:['What is a prepared statement?','What is an ORM and does it prevent SQL injection?']},
+   followup:[{q:'What is a prepared statement?',a:'A prepared statement separates SQL code from data: the query structure is compiled first, then parameters are bound separately. The database treats bound values as pure data and never executes them as SQL, making injection structurally impossible regardless of input content.'},{q:'What is an ORM and does it prevent SQL injection?',a:'An ORM (e.g., Sequelize, Prisma, TypeORM) generates parameterized SQL from code-level operations, so typical CRUD is safe. However, raw query methods (Sequelize.query(), Prisma.$queryRaw) still require explicit parameterization — an ORM does not make SQL injection impossible if you bypass the abstraction.'}]},
 
   {id:'a3_6',q:'What is the OWASP Top 10? Name and explain the top 5 (2021).',imp:true,
    a:`OWASP Top 10 is the most critical web application security risks:<br><br>
@@ -518,7 +518,7 @@ const { rows } = await db.query(sql, [email, passwordHash]);
    4. <strong>Insecure Design</strong> — missing security controls in architecture/design phase<br>
    5. <strong>Security Misconfiguration</strong> — default credentials, error messages exposing stack traces, open S3 buckets<br><br>
    Also notable: 6. Vulnerable & Outdated Components, 7. Identification & Authentication Failures (broken auth).`,
-   followup:['What was #1 in 2017 vs 2021?']},
+   followup:[{q:'What was #1 in 2017 vs 2021?',a:'In 2017 the top risk was Injection (#1) — SQL injection, command injection. In 2021 Broken Access Control moved to #1 (it was #5 in 2017), reflecting that authorization flaws (IDOR, missing checks) are now the most common class of real-world vulnerabilities.'}]},
 
   {id:'a3_7',q:'What is token introspection and when is it better than JWT?',
    a:`Token introspection (RFC 7662) is an OAuth 2.0 endpoint where a resource server can verify a token's validity in real-time.<br><br>
@@ -536,7 +536,7 @@ Authorization: Basic [resource-server-credentials]
 }
 // active: false = token is invalid/revoked</pre><span class="cbl">JS</span></div>
    <strong>Better than JWT when:</strong> you need real-time revocation, tokens need to be truly stateless on the client, or the token format must be opaque (no payload to decode). Trade-off: extra network hop per request.`,
-   followup:['What is the performance cost of introspection at scale?']},
+   followup:[{q:'What is the performance cost of introspection at scale?',a:'Every API request requires a synchronous HTTP call from the resource server to the authorization server. At high RPS this becomes a bottleneck and single point of failure. Mitigations: aggressive caching of valid tokens (short TTL), horizontal scaling of the introspection endpoint, or switch to short-lived JWTs to avoid the per-request cost.'}]},
 
   {id:'a3_8',q:'How do you implement rate limiting on login endpoints?',
    a:`Protect login endpoints against brute force and credential stuffing:<br><br>
@@ -558,7 +558,7 @@ app.post('/auth/login', loginLimiter, loginHandler);
 // Also add account lockout after N failures
 // Store failed attempts in Redis with TTL</pre><span class="cbl">JS</span></div>
    Always key by both IP AND username — distributed attacks use many IPs.`,
-   followup:['How do you handle legitimate users behind a shared IP (NAT, VPN)?']}
+   followup:[{q:'How do you handle legitimate users behind a shared IP (NAT, VPN)?',a:'Avoid IP-only rate limiting — key on username or account as well (see the keyGenerator example). Implement account-level lockout rather than IP lockout. CAPTCHAs and device fingerprinting help distinguish humans from bots even when many users share an IP address.'}]}
 ],
 4:[
   {id:'a4_1',q:'What is Zero Trust Architecture? How does it change auth design?',imp:true,
@@ -573,7 +573,7 @@ app.post('/auth/login', loginLimiter, loginHandler);
    • Per-request authorization checks (not "trusted network")<br>
    • Continuous monitoring and anomaly detection<br>
    • Service mesh (Istio/Linkerd) to enforce policies`,
-   followup:['What is BeyondCorp?','How does Zero Trust relate to microservices?']},
+   followup:[{q:'What is BeyondCorp?',a:'Google\'s internal Zero Trust implementation, published in research papers starting 2014. The core idea: move access controls from the network perimeter to individual device and user identity, so employees can work securely from any network without a VPN. Access is granted based on device trust level + user identity, not network location.'},{q:'How does Zero Trust relate to microservices?',a:'In microservices, internal service-to-service calls must also be authenticated and authorized — not implicitly trusted because they are "inside the network." Each service gets a workload identity (mTLS certificate or short-lived JWT), and every request is verified. This is Zero Trust applied to the service mesh layer.'}]},
 
   {id:'a4_2',q:'How do you design authentication for a microservices system?',
    a:`<strong>Pattern: Centralized Auth Service + JWT propagation</strong><br><br>
@@ -599,7 +599,7 @@ Client → API Gateway → Auth Service (validate token)
   "aud": ["products-service"],
   "iat": ..., "exp": ...  // 15 min max
 }</pre><span class="cbl">JS</span></div>`,
-   followup:['What is the difference between user tokens and service tokens?']},
+   followup:[{q:'What is the difference between user tokens and service tokens?',a:'User tokens represent an end-user\'s identity and carry user claims (sub, roles, org). Service tokens represent a machine/workload identity — issued to a service, typically very short-lived (minutes), used for service-to-service calls. Service tokens should be scoped to the minimum permissions for that specific inter-service operation.'}]},
 
   {id:'a4_3',q:'How do you manage secrets securely in production?',
    a:`<strong>Never hardcode secrets</strong> in code, config files, or Docker images.<br><br>
@@ -613,7 +613,7 @@ Client → API Gateway → Auth Service (validate token)
    • Use short-lived credentials where possible (IAM roles, not static keys)<br>
    • Audit all secret access<br>
    • Never log secrets — scan logs for accidental exposure`,
-   followup:['What is a dynamic secret?','What is Vault Agent sidecar?']},
+   followup:[{q:'What is a dynamic secret?',a:'HashiCorp Vault can generate secrets on demand with a time-limited lease — for example, a PostgreSQL username/password valid for 1 hour that is automatically revoked afterward. Dynamic secrets dramatically reduce breach blast radius because credentials are unique per request and expire automatically.'},{q:'What is Vault Agent sidecar?',a:'A Vault Agent runs alongside your application container as a Kubernetes sidecar. It authenticates to Vault using the pod\'s service account, retrieves secrets, writes them to a shared in-memory volume or injects them as environment variables, and auto-renews leases. The application reads plain files and never talks to Vault directly.'}]},
 
   {id:'a4_4',q:'What is threat modelling (STRIDE)? How do you apply it to an auth system?',
    a:`Threat modelling systematically identifies security threats during design.<br><br>
@@ -626,7 +626,7 @@ Client → API Gateway → Auth Service (validate token)
    <tr><td>D</td><td>Denial of Service</td><td>Login endpoint brute force</td></tr>
    <tr><td>E</td><td>Elevation of privilege</td><td>IDOR — user modifies others' data, JWT alg confusion</td></tr>
    </table></div>`,
-   followup:['What other threat modelling frameworks exist (PASTA, VAST)?']},
+   followup:[{q:'What other threat modelling frameworks exist (PASTA, VAST)?',a:'PASTA (Process for Attack Simulation and Threat Analysis) is risk-centric and business-focused — it maps threats to business impact. VAST (Visual, Agile, Simple Threat modelling) is designed for Agile teams with separate models for application flows and infrastructure. STRIDE remains the most common in practice due to its simplicity.'}]},
 
   {id:'a4_5',q:'What compliance requirements affect authentication? (GDPR, SOC2, PCI-DSS)',
    a:`<strong>GDPR (EU data privacy):</strong><br>
@@ -645,7 +645,7 @@ Client → API Gateway → Auth Service (validate token)
    • Password complexity requirements<br>
    • 2FA for all remote access<br>
    • Session timeout after 15 minutes idle`,
-   followup:['What is SOC 2 Type I vs Type II?']},
+   followup:[{q:'What is SOC 2 Type I vs Type II?',a:'SOC 2 Type I is a point-in-time assessment: an auditor examines whether the right security controls exist as of a specific date. SOC 2 Type II covers a period (typically 6–12 months) and verifies the controls were operating effectively throughout — Type II is the stronger attestation that enterprise customers typically require.'}]},
 
   {id:'a4_6',q:'What is SPIFFE/SPIRE and workload identity?',
    a:`<strong>SPIFFE</strong> (Secure Production Identity Framework For Everyone) — open standard for workload identity using X.509 certificates.<br>
@@ -657,7 +657,7 @@ Client → API Gateway → Auth Service (validate token)
    3. Services use these certs for mTLS — certificates auto-rotate<br>
    4. No secrets to manage, no hardcoded credentials<br><br>
    Used by Istio, Envoy, Kubernetes — the foundation of Zero Trust service-to-service auth.`,
-   followup:['How does Kubernetes service account token projection relate to SPIFFE?']}
+   followup:[{q:'How does Kubernetes service account token projection relate to SPIFFE?',a:'Kubernetes can project short-lived service account tokens (with audience and expiry) into pod filesystems via projected volumes. These tokens act as workload identity proofs — SPIRE can consume them to verify pod identity and issue SPIFFE SVIDs, bridging the Kubernetes identity model into the SPIFFE/SPIRE ecosystem.'}]}
 ]
 };
 
@@ -1263,7 +1263,7 @@ function renderQA(cid, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${item.a}</div>
         ${item.code?`<div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>`:''}
-        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>`<li>${f}</li>`).join('')}</ul></div>`:''}
+        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>`;
   }).join('');

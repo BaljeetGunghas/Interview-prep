@@ -231,7 +231,7 @@ const QA = {
    4. <strong>Uniform Interface</strong> — consistent interface between components (resources, representations, self-descriptive messages, HATEOAS)<br>
    5. <strong>Layered System</strong> — client can't tell if connected directly to server or intermediary<br>
    6. <strong>Code on Demand</strong> (optional) — server can send executable code to client`,
-   followup:['What makes an API truly RESTful vs just HTTP-based?','What is the difference between REST and RESTful?']},
+   followup:[{q:'What makes an API truly RESTful vs just HTTP-based?',a:'A truly RESTful API follows all 6 Fielding constraints including HATEOAS. Most real-world "REST" APIs are HTTP APIs that use proper verbs and status codes (Richardson Level 2) but skip hypermedia links. True REST requires responses to include links so clients can discover available actions without prior URL knowledge.'},{q:'What is the difference between REST and RESTful?',a:'REST is the architectural style defined by Roy Fielding\'s six constraints. RESTful is the adjective describing an API that conforms to those constraints. In practice the terms are used interchangeably, but strictly REST is the concept and RESTful describes compliance — similar to object-oriented (the paradigm) vs OOP code (the implementation).'}]},
 
   {id:'r1_2',q:'What are HTTP methods and when should each be used?',imp:true,
    a:`<div class="ans"><table><tr><th>Method</th><th>Purpose</th><th>Idempotent</th><th>Safe</th></tr>
@@ -243,7 +243,7 @@ const QA = {
    <tr><td>HEAD</td><td>GET without response body</td><td>✅</td><td>✅</td></tr>
    <tr><td>OPTIONS</td><td>Supported methods (CORS preflight)</td><td>✅</td><td>✅</td></tr>
    </table></div>`,
-   followup:['Why use PUT vs PATCH?','When would you use HEAD?']},
+   followup:[{q:'Why use PUT vs PATCH?',a:'Use PUT when you want to replace the entire resource and can always send all fields; omitted fields are set to null. Use PATCH when updating a subset of fields to avoid accidentally clearing fields you did not intend to change and to reduce payload size on large objects.'},{q:'When would you use HEAD?',a:'Use HEAD to check if a resource exists, to get response headers (Content-Length, ETag, Last-Modified) before deciding whether to download, or to validate a cached copy without fetching the body. It is useful for pre-flight checks, link validation, and large file size checks.'}]},
 
   {id:'r1_3',q:'What is the difference between PUT and PATCH?',
    a:`<strong>PUT</strong> replaces the <em>entire</em> resource. If fields are omitted, they're set to null/default.<br>
@@ -256,7 +256,7 @@ PUT /users/1
 PATCH /users/1
 { "email": "new@test.com" }</pre><span class="cbl">HTTP</span></div>
    PATCH is more efficient for large objects. PUT is safer when you need to guarantee the full resource state.`,
-   followup:['Is PATCH idempotent?']},
+   followup:[{q:'Is PATCH idempotent?',a:'Not inherently. PATCH is idempotent only if the operation sets a field to an absolute value (set status to "active"). If the operation is relative (increment counter by 1), it is not idempotent. The HTTP spec does not require PATCH to be idempotent, so clients cannot safely retry PATCH requests without risk of unintended side effects.'}]},
 
   {id:'r1_4',q:'What are HTTP status codes? Explain the main categories.',imp:true,
    a:`<div class="ans"><table><tr><th>Range</th><th>Category</th><th>Common Codes</th></tr>
@@ -267,7 +267,7 @@ PATCH /users/1
    <tr><td>5xx</td><td>Server Error</td><td>500 Internal Error, 502 Bad Gateway, 503 Service Unavailable</td></tr>
    </table></div>
    Key: 401 = not authenticated; 403 = authenticated but not authorized.`,
-   followup:['When to use 422 vs 400?','What is 429?']},
+   followup:[{q:'When to use 422 vs 400?',a:'Use 400 Bad Request for malformed syntax — invalid JSON, missing structural elements. Use 422 Unprocessable Entity when the request is syntactically valid but semantically wrong, such as a valid JSON body where a referenced ID does not exist or a date field contains an impossible value. 422 is preferred for field-level validation failures on well-formed input.'},{q:'What is 429?',a:'429 Too Many Requests means the client has exceeded the rate limit. The response should include a Retry-After header indicating how long to wait before retrying, plus X-RateLimit-* headers showing the limit, remaining quota, and reset time. It is used to protect APIs from abuse and ensure fair usage among all clients.'}]},
 
   {id:'r1_5',q:'What is a resource in REST? How do you design resource URLs?',
    a:`A resource is any entity that can be identified, named, and addressed — a user, product, order, etc.<br><br>
@@ -283,7 +283,7 @@ GET    /products/42       → get one
 PUT    /products/42       → replace
 PATCH  /products/42       → partial update
 DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
-   followup:['How deep should URL nesting go?']},
+   followup:[{q:'How deep should URL nesting go?',a:'Limit nesting to 2-3 levels maximum, e.g. /users/1/orders/5. Deeper nesting becomes hard to read and tightly couples URL structure to your data model. For deeper relationships, consider returning resource links or using query parameters: GET /order-items?orderId=5 rather than /users/1/orders/5/items/3.'}]},
 
   {id:'r1_6',q:'What are HTTP headers? Name common request and response headers.',
    a:`Headers pass metadata with requests and responses.<br><br>
@@ -298,7 +298,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
    • <code>ETag</code> — resource version identifier<br>
    • <code>Location</code> — URL of newly created resource (201 Created)<br>
    • <code>X-RateLimit-Remaining</code> — remaining rate limit quota`,
-   followup:['What is the Accept header used for?']},
+   followup:[{q:'What is the Accept header used for?',a:'The Accept header tells the server which content types the client can handle, in preference order (e.g. Accept: application/json). The server uses it for content negotiation and returns 406 Not Acceptable if it cannot serve any requested format. It supports quality factors: Accept: text/html, application/json;q=0.9 means prefer HTML, fall back to JSON.'}]},
 
   {id:'r1_7',q:'What is the difference between authentication and authorization in APIs?',imp:true,
    a:`<strong>Authentication</strong> — <span class="b">Who are you?</span> Verifying identity (login, API key, JWT).<br>
@@ -307,7 +307,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
    • <strong>401 Unauthorized</strong> = authentication failed or missing (should be named "Unauthenticated")<br>
    • <strong>403 Forbidden</strong> = authenticated but not authorized for this resource<br><br>
    Common auth mechanisms: API Keys, Basic Auth, Bearer JWT, OAuth 2.0`,
-   followup:['What is OAuth 2.0?','What is a JWT?']},
+   followup:[{q:'What is OAuth 2.0?',a:'OAuth 2.0 is an authorization framework that lets users grant third-party apps limited access to their resources without sharing credentials. It uses short-lived access tokens and long-lived refresh tokens. Common flows: Authorization Code (web apps), Client Credentials (server-to-server), and Device Code (TV/IoT). It is the standard behind "Login with Google/GitHub".'},{q:'What is a JWT?',a:'A JWT (JSON Web Token) has three base64url-encoded parts: header (algorithm), payload (claims: user ID, roles, expiry), and signature. The server validates the signature without a database lookup, making JWTs stateless. Important: JWTs are signed but not encrypted by default — do not store sensitive data in the payload unless using JWE (JSON Web Encryption).'}]},
 
   {id:'r1_8',q:'What is JSON? Why is it preferred over XML for REST APIs?',
    a:`JSON (JavaScript Object Notation) is a lightweight data interchange format using key-value pairs.<br><br>
@@ -321,7 +321,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
 
 // Same in XML (much more verbose)
 &lt;user&gt;&lt;id&gt;1&lt;/id&gt;&lt;name&gt;Baljeet&lt;/name&gt;&lt;/user&gt;</pre><span class="cbl">JSON</span></div>`,
-   followup:['When would you still prefer XML?']}
+   followup:[{q:'When would you still prefer XML?',a:'Prefer XML when integrating with legacy enterprise systems (SOAP, EDI, finance/banking), when you need XML-specific features like XSD schema validation, XSLT transformations, or XML namespaces. Some regulated industries (healthcare HL7, financial FIX) mandate XML-based formats. XML is also better for document-centric data with mixed content.'}]}
 ],
 2:[
   {id:'r2_1',q:'How do you design pagination in a REST API? Offset vs cursor-based?',imp:true,
@@ -341,7 +341,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
   }
 }</pre><span class="cbl">JSON</span></div>
    Use cursor pagination for feeds/large datasets; offset is fine for small admin tables.`,
-   followup:['What is keyset pagination?','How do you implement cursor pagination in SQL?']},
+   followup:[{q:'What is keyset pagination?',a:'Keyset pagination uses WHERE id > last_seen_id ORDER BY id LIMIT n instead of OFFSET. It leverages the indexed key to jump to the right position in O(log n) with an index, regardless of page depth. It is equivalent to cursor pagination when the cursor encodes the keyset value, and is the most efficient approach for large datasets.'},{q:'How do you implement cursor pagination in SQL?',a:'Use WHERE id > :cursor ORDER BY id ASC LIMIT :limit + 1. Fetch one extra record to check if a next page exists. Encode the last record\'s ID as the cursor for the next request. For multi-column sorting (e.g. created_at then id), use a composite keyset: WHERE (created_at, id) > (:ts, :id) with the row constructor comparison.'}]},
 
   {id:'r2_2',q:'What is API versioning? What are the main strategies?',imp:true,
    a:`Versioning allows you to evolve an API without breaking existing clients.<br><br>
@@ -352,7 +352,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
    <tr><td>Subdomain</td><td><code>v1.api.com/users</code></td><td>✅ Total separation ❌ Infrastructure overhead</td></tr>
    </table></div>
    <strong>Recommended: URL path versioning</strong> — most explicit, widely understood, easy to route.`,
-   followup:['How do you deprecate an old API version?','Should you version every endpoint?']},
+   followup:[{q:'How do you deprecate an old API version?',a:'Add Deprecation: true and Sunset: <date> response headers, announce via developer portal and email, monitor usage, and contact high-volume consumers directly. Keep the old version alive for at least 6-12 months for public APIs. After the sunset date, return 410 Gone with a Link header pointing to the successor version.'},{q:'Should you version every endpoint?',a:'No. Only create a new version for breaking changes. Non-breaking additive changes — new optional fields, new endpoints — can be deployed to the existing version. Version the entire API path (/v2/) for widespread breaking changes, or use header versioning for endpoint-level granularity to minimise disruption.'}]},
 
   {id:'r2_3',q:'What is HATEOAS? Why is it considered the highest REST maturity level?',
    a:`HATEOAS = <strong>Hypermedia As The Engine Of Application State</strong><br>
@@ -367,7 +367,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
   }
 }</pre><span class="cbl">JSON</span></div>
    It's Level 3 of Richardson Maturity Model. Benefits: discoverable, decoupled from client URL knowledge, self-documenting. Rarely used in practice due to complexity.`,
-   followup:['What is the Richardson Maturity Model?']},
+   followup:[{q:'What is the Richardson Maturity Model?',a:'A four-level model measuring REST maturity: Level 0 uses a single endpoint with all operations in the body (RPC/SOAP); Level 1 introduces separate URLs per resource; Level 2 adds proper HTTP verbs and status codes; Level 3 adds HATEOAS — hypermedia links in responses for discoverability. Most real-world APIs reach Level 2. Full REST per Fielding requires Level 3.'}]},
 
   {id:'r2_4',q:'How do you handle API errors? What should an error response contain?',imp:true,
    a:`Consistent error responses are critical for API consumers.<br><br>
@@ -385,7 +385,7 @@ DELETE /products/42       → delete</pre><span class="cbl">REST</span></div>`,
   }
 }</pre><span class="cbl">JSON</span></div>
    Always include: HTTP status code, machine-readable error code, human message, request ID for tracing.`,
-   followup:['Should you use RFC 7807 Problem Details?']},
+   followup:[{q:'Should you use RFC 7807 Problem Details?',a:'Yes. RFC 7807 defines a standard error format using Content-Type: application/problem+json with fields: type (URI identifying the error), title, status, detail, and instance (request URI). Using it makes errors consistent with a recognized standard that tooling and consumers understand, and it is extensible for custom fields. It is widely adopted in modern APIs and strongly recommended over ad-hoc formats.'}]},
 
   {id:'r2_5',q:'What is caching in REST? Explain Cache-Control, ETag, and If-None-Match.',
    a:`<strong>Cache-Control</strong> header controls caching behaviour:<br>
@@ -403,7 +403,7 @@ If-None-Match: "abc123hash"
 
 // Server response (resource unchanged)
 304 Not Modified  // no body — saves bandwidth!</pre><span class="cbl">HTTP</span></div>`,
-   followup:['What is Last-Modified vs ETag?','What is a CDN and how does it use Cache-Control?']},
+   followup:[{q:'What is Last-Modified vs ETag?',a:'Last-Modified is a date-based validator used with If-Modified-Since for conditional requests. ETag is a content hash/version token used with If-None-Match. ETags are more precise since they detect changes within the same second; Last-Modified has 1-second granularity and can miss rapid changes. Use ETags when precision matters; Last-Modified is simpler but less reliable.'},{q:'What is a CDN and how does it use Cache-Control?',a:'A CDN caches responses at edge servers close to users, reducing latency and origin load. It respects Cache-Control: public max-age=3600 means cache for 1 hour at the edge; private means browser-only, CDN must not cache; no-store prevents caching entirely. The s-maxage directive overrides max-age specifically for shared caches like CDNs, letting you set different TTLs for browsers vs edge nodes.'}]},
 
   {id:'r2_6',q:'How do you implement filtering, sorting, and searching in a REST API?',
    a:`Use query parameters for all three:<br><br>
@@ -419,7 +419,7 @@ GET /products?q=running+shoes
 // Combined
 GET /products?category=shoes&sort=-price&page=1&limit=20</pre><span class="cbl">HTTP</span></div>
    Rules: use consistent param names, document all filters in OpenAPI, validate and sanitize inputs, consider indexing on common filter fields.`,
-   followup:['How would you implement full-text search in a REST API?']},
+   followup:[{q:'How would you implement full-text search in a REST API?',a:'For simple cases use database full-text search (PostgreSQL tsvector/tsquery or MySQL FULLTEXT index). For production scale use a dedicated search engine like Elasticsearch or Algolia, which support relevance ranking, faceted filtering, and typo tolerance. Expose it via GET /resources?q=search+term and handle async indexing from the primary database using events or Change Data Capture (CDC).'}]},
 
   {id:'r2_7',q:'What is CORS? How does it work in REST APIs?',
    a:`CORS (Cross-Origin Resource Sharing) is a browser security mechanism that restricts cross-origin HTTP requests.<br><br>
@@ -436,7 +436,7 @@ app.use(cors({
   credentials: true
 }));</pre><span class="cbl">JS</span></div>
    CORS only applies in browsers — server-to-server calls are not affected.`,
-   followup:['What is a preflight request?','Why does * not work with credentials?']},
+   followup:[{q:'What is a preflight request?',a:'A preflight is an HTTP OPTIONS request automatically sent by the browser before a cross-origin request that uses non-simple methods (PUT, DELETE, PATCH) or custom headers (Authorization). The browser asks the server if the actual request is permitted. The server responds with Access-Control-Allow-* headers. Approved preflights are cached using Access-Control-Max-Age to avoid repeating them on every request.'},{q:'Why does * not work with credentials?',a:'When a request includes credentials (cookies, Authorization headers), the browser requires Access-Control-Allow-Origin to be an exact origin, not *. Using * with credentials would let any website make authenticated requests using the user\'s session, violating the same-origin security model. You must echo back the specific requesting origin and also include Access-Control-Allow-Credentials: true.'}]},
 
   {id:'r2_8',q:'What is rate limiting and how is it communicated to clients?',
    a:`Rate limiting prevents abuse and ensures fair usage by capping requests per time window.<br><br>
@@ -446,7 +446,7 @@ app.use(cors({
    • <code>X-RateLimit-Reset</code> — Unix timestamp when window resets<br>
    • <code>Retry-After</code> — seconds to wait (on 429 Too Many Requests)<br><br>
    <strong>Algorithms:</strong> Fixed window (simple), Sliding window (more accurate), Token bucket (handles bursts), Leaky bucket (smoothed output).`,
-   followup:['How do you implement rate limiting in a distributed system?']}
+   followup:[{q:'How do you implement rate limiting in a distributed system?',a:'Use a shared store like Redis with atomic operations. For sliding window: use a Redis sorted set — ZADD timestamps, ZREMRANGEBYSCORE to prune old entries, ZCARD to count. For token bucket: use INCR with EXPIRE. Libraries like rate-limiter-flexible handle this. Alternatively delegate to infrastructure: Envoy sidecar, Kong gateway, or AWS API Gateway all manage distributed rate limiting natively.'}]}
 ],
 3:[
   {id:'r3_1',q:'What is idempotency? Which HTTP methods are idempotent?',imp:true,
@@ -459,7 +459,7 @@ app.use(cors({
    <tr><td>PATCH</td><td>⚠️</td><td>❌</td><td>Depends on operation (set vs increment)</td></tr>
    </table></div>
    Critical for reliability: clients can safely retry idempotent requests on network failure.`,
-   followup:['How do you make a POST idempotent?','Is PATCH idempotent?']},
+   followup:[{q:'How do you make a POST idempotent?',a:'Send a client-generated Idempotency-Key header with each POST. The server checks if that key was already processed: if yes, return the cached response without re-executing; if no, process and store the result keyed by the Idempotency-Key with a TTL (typically 24 hours). This is how Stripe prevents duplicate charges on network retries.'},{q:'Is PATCH idempotent?',a:'Not inherently. PATCH is idempotent only if it sets a field to an absolute value. If the operation is relative (increment balance by 10), it is not idempotent. The HTTP spec does not require PATCH to be idempotent, so clients should not assume they can safely retry PATCH requests without risk of unintended side effects.'}]},
 
   {id:'r3_2',q:'What is an Idempotency-Key and when do you use it?',
    a:`An <strong>Idempotency-Key</strong> is a client-generated unique ID sent in a header for POST requests to prevent duplicate operations on retry.<br><br>
@@ -483,7 +483,7 @@ app.post('/payments', async (req, res) => {
   res.status(201).json(result);
 });</pre><span class="cbl">JS</span></div>
    Used heavily in payment APIs (Stripe), to prevent double-charges on network retries.`,
-   followup:['How long should you store idempotency keys?']},
+   followup:[{q:'How long should you store idempotency keys?',a:'Typically 24 hours, which covers the standard retry window for most clients (Stripe uses 24 hours). For payment systems where delayed retries are common, up to 7 days may be appropriate. Store keys in Redis with a TTL so cleanup is automatic. The TTL should be longer than the client\'s maximum retry interval to guarantee protection against duplicates.'}]},
 
   {id:'r3_3',q:'What is OpenAPI/Swagger? What are its benefits?',
    a:`<strong>OpenAPI</strong> (formerly Swagger) is a specification for describing REST APIs in a machine-readable format (JSON/YAML).<br><br>
@@ -508,7 +508,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Product'</pre><span class="cbl">YAML</span></div>
    <strong>Benefits:</strong> auto-generated docs (Swagger UI), client SDK generation (openapi-generator), contract testing, API mocking.`,
-   followup:['How do you generate an OpenAPI spec from Express routes?']},
+   followup:[{q:'How do you generate an OpenAPI spec from Express routes?',a:'Use swagger-jsdoc to annotate routes with JSDoc comments following OpenAPI syntax, then serve via swagger-ui-express. Alternatively use tsoa (TypeScript decorators auto-generate the spec) or express-openapi-validator. For auto-discovery, swagger-autogen can analyze Express route files and infer the spec. The generated spec can also be published to a Pact Broker for contract testing.'}]},
 
   {id:'r3_4',q:'What are webhooks? How do they differ from polling?',
    a:`<strong>Polling:</strong> Client repeatedly asks "anything new?" — inefficient, high latency, wastes resources.<br>
@@ -530,7 +530,7 @@ app.post('/webhook/payments', express.raw({ type: 'application/json' }), (req, r
   res.status(200).send('OK');
 });</pre><span class="cbl">JS</span></div>
    Always: verify HMAC signature, respond with 200 fast, process async, handle retries idempotently.`,
-   followup:['How do you handle webhook retries?','What is webhook delivery reliability?']},
+   followup:[{q:'How do you handle webhook retries?',a:'Implement exponential backoff: retry after 1s, 2s, 4s, 8s, up to 5 attempts over ~24 hours. Store delivery attempts in a queue (Redis, database). The receiver must handle retries idempotently using the event ID. Mark a webhook as permanently failed after all retries are exhausted and alert the subscriber to investigate.'},{q:'What is webhook delivery reliability?',a:'Webhooks provide at-least-once delivery — the sender retries on failure, so the receiver may get duplicates. Consumers must implement idempotent handlers using the event ID. Reliability is typically 99%+ with retries. For higher guarantees, use a durable message queue (SQS, Kafka) as the backing store before dispatching so events survive server restarts.'}]},
 
   {id:'r3_5',q:'REST vs GraphQL vs gRPC — when to use each?',imp:true,
    a:`<div class="ans"><table><tr><th></th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr>
@@ -541,7 +541,7 @@ app.post('/webhook/payments', express.raw({ type: 'application/json' }), (req, r
    <tr><td>Caching</td><td>✅ HTTP caching</td><td>⚠️ Complex</td><td>❌ Manual</td></tr>
    </table></div>
    REST = default for public APIs. GraphQL = when clients need flexible queries. gRPC = internal services needing speed.`,
-   followup:['What is over-fetching and under-fetching in REST?','What are Protocol Buffers?']},
+   followup:[{q:'What is over-fetching and under-fetching in REST?',a:'Over-fetching: the endpoint returns more data than the client needs (GET /users returns 50 fields but mobile only needs name and avatar). Under-fetching: a single endpoint does not return enough data, requiring multiple round-trips (N+1 problem). GraphQL solves both by letting clients specify exactly the fields they need in one query.'},{q:'What are Protocol Buffers?',a:'Protocol Buffers (Protobuf) is Google\'s binary serialization format used by gRPC. You define message schemas in .proto files and the protoc compiler generates typed classes in your language. Protobuf is 3-5x smaller and 5-10x faster to serialize/deserialize than JSON, making it ideal for high-throughput internal microservice communication where performance matters more than human readability.'}]},
 
   {id:'r3_6',q:'How do you handle file uploads in a REST API?',
    a:`<strong>Multipart/form-data</strong> for small files directly in the request:<br>
@@ -561,7 +561,7 @@ POST /upload-url
 { "uploadUrl": "https://s3.amazonaws.com/...", "fileKey": "uploads/photo.jpg" }
 
 // Client uploads directly to S3 (bypasses your server)</pre><span class="cbl">JS</span></div>`,
-   followup:['What are the security risks of file uploads?']},
+   followup:[{q:'What are the security risks of file uploads?',a:'Key risks: (1) Malware upload — validate file type by magic bytes, not just extension; (2) Path traversal — sanitize filenames, never use user-supplied names on disk; (3) XXE/SVG attacks — parse XML-based formats safely; (4) Resource exhaustion — enforce file size limits and rate-limit upload endpoints; (5) Stored XSS — serve user-uploaded files from a separate domain to isolate the execution context from your main app.'}]},
 
   {id:'r3_7',q:'What is content negotiation in REST?',
    a:`Content negotiation allows client and server to agree on the data format.<br><br>
@@ -575,7 +575,7 @@ Accept: text/html, */*;q=0.9   // prefer HTML, fallback anything
 Content-Type: application/json  // what it actually returned</pre><span class="cbl">HTTP</span></div>
    Server returns <code>406 Not Acceptable</code> if it can't serve the requested format.
    Also applies to language: <code>Accept-Language: en-GB</code> and encoding: <code>Accept-Encoding: gzip</code>.`,
-   followup:['What is proactive vs reactive content negotiation?']},
+   followup:[{q:'What is proactive vs reactive content negotiation?',a:'Proactive (server-driven) negotiation: the server selects the best representation based on the client\'s Accept headers and returns it directly. Reactive negotiation: the server returns 300 Multiple Choices with links to available representations and lets the client pick. Proactive is the standard approach; reactive is rare and poorly supported. A third option, transparent negotiation, delegates the choice to an intermediary cache.'}]},
 
   {id:'r3_8',q:'How do you design a bulk operations endpoint?',
    a:`Bulk endpoints reduce network round trips for batch operations.<br><br>
@@ -600,7 +600,7 @@ POST /products/bulk
 }
 // Overall status: 207 Multi-Status</pre><span class="cbl">JS</span></div>
    Use <strong>207 Multi-Status</strong> for partial success scenarios.`,
-   followup:['How do you handle partial failures in bulk operations?']}
+   followup:[{q:'How do you handle partial failures in bulk operations?',a:'Return 207 Multi-Status with per-item results. Document whether the operation is transactional (all-or-nothing, rollback on any failure) or best-effort (process valid items, skip invalid ones). For best-effort, include a succeeded/failed summary. Clients must check each item\'s status individually. For large batches, consider async processing: return 202 Accepted with a job ID for the client to poll.'}]}
 ],
 4:[
   {id:'r4_1',q:'How do you version a REST API without breaking existing clients?',imp:true,
@@ -624,7 +624,7 @@ Link: &lt;https://api.example.com/v2/users&gt;; rel="successor-version"
 // 2. Keep v1 running for 6-12 months
 // 3. Monitor usage, notify clients
 // 4. Turn off after Sunset date</pre><span class="cbl">HTTP</span></div>`,
-   followup:['What is Semantic Versioning for APIs?']},
+   followup:[{q:'What is Semantic Versioning for APIs?',a:'SemVer (MAJOR.MINOR.PATCH) applied to APIs: increment MAJOR for breaking changes (v1 → v2), MINOR for backwards-compatible additions (new endpoints, optional fields), PATCH for bug fixes that do not change the contract. The URL exposes only the MAJOR version (/v2/) since minor/patch changes do not require client updates. Document changes in a CHANGELOG and use Deprecation/Sunset headers for MAJOR transitions.'}]},
 
   {id:'r4_2',q:'What is Consumer-Driven Contract Testing (Pact)?',
    a:`Contract testing verifies API producer and consumer agree on the interface without end-to-end tests.<br><br>
@@ -646,7 +646,7 @@ await provider.addInteraction({
     body: { id: 1, name: like('Shoe'), price: like(50) }
   }
 });</pre><span class="cbl">JS</span></div>`,
-   followup:['Contract testing vs integration testing — what is the difference?']},
+   followup:[{q:'Contract testing vs integration testing — what is the difference?',a:'Integration tests run the actual services together to verify end-to-end behavior — they are slow, brittle, and require all services to be deployed. Contract tests (Pact) verify the agreed interface between consumer and provider in isolation, without running the full stack. Each side is tested independently: the consumer generates a pact file; the provider verifies against it. This is faster, more stable, and catches breaking changes before deployment.'}]},
 
   {id:'r4_3',q:'How do you design an API deprecation strategy?',
    a:`A good deprecation strategy gives consumers time to migrate without surprises.<br><br>
@@ -658,7 +658,7 @@ await provider.addInteraction({
    5. <strong>Outreach</strong> — contact high-usage consumers directly<br>
    6. <strong>Sunset</strong> — return 410 Gone after sunset date<br><br>
    Minimum deprecation window: 6 months for public APIs; 1-2 months for internal APIs.`,
-   followup:['What HTTP status code do you return for a sunsetted API?']},
+   followup:[{q:'What HTTP status code do you return for a sunsetted API?',a:'Return 410 Gone. Unlike 404 (resource not found, might return), 410 explicitly signals the resource is permanently removed and clients should not retry. For sunsetted API versions, 410 is semantically correct: the endpoint existed, is now intentionally removed, and there is no migration path back. Include a Link header pointing to the successor version documentation.'}]},
 
   {id:'r4_4',q:'What is the Richardson Maturity Model?',
    a:`A model for grading REST maturity across 4 levels:<br><br>
@@ -669,7 +669,7 @@ await provider.addInteraction({
    <tr><td>3</td><td>Hypermedia (HATEOAS)</td><td>Responses include links to next possible actions</td></tr>
    </table></div>
    Most modern "REST" APIs are Level 2. True Level 3 (HATEOAS) is rare in practice but is what Fielding defined as REST.`,
-   followup:['Is Level 2 really REST?']},
+   followup:[{q:'Is Level 2 really REST?',a:'Strictly no. Roy Fielding has stated that Level 2 (HTTP verbs + status codes) is not REST — it is a well-designed HTTP API. True REST requires HATEOAS (Level 3) so clients navigate entirely through hypermedia links without hardcoded URLs. However, the industry universally calls Level 2 APIs "REST", and the distinction is primarily academic. What matters is understanding the technical difference when asked in an expert interview.'}]},
 
   {id:'r4_5',q:'What is the BFF (Backend For Frontend) pattern?',
    a:`BFF = a dedicated API layer per client type, optimised for that client's needs.<br><br>
@@ -683,7 +683,7 @@ await provider.addInteraction({
    • Web BFF can render data differently (server-side aggregation)<br>
    • Teams own their BFF — no cross-team dependency<br><br>
    <strong>Downsides:</strong> Code duplication between BFFs if not managed with shared libraries.`,
-   followup:['BFF vs API Gateway — what is the difference?']},
+   followup:[{q:'BFF vs API Gateway — what is the difference?',a:'An API Gateway is an infrastructure component handling cross-cutting concerns for all clients: authentication, rate limiting, routing, SSL termination, and logging. A BFF is an application-layer component that aggregates and tailors data from multiple downstream services specifically for one client type. They are complementary: the Gateway routes traffic to the BFF, which orchestrates microservices. Gateway is infrastructure; BFF is business logic.'}]},
 
   {id:'r4_6',q:'How do you optimise REST API performance at scale?',
    a:`<strong>Response optimisation:</strong><br>
@@ -701,7 +701,7 @@ await provider.addInteraction({
    <strong>Architecture:</strong><br>
    • Horizontal scaling behind load balancer<br>
    • Async processing for heavy operations (return 202 Accepted + poll URL)`,
-   followup:['What is a 202 Accepted and async job pattern?']}
+   followup:[{q:'What is a 202 Accepted and async job pattern?',a:'Return 202 Accepted immediately with a job ID when processing will take longer than a few seconds. Include a status URL in the response body or Location header. The client polls GET /jobs/{id} for status (pending/processing/completed/failed) and retrieves the result when done. This prevents HTTP timeouts, enables horizontal scaling of workers, and gives clients progress visibility. Alternatively push the result via webhook to avoid polling.'}]}
 ]
 };
 
@@ -1214,7 +1214,7 @@ function renderQA(cid, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${item.a}</div>
         ${item.code?`<div class="cb"><pre>${item.code}</pre><span class="cbl">JS</span></div>`:''}
-        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>`<li>${f}</li>`).join('')}</ul></div>`:''}
+        ${item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>`;
   }).join('');

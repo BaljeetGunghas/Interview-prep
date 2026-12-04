@@ -254,7 +254,7 @@ const QA = {
   /* content-box total: 300 + 40 + 4 = 344px */
   /* border-box total: 300px exactly */
 }`,
-      followup:['What is the difference between padding and margin?','How do you remove default browser margins?','What is outline vs border?']
+      followup:[{q:'What is the difference between padding and margin?',a:'Padding is space inside the border (between content and border) and is part of the element background area. Margin is space outside the border, is transparent, and adjacent vertical margins can collapse (the larger value wins).'},{q:'How do you remove default browser margins?',a:'Use a CSS reset such as <code>* { margin: 0; padding: 0; }</code> or normalize.css. The <code>body</code> element has a default <code>margin: 8px</code> in most browsers that is commonly zeroed out.'},{q:'What is outline vs border?',a:'Border is part of the box model and affects layout (adds to element size in content-box). Outline is drawn outside the border and does not affect layout or size — it is commonly used for focus indicators (<code>:focus</code>) without shifting surrounding elements.'}]
     },
     {
       id:'c1_2', imp:true,
@@ -277,7 +277,7 @@ p.highlight { color: blue; }
 
 /* Specificity: 0,0,1,0 — :is() takes highest arg specificity */
 :is(#header, .nav) p { color: green; } /* 0,1,0,1 */`,
-      followup:['What does !important do to specificity?','What is the difference between :is() and :where() specificity?','How do you reset specificity issues without !important?']
+      followup:[{q:'What does !important do to specificity?',a:'<code>!important</code> overrides all specificity rules and wins over inline styles. If two <code>!important</code> declarations conflict, specificity is used between them. It is a last resort — overuse makes the cascade unpredictable and debugging painful.'},{q:'What is the difference between :is() and :where() specificity?',a:'<code>:is()</code> takes the specificity of its most specific argument — <code>:is(#id, .class)</code> has ID-level specificity (0,1,0,0). <code>:where()</code> always has zero specificity, making it ideal for resets and base styles that should be easy to override.'},{q:'How do you reset specificity issues without !important?',a:'Restructure selectors to lower their specificity, use <code>:where()</code> for zero-specificity base styles, use <code>@layer</code> to control specificity order across layers, or scope styles with a component class rather than deeply nested selectors.'}]
     },
     {
       id:'c1_3', imp:true,
@@ -299,7 +299,7 @@ p.highlight { color: blue; }
   padding: 10px;
   text-align: center;
 }`,
-      followup:['What is display: contents?','What is the difference between visibility: hidden and display: none?','What are the new display values in CSS (flow-root, grid, flex)?']
+      followup:[{q:'What is display: contents?',a:'<code>display: contents</code> removes the element own box from layout (the element itself has no rendering), but its children render as if they were direct children of the parent. Useful for semantic wrappers that should not break grid or flex layout.'},{q:'What is the difference between visibility: hidden and display: none?',a:'<code>visibility: hidden</code> hides the element visually but it still occupies space in the document flow. <code>display: none</code> removes the element from document flow entirely — no space is reserved and the element is unreachable by screen readers.'},{q:'What are the new display values in CSS (flow-root, grid, flex)?',a:'<code>flow-root</code> creates a block formatting context (like overflow:hidden but without clipping — useful for containing floats). <code>grid</code> and <code>flex</code> enable Grid and Flexbox layouts. <code>contents</code> removes the element box while keeping children visible.'}]
     },
     {
       id:'c1_4', imp:true,
@@ -321,7 +321,7 @@ nav { display: flex; justify-content: space-between; gap: 16px; }
 /* Grow to fill space */
 .sidebar { flex: 0 0 260px; }  /* no grow, no shrink, 260px */
 .content  { flex: 1; }         /* grow to fill remaining */`,
-      followup:['What is the difference between align-items and align-content?','What does flex: 1 mean exactly?','When would you choose Flexbox over Grid?']
+      followup:[{q:'What is the difference between align-items and align-content?',a:'<code>align-items</code> aligns flex items on the cross-axis within a single line. <code>align-content</code> only takes effect when there are multiple lines (<code>flex-wrap: wrap</code>) and distributes the lines themselves within the container — it has no effect on a single-line flex container.'},{q:'What does flex: 1 mean exactly?',a:'<code>flex: 1</code> expands to <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%</code>. The item grows to fill available space and shrinks when needed. All items with <code>flex: 1</code> share the remaining space equally.'},{q:'When would you choose Flexbox over Grid?',a:'Use Flexbox for 1D layouts: nav bars, button groups, centering a single item, card internals (icon + text). Use Grid for 2D page layouts, card grids, or when items need to align both across rows and columns simultaneously.'}]
     },
     {
       id:'c1_5', imp:true,
@@ -341,7 +341,7 @@ header {
   top: 0;        /* sticks when scrolled to top of viewport */
   z-index: 100;
 }`,
-      followup:['What is a containing block?','Why does position: sticky sometimes not work?','How do you stack positioned elements predictably?']
+      followup:[{q:'What is a containing block?',a:'The containing block is the reference rectangle used to calculate percentage widths, positions (top/left), and percentage margins/padding. For <code>position: absolute</code> it is the nearest positioned ancestor; for <code>position: fixed</code> it is the viewport (unless a transform or filter ancestor exists).'},{q:'Why does position: sticky sometimes not work?',a:'<code>position: sticky</code> breaks when any ancestor has <code>overflow: hidden</code>, <code>auto</code>, or <code>scroll</code> — this removes the scroll context the stickiness depends on. You must also set a threshold like <code>top: 0</code> and ensure there is enough scrollable content above the element.'},{q:'How do you stack positioned elements predictably?',a:'Use a systematic z-index scale (e.g. 10, 100, 1000 per tier). Use <code>isolation: isolate</code> to create explicit stacking contexts per component, preventing z-index values from leaking across unrelated component trees.'}]
     },
     {
       id:'c1_6',
@@ -353,7 +353,7 @@ header {
       <b>Relative to viewport:</b> <code>vh</code>, <code>vw</code>, <code>dvh</code> (dynamic, mobile-safe)<br><br>
       <b>Relative to parent:</b> <code>%</code> — width relative to parent width<br><br>
       Rule of thumb: <span class="hy">rem for font-size, px for spacing/borders, % for fluid widths, vh for full-height sections</span>`,
-      followup:['Why is rem better than em for font-size?','What is the difference between vh and dvh?','What are ch and ex units?']
+      followup:[{q:'Why is rem better than em for font-size?',a:'<code>em</code> compounds when nested — 1.2em inside a 1.2em parent becomes 1.44 of the root. <code>rem</code> always refers to the root html font-size (usually 16px), so it is predictable regardless of nesting depth and respects the user browser font-size preference.'},{q:'What is the difference between vh and dvh?',a:'<code>vh</code> is 1% of the initial viewport height — on mobile this may include the browser address bar, causing overflow. <code>dvh</code> (dynamic viewport height) updates dynamically as browser UI shows/hides, making it safe for full-height mobile layouts.'},{q:'What are ch and ex units?',a:'<code>ch</code> equals the width of the character 0 in the current font — useful for sizing inputs to fit N characters (<code>width: 20ch</code>). <code>ex</code> equals the x-height (height of lowercase x). Both are font-relative units that adapt to the typeface.'}]
     },
     {
       id:'c1_7', imp:true,
@@ -376,7 +376,7 @@ tr:nth-child(even) { background: #f5f5f5; }
 
 /* :has() — parent selector! */
 .card:has(img) { padding-top: 0; }`,
-      followup:['What is the :has() selector and why is it powerful?','What is the difference between :nth-child and :nth-of-type?','Can you have multiple pseudo-elements?']
+      followup:[{q:'What is the :has() selector and why is it powerful?',a:'<code>:has()</code> selects an element based on its descendants — effectively a parent selector. It is powerful because CSS previously had no way to style a parent based on its children: <code>form:has(input:invalid)</code> can style the whole form when any input is invalid.'},{q:'What is the difference between :nth-child and :nth-of-type?',a:'<code>:nth-child(n)</code> counts all sibling elements regardless of type. <code>:nth-of-type(n)</code> only counts siblings of the same element type. <code>p:nth-child(2)</code> matches a p only if it is the 2nd sibling of any type; <code>p:nth-of-type(2)</code> matches the 2nd p regardless of other sibling types.'},{q:'Can you have multiple pseudo-elements?',a:'Each element supports one <code>::before</code> and one <code>::after</code> pseudo-element. Other types like <code>::marker</code>, <code>::placeholder</code>, and <code>::selection</code> are separate and can coexist. You cannot create multiple <code>::before</code> pseudo-elements on a single element.'}]
     },
     {
       id:'c1_8',
@@ -388,7 +388,7 @@ tr:nth-child(even) { background: #f5f5f5; }
       4. Source order (last wins if equal specificity)<br><br>
       <b>Inheritance</b>: some properties inherit from parent (font-size, color, font-family, line-height). Others don't (margin, padding, border, background).<br><br>
       Use <code>inherit</code>, <code>initial</code>, <code>unset</code>, <code>revert</code> to control inheritance explicitly.`,
-      followup:['What is the difference between initial, inherit, and unset?','How do you reset all properties on an element?','What is the CSS revert keyword?']
+      followup:[{q:'What is the difference between initial, inherit, and unset?',a:'<code>initial</code> resets to the CSS specification initial value (e.g. <code>display: initial</code> = inline). <code>inherit</code> forces inheritance from the parent. <code>unset</code> acts like <code>inherit</code> for inheritable properties (color, font) and like <code>initial</code> for non-inheritable ones (margin, border).'},{q:'How do you reset all properties on an element?',a:'<code>all: unset</code> resets every CSS property on the element to its inherited or initial value, stripping all browser and author styles. <code>all: revert</code> rolls back to the browser default stylesheet instead — more practical since it keeps browser defaults like bold headings.'},{q:'What is the CSS revert keyword?',a:'<code>revert</code> rolls the property back to the browser user-agent stylesheet value, as if no author styles were applied. It is more useful than <code>initial</code> because it restores meaningful browser defaults (heading size/weight, link underline) rather than spec initial values.'}]
     }
   ],
   2: [
@@ -418,7 +418,7 @@ tr:nth-child(even) { background: #f5f5f5; }
   grid-template-columns: 260px 1fr;
 }
 header { grid-area: header; }`,
-      followup:['What is the difference between auto-fill and auto-fit in repeat()?','How do you create a masonry layout with CSS Grid?','What is implicit vs explicit grid?']
+      followup:[{q:'What is the difference between auto-fill and auto-fit in repeat()?',a:'Both create as many columns as fit in the container. The difference appears when items do not fill all columns: <code>auto-fill</code> keeps empty column tracks (preserving potential slots), while <code>auto-fit</code> collapses empty tracks to zero, letting filled items stretch to fill the row.'},{q:'How do you create a masonry layout with CSS Grid?',a:'Native CSS masonry (<code>grid-template-rows: masonry</code>) is currently behind experimental flags. The practical approaches are CSS Multi-column layout (<code>column-count</code>), or JavaScript-based solutions like Masonry.js or calculating <code>grid-row</code> spans via script.'},{q:'What is implicit vs explicit grid?',a:'The explicit grid is defined by <code>grid-template-columns</code> and <code>grid-template-rows</code>. When items overflow those tracks, the browser creates implicit tracks. <code>grid-auto-rows</code> and <code>grid-auto-columns</code> control the size of those automatically generated implicit tracks.'}]
     },
     {
       id:'c2_2', imp:true,
@@ -445,7 +445,7 @@ header { grid-area: header; }`,
 
 /* Change via JS */
 document.documentElement.style.setProperty('--color-primary', '#ff0');`,
-      followup:['How do CSS variables differ from Sass variables?','Can you animate CSS custom properties?','What is the @property rule?']
+      followup:[{q:'How do CSS variables differ from Sass variables?',a:'Sass variables are compiled at build time — they are static values in the output CSS. CSS custom properties exist at runtime in the browser — they can be changed with JavaScript, respond to the cascade, and can be overridden per-component or inside media queries.'},{q:'Can you animate CSS custom properties?',a:'Not directly — the browser treats unregistered custom properties as opaque strings and cannot interpolate between values. Register the property with <code>@property</code> and declare a type like <code>&lt;color&gt;</code> or <code>&lt;number&gt;</code> to enable transitions and animations.'},{q:'What is the @property rule?',a:'<code>@property</code> (CSS Houdini Properties & Values API) registers a custom property with a type, initial value, and inheritance flag. This enables the browser to interpolate the property in transitions/animations, validate values, and define inheritance behavior.'}]
     },
     {
       id:'c2_3', imp:true,
@@ -470,7 +470,7 @@ document.documentElement.style.setProperty('--color-primary', '#ff0');`,
 }
 
 /* Only animate transform + opacity for GPU compositing */`,
-      followup:['What is animation-fill-mode?','What is the difference between ease, ease-in, ease-out, and linear?','How do you pause a CSS animation?']
+      followup:[{q:'What is animation-fill-mode?',a:'<code>animation-fill-mode</code> controls styles before and after the animation runs. <code>forwards</code> keeps the last keyframe styles when the animation ends. <code>backwards</code> applies the first keyframe styles during the delay period. <code>both</code> applies both behaviors together.'},{q:'What is the difference between ease, ease-in, ease-out, and linear?',a:'<code>linear</code> has constant speed. <code>ease</code> (default) starts fast and decelerates — natural feel. <code>ease-in</code> starts slow and accelerates — good for elements exiting the UI. <code>ease-out</code> starts fast and decelerates — good for elements entering the UI.'},{q:'How do you pause a CSS animation?',a:'Set <code>animation-play-state: paused</code> on the element to freeze it at the current progress. Toggle it via JavaScript (<code>el.style.animationPlayState</code>) or a CSS state like <code>:hover</code>. Setting it back to <code>running</code> resumes from where it paused.'}]
     },
     {
       id:'c2_4', imp:true,
@@ -495,7 +495,7 @@ document.documentElement.style.setProperty('--color-primary', '#ff0');`,
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1a1a2e; }
 }`,
-      followup:['What is the meta viewport tag and why is it needed?','What are common CSS breakpoints?','What is a fluid layout vs adaptive layout?']
+      followup:[{q:'What is the meta viewport tag and why is it needed?',a:'The viewport meta tag (<code>content="width=device-width, initial-scale=1"</code>) tells mobile browsers to match the device width instead of rendering at a virtual ~980px viewport. Without it, mobile browsers shrink the page to fit the screen, breaking responsive designs.'},{q:'What are common CSS breakpoints?',a:'Common breakpoints: 480px (mobile portrait), 768px (tablet), 1024px (desktop small), 1280px (desktop), 1536px (large desktop). Tailwind uses: sm:640px, md:768px, lg:1024px, xl:1280px, 2xl:1536px. The specific values matter less than designing breakpoints around your content.'},{q:'What is a fluid layout vs adaptive layout?',a:'Fluid layouts use relative units (%, vw, fr) so elements resize continuously as the viewport changes. Adaptive layouts use fixed widths that snap to predefined breakpoints — the layout jumps between sizes. Fluid is smoother; adaptive is simpler but creates abrupt transitions.'}]
     },
     {
       id:'c2_5', imp:true,
@@ -521,7 +521,7 @@ document.documentElement.style.setProperty('--color-primary', '#ff0');`,
      <img class="card__image" ...>
      <h2 class="card__title">...</h2>
    </div> */`,
-      followup:['What are the advantages of BEM over SMACSS or OOCSS?','How do you handle nested elements in BEM?','What is the alternative: utility-first CSS (Tailwind)?']
+      followup:[{q:'What are the advantages of BEM over SMACSS or OOCSS?',a:'BEM keeps all selectors at single-class specificity with a clear naming convention, making it predictable in large component-based UIs. SMACSS has more categories and can lead to specificity conflicts. OOCSS separates structure from skin but enforces less naming discipline — BEM is the most widely adopted for component architectures.'},{q:'How do you handle nested elements in BEM?',a:'In BEM, class names do not reflect DOM nesting depth. A grandchild element is still named after the block: <code>.card__title</code> not <code>.card__body__title</code>. The double underscore reflects a logical relationship to the block, not the HTML structure.'},{q:'What is the alternative: utility-first CSS (Tailwind)?',a:'Tailwind CSS applies single-purpose utility classes directly in HTML (<code>px-4 py-2 bg-blue-500 rounded</code>). It eliminates naming and scoping concerns, generates only used classes (small bundles), and is especially popular in component-based frameworks like React and Vue.'}]
     },
     {
       id:'c2_6',
@@ -538,7 +538,7 @@ document.documentElement.style.setProperty('--color-primary', '#ff0');`,
 
 /* Fix: use isolation: isolate to create explicit context */
 .sidebar { isolation: isolate; }`,
-      followup:['How do you debug z-index issues?','What is isolation: isolate used for?','What creates a new stacking context?']
+      followup:[{q:'How do you debug z-index issues?',a:'Open Chrome DevTools → More Tools → Layers for a 3D view of all compositing layers and stacking contexts. Check if any ancestor has opacity below 1, transform, filter, or isolation: isolate creating unexpected contexts. The Elements panel shows computed z-index values.'},{q:'What is isolation: isolate used for?',a:'<code>isolation: isolate</code> creates a new stacking context on an element without changing positioning or z-index. It scopes z-index values inside a component so they do not interact with the global z-index hierarchy — preventing modals inside a component from accidentally layering over unrelated elements.'},{q:'What creates a new stacking context?',a:'A new stacking context is created by: <code>position</code> + non-auto <code>z-index</code>; <code>opacity</code> below 1; any <code>transform</code> value; <code>filter</code>; <code>clip-path</code>; <code>mask</code>; <code>isolation: isolate</code>; <code>will-change</code> with compositing properties; and <code>contain: layout</code> or <code>paint</code>.'}]
     },
     {
       id:'c2_7', imp:true,
@@ -560,7 +560,7 @@ h1   { font-size: 2.5rem; }   /* 40px */
   padding: 0.5em 1em;  /* scales with btn font-size */
 }
 .btn--large { font-size: 1.25rem; } /* padding scales automatically */`,
-      followup:['What is clamp() and how does it help with fluid typography?','What is the difference between vw and svw/dvw?']
+      followup:[{q:'What is clamp() and how does it help with fluid typography?',a:'<code>clamp(min, preferred, max)</code> returns the preferred value clamped between min and max. For fluid typography: <code>font-size: clamp(1rem, 2.5vw, 2rem)</code> scales smoothly as the viewport changes, eliminating media query breakpoints just for text size.'},{q:'What is the difference between vw and svw/dvw?',a:'<code>vw</code> is a fixed 1% of the viewport width. <code>svw</code> (small viewport width) accounts for the viewport with all browser UI visible. <code>dvw</code> (dynamic) updates as the browser chrome shows/hides. These distinctions matter most for height units (svh/dvh) on mobile where the address bar resizes the viewport.'}]
     },
     {
       id:'c2_8',
@@ -580,7 +580,7 @@ li:has(input:checked) { background: #e8f5e9; text-decoration: line-through; }
 
 /* :where() for resets (always 0 specificity) */
 :where(h1, h2, h3) { margin-top: 0; }`,
-      followup:['What browsers support :has()?','What is the difference in specificity between :not() and :is()?']
+      followup:[{q:'What browsers support :has()?',a:'<code>:has()</code> is supported in Chrome 105+, Safari 15.4+, Firefox 121+, and Edge 105+. It has strong modern browser support as of 2023 and is safe to use in production without fallbacks for apps targeting evergreen browsers.'},{q:'What is the difference in specificity between :not() and :is()?',a:'Both <code>:not()</code> and <code>:is()</code> take the specificity of their most specific argument — <code>:not(.class)</code> has class-level specificity. The key difference: <code>:is()</code> accepts a list and matches if any argument matches; <code>:where()</code> is the zero-specificity alternative for grouping without raising specificity.'}]
     }
   ],
   3: [
@@ -603,7 +603,7 @@ li:has(input:checked) { background: #e8f5e9; text-decoration: line-through; }
 
 /* vs media query — responds to viewport: */
 @media (min-width: 768px) { .card { display: flex; } }`,
-      followup:['What browsers support container queries?','Can you query height with container queries?','What is container-type: size vs inline-size?']
+      followup:[{q:'What browsers support container queries?',a:'Container queries are supported in Chrome 105+, Safari 16+, Firefox 110+, and Edge 105+. Browser support is now strong across all evergreen browsers as of 2023, making them safe to use in production without polyfills.'},{q:'Can you query height with container queries?',a:'Yes, with <code>container-type: size</code> you can query both width and height. However, height queries require the container to have an explicit height — otherwise the container would need to know its height to size itself, creating a circular dependency.'},{q:'What is container-type: size vs inline-size?',a:'<code>inline-size</code> tracks only the container width (the inline axis in horizontal writing) and is the most common choice. <code>size</code> tracks both width and height, enabling <code>@container (min-height: ...)</code> queries, but requires the container to have an explicit height to avoid circular sizing issues.'}]
     },
     {
       id:'c3_2', imp:true,
@@ -625,7 +625,7 @@ import styles from './Button.module.css';
 
 // Tailwind (utility-first)
 <button className="bg-blue-500 px-4 py-2 rounded text-white">Click</button>`,
-      followup:['What is vanilla-extract and how does it achieve zero runtime?','What is the difference between CSS Modules and CSS-in-JS?','How does Next.js recommend handling styles?']
+      followup:[{q:'What is vanilla-extract and how does it achieve zero runtime?',a:'Vanilla Extract writes styles as TypeScript using a typed API, then compiles them at build time into static <code>.css</code> files. There is no runtime style injection — the generated CSS is a regular stylesheet linked in HTML, giving full type-safety and scoping at zero runtime cost.'},{q:'What is the difference between CSS Modules and CSS-in-JS?',a:'CSS Modules are plain CSS files that get locally-scoped class name hashes at build time — zero runtime cost. CSS-in-JS (Styled Components, Emotion) generates styles at runtime in JavaScript — styles are dynamic and prop-driven but add bundle size and runtime overhead.'},{q:'How does Next.js recommend handling styles?',a:'Next.js recommends CSS Modules for component styles and supports global CSS via app/globals.css. The App Router has limitations with runtime CSS-in-JS (server components cannot use them) — zero-runtime solutions like CSS Modules, Tailwind, or vanilla-extract are preferred.'}]
     },
     {
       id:'c3_3', imp:true,
@@ -649,7 +649,7 @@ import styles from './Button.module.css';
 
 /* Import with layer */
 @import url('third-party.css') layer(vendor);`,
-      followup:['How do unlayered styles interact with @layer?','What is the specificity of a style inside @layer?','How does @layer help when using third-party CSS libraries?']
+      followup:[{q:'How do unlayered styles interact with @layer?',a:'Unlayered styles have higher priority than any <code>@layer</code> — they win over all layered styles regardless of specificity. This means existing code without <code>@layer</code> will not be accidentally broken, but you should layer all your styles consistently to maintain explicit control.'},{q:'What is the specificity of a style inside @layer?',a:'Within a layer, normal specificity rules still apply — a higher-specificity selector wins. Between layers, the layer order determines the winner regardless of specificity: a simple class selector in a later layer beats an ID selector in an earlier layer.'},{q:'How does @layer help when using third-party CSS libraries?',a:'Import third-party libraries into a low-priority named layer: <code>@import url("reset.css") layer(reset)</code>, then define your components in higher layers. Your styles cleanly override the library without needing <code>!important</code> or high-specificity selectors.'}]
     },
     {
       id:'c3_4', imp:true,
@@ -672,7 +672,7 @@ element.addEventListener('animationend', () => {
 
 /* DON'T apply to everything */
 * { will-change: transform; } /* ❌ wastes memory */`,
-      followup:['What is the difference between will-change and transform: translateZ(0)?','What creates a new compositing layer?','How do you identify layer issues in Chrome DevTools?']
+      followup:[{q:'What is the difference between will-change and transform: translateZ(0)?',a:'<code>transform: translateZ(0)</code> is the legacy null-transform hack that forces GPU layer promotion in older browsers. <code>will-change: transform</code> is the modern declarative approach — it signals intent without applying a visual transform and allows the browser to optimize more intelligently.'},{q:'What creates a new compositing layer?',a:'A new compositing layer is created by: <code>will-change</code> with animatable properties; 3D transforms like <code>translateZ(0)</code>; <code>opacity</code> transitions/animations; <code>filter</code> and <code>backdrop-filter</code>; <code>backface-visibility: hidden</code>; elements that overlap other composited elements; and <code>position: fixed</code>.'},{q:'How do you identify layer issues in Chrome DevTools?',a:'Open Chrome DevTools → More Tools → Layers for a 3D view of all compositing layers. Enable Layer Borders in the Rendering panel (orange = composited, cyan = tiled) to see layers on the live page. The Performance panel shows Composite events in the flame chart timeline.'}]
     },
     {
       id:'c3_5',
@@ -694,7 +694,7 @@ element.addEventListener('animationend', () => {
   padding-block: 16px;   /* top + bottom */
   border-inline-start: 4px solid blue; /* left in LTR, right in RTL */
 }`,
-      followup:['What is the block axis vs inline axis?','When must you use logical properties?','How do you set text direction in CSS/HTML?']
+      followup:[{q:'What is the block axis vs inline axis?',a:'In horizontal left-to-right writing (LTR), the inline axis is horizontal (left-right) and the block axis is vertical (top-bottom). <code>margin-inline</code> = horizontal margins; <code>margin-block</code> = vertical margins. In vertical writing modes (e.g. Japanese), the axes rotate so inline becomes vertical.'},{q:'When must you use logical properties?',a:'Logical properties are essential when building internationalized apps that support RTL languages (Arabic, Hebrew, Urdu) or vertical writing modes. Using <code>padding-inline-start</code> instead of <code>padding-left</code> means the spacing automatically mirrors in RTL without extra CSS overrides.'},{q:'How do you set text direction in CSS/HTML?',a:'In HTML use the <code>dir</code> attribute: <code>dir="rtl"</code> on the root element for RTL pages, or on individual elements. In CSS use <code>direction: rtl</code> paired with <code>unicode-bidi: embed</code>. The <code>writing-mode</code> property switches to vertical scripts: <code>writing-mode: vertical-rl</code>.'}]
     },
     {
       id:'c3_6',
@@ -719,7 +719,7 @@ html { scroll-behavior: smooth; }
 
 /* Prevent modal scroll from affecting body */
 .modal { overscroll-behavior: contain; }`,
-      followup:['What is the difference between mandatory and proximity snap?','How does scroll-snap interact with touch devices?']
+      followup:[{q:'What is the difference between mandatory and proximity snap?',a:'<code>scroll-snap-type: mandatory</code> forces the browser to always snap to a snap point — no stopping between points, ensuring a clean carousel effect. <code>proximity</code> only snaps when the scroll position is close enough to a snap point, allowing free scrolling in between — better for long content pages.'},{q:'How does scroll-snap interact with touch devices?',a:'Scroll snap works natively with touch momentum scrolling on iOS and Android — the browser native scroll engine handles the snapping with no JavaScript required. This makes it very performant. Modern mobile browsers support it reliably, though some older iOS versions had quirks.'}]
     },
     {
       id:'c3_7',
@@ -743,7 +743,7 @@ html { scroll-behavior: smooth; }
 .card.visible {
   clip-path: inset(0 0% 0 0);
 }`,
-      followup:['What is the difference between clip-path and mask?','Is clip-path hardware accelerated?','How do you animate clip-path?']
+      followup:[{q:'What is the difference between clip-path and mask?',a:'<code>clip-path</code> defines a geometric shape — anything outside is fully hidden with a hard edge. <code>mask</code> uses an image or gradient where white/opaque areas reveal the element and transparent areas hide it, allowing soft edges and gradient fades. Masks are more flexible; clip-path is simpler for geometric shapes.'},{q:'Is clip-path hardware accelerated?',a:'Animating <code>clip-path</code> typically triggers paint (not just composite) since the browser must repaint the visible region. It is not as performant as animating <code>transform</code> or <code>opacity</code>, but modern browsers handle simple clip-path animations reasonably well, especially with <code>will-change: clip-path</code>.'},{q:'How do you animate clip-path?',a:'Use CSS transitions or <code>@keyframes</code> on the <code>clip-path</code> property. For smooth interpolation, both start and end values must use the same shape function with the same number of polygon points. Switching between different shape functions (circle to polygon) will not interpolate — it jumps.'}]
     },
     {
       id:'c3_8',
@@ -773,7 +773,7 @@ form:has(input:invalid) .submit-btn { opacity: 0.5; }
 
 /* Card with image gets different padding */
 .card:has(> img) { padding-top: 0; }`,
-      followup:['What is the browser support for native CSS nesting?','How is :has() different from a parent selector in Sass?']
+      followup:[{q:'What is the browser support for native CSS nesting?',a:'Native CSS nesting is supported in Chrome 112+, Safari 16.5+, Firefox 117+, and Edge 112+. It is now broadly available in all modern evergreen browsers. For older browser support, Sass or the PostCSS-nesting plugin can compile nested syntax at build time.'},{q:'How is :has() different from a parent selector in Sass?',a:'Sass <code>&</code> is a build-time text substitution that creates CSS selector strings — it does not select a DOM ancestor at runtime. <code>:has()</code> is a true browser selector that matches a parent element based on its actual DOM descendants. There is no Sass equivalent to what <code>:has()</code> does.'}]
     }
   ],
   4: [
@@ -802,7 +802,7 @@ el.style.height = height + 'px';   // write (invalidates layout)
 /* ✅ Batch reads before writes */
 const heights = elements.map(el => el.offsetHeight);
 elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
-      followup:['What is layout thrashing and how do you detect it?','What does the Chrome DevTools Rendering panel show?','What is the difference between repaint and reflow?']
+      followup:[{q:'What is layout thrashing and how do you detect it?',a:'Layout thrashing occurs when JavaScript alternately reads and writes DOM geometry properties in a loop, forcing the browser to recalculate layout on every read (forced synchronous layout). Detect it in Chrome DevTools Performance tab — look for interleaved Layout and Recalculate Style events, often highlighted with a warning triangle.'},{q:'What does the Chrome DevTools Rendering panel show?',a:'The Rendering panel (More Tools → Rendering) shows real-time overlays: Paint Flashing (green flash where the browser paints), Layer Borders (compositing layers), FPS Meter, Scrolling Performance Issues, Layout Shift Regions, and Core Web Vitals overlays. Essential for diagnosing rendering bottlenecks.'},{q:'What is the difference between repaint and reflow?',a:'Reflow (layout) recalculates the size and position of every affected element — expensive because it can cascade through the whole page. Repaint only updates visual appearance (color, shadow) without changing geometry — cheaper than reflow. Composite skips both, only rearranging pre-rendered layers on the GPU — the cheapest operation.'}]
     },
     {
       id:'c4_2', imp:true,
@@ -833,7 +833,7 @@ elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
   background: var(--btn-bg);
   padding: var(--btn-padding);
 }`,
-      followup:['How does Style Dictionary work?','What is the difference between primitive and semantic tokens?','How do you sync design tokens between Figma and code?']
+      followup:[{q:'How does Style Dictionary work?',a:'Style Dictionary reads token files (JSON/YAML) and applies transforms to generate platform-specific output: CSS custom properties, iOS Swift variables, Android XML resources, or JavaScript objects — all from a single token source. You configure transforms and formats per platform output.'},{q:'What is the difference between primitive and semantic tokens?',a:'Primitive tokens are raw values: <code>--color-blue-500: #264de4</code>. Semantic tokens reference primitives with meaningful intent: <code>--color-primary: var(--color-blue-500)</code>. Component tokens are the most specific: <code>--btn-bg: var(--color-primary)</code>. This three-tier system means themes only change semantic tokens — no component tokens need touching.'},{q:'How do you sync design tokens between Figma and code?',a:'Tools like Tokens Studio (formerly Figma Tokens) allow designers to define tokens in Figma and export them to JSON. Style Dictionary processes that JSON into CSS custom properties and native platform files. CI pipelines (GitHub Actions) can automatically regenerate CSS when the token JSON is updated.'}]
     },
     {
       id:'c4_3', imp:true,
@@ -858,7 +858,7 @@ elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }`,
-      followup:['How do you check if an animation is hitting 60fps in DevTools?','What properties can be safely animated at 60fps?','What is FLIP animation technique?']
+      followup:[{q:'How do you check if an animation is hitting 60fps in DevTools?',a:'Open Chrome DevTools → Performance tab, start recording, trigger the animation, then stop. Look at the Frames bar — 60fps = ~16.7ms per frame; frames longer than 16ms cause visible jank. The Rendering panel FPS Meter also shows real-time frame rate while the animation runs.'},{q:'What properties can be safely animated at 60fps?',a:'<code>transform</code> (translate, scale, rotate, skew) and <code>opacity</code> are the only two CSS properties the GPU composites without triggering layout or paint. All other properties — width, height, color, margin, background — trigger at least a repaint, often a full reflow.'},{q:'What is FLIP animation technique?',a:'FLIP (First, Last, Invert, Play) animates layout changes at 60fps. Record the element First position, move it to its Last position, calculate the difference, Invert with a transform to visually snap it back, then Play by animating the transform to identity. This converts an expensive layout change into a composited transform animation.'}]
     },
     {
       id:'c4_4',
@@ -889,7 +889,7 @@ elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
   initial-value: 0deg;
   inherits: false;
 }`,
-      followup:['What browsers support @property?','What is the difference between registered and unregistered custom properties?','What other Houdini APIs exist?']
+      followup:[{q:'What browsers support @property?',a:'<code>@property</code> is supported in Chrome 85+, Edge 85+, Safari 15.4+, and Firefox 128+ (shipped 2024). It has broad modern browser support. For older browsers, unregistered custom properties still work — they just cannot be animated or type-validated.'},{q:'What is the difference between registered and unregistered custom properties?',a:'Unregistered custom properties are plain strings — the browser cannot interpolate them, so transitions and animations produce no effect. Registered properties (via <code>@property</code>) have a declared type, initial value, and inheritance behavior, enabling animation, type checking, and predictable initial values.'},{q:'What other Houdini APIs exist?',a:'CSS Painting API (<code>CSS.paintWorklet</code> for custom paint functions used in backgrounds), CSS Layout API (custom <code>display</code> layout algorithms), Animation Worklet (script-driven animations on a compositor thread), and CSS Typed OM (typed access to CSS values via <code>element.attributeStyleMap</code>). Most are still experimental outside Chrome.'}]
     },
     {
       id:'c4_5',
@@ -914,7 +914,7 @@ elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
 /* Card children align to parent's columns */
 .card__image   { grid-column: 1; }
 .card__content { grid-column: 2 / 4; }`,
-      followup:['What browsers support subgrid?','What problem does subgrid solve that normal nested grid cannot?','Can you use subgrid for rows?']
+      followup:[{q:'What browsers support subgrid?',a:'Subgrid is supported in Chrome 117+, Safari 16+, Edge 117+, and Firefox 71+ (Firefox shipped it first in 2019). It now has broad modern browser support across all evergreen browsers.'},{q:'What problem does subgrid solve that normal nested grid cannot?',a:'Without subgrid, a nested grid container creates its own independent tracks — its children cannot align to the outer grid columns or rows. Subgrid lets card children (title, body, footer) align to parent grid tracks, enabling consistent cross-card alignment even when card content heights vary.'},{q:'Can you use subgrid for rows?',a:'Yes. <code>grid-template-rows: subgrid</code> lets children participate in the parent grid row tracks. This is especially useful for cards in a grid where you want all card titles, body content, and footers to align horizontally across the row regardless of content height variations.'}]
     },
     {
       id:'c4_6',
@@ -934,7 +934,7 @@ elements.forEach((el, i) => { el.style.height = heights[i] + 'px'; });`,
 }
 /* Browser skips paint/layout for off-screen sections */
 /* Can reduce initial render time by 7x on content-heavy pages */`,
-      followup:['What is the difference between contain: strict and contain: content?','How does content-visibility affect accessibility?','What is contain-intrinsic-size?']
+      followup:[{q:'What is the difference between contain: strict and contain: content?',a:'<code>contain: strict</code> equals <code>size layout paint style</code> — the element is fully isolated and must have a fixed size, nothing can escape it. <code>contain: content</code> equals <code>layout paint style</code> without size containment, so the element can still size itself to its content. <code>content</code> is safer for most real-world use cases.'},{q:'How does content-visibility affect accessibility?',a:'<code>content-visibility: auto</code> skips rendering of off-screen content. Screen readers may not access content that has not been rendered yet, and keyboard tab order could be affected. Test with assistive technologies and use <code>contain-intrinsic-size</code> for accurate scroll metrics.'},{q:'What is contain-intrinsic-size?',a:'<code>contain-intrinsic-size</code> provides a placeholder size for elements with <code>content-visibility: auto</code> while they are off-screen and not rendered. Without it, off-screen sections have zero size, causing scrollbar jumps as they enter the viewport. <code>contain-intrinsic-size: 0 500px</code> reserves 500px height for the hidden element.'}]
     }
   ]
 };
@@ -1315,7 +1315,7 @@ function renderQA(cid, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${q.a}</div>
         ${q.code?`<div class="cb"><div class="cbl">CSS</div><pre>${esc(q.code)}</pre></div>`:''}
-        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${q.followup.map(f=>typeof f==='string'?`<li>${esc(f)}</li>`:`<li><strong>${esc(f.q)}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>`).join('');
 }

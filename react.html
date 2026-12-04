@@ -523,7 +523,7 @@ const QA = {
       • <b>Declarative</b> — describe WHAT the UI should look like; React figures out HOW to update<br>
       • <b>Virtual DOM</b> — lightweight copy of real DOM; React diffs and updates only changed parts<br>
       • <b>Unidirectional data flow</b> — data flows top-down (parent → child)`,
-      followup:['What is the difference between React and a framework like Angular?','What is the Virtual DOM and how does diffing work?','Why is React declarative and why does that matter?']
+      followup:[{q:'What is the difference between React and a framework like Angular?',a:'React is a UI library focused only on the view layer. Angular is a full framework with built-in routing, HTTP, forms, and two-way data binding. React gives flexibility to choose your own ecosystem; Angular provides more out-of-the-box structure but has a steeper learning curve.'},{q:'What is the Virtual DOM and how does diffing work?',a:'React keeps a virtual DOM (JS object tree) in memory. On state change it creates a new virtual tree, diffs it against the previous one using an O(n) heuristic algorithm, then patches only the changed nodes in the real DOM to minimise expensive reflows.'},{q:'Why is React declarative and why does that matter?',a:'Declarative means you describe what the UI should look like for a given state; React figures out the DOM updates. This makes code more predictable, easier to debug, and easier to reason about than imperative DOM manipulation (jQuery-style).'}]
     },
     {
       id:'r1_2', imp:true,
@@ -534,7 +534,7 @@ const QA = {
       2. <b>Diffing</b> — React compares new tree with previous tree (O(n) algorithm)<br>
       3. <b>Patching</b> — only the changed nodes are updated in the real DOM<br><br>
       <b>Why it's fast:</b> Real DOM operations are expensive. Batching updates to the real DOM via the Virtual DOM minimises reflows and repaints.`,
-      followup:['What are the assumptions React makes in its diffing algorithm?','Is Virtual DOM always faster than direct DOM manipulation?','What is the difference between Virtual DOM and Shadow DOM?']
+      followup:[{q:'What are the assumptions React makes in its diffing algorithm?',a:'React assumes (1) elements of different types produce entirely different trees — rebuild from scratch; (2) the developer provides stable unique keys for list items so siblings can be matched correctly across renders.'},{q:'Is Virtual DOM always faster than direct DOM manipulation?',a:'Not always. For simple, one-off DOM updates, direct manipulation can be faster since there is no diffing overhead. The Virtual DOM wins when you have frequent, complex, batched updates where minimising real DOM operations matters most.'},{q:'What is the difference between Virtual DOM and Shadow DOM?',a:'Virtual DOM is a React-specific in-memory JavaScript technique for efficient UI updates. Shadow DOM is a browser-native feature for encapsulating styles and markup in web components. They are entirely unrelated concepts.'}]
     },
     {
       id:'r1_3', imp:true,
@@ -559,7 +559,7 @@ return (
     <Main />
   </>
 );`,
-      followup:['Why do you need to import React in older versions when using JSX?','Can you use JSX without React?','What are the JSX limitations?']
+      followup:[{q:'Why do you need to import React in older versions when using JSX?',a:'Before React 17, JSX compiled to React.createElement() calls, so React had to be in scope. React 17 introduced a new JSX transform that auto-imports from react/jsx-runtime, eliminating the need for the manual import.'},{q:'Can you use JSX without React?',a:'Yes. JSX is syntax that a compiler transforms. With the new JSX transform you can configure the target runtime — for example Preact uses h() instead of React.createElement. The runtime is decoupled from the JSX syntax.'},{q:'What are the JSX limitations?',a:'JSX requires a single root element (use Fragment if needed), uses className instead of class and htmlFor instead of for, and cannot use if/else inline — use ternary or && operators. All JS expressions must be wrapped in curly braces.'}]
     },
     {
       id:'r1_4', imp:true,
@@ -589,7 +589,7 @@ class Greeting extends React.Component {
     return <h1>Hello, {this.props.name}! Clicked: {this.state.count}</h1>;
   }
 }`,
-      followup:['Can class components be replaced entirely by functional components?','What do hooks not cover that class components can do?']
+      followup:[{q:'Can class components be replaced entirely by functional components?',a:'Yes, for virtually all use cases. The only exception is error boundaries, which still require a class component with getDerivedStateFromError. Libraries like react-error-boundary provide a usable functional wrapper around this.'},{q:'What do hooks not cover that class components can do?',a:'Only error boundaries cannot be written as functional components — React has no hook equivalent for getDerivedStateFromError and componentDidCatch yet. All other class features (state, lifecycle, context, refs) are fully covered by hooks.'}]
     },
     {
       id:'r1_5', imp:true,
@@ -624,7 +624,7 @@ function Card({ children, title }) {
   return <div className="card"><h2>{title}</h2>{children}</div>;
 }
 // Usage: <Card title="Info">Some content here</Card>`,
-      followup:['What is prop drilling and when does it become a problem?','What is the difference between props and state?','Can you mutate props?']
+      followup:[{q:'What is prop drilling and when does it become a problem?',a:'Prop drilling is passing data through intermediate components that do not use it, only to reach a deeply nested child. It becomes a problem at 3+ levels deep, making refactoring painful and components harder to maintain independently.'},{q:'What is the difference between props and state?',a:'Props are external read-only inputs owned by the parent — they make components reusable. State is internal mutable data managed by the component itself via a setter — it drives interactivity. Changing props comes from the parent; changing state triggers a local re-render.'},{q:'Can you mutate props?',a:'No. Props are read-only by design. Mutating them directly does not trigger a re-render and breaks unidirectional data flow. To change data from a child, call a callback prop provided by the parent (lifting state up).'}]
     },
     {
       id:'r1_6', imp:true,
@@ -658,7 +658,7 @@ function Card({ children, title }) {
     </div>
   );
 }`,
-      followup:['What happens if you call setState multiple times synchronously?','What is the difference between useState and useReducer?','How do you initialise state lazily?']
+      followup:[{q:'What happens if you call setState multiple times synchronously?',a:'In React 18, all synchronous setState calls are automatically batched into a single re-render (automatic batching applies in timeouts and promises too). In React 17, only setState calls inside React event handlers were batched; calls inside setTimeout or Promises triggered separate re-renders.'},{q:'What is the difference between useState and useReducer?',a:'useState is simpler and best for single primitive state values. useReducer is better for complex state with multiple sub-values or when transitions require explicit action types — similar to a Redux reducer. useReducer also makes testing easier since the reducer is a pure function.'},{q:'How do you initialise state lazily?',a:'Pass a function to useState: useState(() => expensiveComputation()). The initialiser runs only once on mount, skipping the expensive computation on every subsequent re-render. Useful for reading from localStorage or performing complex initial calculations.'}]
     },
     {
       id:'r1_7', imp:true,
@@ -682,7 +682,7 @@ function Good({ show }) {
   if (!show) return null;
   return <p>{x}</p>;
 }`,
-      followup:['Why does hook call order matter?','What would happen if you called a hook conditionally?','Can you call hooks inside a callback?']
+      followup:[{q:'Why does hook call order matter?',a:'React tracks hook state in a fixed array indexed by call order. If a hook is skipped or called conditionally, its index shifts on subsequent renders, causing React to associate the wrong state slot with the wrong hook and produce incorrect behaviour.'},{q:'What would happen if you called a hook conditionally?',a:'React would throw an error in development ("Rendered more hooks than during the previous render") and behave unpredictably in production, since skipping a hook shifts every subsequent hook to the wrong index in React\'s internal tracking array.'},{q:'Can you call hooks inside a callback?',a:'No. Hooks must be called at the top level of a function component or custom hook — not inside callbacks, event handlers, or nested functions. This is the Rules of Hooks; violating it breaks React\'s internal hook tracking.'}]
     },
     {
       id:'r1_8',
@@ -706,7 +706,7 @@ function Good({ show }) {
 // ✅ Crypto-generated if no ID
 import { useId } from 'react';
 const id = useId(); // stable unique ID per component`,
-      followup:['What happens internally when React finds the same key?','Can you use Math.random() as a key?','What is the key reconciliation algorithm?']
+      followup:[{q:'What happens internally when React finds the same key?',a:'React reuses the existing DOM node and component instance for matching keys, only updating changed attributes or props. This preserves component state and avoids costly unmount/remount cycles.'},{q:'Can you use Math.random() as a key?',a:'No. Math.random() generates a new value on every render, causing React to treat every item as new and unmount/remount the whole list each time, destroying state and defeating the purpose of keys entirely.'},{q:'What is the key reconciliation algorithm?',a:'React builds a key-to-fiber map from the old list, then matches each new element\'s key to reuse or create a fiber. This allows React to perform only the minimal insertions, deletions, and moves needed rather than rebuilding the entire list.'}]
     }
   ],
 
@@ -747,7 +747,7 @@ function UserProfile({ userId }) {
 
   return user ? <p>{user.name}</p> : <p>Loading...</p>;
 }`,
-      followup:['What is the problem with async functions inside useEffect?','What happens when you put a function in the deps array?','What is useLayoutEffect and when do you use it?']
+      followup:[{q:'What is the problem with async functions inside useEffect?',a:'useEffect\'s callback must return nothing or a cleanup function. An async function returns a Promise, which React ignores but which can cause unhandled rejection warnings. The fix is to define the async function inside the effect and call it immediately.'},{q:'What happens when you put a function in the deps array?',a:'Functions are recreated on every render so their reference changes each time. Including an unstable function in the deps array causes the effect to re-run after every render (potential infinite loop). Fix: wrap the function in useCallback, or move it inside the effect body.'},{q:'What is useLayoutEffect and when do you use it?',a:'useLayoutEffect fires synchronously after DOM mutations but before the browser paints. Use it when you need to read DOM measurements (offsetHeight, getBoundingClientRect) or make DOM changes that must not cause visible flicker. For everything else, prefer useEffect.'}]
     },
     {
       id:'r2_2', imp:true,
@@ -780,7 +780,7 @@ function Button() {
     </button>
   );
 }`,
-      followup:['Why does every consumer re-render when context changes?','How do you optimise Context to prevent unnecessary re-renders?','When would you choose Context over Redux/Zustand?']
+      followup:[{q:'Why does every consumer re-render when context changes?',a:'React re-renders all useContext consumers whenever the context value reference changes — there is no built-in selector. Even if the consumer only uses one field, it re-renders when any field of the context object changes.'},{q:'How do you optimise Context to prevent unnecessary re-renders?',a:'Split contexts by update frequency (e.g. separate AuthContext from ThemeContext). Memoize the context value with useMemo so the reference is stable. Alternatively, use Zustand or another library that supports fine-grained subscriptions.'},{q:'When would you choose Context over Redux/Zustand?',a:'Use Context for low-frequency, app-wide values like theme, locale, or authenticated user. Choose Redux or Zustand for frequently-changing shared state, complex update logic, middleware needs, or when you want to avoid the re-render overhead of Context consumers.'}]
     },
     {
       id:'r2_3', imp:true,
@@ -814,7 +814,7 @@ function Button() {
     </div>
   );
 }`,
-      followup:['What is the difference between useRef and createRef?','When would you use a callback ref instead of useRef?','What is forwardRef and when do you need it?']
+      followup:[{q:'What is the difference between useRef and createRef?',a:'createRef creates a new ref object on every render and is designed for class components. useRef creates the ref once and returns the same object for the entire lifetime of the component. In function components, always use useRef.'},{q:'When would you use a callback ref instead of useRef?',a:'A callback ref fires when the DOM node is attached or detached, letting you respond immediately (e.g. measure the element or set focus). Use it for conditionally rendered elements where a useRef might not be populated when you need it.'},{q:'What is forwardRef and when do you need it?',a:'forwardRef lets a parent component pass a ref into a child\'s DOM node. It is needed when building reusable input, button, or container components — the consumer needs ref access to the underlying DOM element for focus management, measurement, or animations.'}]
     },
     {
       id:'r2_4', imp:true,
@@ -852,7 +852,7 @@ function Layout({ children }) {
   return <div>{children}</div>; // just passes children, doesn't care about user
 }
 <Layout><Sidebar><UserMenu user={user} /></Sidebar></Layout>`,
-      followup:['When is prop drilling acceptable?','What are the downsides of using Context everywhere?']
+      followup:[{q:'When is prop drilling acceptable?',a:'Prop drilling is fine for 1-2 levels of nesting or when the intermediate components are genuinely related to the data. Over-engineering with Context for a simple parent-child relationship adds unnecessary complexity and hurts readability.'},{q:'What are the downsides of using Context everywhere?',a:'Every context consumer re-renders when the value changes, even if it uses only an unchanged part of the value. This can degrade performance in large trees. Components also become implicitly coupled to a specific context, reducing reusability.'}]
     },
     {
       id:'r2_5', imp:true,
@@ -884,7 +884,7 @@ const MyComp = React.memo(({ value }) => <p>{value}</p>);
 useLayoutEffect(() => {
   // runs synchronously after DOM mutations, before paint
 }, [dep]);`,
-      followup:['Why is componentWillMount deprecated?','What replaced componentWillReceiveProps?','Is there a hook equivalent for getSnapshotBeforeUpdate?']
+      followup:[{q:'Why is componentWillMount deprecated?',a:'componentWillMount runs before the first render and was misused for side effects. In Concurrent Mode (React 18), rendering can be interrupted and restarted, so componentWillMount can fire multiple times before the component actually mounts, making any side effects unreliable.'},{q:'What replaced componentWillReceiveProps?',a:'getDerivedStateFromProps replaced it. It is a static method that returns new state based on incoming props and current state. However, it is rarely needed — most cases are better solved by computing derived values directly in render or with memoization.'},{q:'Is there a hook equivalent for getSnapshotBeforeUpdate?',a:'Not directly. The closest equivalent is useLayoutEffect, which fires synchronously after DOM mutations but before paint — the same timing. Store the snapshot in a ref inside useLayoutEffect to replicate the getSnapshotBeforeUpdate pattern.'}]
     },
     {
       id:'r2_6', imp:true,
@@ -911,7 +911,7 @@ function UncontrolledForm() {
   };
   return <input ref={inputRef} defaultValue="initial" />;
 }`,
-      followup:['When would you prefer an uncontrolled component?','How does React Hook Form use uncontrolled inputs to improve performance?']
+      followup:[{q:'When would you prefer an uncontrolled component?',a:'Uncontrolled components are useful for simple forms where you only need the value on submit (not on every keystroke), when integrating with non-React DOM libraries, or for file inputs (which cannot be controlled by React). They can also reduce renders for large forms.'},{q:'How does React Hook Form use uncontrolled inputs to improve performance?',a:'React Hook Form registers inputs as uncontrolled (using refs), so typing does not trigger state updates or re-renders. Only validation and submit events cause re-renders. This makes it significantly faster than fully-controlled forms, especially with many fields.'}]
     },
     {
       id:'r2_7', imp:true,
@@ -944,7 +944,7 @@ function UserCard({ id }) {
   if (error) return <Error msg={error.message} />;
   return <p>{user.name}</p>;
 }`,
-      followup:['How is a custom hook different from a utility function?','Can custom hooks share state between components?','How do you test a custom hook?']
+      followup:[{q:'How is a custom hook different from a utility function?',a:'A custom hook can call other hooks (useState, useEffect, etc.) and participates in React\'s rendering lifecycle. A utility function is a plain JS function that cannot call hooks. Custom hooks let you encapsulate stateful and side-effect logic for reuse across components.'},{q:'Can custom hooks share state between components?',a:'No. Each component that calls a custom hook gets its own independent instance of that hook\'s state. Custom hooks share logic, not state. To share state between components, use Context, Zustand, or another external store.'},{q:'How do you test a custom hook?',a:'Use renderHook from @testing-library/react. It renders the hook in a minimal test harness: const { result } = renderHook(() => useMyHook(arg)). Wrap updates in act() to flush effects, then inspect result.current for the returned values.'}]
     },
     {
       id:'r2_8',
@@ -982,7 +982,7 @@ function Counter() {
     </div>
   );
 }`,
-      followup:['How is useReducer similar to Redux?','Can you combine useReducer with useContext for global state?','What is the immer library and how does it help with reducers?']
+      followup:[{q:'How is useReducer similar to Redux?',a:'Both use a pure reducer function (state, action) → newState and dispatch objects to update state. The difference is useReducer is local to a component, while Redux provides a global singleton store with middleware, dev tools, and time-travel debugging.'},{q:'Can you combine useReducer with useContext for global state?',a:'Yes. Create a Context that exposes the state and dispatch from useReducer, then wrap your app in the Provider. This is a common lightweight alternative to Redux — a global store without any external library.'},{q:'What is the immer library and how does it help with reducers?',a:'Immer lets you write reducers with mutable-looking syntax while producing an immutable result under the hood. Instead of spreading every nested level, you directly modify a draft object — draft.user.name = newName — which Immer converts to a proper immutable update, reducing boilerplate significantly.'}]
     }
   ],
 
@@ -1008,7 +1008,7 @@ function Counter() {
 // Before: [A, B, C]  After: [X, A, B, C]
 // Without keys: all 4 updated ❌
 // With keys: only X inserted, A/B/C unchanged ✅`,
-      followup:['What is React Fiber and how does it improve reconciliation?','What is Concurrent Mode?','Why should you avoid changing component keys unnecessarily?']
+      followup:[{q:'What is React Fiber and how does it improve reconciliation?',a:'Fiber is React\'s reimplemented reconciler (React 16+). It represents UI work as a linked list of fiber nodes, allowing React to pause, resume, and prioritise work. This enables Concurrent Mode, Suspense, time-slicing, and prioritised rendering of urgent updates.'},{q:'What is Concurrent Mode?',a:'Concurrent Mode (React 18) lets React prepare multiple UI states simultaneously without blocking the main thread. It enables startTransition (non-urgent updates), useDeferredValue (stale-while-updating), Suspense data fetching, and streaming SSR.'},{q:'Why should you avoid changing component keys unnecessarily?',a:'Changing a key forces React to unmount the old component and mount a new one from scratch, destroying all internal state. This is expensive. Only use a deliberate key change to intentionally reset component state; never use unstable keys like Math.random().'}]
     },
     {
       id:'r3_2', imp:true,
@@ -1045,7 +1045,7 @@ const ProductItem = React.memo(({ product, onSelect }) => {
   console.log('render', product.id);
   return <li onClick={() => onSelect(product.id)}>{product.name}</li>;
 });`,
-      followup:['What is referential equality and why does it matter here?','What is the difference between useMemo and useEffect?','How do you decide what goes in the deps array for useMemo?']
+      followup:[{q:'What is referential equality and why does it matter here?',a:'Referential equality means two values are the same object in memory (===). Objects, arrays, and functions created inline in JSX get a new reference on every render even if their contents are identical. useMemo and useCallback return stable references so React.memo comparisons work correctly.'},{q:'What is the difference between useMemo and useEffect?',a:'useMemo runs synchronously during render and returns a memoized value used in JSX. useEffect runs asynchronously after render and is for side effects. useMemo is for deriving a computed value from state/props; useEffect is for synchronising with external systems.'},{q:'How do you decide what goes in the deps array for useMemo?',a:'Include every reactive value used inside the useMemo callback — props, state, context values, and other variables from the component scope that could change between renders. The ESLint rule react-hooks/exhaustive-deps catches missing dependencies automatically.'}]
     },
     {
       id:'r3_3', imp:true,
@@ -1074,7 +1074,7 @@ const Chart = React.memo(
 // If the parent passes new object/array/function literals every render,
 // shallow comparison always fails → still re-renders
 // Fix: useMemo / useCallback in parent`,
-      followup:['What is "referential equality" and why do object props break React.memo?','Is React.memo always beneficial?','How does PureComponent compare to React.memo?']
+      followup:[{q:'What is "referential equality" and why do object props break React.memo?',a:'React.memo uses shallow (===) comparison. Object, array, and function props created inline in JSX get a new reference every render even if their contents are identical. This always fails shallow equality, causing the wrapped component to re-render anyway. Fix: memoize the prop in the parent with useMemo or useCallback.'},{q:'Is React.memo always beneficial?',a:'No. React.memo adds a comparison overhead on every parent re-render. If the component is cheap to render or its props always change, the comparison cost can outweigh the savings. Profile first with React DevTools Profiler before memoizing.'},{q:'How does PureComponent compare to React.memo?',a:'PureComponent is the class-component equivalent — it implements shouldComponentUpdate with a shallow comparison of both props and state. React.memo only wraps function components and compares props only (state is managed internally via hooks).'}]
     },
     {
       id:'r3_4', imp:true,
@@ -1108,7 +1108,7 @@ function withLogger(WrappedComponent) {
     return <WrappedComponent {...props} />;
   };
 }`,
-      followup:['What are the downsides of HOCs (wrapper hell, props collision)?','When would you prefer a custom hook over a HOC?','What is the render props pattern and how does it compare to HOC?']
+      followup:[{q:'What are the downsides of HOCs (wrapper hell, props collision)?',a:'HOCs can create deeply nested component trees (wrapper hell) that are hard to debug in React DevTools. They can also silently swallow or collide with props if not carefully forwarded. Modern React prefers custom hooks which share logic without adding extra wrapper components.'},{q:'When would you prefer a custom hook over a HOC?',a:'Prefer a custom hook when the shared logic is purely behavioral — data fetching, timers, subscriptions. Use a HOC when you need to wrap a component with JSX (e.g. an error boundary or auth redirect guard), since a hook alone cannot add surrounding markup.'},{q:'What is the render props pattern and how does it compare to HOC?',a:'The render props pattern passes a function-as-a-child that the component calls with its internal state, sharing logic without HOC wrapper nesting. It has similar power to HOCs but is more explicit. Both patterns are largely replaced by custom hooks in modern React.'}]
     },
     {
       id:'r3_5', imp:true,
@@ -1136,7 +1136,7 @@ function Modal({ isOpen, onClose, children }) {
 // HTML: <div id="app"></div>
 //       <div id="modal-root"></div>
 // Modal renders in modal-root but events bubble to parent React components`,
-      followup:['How do events bubble through a portal?','Why do portals solve z-index and overflow issues?','What is the difference between createPortal and rendering outside React?']
+      followup:[{q:'How do events bubble through a portal?',a:'React event bubbling follows the React component tree, not the DOM tree. So a click inside a portal bubbles up through the portal\'s React parent components, even though the portal\'s DOM node sits outside the parent\'s DOM subtree. Parent components can close the portal by handling events normally.'},{q:'Why do portals solve z-index and overflow issues?',a:'Portals render into a top-level DOM node (like document.body), escaping the overflow:hidden or z-index constraints of ancestor elements. Modals and tooltips can always appear on top of everything without fighting CSS stacking contexts.'},{q:'What is the difference between createPortal and rendering outside React?',a:'createPortal keeps the component inside the React tree so events bubble, context works, and React manages its lifecycle. Rendering outside React (e.g. document.createElement + appendChild) creates a completely detached subtree with no React features.'}]
     },
     {
       id:'r3_6', imp:true,
@@ -1173,7 +1173,7 @@ function Modal({ isOpen, onClose, children }) {
 </ErrorBoundary>
 
 // React 19: use() + ErrorBoundary + Suspense are the modern pattern`,
-      followup:['Why can\'t you make a functional Error Boundary?','How do you handle async errors in React?','What is react-error-boundary library?']
+      followup:[{q:'Why can\'t you make a functional Error Boundary?',a:'Error boundaries require getDerivedStateFromError and componentDidCatch — class-specific lifecycle methods. React does not provide hook equivalents for these yet, so you must use a class component. Libraries like react-error-boundary wrap this into a reusable functional API.'},{q:'How do you handle async errors in React?',a:'Error boundaries only catch render-phase errors. For async errors, use try/catch inside async functions and set error state manually. You can also re-throw async errors into the render phase by storing them in state and throwing during render to trigger the nearest error boundary.'},{q:'What is react-error-boundary library?',a:'react-error-boundary provides an ErrorBoundary component and useErrorBoundary hook. It simplifies error boundary creation with onError callbacks, reset functionality, and a showBoundary function that lets you propagate async errors into the boundary from event handlers.'}]
     },
     {
       id:'r3_7', imp:true,
@@ -1216,7 +1216,7 @@ function SearchResults({ query }) {
     </div>
   );
 }`,
-      followup:['What is react-window and when should you use it?','How does useTransition differ from debouncing?','What is the bundle size impact of React itself?']
+      followup:[{q:'What is react-window and when should you use it?',a:'react-window virtualises large lists and grids — it renders only the currently visible items into the DOM. Use it when rendering 500+ items causes frame drops or jank. It significantly reduces DOM node count and re-render cost for long scrollable lists.'},{q:'How does useTransition differ from debouncing?',a:'Debouncing delays an update until input stops for a set time. useTransition marks an update as non-urgent so React can interrupt it immediately to handle higher-priority updates (like typing) without any artificial delay. useTransition provides a responsive UI without waiting.'},{q:'What is the bundle size impact of React itself?',a:'React + ReactDOM together are approximately 42 KB minified and gzipped (React 18). This is a fixed baseline cost. Bundle optimisation focuses on lazy-loading features, tree-shaking dependencies, and splitting routes rather than on React\'s own overhead.'}]
     },
     {
       id:'r3_8',
@@ -1250,7 +1250,7 @@ const HeavyChart = dynamic(() => import('./HeavyChart'), {
   ssr: false,         // skip server render
   loading: () => <Skeleton />,
 });`,
-      followup:['What is the difference between static and dynamic imports?','How do you prefetch lazy components?','What are named exports with React.lazy?']
+      followup:[{q:'What is the difference between static and dynamic imports?',a:'Static imports are resolved at build time and always included in the bundle. Dynamic imports (import()) are resolved at runtime and return a Promise, enabling on-demand loading. Build tools like webpack and Vite automatically split dynamic imports into separate chunks.'},{q:'How do you prefetch lazy components?',a:'Webpack supports a magic comment in the import call (webpackPrefetch: true) that instructs the browser to fetch the chunk during idle time, so it is cached before the user navigates. Vite supports vite-plugin-prefetch or modulepreload link hints in the HTML template.'},{q:'What are named exports with React.lazy?',a:'React.lazy only supports default exports. For named exports, create a wrapper module that re-exports the named export as default, or use an inline transform in the lazy call: lazy(() => import("./file").then(m => ({ default: m.Named }))). '}]
     }
   ],
 
@@ -1284,7 +1284,7 @@ setTimeout(() => {
   setA(1); // } both batched into
   setB(2); // } ONE re-render (old React: 2 renders)
 }, 0);`,
-      followup:['What is "tearing" in concurrent React?','How does React prevent tearing with useSyncExternalStore?','What is the difference between Concurrent Mode and legacy mode?']
+      followup:[{q:'What is "tearing" in concurrent React?',a:'Tearing is when different components read different values of the same external store during a single render pass. In Concurrent Mode, React can suspend and resume rendering mid-pass, allowing an external store to update between reads so some components see the old value and others see the new one.'},{q:'How does React prevent tearing with useSyncExternalStore?',a:'useSyncExternalStore forces a synchronous render when the external store changes, preventing Concurrent Mode from reading stale snapshots. It takes a subscribe function and a getSnapshot function, ensuring all components see a consistent store value within a single render pass.'},{q:'What is the difference between Concurrent Mode and legacy mode?',a:'Legacy mode (ReactDOM.render) uses synchronous, blocking rendering — once started it cannot be interrupted. Concurrent Mode (createRoot in React 18) makes rendering interruptible, enabling startTransition, useDeferredValue, Suspense data fetching, and automatic batching of all state updates.'}]
     },
     {
       id:'r4_2', imp:true,
@@ -1322,7 +1322,7 @@ function User({ id }) {
   const user = use(fetchUser(id)); // throws promise internally
   return <p>{user.name}</p>;
 }`,
-      followup:['What is the "fetch-on-render" vs "render-as-you-fetch" pattern?','How do you handle errors with Suspense?','What is streaming SSR with Suspense?']
+      followup:[{q:'What is the "fetch-on-render" vs "render-as-you-fetch" pattern?',a:'Fetch-on-render starts fetching only when the component renders, causing request waterfalls (parent fetches, renders child, child fetches). Render-as-you-fetch kicks off all requests before rendering begins (e.g. in route loaders), so components render with data already available, eliminating waterfalls.'},{q:'How do you handle errors with Suspense?',a:'Wrap the Suspense boundary with an ErrorBoundary. When a data fetch throws an error (not a Promise), the ErrorBoundary catches it and displays its fallback UI. Libraries like React Query and the Next.js App Router support this pattern out of the box.'},{q:'What is streaming SSR with Suspense?',a:'Streaming SSR sends the initial HTML shell immediately (low TTFB), then streams additional HTML chunks as server components resolve. Each Suspense boundary acts as a flush point that sends its HTML chunk when its async data is ready, allowing the browser to render incrementally.'}]
     },
     {
       id:'r4_3', imp:true,
@@ -1359,7 +1359,7 @@ function AddToCartButton({ productId }) {
     </button>
   );
 }`,
-      followup:['What is the React Server Component protocol?','Can Server Components use Context?','How does Next.js App Router implement RSC?']
+      followup:[{q:'What is the React Server Component protocol?',a:'RSC uses a special wire format (a JSON-like stream) that serialises the React element tree, client component module references, and data. The client runtime uses this payload to construct the UI, merge server and client trees, and avoid re-running server-only code on the client.'},{q:'Can Server Components use Context?',a:'Server Components cannot create or consume React Context (a client-side concept). Pass data as props from Server Components to Client Components instead. For server-side shared data across a request, use module-level caching or the Next.js cache() utility.'},{q:'How does Next.js App Router implement RSC?',a:'In the Next.js App Router, components in the app/ directory are Server Components by default. Add "use client" at the top of a file to make it a Client Component. The router streams RSC payloads to the client on navigation, enabling fast partial updates without full page reloads.'}]
     },
     {
       id:'r4_4', imp:true,
@@ -1395,7 +1395,7 @@ function CartTotal() {
   const total = useCartStore(state => state.total);
   return <span>£{total}</span>;
 }`,
-      followup:['What is the flux architecture?','How does Redux middleware work?','What is the difference between Zustand and Jotai?']
+      followup:[{q:'What is the flux architecture?',a:'Flux is a unidirectional data flow pattern: Action → Dispatcher → Store → View. When the View triggers an Action, the Dispatcher routes it to the Store, which updates and notifies the View to re-render. Redux is the most popular Flux-inspired implementation.'},{q:'How does Redux middleware work?',a:'Redux middleware intercepts dispatched actions before they reach the reducer, forming a composable chain. This enables async side effects (redux-thunk dispatches functions), logging, crash reporting, and API caching — all without modifying reducers or components.'},{q:'What is the difference between Zustand and Jotai?',a:'Zustand uses a single store model — components subscribe to slices of one store object. Jotai uses an atomic model — state is broken into tiny atoms and components subscribe to individual atoms. Jotai is more granular and composable; Zustand is simpler for most standard app state.'}]
     },
     {
       id:'r4_5', imp:true,
@@ -1428,7 +1428,7 @@ function LocalTime() {
   }, []);
   return <span>{time || 'Loading...'}</span>;
 }`,
-      followup:['What is partial hydration?','What is the difference between static generation and SSR in Next.js?','How does React 18 streaming improve TTFB?']
+      followup:[{q:'What is partial hydration?',a:'Partial hydration (islands architecture) hydrates only the interactive parts of a page, leaving static content as plain HTML with no JS. This reduces the amount of JavaScript shipped and lowers time-to-interactive. React Server Components achieve a similar effect — only Client Components are hydrated.'},{q:'What is the difference between static generation and SSR in Next.js?',a:'Static generation pre-renders pages at build time — the HTML is cached and served instantly from a CDN, ideal for content that rarely changes. SSR renders on each request, delivering fresh data at the cost of higher latency. Use static generation by default and SSR only when data must be real-time.'},{q:'How does React 18 streaming improve TTFB?',a:'Streaming sends the initial HTML shell to the browser immediately (low TTFB), then streams additional HTML chunks as slow server data resolves. The browser begins parsing and rendering while waiting for slower parts, improving LCP and perceived load speed.'}]
     },
     {
       id:'r4_6',
@@ -1463,7 +1463,7 @@ test('submits form with user credentials', async () => {
   });
   expect(screen.getByText(/welcome/i)).toBeInTheDocument();
 });`,
-      followup:['What is the difference between getBy, queryBy, and findBy queries?','How do you test a custom hook?','When would you use Jest vs Vitest?']
+      followup:[{q:'What is the difference between getBy, queryBy, and findBy queries?',a:'getBy throws if the element is not found — use it when the element must exist. queryBy returns null if not found — use it to assert absence. findBy returns a Promise and waits for the element to appear — use it for async rendering. Each has an *All variant that returns all matches.'},{q:'How do you test a custom hook?',a:'Use renderHook from @testing-library/react. Example: const { result } = renderHook(() => useCounter(0)). Wrap updates in act() to flush effects, then inspect result.current for the hook\'s return value. This renders the hook in a minimal test component.'},{q:'When would you use Jest vs Vitest?',a:'Jest is the established default for Create React App projects and has a vast ecosystem. Vitest is a faster Vite-native test runner with an almost identical API — prefer it for new Vite-based projects (Vite + React, Next.js with Vite). Migration between the two is straightforward.'}]
     }
   ]
 };
@@ -2080,7 +2080,7 @@ function renderQA(containerId, level) {
         <span class="al">✍️ Answer:</span>
         <div class="ans">${q.a}</div>
         ${q.code?`<div class="cb"><div class="cbl">React / JSX</div><pre>${esc(q.code)}</pre></div>`:''}
-        ${q.followup?`<div class="fu"><p>🔁 Follow-up questions:</p><ul>${q.followup.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+        ${q.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${q.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:''}
       </div>
     </div>
   `).join('');
