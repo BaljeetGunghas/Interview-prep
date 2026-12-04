@@ -23,6 +23,9 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🔐 Authentication | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/authentication.html) |
 | 🛡️ RBAC | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/rbac.html) |
 | 🔌 WebSockets | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/websockets.html) |
+| 🍃 MongoDB | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/mongodb.html) |
+| 🐬 MySQL | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/mysql.html) |
+| 🔄 RethinkDB | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/rethinkdb.html) |
 
 ---
 

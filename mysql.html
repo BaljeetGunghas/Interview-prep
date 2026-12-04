@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySQL Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f2;--sb:#4c0519;--acc:#f43f5e;--txt:#2d0a12;--card:#fff;--brd:#fecdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#fdf2f4;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🐬 MySQL Prep</h1>
+  <a class="back" href="mongodb.html">← MongoDB</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'my1_1',q:'What is MySQL and what is it used for?',a:'MySQL is an open-source relational database management system (RDBMS) owned by Oracle Corporation. It uses Structured Query Language (SQL) and stores data in tables with rows and columns. MySQL is the world\'s most popular open-source database, widely used as the "M" in the LAMP/LEMP stack for web applications, e-commerce platforms, and content management systems.',imp:true,followup:[{q:'What is the difference between MySQL and MariaDB?',a:'MariaDB is a community-developed fork of MySQL created by MySQL\'s original developers after Oracle acquired MySQL. MariaDB is fully compatible with MySQL but adds additional storage engines, features, and performance improvements. Many Linux distributions now ship MariaDB as the default.'},{q:'Who owns MySQL?',a:'Oracle Corporation acquired MySQL in 2010 as part of the Sun Microsystems acquisition. MySQL is available under the GPL open-source license and a commercial license. The community edition is free; Enterprise edition requires a commercial license.'}]},
+{id:'my1_2',q:'What storage engines does MySQL support?',a:'MySQL supports pluggable storage engines. Key ones:\nInnoDB — default since MySQL 5.5; ACID-compliant, row-level locking, foreign keys, crash recovery\nMyISAM — older; table-level locking, no transactions, faster for read-heavy workloads\nMEMORY — stores data in RAM; fast but volatile; lost on restart\nARCHIVE — compressed storage for archival data; no updates/deletes\nFederated — accesses remote MySQL tables',imp:true,followup:[{q:'Why is InnoDB the default storage engine?',a:'InnoDB supports ACID transactions, row-level locking (reducing contention vs MyISAM\'s table locks), foreign key constraints, crash recovery via redo logs, and MVCC for high concurrency. These features are essential for production-grade applications.'},{q:'Can you mix storage engines in the same database?',a:'Yes. Each table in MySQL can use a different storage engine. You can have one table using InnoDB and another using MyISAM in the same database. Use SHOW CREATE TABLE to see a table\'s engine and ALTER TABLE t ENGINE=InnoDB to change it.'}]},
+{id:'my1_3',q:'What is InnoDB and why is it the default?',a:'InnoDB is MySQL\'s primary storage engine, default since v5.5. Key features: ACID transactions, row-level locking (high concurrency), foreign key constraints, crash recovery via redo/undo logs, MVCC for consistent reads, clustered primary key index, and buffer pool for caching data and indexes in memory. These features make it suitable for production transactional workloads.',followup:[{q:'What is a clustered index in InnoDB?',a:'In InnoDB, the primary key is a clustered index — the table data is physically ordered by primary key on disk. This makes primary key lookups extremely fast but means choosing a poor primary key (like a UUID) can harm insert performance due to random disk I/O.'},{q:'What is the InnoDB buffer pool?',a:'The buffer pool is InnoDB\'s main memory cache for data pages and index pages. It significantly reduces disk I/O by keeping frequently accessed data in RAM. Setting innodb_buffer_pool_size to 70-80% of available RAM is a common tuning recommendation.'}]},
+{id:'my1_4',q:'What is the difference between CHAR and VARCHAR in MySQL?',a:'CHAR(n) is a fixed-length string — always stores exactly n bytes, padding shorter values with spaces. VARCHAR(n) is variable-length — stores only the actual string length plus 1-2 bytes of length prefix. CHAR is slightly faster for fixed-length data (like country codes, status flags); VARCHAR saves space for variable-length data.',followup:[{q:'When should you use CHAR over VARCHAR?',a:'Use CHAR for fixed-length data where values are always the same length: MD5 hashes (always 32 chars), country codes (always 2), status codes, UUIDs. For anything variable-length like names, emails, or descriptions, use VARCHAR.'},{q:'What is the maximum length for VARCHAR?',a:'VARCHAR can store up to 65,535 bytes per row (shared with other columns in the row). With UTF-8mb4 charset (4 bytes/char), the practical limit is about 16,383 characters. For larger text, use TEXT or MEDIUMTEXT data types.'}]},
+{id:'my1_5',q:'How do you create tables and define constraints in MySQL?',a:'Use CREATE TABLE with column definitions and constraint clauses. Constraints enforce data integrity at the database level.\n\nCREATE TABLE users (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  name VARCHAR(100) NOT NULL,\n  age INT CHECK (age >= 0),\n  role ENUM("user","admin") DEFAULT "user",\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);',imp:true,followup:[{q:'What is AUTO_INCREMENT?',a:'AUTO_INCREMENT is a MySQL attribute for integer columns that automatically generates a unique incrementing integer value on insert. It is typically used for primary keys. The first value is 1 by default; you can set a custom starting value with AUTO_INCREMENT = 1000 in CREATE TABLE.'},{q:'What constraints are available in MySQL?',a:'MySQL supports: PRIMARY KEY (unique + not null), UNIQUE, NOT NULL, DEFAULT (default value), CHECK (value condition, enforced since MySQL 8.0.16), and FOREIGN KEY (referential integrity). Constraints can be defined inline or as separate table-level constraints.'}]},
+{id:'my1_6',q:'What data types are available in MySQL?',a:'MySQL data types by category:\nNumeric: INT, TINYINT, BIGINT, FLOAT, DOUBLE, DECIMAL(p,s)\nString: CHAR(n), VARCHAR(n), TEXT, MEDIUMTEXT, LONGTEXT, ENUM, SET\nDate/Time: DATE, TIME, DATETIME, TIMESTAMP, YEAR\nBinary: BINARY, VARBINARY, BLOB, MEDIUMBLOB\nJSON: JSON (since MySQL 5.7)\nSpatial: POINT, POLYGON, GEOMETRY',followup:[{q:'What is the difference between FLOAT and DECIMAL?',a:'FLOAT and DOUBLE store approximate floating-point numbers with potential rounding errors. DECIMAL(p,s) stores exact fixed-precision numbers and should always be used for monetary values. Never use FLOAT/DOUBLE for money.'},{q:'What is the difference between DATETIME and TIMESTAMP?',a:'DATETIME stores a date and time without timezone info, range 1000-9999. TIMESTAMP stores seconds since Unix epoch (1970-2038), automatically converts to UTC on storage and back to current timezone on retrieval. TIMESTAMP is better for "created_at" fields; DATETIME for future dates beyond 2038.'}]},
+{id:'my1_7',q:'How do JOINs work in MySQL?',a:'JOINs combine rows from two or more tables based on a related column:\nINNER JOIN — returns rows matching in both tables\nLEFT JOIN — all rows from left table, NULLs for non-matching right rows\nRIGHT JOIN — all rows from right table, NULLs for non-matching left rows\nFULL OUTER JOIN — all rows from both tables (MySQL uses LEFT JOIN UNION RIGHT JOIN)\nCROSS JOIN — cartesian product of both tables',imp:true,followup:[{q:'What is the difference between INNER JOIN and LEFT JOIN?',a:'INNER JOIN returns only rows that have matching values in both tables. LEFT JOIN returns all rows from the left table regardless of whether a match exists in the right table — missing right-side values are NULL. Use LEFT JOIN when you want to include "parent" records even without related "child" records.'},{q:'Can you join more than two tables?',a:'Yes. You can chain multiple JOINs: SELECT * FROM a JOIN b ON a.id = b.a_id JOIN c ON b.id = c.b_id. Each JOIN adds to the working result set. The query optimizer determines the most efficient join order using statistics.'}]},
+{id:'my1_8',q:'What is the difference between WHERE and HAVING?',a:'WHERE filters rows before grouping — it cannot reference aggregate functions. HAVING filters groups after a GROUP BY — it can reference aggregate functions like COUNT(), SUM(), AVG().\n\nSELECT dept, COUNT(*) as cnt\nFROM employees\nWHERE salary > 50000       -- filter rows first\nGROUP BY dept\nHAVING COUNT(*) > 5;       -- filter groups after',followup:[{q:'Can you use HAVING without GROUP BY?',a:'Yes. Without GROUP BY, HAVING treats the entire result set as one group. For example, HAVING COUNT(*) > 100 is equivalent to checking the total row count. However, WHERE is usually more efficient for simple row filtering.'},{q:'Can you use column aliases in HAVING?',a:'In MySQL specifically, you CAN use column aliases defined in SELECT in the HAVING clause (MySQL extension). Standard SQL does not allow this. However, you cannot use SELECT aliases in WHERE because WHERE is evaluated before SELECT.'}]}
+],
+2:[
+{id:'my2_1',q:'What are MySQL transaction isolation levels?',a:'MySQL (InnoDB) supports four isolation levels:\nREAD UNCOMMITTED — reads uncommitted changes (dirty reads)\nREAD COMMITTED — only reads committed data; non-repeatable reads possible\nREPEATABLE READ — default; same query returns same result in a transaction; prevents dirty/non-repeatable reads\nSERIALIZABLE — full isolation; transactions run as if sequential',imp:true,followup:[{q:'What is a dirty read?',a:'A dirty read occurs when a transaction reads data written by another transaction that has not yet committed. If the other transaction rolls back, the first transaction has read "phantom" data that never officially existed. Prevented by READ COMMITTED and above.'},{q:'What is a phantom read?',a:'A phantom read occurs when a transaction re-runs a range query and finds new rows inserted by another committed transaction. In standard SQL, REPEATABLE READ does not prevent phantoms — but MySQL\'s InnoDB uses gap locks to prevent them even at REPEATABLE READ level.'}]},
+{id:'my2_2',q:'How does MySQL indexing work?',a:'MySQL uses B-tree indexes by default (InnoDB and MyISAM). B-trees keep data sorted, supporting range queries, ORDER BY, and equality lookups. InnoDB uses a clustered primary key index — data rows are physically stored in primary key order. Secondary indexes store the primary key value as a pointer to the data row (not a row pointer).',imp:true,followup:[{q:'What is a covering index?',a:'A covering index is one that contains all columns needed to satisfy a query — both the query predicate and the SELECT projection. MySQL can answer the query entirely from the index without touching the actual table rows, shown as "Using index" in EXPLAIN.'},{q:'What is the difference between a clustered and non-clustered index?',a:'In InnoDB, the primary key is a clustered index — the table data is physically stored in primary key order. All secondary (non-clustered) indexes store the primary key value as a row locator. A lookup via secondary index requires two steps: find the PK in the secondary index, then look up the row via the clustered index (a "bookmark lookup").'}]},
+{id:'my2_3',q:'What are MySQL stored procedures and functions?',a:'Stored procedures are pre-compiled SQL routines stored in the database, called with CALL. They can have IN/OUT/INOUT parameters and do not return a value directly. Functions are similar but must return a value and can be used inside SQL expressions. Both support procedural logic (IF, LOOP, WHILE, DECLARE, error handling).',followup:[{q:'When should you use stored procedures?',a:'Use stored procedures for complex business logic that runs entirely in the database, batch operations on large datasets, or when you want to enforce logic regardless of which application connects. Avoid them for simple CRUD — they add deployment complexity and make application code harder to test.'},{q:'What is a MySQL function vs a procedure?',a:'A function returns a value and can be used inside a SQL expression (SELECT my_func()). A procedure does not return a value via RETURN but can return data through OUT parameters or result sets. Procedures are called with CALL; functions are called inline in SQL.'}]},
+{id:'my2_4',q:'What are MySQL triggers?',a:'A trigger is a stored program that automatically executes in response to INSERT, UPDATE, or DELETE events on a table. Triggers fire BEFORE or AFTER the DML operation. Inside triggers, you access old row values via OLD.column and new values via NEW.column. Use cases: audit logging, enforcing complex constraints, maintaining denormalized data.',followup:[{q:'What are the risks of using triggers?',a:'Triggers add hidden logic that is not visible in application code, making debugging difficult. They can cause unexpected performance overhead (a simple INSERT may trigger multiple additional writes). Cascading triggers can be hard to reason about and may create deadlocks under high concurrency.'},{q:'Can a trigger call a stored procedure?',a:'Yes. A trigger can call stored procedures with CALL inside its body. It can also call functions. However, triggers cannot call procedures that return result sets or use dynamic SQL (PREPARE/EXECUTE). Triggers run in the same transaction as the triggering statement.'}]},
+{id:'my2_5',q:'How does MySQL replication work?',a:'MySQL replication is asynchronous by default. The source (primary) logs all changes to the binary log (binlog). Replicas read the binlog via an I/O thread, write it to a local relay log, then apply it via an SQL thread. Replication supports ROW-based, STATEMENT-based, and MIXED formats. Row-based replication is safer and the recommended default.',imp:true,followup:[{q:'What is semi-synchronous replication?',a:'Semi-synchronous replication requires at least one replica to acknowledge receipt of a transaction before the source commits. This reduces data loss on source failure compared to asynchronous replication, at the cost of slightly higher commit latency.'},{q:'What is GTID-based replication?',a:'GTID (Global Transaction Identifier) is a unique ID assigned to each committed transaction on the source. GTID-based replication makes failover and replica promotion simpler — replicas track which GTIDs they have applied, eliminating the need to find the correct binlog position manually during failover.'}]},
+{id:'my2_6',q:'How do you use EXPLAIN in MySQL?',a:'EXPLAIN analyzes a SELECT (or DML in MySQL 8+) query and shows the execution plan — how MySQL intends to retrieve the data. Key columns: type (access method), key (index used), rows (estimated rows scanned), Extra (additional info like "Using index", "Using filesort", "Using temporary").',imp:true,followup:[{q:'What do the type values in EXPLAIN mean?',a:'From best to worst: system (single row), const (primary/unique key lookup), eq_ref (unique join), ref (non-unique index), range (index range scan), index (full index scan), ALL (full table scan). ALL on a large table is a red flag indicating a missing index.'},{q:'What does "Using filesort" in EXPLAIN mean?',a:'"Using filesort" means MySQL must sort the result set without using an index — it performs an additional sort pass in memory or on disk. To eliminate filesort, add an index that covers the ORDER BY columns in the same order and direction as the query.'}]},
+{id:'my2_7',q:'How do MySQL views work?',a:'A view is a named virtual table defined by a SELECT query. It does not store data — querying a view executes the underlying SELECT. Views simplify complex queries, provide an abstraction layer, and can restrict access to specific columns/rows. Updatable views (simple views without JOINs, GROUP BY, etc.) allow INSERT/UPDATE/DELETE.',followup:[{q:'What is a materialized view in MySQL?',a:'MySQL does not natively support materialized views (pre-computed result tables). You can simulate them using a real table populated by an event scheduler or application code. Alternatives include summary tables refreshed periodically or MySQL 8.0 generated columns.'},{q:'Can a view use an index?',a:'Views themselves do not have indexes, but the underlying tables do. The query optimizer can use indexes from the base tables when accessing a view. Mergeable views (simple SELECT) allow index pushdown; non-mergeable (derived table) views may not.'}]},
+{id:'my2_8',q:'What is the difference between MyISAM and InnoDB?',a:'Key differences:\nInnoDB: ACID transactions, row-level locking, foreign keys, crash recovery, MVCC, clustered index\nMyISAM: no transactions, table-level locking, no foreign keys, faster for read-heavy non-transactional workloads, supports full-text search (pre-MySQL 5.6)\n\nMyISAM is NOT crash-safe — a server crash can corrupt tables. InnoDB is the correct choice for virtually all production use cases.',followup:[{q:'Is MyISAM ever faster than InnoDB?',a:'MyISAM can be faster for pure sequential read workloads with no concurrent writes because it avoids transaction overhead and uses table-level locking (simpler). However, for mixed read/write workloads, InnoDB\'s row-level locking dramatically outperforms MyISAM\'s table locks.'},{q:'Why does MyISAM still exist in MySQL?',a:'MyISAM still exists for backward compatibility with older applications and databases that were built on it. MySQL\'s system tables (mysql schema) historically used MyISAM but have been migrated to InnoDB. There is no good reason to choose MyISAM for new applications.'}]}
+],
+3:[
+{id:'my3_1',q:'How does InnoDB implement MVCC?',a:'InnoDB uses Multi-Version Concurrency Control (MVCC) to provide consistent non-locking reads. Each row has two hidden columns: a creation transaction ID (DB_TRX_ID) and a deletion transaction ID. Each transaction gets a snapshot at start time. Reads use the undo log to reconstruct the row version visible to the transaction, avoiding read locks and increasing concurrency.',imp:true,followup:[{q:'What is the undo log in InnoDB?',a:'The undo log stores old row versions that may be needed for MVCC or transaction rollback. When you update a row, InnoDB writes the old version to the undo log. Active transactions that started before the update can still read the old version. The undo log is purged by the purge thread when no active transaction needs the old versions.'},{q:'Does MVCC prevent all locking?',a:'MVCC eliminates locking for consistent reads (snapshot reads). However, locking reads (SELECT ... FOR UPDATE, SELECT ... FOR SHARE) and all write operations still acquire locks. DML statements (INSERT, UPDATE, DELETE) always lock the affected rows.'}]},
+{id:'my3_2',q:'How does the MySQL query optimizer work?',a:'The MySQL query optimizer is a cost-based optimizer (CBO). It generates multiple execution plans, estimates the cost of each based on table statistics (row counts, cardinality, selectivity), and chooses the cheapest plan. It considers: index selection, join order, join algorithms (nested loop, block nested loop, hash join in MySQL 8.0), and subquery optimization strategies.',followup:[{q:'How do you update table statistics in MySQL?',a:'Run ANALYZE TABLE tablename to update index statistics and table cardinality estimates. MySQL also runs automatic statistics updates when a table is modified significantly (> 10% of rows changed). Stale statistics cause the optimizer to choose bad query plans.'},{q:'How do you force MySQL to use a specific index?',a:'Use index hints: SELECT * FROM t USE INDEX (idx_name) WHERE ... to suggest an index, FORCE INDEX (idx_name) to override the optimizer, or IGNORE INDEX (idx_name) to prevent an index from being used. Use these sparingly — they lock in the plan even if the optimizer would eventually make a better choice.'}]},
+{id:'my3_3',q:'What is the binary log (binlog) in MySQL?',a:'The binary log is a sequential log file that records all data modification statements (DDL and DML) that change the database. It is used for replication (source sends binlog to replicas), point-in-time recovery (restore backup + replay binlog), and audit. Binlog has three formats: STATEMENT (logs SQL text), ROW (logs actual row changes — safer), and MIXED.',followup:[{q:'Why is ROW-based binlog preferred over STATEMENT-based?',a:'STATEMENT-based logging can produce different results on replicas for non-deterministic functions like NOW(), RAND(), or UUID(). ROW-based logging records the actual changed row data, ensuring replicas always apply the exact same changes regardless of non-determinism.'},{q:'What is the difference between binlog and redo log?',a:'The binlog is a MySQL server-level log used for replication and recovery. The redo log (InnoDB-level) records physical page changes for crash recovery within InnoDB. On crash, InnoDB uses the redo log to roll forward committed changes; the binlog is used for replica sync and PITR.'}]},
+{id:'my3_4',q:'How do you handle deadlocks in MySQL?',a:'A deadlock occurs when two transactions each hold a lock the other needs. InnoDB automatically detects deadlocks (via a wait-for graph) and rolls back the smaller transaction (fewer undo records), returning error 1213. Applications must catch this error and retry. Prevent deadlocks by: accessing tables/rows in consistent order, keeping transactions short, and using appropriate index coverage to minimize lock scope.',followup:[{q:'How do you diagnose deadlocks in MySQL?',a:'Run SHOW ENGINE INNODB STATUS and look for the LATEST DETECTED DEADLOCK section. It shows the two involved transactions, the rows they were waiting for, and which transaction was rolled back. The innodb_print_all_deadlocks variable logs all deadlocks to the error log.'},{q:'What is a lock wait timeout vs a deadlock?',a:'A lock wait timeout (default 50 seconds, innodb_lock_wait_timeout) occurs when a transaction waits too long for a lock — it rolls back the last statement (not the whole transaction). A deadlock is detected immediately by InnoDB\'s detection algorithm and rolls back one full transaction. Both require application-level retry.'}]},
+{id:'my3_5',q:'What is MySQL partitioning?',a:'Partitioning divides a large table into smaller physical pieces (partitions) while appearing as one table to the application. Partition types: RANGE (by value range), LIST (by discrete values), HASH (by hash of a column), KEY (similar to HASH using MySQL internal hash). Benefits: partition pruning (queries scan only relevant partitions), faster deletes of old data (DROP PARTITION).',followup:[{q:'What is partition pruning?',a:'Partition pruning is when the MySQL optimizer determines, based on the WHERE clause, that only specific partitions need to be scanned. For example, a RANGE partition by date with WHERE date > "2024-01-01" only scans the relevant partition(s), dramatically reducing I/O.'},{q:'What are the limitations of MySQL partitioning?',a:'MySQL partitioning has several limitations: foreign key constraints are not supported on partitioned tables; all partition columns must be part of every unique/primary key; not all storage engines support partitioning (only InnoDB and MyISAM); and complex schemas can be harder to maintain.'}]},
+{id:'my3_6',q:'How do you optimize slow queries in MySQL?',a:'Query optimization steps: (1) Enable slow query log and find slow queries. (2) Run EXPLAIN on the query. (3) Add appropriate indexes for the WHERE, JOIN, and ORDER BY columns. (4) Rewrite correlated subqueries as JOINs. (5) Avoid SELECT * — project only needed columns. (6) Use LIMIT when possible. (7) Avoid functions on indexed columns in WHERE. (8) Check for implicit type conversions.',imp:true,followup:[{q:'What is the slow query log in MySQL?',a:'The slow query log records queries that exceed long_query_time (default 10 seconds). Enable with slow_query_log = ON and set long_query_time = 1 to catch 1-second queries. Use pt-query-digest (Percona Toolkit) to analyze and aggregate the log by query fingerprint.'},{q:'What is an implicit type conversion in MySQL?',a:'When a WHERE clause compares a column to a value of a different type (e.g., WHERE string_id = 123 on a VARCHAR column), MySQL must convert all column values, preventing index use. Always ensure the comparison value\'s type matches the column\'s type to allow index utilization.'}]},
+{id:'my3_7',q:'What is MySQL Group Replication?',a:'MySQL Group Replication (MGR) is a built-in high-availability solution where a group of servers (up to 9) form a consensus group using the Paxos protocol. All writes are validated against all group members before commit — ensuring no data loss. Supports single-primary mode (one writer) and multi-primary mode (all members accept writes). It is the foundation of MySQL InnoDB Cluster.',followup:[{q:'How is Group Replication different from standard replication?',a:'Standard replication is asynchronous — the source commits without waiting for replicas, risking data loss on failover. Group Replication uses distributed consensus (Paxos) to ensure all members agree on each transaction before committing, providing virtually zero data loss and automatic failover.'},{q:'What is MySQL InnoDB Cluster?',a:'MySQL InnoDB Cluster is a full high-availability solution combining Group Replication, MySQL Router (connection routing/load balancing), and MySQL Shell (admin API). It provides automatic failover, transparent client reconnection, and can be managed via the AdminAPI in MySQL Shell.'}]},
+{id:'my3_8',q:'How does InnoDB\'s buffer pool work?',a:'The InnoDB buffer pool is a large shared memory area that caches data pages and index pages read from disk. All reads and writes go through the buffer pool — dirty pages are flushed to disk asynchronously by background threads. It uses an LRU (Least Recently Used) algorithm with a "young" and "old" sublist. Setting innodb_buffer_pool_size to 70-80% of RAM is the single most impactful performance tuning setting.',followup:[{q:'What is a dirty page in InnoDB?',a:'A dirty page is a buffer pool page that has been modified in memory but not yet written back to disk. InnoDB writes dirty pages to disk asynchronously (lazy flushing) via the page cleaner thread. The redo log ensures committed changes survive crashes even before dirty pages are flushed.'},{q:'What is the innodb_buffer_pool_instances setting?',a:'innodb_buffer_pool_instances splits the buffer pool into multiple independent instances (default 8 when size >= 1 GB) to reduce mutex contention. Each instance has its own LRU list and mutex. This improves parallelism for multi-threaded workloads accessing different buffer pool pages simultaneously.'}]}
+],
+4:[
+{id:'my4_1',q:'What are the key new features in MySQL 8.0?',a:'MySQL 8.0 major additions: Window functions (ROW_NUMBER, RANK, LAG, LEAD, etc.), Common Table Expressions (WITH recursive), Roles and privilege management, Invisible indexes, Descending indexes, JSON improvements ($-based path operators, JSON_TABLE), Instant ADD COLUMN, Unicode UTF8MB4 as default, improved cost model, hash joins, and resource groups for workload management.',imp:true,followup:[{q:'What is an invisible index in MySQL 8.0?',a:'An invisible index is an index that the query optimizer ignores but that is maintained by the storage engine. Use ALTER TABLE t ALTER INDEX idx INVISIBLE to make an index invisible before dropping it — test performance, and if no regression, then DROP INDEX. This allows safe index removal testing.'},{q:'What are window functions in MySQL?',a:'Window functions perform calculations across rows related to the current row without collapsing them like GROUP BY. They include ROW_NUMBER(), RANK(), DENSE_RANK(), LAG(), LEAD(), SUM() OVER(), AVG() OVER(), and NTILE(). The OVER() clause defines the window (partition and ordering).'}]},
+{id:'my4_2',q:'MySQL vs PostgreSQL — key differences?',a:'MySQL: simpler setup, faster for simple read workloads, better replication tooling (traditional), larger web hosting support, ENUM type, full-text in InnoDB. PostgreSQL: more SQL standards compliance, richer data types (JSONB, arrays, hstore, ranges), better for complex queries and analytics, table inheritance, partial indexes, full ACID with better MVCC, logical replication, extensions ecosystem (PostGIS).',followup:[{q:'When should you choose PostgreSQL over MySQL?',a:'Choose PostgreSQL when you need advanced data types (JSONB, arrays, range types), complex queries with CTEs and window functions, geospatial data (PostGIS), custom extensions, full standards compliance, logical replication for heterogeneous setups, or when you need SERIALIZABLE isolation without performance penalties.'},{q:'Is MySQL or PostgreSQL faster?',a:'It depends on the workload. MySQL is traditionally faster for simple primary key lookups and high-concurrency read workloads with simple queries. PostgreSQL is more efficient for complex analytical queries, sorting, and aggregations. Modern versions are comparable for most web application workloads.'}]},
+{id:'my4_3',q:'How do you scale MySQL horizontally?',a:'MySQL does not scale horizontally out-of-the-box. Options: (1) Read replicas — route SELECT queries to replicas. (2) Sharding — partition data by application key across multiple MySQL instances (manual or via Vitess). (3) ProxySQL — a high-performance MySQL proxy for connection pooling, routing, and query rewriting. (4) MySQL Cluster (NDB) — multi-master in-memory clustering (niche use case).',followup:[{q:'What is Vitess?',a:'Vitess is an open-source database clustering system (CNCF graduated project) built on top of MySQL. It provides horizontal sharding, connection pooling, query routing, and automatic resharding with zero downtime. It is used by YouTube, Slack, Square, and others for large-scale MySQL deployments.'},{q:'What is ProxySQL?',a:'ProxySQL is a high-performance, open-source MySQL proxy that sits between application servers and MySQL instances. It provides connection pooling (reducing connection overhead), read/write splitting, query caching, query rewriting, and routing — all without application code changes.'}]},
+{id:'my4_4',q:'What is MySQL backup and recovery strategy?',a:'Backup types: (1) Logical — mysqldump (slow, portable, SQL text) or mysqlpump (parallel). (2) Physical — MySQL Enterprise Backup or Percona XtraBackup (fast, hot backup of InnoDB, binary backup). (3) Point-in-time recovery (PITR) — restore from physical backup + replay binlog to desired timestamp. Test restores regularly — an untested backup is not a backup.',followup:[{q:'What is Percona XtraBackup?',a:'Percona XtraBackup is a free, open-source hot backup tool for InnoDB/XtraDB. It backs up InnoDB data files while the server is running (non-blocking) using InnoDB\'s crash recovery mechanism. It is much faster than mysqldump for large databases and supports incremental backups.'},{q:'What is point-in-time recovery in MySQL?',a:'PITR restores a database to any specific point in time by: (1) restoring the most recent full backup, (2) replaying the binary log from that backup\'s GTID/position up to the desired timestamp using mysqlbinlog | mysql. This minimizes data loss to the period between the last backup and the incident.'}]},
+{id:'my4_5',q:'How does MySQL handle consistency in asynchronous replication?',a:'In asynchronous replication, the source commits without waiting for replica acknowledgment. This creates a replication lag during which the replica has stale data. After a source failure, some committed transactions may be lost if they were not yet transferred to the replica. Solutions: semi-sync replication, GTID-based failover, and monitoring replication lag with Seconds_Behind_Master.',followup:[{q:'What is replication lag and how do you reduce it?',a:'Replication lag is the delay between when the source commits and when the replica applies the change. Causes: slow replica hardware, large transactions, single-threaded SQL thread. Reduce it with parallel replication (slave_parallel_workers), keeping transactions small, and ensuring the replica has comparable hardware.'},{q:'What is an errant transaction in GTID replication?',a:'An errant transaction is a transaction on a replica that does not exist on the source. It typically occurs from accidental writes on a replica. Errant transactions can break replication when the replica is promoted to source. Detect with pt-table-checksum (Percona) and avoid by setting read_only = ON on replicas.'}]},
+{id:'my4_6',q:'What are common MySQL security best practices?',a:'MySQL security checklist: (1) Run mysql_secure_installation to remove test databases and anonymous users. (2) Use least-privilege accounts — never use root for applications. (3) Enable SSL/TLS for connections. (4) Use strong passwords and rotate them. (5) Enable audit logging (MySQL Enterprise Audit or MariaDB Audit Plugin). (6) Encrypt data at rest (tablespace encryption). (7) Restrict network access — bind-address and firewall rules.',followup:[{q:'What is the principle of least privilege in MySQL?',a:'Least privilege means each database user has only the permissions needed for their function. An application user typically needs only SELECT, INSERT, UPDATE, DELETE on specific tables. Avoid granting SUPER, FILE, or GRANT OPTION to application accounts. Use separate read-only accounts for reporting.'},{q:'How do you encrypt MySQL connections?',a:'Enable SSL/TLS by configuring ssl-ca, ssl-cert, and ssl-key in my.cnf. Set require_secure_transport = ON to enforce encrypted connections for all users. Grant user accounts with REQUIRE SSL or REQUIRE X509. Verify with SHOW STATUS LIKE "Ssl_cipher".'}]}
+]};
+
+const CODE={
+1:[
+{id:'myc1_1',title:'CREATE TABLE with Constraints',diff:'Easy',desc:'Create a users and orders table with proper constraints and foreign keys',code:`-- Users table with common constraints
+CREATE TABLE users (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email      VARCHAR(255) NOT NULL UNIQUE,
+  name       VARCHAR(100) NOT NULL,
+  age        TINYINT UNSIGNED CHECK (age >= 13),
+  role       ENUM('user', 'admin', 'moderator') NOT NULL DEFAULT 'user',
+  active     BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_role (role),
+  INDEX idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Orders table with foreign key
+CREATE TABLE orders (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  total      DECIMAL(10,2) NOT NULL CHECK (total >= 0),
+  status     ENUM('pending','paid','shipped','cancelled') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_orders_user
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  INDEX idx_user_status (user_id, status)
+) ENGINE=InnoDB;`,complexity:'DDL is O(1); building indexes on existing data is O(n log n)'},
+{id:'myc1_2',title:'JOINs and Aggregation',diff:'Easy',desc:'Query users with their order totals using JOIN, GROUP BY, and HAVING',code:`-- INNER JOIN: users with at least one order
+SELECT u.name, u.email, COUNT(o.id) AS order_count
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id
+GROUP BY u.id, u.name, u.email
+HAVING COUNT(o.id) >= 1
+ORDER BY order_count DESC;
+
+-- LEFT JOIN: all users including those without orders
+SELECT
+  u.name,
+  u.email,
+  COUNT(o.id)       AS order_count,
+  COALESCE(SUM(o.total), 0) AS total_spent
+FROM users u
+LEFT JOIN orders o
+  ON u.id = o.user_id AND o.status != 'cancelled'
+WHERE u.active = TRUE
+GROUP BY u.id, u.name, u.email
+ORDER BY total_spent DESC
+LIMIT 20;`,complexity:'O(n+m) with index on user_id; O(n*m) without'},
+{id:'myc1_3',title:'Subqueries and CTEs',diff:'Easy',desc:'Find top spenders and recent orders using subqueries and CTEs (MySQL 8.0)',code:`-- Correlated subquery: users who have an order above $500
+SELECT name, email
+FROM users u
+WHERE EXISTS (
+  SELECT 1 FROM orders o
+  WHERE o.user_id = u.id AND o.total > 500
+);
+
+-- CTE (MySQL 8.0+) — cleaner than subqueries
+WITH top_spenders AS (
+  SELECT user_id, SUM(total) AS lifetime_value
+  FROM orders
+  WHERE status = 'paid'
+  GROUP BY user_id
+  HAVING lifetime_value > 1000
+)
+SELECT u.name, u.email, ts.lifetime_value
+FROM users u
+JOIN top_spenders ts ON u.id = ts.user_id
+ORDER BY ts.lifetime_value DESC;`}
+],
+2:[
+{id:'myc2_1',title:'Window Functions',diff:'Medium',desc:'Use ROW_NUMBER, RANK, LAG and running totals with window functions (MySQL 8.0)',code:`-- ROW_NUMBER: rank orders per user by date
+SELECT
+  user_id,
+  id AS order_id,
+  total,
+  created_at,
+  ROW_NUMBER() OVER (
+    PARTITION BY user_id
+    ORDER BY created_at DESC
+  ) AS order_rank
+FROM orders;
+
+-- Running total and 7-day moving average
+SELECT
+  DATE(created_at)                                   AS order_date,
+  SUM(total)                                         AS daily_revenue,
+  SUM(SUM(total)) OVER (ORDER BY DATE(created_at))  AS running_total,
+  AVG(SUM(total)) OVER (
+    ORDER BY DATE(created_at)
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  )                                                  AS moving_avg_7d
+FROM orders
+WHERE status = 'paid'
+GROUP BY DATE(created_at)
+ORDER BY order_date;
+
+-- Get previous order amount per user using LAG
+SELECT
+  user_id, id, total,
+  LAG(total, 1) OVER (PARTITION BY user_id ORDER BY created_at) AS prev_order,
+  total - LAG(total, 1, 0) OVER (PARTITION BY user_id ORDER BY created_at) AS delta
+FROM orders;`,complexity:'O(n log n) for partitioned window sort'},
+{id:'myc2_2',title:'Stored Procedure',diff:'Medium',desc:'Create a stored procedure for paginated search with dynamic filtering',code:`DELIMITER //
+
+CREATE PROCEDURE GetUsers(
+  IN  p_role       VARCHAR(50),
+  IN  p_page       INT,
+  IN  p_page_size  INT,
+  OUT p_total      INT
+)
+BEGIN
+  DECLARE v_offset INT DEFAULT (p_page - 1) * p_page_size;
+
+  -- Get total count for pagination
+  SELECT COUNT(*) INTO p_total
+  FROM users
+  WHERE active = TRUE
+    AND (p_role IS NULL OR role = p_role);
+
+  -- Return paginated results
+  SELECT id, name, email, role, created_at
+  FROM users
+  WHERE active = TRUE
+    AND (p_role IS NULL OR role = p_role)
+  ORDER BY created_at DESC
+  LIMIT p_page_size OFFSET v_offset;
+END //
+
+DELIMITER ;
+
+-- Call the procedure
+CALL GetUsers('admin', 1, 10, @total);
+SELECT @total AS total_count;`,complexity:'O(n) with index; O(1) offset with keyset pagination'},
+{id:'myc2_3',title:'Trigger for Audit Logging',diff:'Medium',desc:'Create BEFORE/AFTER triggers to log price changes in an audit table',code:`-- Audit log table
+CREATE TABLE price_audit (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  product_id  INT NOT NULL,
+  old_price   DECIMAL(10,2),
+  new_price   DECIMAL(10,2),
+  changed_by  VARCHAR(100) DEFAULT USER(),
+  changed_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DELIMITER //
+
+-- AFTER UPDATE trigger on products
+CREATE TRIGGER trg_product_price_audit
+AFTER UPDATE ON products
+FOR EACH ROW
+BEGIN
+  -- Only log when price actually changed
+  IF OLD.price != NEW.price THEN
+    INSERT INTO price_audit (product_id, old_price, new_price)
+    VALUES (OLD.id, OLD.price, NEW.price);
+  END IF;
+END //
+
+-- BEFORE DELETE trigger to prevent deleting active products
+CREATE TRIGGER trg_prevent_active_delete
+BEFORE DELETE ON products
+FOR EACH ROW
+BEGIN
+  IF OLD.active = TRUE THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Cannot delete an active product';
+  END IF;
+END //
+
+DELIMITER ;`}
+],
+3:[
+{id:'myc3_1',title:'Recursive CTE',diff:'Hard',desc:'Use recursive CTEs to query a hierarchical category tree',code:`-- Category tree: id, name, parent_id
+-- Find all descendants of a given category
+
+WITH RECURSIVE category_tree AS (
+  -- Anchor: start with root category
+  SELECT id, name, parent_id, 0 AS depth, name AS path
+  FROM categories
+  WHERE id = 1  -- root id
+
+  UNION ALL
+
+  -- Recursive: join children to current level
+  SELECT
+    c.id,
+    c.name,
+    c.parent_id,
+    ct.depth + 1,
+    CONCAT(ct.path, ' > ', c.name)
+  FROM categories c
+  INNER JOIN category_tree ct ON c.parent_id = ct.id
+  WHERE ct.depth < 10  -- guard against infinite loops
+)
+SELECT id, name, depth, path
+FROM category_tree
+ORDER BY path;
+
+-- Find the full path from a leaf node to root
+WITH RECURSIVE breadcrumb AS (
+  SELECT id, name, parent_id FROM categories WHERE id = 42
+  UNION ALL
+  SELECT c.id, c.name, c.parent_id
+  FROM categories c
+  JOIN breadcrumb b ON c.id = b.parent_id
+)
+SELECT * FROM breadcrumb ORDER BY id;`,complexity:'O(n) where n = total nodes traversed; set max recursion with @@cte_max_recursion_depth'},
+{id:'myc3_2',title:'EXPLAIN and Query Tuning',diff:'Hard',desc:'Analyze a slow query with EXPLAIN and add the right compound index',code:`-- Slow query: orders by user, date range, status
+-- Without index this is a full table scan
+SELECT o.id, o.total, o.status, o.created_at, u.name
+FROM orders o
+JOIN users u ON u.id = o.user_id
+WHERE o.user_id = 1001
+  AND o.created_at BETWEEN '2024-01-01' AND '2024-12-31'
+  AND o.status IN ('paid', 'shipped')
+ORDER BY o.created_at DESC
+LIMIT 20;
+
+-- Step 1: Check the plan
+EXPLAIN FORMAT=JSON
+SELECT o.id, o.total, o.status, o.created_at
+FROM orders o
+WHERE o.user_id = 1001
+  AND o.created_at BETWEEN '2024-01-01' AND '2024-12-31'
+  AND o.status IN ('paid', 'shipped')
+ORDER BY o.created_at DESC;
+-- Look for type=ALL (bad) vs type=range/ref (good)
+
+-- Step 2: Add compound index (Equality, Sort, Range — ESR rule)
+-- user_id equality first, created_at for sort+range, status for filter
+ALTER TABLE orders
+  ADD INDEX idx_user_date_status (user_id, created_at, status);
+
+-- Step 3: Re-run EXPLAIN — expect type=range, Extra=Using index condition`,complexity:'Index scan O(log n + k) vs full scan O(n); choose compound index fields by ESR rule'},
+{id:'myc3_3',title:'Table Partitioning',diff:'Hard',desc:'Partition a large log table by date range for faster queries and easy old-data cleanup',code:`-- Range partition by YEAR/MONTH using RANGE COLUMNS
+CREATE TABLE access_logs (
+  id         BIGINT AUTO_INCREMENT,
+  user_id    INT,
+  url        VARCHAR(500),
+  status     SMALLINT,
+  created_at DATE NOT NULL,
+  PRIMARY KEY (id, created_at)  -- partition key must be in PK
+) ENGINE=InnoDB
+PARTITION BY RANGE COLUMNS (created_at) (
+  PARTITION p2023 VALUES LESS THAN ('2024-01-01'),
+  PARTITION p2024_q1 VALUES LESS THAN ('2024-04-01'),
+  PARTITION p2024_q2 VALUES LESS THAN ('2024-07-01'),
+  PARTITION p2024_q3 VALUES LESS THAN ('2024-10-01'),
+  PARTITION p2024_q4 VALUES LESS THAN ('2025-01-01'),
+  PARTITION p_future VALUES LESS THAN MAXVALUE
+);
+
+-- Partition pruning: query only reads p2024_q1
+SELECT * FROM access_logs
+WHERE created_at BETWEEN '2024-01-01' AND '2024-03-31';
+
+-- Drop old data instantly (much faster than DELETE)
+ALTER TABLE access_logs DROP PARTITION p2023;
+
+-- Check partition row counts
+SELECT PARTITION_NAME, TABLE_ROWS
+FROM information_schema.PARTITIONS
+WHERE TABLE_NAME = 'access_logs';`,complexity:'Partition pruning: O(k) where k = rows in matching partition vs O(n) full table scan'}
+],
+4:[
+{id:'myc4_1',title:'Full-Text Search',diff:'Expert',desc:'Create FULLTEXT indexes and use MATCH...AGAINST for natural language search',code:`-- Create table with FULLTEXT index
+CREATE TABLE articles (
+  id      INT AUTO_INCREMENT PRIMARY KEY,
+  title   VARCHAR(255) NOT NULL,
+  body    TEXT NOT NULL,
+  FULLTEXT idx_ft (title, body)   -- covers both columns
+) ENGINE=InnoDB;
+
+-- Natural language mode (default) — relevance scored
+SELECT id, title,
+  MATCH(title, body) AGAINST ('mysql performance tuning' IN NATURAL LANGUAGE MODE)
+    AS relevance
+FROM articles
+WHERE MATCH(title, body) AGAINST ('mysql performance tuning' IN NATURAL LANGUAGE MODE)
+ORDER BY relevance DESC
+LIMIT 10;
+
+-- Boolean mode — supports +required -excluded "exact phrase" wildcard*
+SELECT id, title
+FROM articles
+WHERE MATCH(title, body) AGAINST (
+  '+mysql +index -MyISAM "query optimizer"' IN BOOLEAN MODE
+);
+
+-- Query expansion: find semantically related content
+SELECT id, title
+FROM articles
+WHERE MATCH(title, body) AGAINST (
+  'database performance' WITH QUERY EXPANSION
+)
+LIMIT 20;`,complexity:'O(log n) with FULLTEXT index vs O(n) for LIKE %keyword%'},
+{id:'myc4_2',title:'JSON Column Operations',diff:'Expert',desc:'Store, query, and index JSON data using MySQL 8.0 JSON functions',code:`-- Table with JSON column
+CREATE TABLE products (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(255) NOT NULL,
+  attributes JSON,
+  -- Generated column for indexing a JSON path
+  color      VARCHAR(50) GENERATED ALWAYS AS (attributes->>'$.color') STORED,
+  INDEX idx_color (color)
+);
+
+-- Insert JSON data
+INSERT INTO products (name, attributes) VALUES
+('Shirt', '{"color":"blue","size":"M","tags":["cotton","sale"]}'),
+('Pants', '{"color":"black","size":"L","tags":["denim"]}');
+
+-- Query JSON fields using -> (returns JSON) or ->> (returns string)
+SELECT name,
+  attributes->>'$.color'    AS color,
+  attributes->>'$.size'     AS size,
+  JSON_LENGTH(attributes->'$.tags') AS tag_count
+FROM products
+WHERE attributes->>'$.color' = 'blue';
+
+-- JSON_TABLE: convert JSON array to relational rows
+SELECT p.name, t.tag
+FROM products p,
+JSON_TABLE(p.attributes->'$.tags', '$[*]'
+  COLUMNS (tag VARCHAR(50) PATH '$')
+) AS t;
+
+-- Update a specific JSON key
+UPDATE products
+SET attributes = JSON_SET(attributes, '$.price', 29.99, '$.inStock', true)
+WHERE id = 1;`,complexity:'JSON path extraction O(1) with generated column index; O(n) without'},
+{id:'myc4_3',title:'Deadlock Prevention Pattern',diff:'Expert',desc:'Design transactions to avoid deadlocks by consistent lock ordering',code:`-- Pattern: always lock rows in the same order across all transactions
+-- Bad: Transaction A locks user 1 then order 100
+--      Transaction B locks order 100 then user 1 -> DEADLOCK
+
+-- Good: enforce consistent lock order (by ascending ID)
+START TRANSACTION;
+
+-- Lock both rows in ascending ID order (prevents deadlock)
+SELECT id, balance FROM accounts
+WHERE id IN (100, 200)
+ORDER BY id              -- consistent order!
+FOR UPDATE;
+
+-- Verify sufficient balance
+-- (application reads result and decides)
+
+UPDATE accounts SET balance = balance - 500 WHERE id = 100;
+UPDATE accounts SET balance = balance + 500 WHERE id = 200;
+
+INSERT INTO transfers (from_id, to_id, amount, created_at)
+VALUES (100, 200, 500, NOW());
+
+COMMIT;
+
+-- Application-level retry for deadlocks (error 1213)
+-- In Node.js:
+-- try { await runTransaction(); }
+-- catch (err) {
+--   if (err.errno === 1213) { await runTransaction(); } // retry once
+--   else throw err;
+-- }`,complexity:'Consistent lock ordering eliminates deadlocks between paired transactions; O(1) overhead'}
+]};
+
+const TRICKY={
+3:[
+{q:'Is NULL equal to NULL in MySQL?',a:'No. NULL represents an unknown value. Any comparison with NULL using = or != returns NULL (unknown), not TRUE or FALSE. To test for NULL use IS NULL or IS NOT NULL. This catches many developers off-guard: WHERE column = NULL will never match any rows. Also, COUNT(column) ignores NULLs while COUNT(*) does not.'},
+{q:'Does MyISAM support transactions?',a:'No. MyISAM does not support transactions, ACID guarantees, or foreign keys. Changes are committed immediately and cannot be rolled back. This is why a server crash can leave MyISAM tables in an inconsistent, corrupt state requiring REPAIR TABLE. InnoDB is the correct engine for virtually all production use cases.'},
+{q:'Can MySQL do window functions?',a:'Yes, since MySQL 8.0. Window functions like ROW_NUMBER(), RANK(), DENSE_RANK(), LAG(), LEAD(), SUM() OVER(), and AVG() OVER() are fully supported. If you are on MySQL 5.7 or earlier, you must use variable-based workarounds or upgrade. MariaDB supported window functions earlier (since 10.2).'}
+],
+4:[
+{q:'Can MySQL scale horizontally?',a:'Not natively. MySQL is designed for vertical scaling (more CPU/RAM). Horizontal scaling requires external tooling: Vitess for transparent sharding, ProxySQL for connection pooling and routing, or manual application-level sharding. MySQL InnoDB Cluster adds multi-master HA but not horizontal sharding. This is a key reason teams choose Cassandra or MongoDB for truly massive scale.'},
+{q:'Does MySQL REPEATABLE READ actually prevent phantom reads?',a:'MySQL\'s InnoDB implementation of REPEATABLE READ prevents phantom reads for CONSISTENT READS (plain SELECTs) using MVCC snapshot isolation. However, LOCKING READS (SELECT ... FOR UPDATE) can still see phantoms if new rows are inserted in the locked range. InnoDB uses gap locks and next-key locks to prevent phantoms in most cases — this is stricter than the SQL standard requires for REPEATABLE READ.'},
+{q:'Is MySQL ACID compliant?',a:'Yes — with InnoDB as the storage engine. InnoDB provides full ACID compliance: Atomicity (transactions commit or roll back entirely), Consistency (constraints, foreign keys, checks), Isolation (four isolation levels via MVCC and locking), Durability (redo log + doublewrite buffer). MyISAM is NOT ACID compliant. Always use InnoDB in production.'}
+]};
+
+const DONE_KEY='mysql_prep_done';
+const BK_KEY='mysql_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1;
+let curTab='qa';
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=pct+'%';
+}
+
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);
+  if(idx>-1)done.splice(idx,1);else done.push(id);
+  saveDone();
+  const c=document.getElementById('card-'+id);
+  if(c)c.classList.toggle('done-card',done.includes(id));
+  renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);
+  if(idx>-1)bkd.splice(idx,1);else bkd.push(id);
+  saveBk();
+  const btn=document.getElementById('bk-'+id);
+  if(btn)btn.classList.toggle('on',bkd.includes(id));
+}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+
+function renderQA(lvl){
+  return (QA[lvl]||[]).map((item,i)=>{
+    const isDone=done.includes(item.id);
+    const isBk=bkd.includes(item.id);
+    const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${item.id}">
+<div class="card-hd" onclick="toggleQ('${item.id}')">
+  <span class="q-num">${i+1}${item.imp?'★':''}</span>
+  <span class="q-text">${item.q}</span>
+  <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')">
+  <button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div>
+</div>`;
+  }).join('');
+}
+
+function renderCoding(lvl){
+  return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}">
+<div class="card-hd" onclick="toggleCP('${item.id}')">
+  <span class="q-num">${i+1}</span>
+  <span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body">
+  <div class="ans">${item.desc}</div>
+  <div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+  ${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}
+</div>
+</div>`).join('');
+}
+
+function renderTricky(lvl){
+  return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card">
+<div class="card-hd" onclick="this.parentElement.classList.toggle('open')">
+  <span class="q-num">${i+1}⚡</span>
+  <span class="q-text">${item.q}</span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div></div>
+</div>`).join('');
+}
+
+function switchTab(t){curTab=t;renderPage();}
+
+function go(lvl){
+  curLvl=lvl;
+  document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));
+  renderPage();
+}
+
+function renderPage(){
+  const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};
+  const tabs=`<div class="tabs">
+    <button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button>
+    <button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>
+    ${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}
+  </div>`;
+  let body='';
+  if(curTab==='qa')body=renderQA(curLvl);
+  else if(curTab==='code')body=renderCoding(curLvl);
+  else if(curTab==='tricky')body=renderTricky(curLvl);
+  document.getElementById('cont').innerHTML=`<h2 class="sec-title">MySQL — ${names[curLvl]}</h2>${tabs}${body}`;
+  renderStats();
+}
+
+function resetProg(){
+  if(confirm('Reset all MySQL progress?')){
+    done=[];bkd=[];saveDone();saveBk();renderPage();
+  }
+}
+
+(function init(){renderStats();go(1);})();
+<\/script>
+</body>
+</html>

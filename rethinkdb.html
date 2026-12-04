@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RethinkDB Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbeb;--sb:#451a03;--acc:#d97706;--txt:#2d1a06;--card:#fff;--brd:#fde68a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#000}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#fffdf0;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#000}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🔄 RethinkDB Prep</h1>
+  <a class="back" href="mysql.html">← MySQL</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'rt1_1',q:'What is RethinkDB?',a:'RethinkDB is an open-source, distributed document-oriented database designed for real-time applications. Its defining feature is a push architecture — instead of polling the database for changes, applications subscribe to live query feeds (changefeeds) and RethinkDB pushes updates to connected clients in real time. It was originally developed by RethinkDB Inc. and is now maintained by the Linux Foundation.',imp:true,followup:[{q:'How is RethinkDB different from MongoDB?',a:'Both are document databases storing JSON-like documents, but RethinkDB\'s primary differentiator is real-time changefeeds — it pushes updates to clients without polling. MongoDB added change streams later (v3.6) with similar functionality. RethinkDB\'s ReQL is a chainable, embedded query language vs MongoDB\'s JSON-based query operators.'},{q:'Is RethinkDB still maintained?',a:'RethinkDB Inc. shut down in 2016 and was acquired by the Linux Foundation in 2017. It is open source (Apache 2.0) and maintained by the community. Development has slowed significantly. For new production systems, evaluate the ecosystem maturity and community activity before choosing it.'}]},
+{id:'rt1_2',q:'What is a changefeed in RethinkDB?',a:'A changefeed is a real-time subscription to a RethinkDB query. When you call .changes() on a table or query, RethinkDB streams a cursor that emits a change notification each time the underlying data changes. Each notification includes the old_val (previous value) and new_val (current value) of the affected document. Changefeeds work across the entire cluster.',imp:true,followup:[{q:'What events do changefeeds emit?',a:'Changefeeds emit: insert events (old_val: null, new_val: document), update events (old_val: previous, new_val: current), delete events (old_val: document, new_val: null), and optionally initial values when first subscribing. Special state events signal stream health.'},{q:'Do changefeeds work on aggregations and joins?',a:'Yes. RethinkDB changefeeds work on complex queries including filtered tables, orderBy, limit, and even some aggregations. However, changefeeds on complex aggregations may not emit incremental diffs — they re-emit the full query result on each change.'}]},
+{id:'rt1_3',q:'What is ReQL?',a:'ReQL (RethinkDB Query Language) is RethinkDB\'s chainable query language embedded in the host programming language. Instead of string-based SQL, you write queries as method chains on data: r.table("users").filter({ active: true }).orderBy("name").limit(10). ReQL is available in Ruby, Python, Java, and JavaScript/Node.js client libraries.',imp:true,followup:[{q:'What is lazy evaluation in ReQL?',a:'ReQL queries are not executed immediately when you chain methods. The chain builds a query AST (abstract syntax tree) that is only sent to the server when you call .run(connection). This allows building complex queries programmatically before execution.'},{q:'Can ReQL be used without a network connection?',a:'No. ReQL queries must be executed against a RethinkDB server via .run(connection). The query chain is a client-side description of the query, not an in-memory operation. You need a live connection to a RethinkDB instance to run queries.'}]},
+{id:'rt1_4',q:'What data model does RethinkDB use?',a:'RethinkDB stores data as JSON documents organized into tables within databases. Each document is an arbitrary JSON object. Each document has a mandatory primary key field (default name: "id") which can be a string, number, or array for compound keys. Tables in the same database can hold documents with different structures — there is no enforced schema.',followup:[{q:'What is the primary key in RethinkDB?',a:'Every RethinkDB document must have an "id" field (by default) as the primary key. If not provided, RethinkDB auto-generates a UUID string. You can specify a different primary key field name at table creation time with primaryKey option.'},{q:'Can RethinkDB documents contain nested objects and arrays?',a:'Yes. RethinkDB documents are arbitrary JSON, supporting nested objects, arrays, strings, numbers, booleans, and null. ReQL has operators for navigating and manipulating nested structures including .getField(), .hasFields(), .merge(), and bracket notation.'}]},
+{id:'rt1_5',q:'How do you connect to and query RethinkDB in Node.js?',a:'Use the official rethinkdb or rethinkdbdash driver. Connect with r.connect(), then chain ReQL methods and call .run(conn) to execute.\n\nconst r = require("rethinkdb");\nconst conn = await r.connect({ host: "localhost", port: 28015 });\n\n// Get all documents\nconst cursor = await r.table("users").run(conn);\nconst users = await cursor.toArray();\nawait conn.close();',followup:[{q:'What is rethinkdbdash?',a:'rethinkdbdash is a popular third-party Node.js driver for RethinkDB that uses promises and connection pooling by default, making it more convenient than the official driver. It eliminates the need to manually manage connections by maintaining an internal pool.'},{q:'How do you handle the cursor returned by queries?',a:'RethinkDB returns a cursor object for queries returning multiple documents. Use cursor.toArray() to load all results into memory, cursor.each(callback) to process one by one, or cursor.next() for manual iteration. For changefeeds, use cursor.each() to handle streaming events.'}]},
+{id:'rt1_6',q:'How do you insert, update, and delete documents in RethinkDB?',a:'ReQL uses table methods for CRUD:\n\n// Insert\nr.table("users").insert({ name: "Alice", age: 30 })\n\n// Update (partial — merge with existing)\nr.table("users").get(id).update({ age: 31 })\n\n// Replace (full document replacement)\nr.table("users").get(id).replace({ id: id, name: "Alice", age: 31 })\n\n// Delete\nr.table("users").get(id).delete()\n\n// Delete all matching\nr.table("users").filter({ active: false }).delete()',followup:[{q:'What is the difference between update and replace in RethinkDB?',a:'update merges the provided fields into the existing document — only specified fields are changed, others are preserved. replace completely replaces the document with the new one (similar to MongoDB\'s replaceOne). Use update for partial updates.'},{q:'Does RethinkDB have an upsert operation?',a:'Yes. Pass { conflict: "update" } as an option to insert: r.table("users").insert(doc, { conflict: "update" }). This updates the document if the id already exists, otherwise inserts it. Use conflict: "replace" to fully replace on conflict.'}]},
+{id:'rt1_7',q:'What languages does RethinkDB support?',a:'RethinkDB has official client drivers for: JavaScript/Node.js, Python, Ruby, and Java. There are community-maintained drivers for Go, PHP, Haskell, Elixir, Rust, C#/.NET, and others. All official drivers implement the same ReQL API, making it possible to run the same conceptual query across languages.',followup:[{q:'Are RethinkDB drivers synchronous or asynchronous?',a:'The official Node.js driver uses callbacks and promises. rethinkdbdash (community) supports promises/async-await with connection pooling. Python and Ruby drivers are synchronous by default but have async extensions. Java uses CompletableFutures.'},{q:'Can you use RethinkDB with GraphQL?',a:'Yes. RethinkDB\'s real-time changefeeds pair well with GraphQL subscriptions. You subscribe to a changefeed and emit GraphQL subscription events on each change. Libraries like graphql-rethinkdb-subscriptions provide this integration.'}]},
+{id:'rt1_8',q:'What is RethinkDB\'s web admin interface?',a:'RethinkDB includes a built-in web admin dashboard accessible at http://localhost:8080 by default. It provides: a visual cluster overview, table and database management, server health monitoring, query performance statistics, and a built-in Data Explorer for running ReQL queries interactively in the browser. No separate installation required.',followup:[{q:'Can you run ReQL queries in the web interface?',a:'Yes. The Data Explorer in the web UI lets you write and execute ReQL queries using JavaScript syntax directly in the browser, see results, and inspect query performance. It is useful for exploration and debugging without writing application code.'},{q:'Is the web UI suitable for production monitoring?',a:'The web UI provides basic metrics (queries per second, storage usage, cluster health) but is not a replacement for proper monitoring tools. For production, use Prometheus with a RethinkDB exporter or Datadog for time-series metrics and alerting.'}]}
+],
+2:[
+{id:'rt2_1',q:'How do changefeeds work internally in RethinkDB?',a:'RethinkDB changefeeds are built on a distributed pub/sub system integrated with the storage engine. When a document changes, the responsible shard notifies a central changefeed multiplexer. For cluster-wide queries, all shards forward relevant changes to a coordinator server that merges and streams them to the client. Changes are delivered at-least-once with low latency.',imp:true,followup:[{q:'What is the latency of RethinkDB changefeeds?',a:'Changefeeds typically deliver changes within single-digit milliseconds to tens of milliseconds in a local cluster. Latency increases with geographic distribution, complex query filtering, and high change volume. Under heavy write load, the changefeed pipeline can build up backpressure.'},{q:'What is include_initial in changefeeds?',a:'{ includeInitial: true } option makes the changefeed emit the current value of all matching documents as insert events before streaming subsequent changes. This lets clients bootstrap their local state and then keep it synchronized without a separate initial query.'}]},
+{id:'rt2_2',q:'What are secondary indexes in RethinkDB?',a:'Secondary indexes allow efficient queries on fields other than the primary key. Types: simple (single field), compound (multiple fields concatenated), multi (indexes each element of an array field), and arbitrary (indexes the result of a ReQL expression). Create with indexCreate(), wait for readiness with indexWait(), then use getAll() or between() to query.',followup:[{q:'How do you query using a secondary index?',a:'Use r.table("posts").getAll("technology", { index: "category" }) for equality, or r.table("posts").between(["2024-01-01"], ["2024-12-31"], { index: "created_at" }) for range queries. Without specifying an index, RethinkDB falls back to full table scan.'},{q:'What is a multi-index in RethinkDB?',a:'A multi-index allows indexing each element of an array field. For example, indexCreate("tags", { multi: true }) on a field containing ["javascript", "nodejs"] creates index entries for both values. You can then find all documents with a specific tag using getAll("javascript", { index: "tags" }).'}]},
+{id:'rt2_3',q:'How does RethinkDB handle clustering and sharding?',a:'RethinkDB distributes tables across shards — each shard is a contiguous range of the primary key space stored on one server (with optional replicas). Sharding is configured per-table with reconfigure(). The Raft consensus algorithm coordinates cluster membership and leader election. All servers in the cluster run the same process — there are no separate config or router processes.',imp:true,followup:[{q:'How do you add a server to a RethinkDB cluster?',a:'Start a new RethinkDB instance with --join hostname:29015 to connect to an existing cluster member. The new server automatically joins, and you can then use reconfigure() on individual tables to add replicas or redistribute shards onto the new server.'},{q:'What is automatic failover in RethinkDB?',a:'When a primary replica for a shard fails, RethinkDB automatically elects a new primary from the available replicas using Raft. Clients experience a brief unavailability (typically seconds) during the election. The table reports "ready for reads/writes" once a new primary is elected.'}]},
+{id:'rt2_4',q:'What is RethinkDB\'s consistency model?',a:'RethinkDB is immediately consistent for reads and writes to a single shard by default — all reads from the primary replica see all previously acknowledged writes. For multi-shard queries, it provides read-your-writes consistency within a single connection. Cross-shard queries are not fully serializable but are consistent within each shard.',followup:[{q:'What is "read mode" in RethinkDB?',a:'RethinkDB supports three read modes: "single" (default — reads from the primary replica, strongly consistent), "majority" (reads from a majority of replicas — same as single for most configs), and "outdated" (reads from any replica, possibly stale — faster but may return old data).'},{q:'Can RethinkDB give stale reads?',a:'Yes, when using readMode: "outdated". This is intentional for cases where slightly stale data is acceptable for better read performance or availability during partial failures. For strong consistency always use the default readMode: "single".'}]},
+{id:'rt2_5',q:'How does RethinkDB handle joins?',a:'RethinkDB provides three join operations: eqJoin() (equality join on a field or index — most efficient), innerJoin() (arbitrary join condition), and outerJoin() (like LEFT JOIN in SQL). eqJoin uses a secondary index on the right table, making it comparable in efficiency to an indexed SQL JOIN. Use .zip() after a join to merge the two objects into one.',followup:[{q:'What is .zip() in RethinkDB joins?',a:'.zip() merges the left and right documents from a join into a single flat document. By default, eqJoin returns { left: {...}, right: {...} }. Calling .zip() merges them (right fields override left on conflict), giving you a single document with fields from both tables.'},{q:'Is eqJoin better than innerJoin?',a:'Yes. eqJoin is significantly more efficient than innerJoin because it uses a secondary index (if specified) for O(log n) lookups vs innerJoin\'s O(n*m) comparison of all pairs. Always prefer eqJoin and ensure the right table has a secondary index on the join field.'}]},
+{id:'rt2_6',q:'What are RethinkDB\'s atomic operations?',a:'RethinkDB guarantees atomic writes for single-document operations. The .update() method can reference the current document values via r.row, enabling atomic compare-and-modify operations. Example: r.table("counters").get("visits").update({ count: r.row("count").add(1) }) is atomic. Cross-document atomicity requires using HARD durability and cannot span shards.',followup:[{q:'Can you do compare-and-swap in RethinkDB?',a:'Yes, using the branch() function inside an update: r.table("items").get(id).update(r.branch(r.row("version").eq(expectedVersion), { data: newData, version: r.row("version").add(1) }, r.error("Version mismatch"))). This is an atomic conditional update.'},{q:'What is RethinkDB durability mode?',a:'RethinkDB has two write modes: "hard" durability (default) — the write is acknowledged only after being flushed to disk on the primary. "soft" durability — acknowledged immediately after reaching the primary\'s memory buffer. Soft is faster but risks losing recent writes on a crash.'}]},
+{id:'rt2_7',q:'How does RethinkDB handle query concurrency?',a:'RethinkDB uses MVCC (Multi-Version Concurrency Control) for read/write concurrency. Readers see a consistent snapshot without blocking writers. Writers to different documents do not block each other. Writes to the same document serialize with optimistic locking. The B-tree storage engine handles per-node locking at fine granularity.',followup:[{q:'Does RethinkDB have table-level locks?',a:'No. RethinkDB\'s storage engine uses fine-grained document-level and B-tree node-level locking, not table-level locks. This allows high read/write concurrency. Administrative operations (indexCreate, reconfigure) may briefly serialize writes on the affected table.'},{q:'What is noreply mode in RethinkDB?',a:'Adding { noreply: true } to a .run() call tells the driver not to wait for the server\'s acknowledgment. The server processes the write but the client does not wait for confirmation. This is useful for fire-and-forget writes where maximum throughput matters and loss of some writes is acceptable.'}]},
+{id:'rt2_8',q:'How do you use RethinkDB with real-time web frameworks?',a:'RethinkDB changefeeds integrate naturally with WebSocket servers. The typical pattern: (1) Client connects via WebSocket. (2) Server subscribes to a changefeed for data the client cares about. (3) Each changefeed event is forwarded to the client over the WebSocket. (4) On client disconnect, the changefeed cursor is closed. This enables sub-100ms real-time updates to web UIs.',followup:[{q:'What is Horizon?',a:'Horizon is an open-source real-time backend framework built on top of RethinkDB by RethinkDB Inc. It provides a JavaScript client library with a MongoDB-like query API and handles WebSocket connections, user authentication, and permission control, abstracting away raw ReQL. It was discontinued when RethinkDB Inc. shut down.'},{q:'Can you use Socket.io with RethinkDB?',a:'Yes. A common pattern is: subscribe to a RethinkDB changefeed on the server side, then emit Socket.io events to subscribed rooms on each change. Each connected client joins a room corresponding to the data they are watching, and the server fan-outs changefeed events to that room.'}]}
+],
+3:[
+{id:'rt3_1',q:'How does RethinkDB\'s Raft-based consensus work?',a:'RethinkDB uses a Raft-based consensus algorithm for shard leadership and cluster membership decisions (not for every write). Each shard has a primary replica elected via Raft from among the shard\'s replicas. All writes and consistent reads go to the primary. If the primary fails, Raft elects a new primary from the remaining replicas that have the most up-to-date log.',imp:true,followup:[{q:'What is the minimum replica count for automatic failover?',a:'You need at least 3 replicas (or at least a majority of the replica set) to guarantee automatic failover. With 2 replicas, a failure of the primary means the remaining replica cannot form a majority and will not auto-promote — the table becomes unavailable until an operator intervenes.'},{q:'How does Raft prevent split-brain in RethinkDB?',a:'Raft requires a majority quorum (n/2 + 1) to elect a new leader. In a network partition, only the partition containing a majority of replicas can elect a primary. The minority partition becomes read-only or unavailable, preventing two primaries (split-brain) from accepting writes simultaneously.'}]},
+{id:'rt3_2',q:'How do you optimize RethinkDB query performance?',a:'Performance checklist: (1) Use secondary indexes for filter/orderBy/between queries — avoid full table scans. (2) Use between() on indexed fields for range queries instead of filter(). (3) Project only needed fields with .pluck(). (4) Use slice() instead of skip().limit() for pagination on large offsets. (5) Run explain() to see the query plan. (6) Co-locate frequently joined tables on the same shards.',followup:[{q:'How do you check if a query is using an index?',a:'Use .explain() appended to any query: r.table("posts").getAll("tech", { index: "category" }).explain(). The result shows the access method (index_read vs table_scan). Alternatively, check server stats in the web admin for high table scan counts.'},{q:'What is the equivalent of EXPLAIN in RethinkDB?',a:'.explain() on a ReQL query returns the execution plan including access type (table scan vs index), estimated cost, and operation tree. It is similar to EXPLAIN in SQL but less detailed. The web admin Data Explorer also shows query timing for interactive queries.'}]},
+{id:'rt3_3',q:'What are the limitations of changefeeds at scale?',a:'RethinkDB changefeeds have practical limits: (1) Each changefeed connection consumes server resources (memory, CPU for change tracking). (2) High write rates can cause changefeed backpressure — the server buffers changes if the client is too slow. (3) Very complex query changefeeds (joins, aggregations) are less efficient than simple table changefeeds. Practical limits are ~10,000-100,000 concurrent changefeeds per cluster.',followup:[{q:'What is changefeed backpressure?',a:'Backpressure occurs when the client consumes changefeed events slower than they are produced. RethinkDB buffers pending events on the server side. If the buffer fills, the server may drop events or slow down writes. Clients should process changes quickly or use a queue (Redis, Kafka) as a buffer between the changefeed and slow consumers.'},{q:'How do you handle changefeed reconnection?',a:'RethinkDB changefeeds do not resume automatically after a connection drop — you must re-subscribe. To avoid missing changes: record the last-seen event timestamp or document version before reconnecting. After reconnecting, re-fetch current state and re-subscribe, reconciling any gap using the timestamp.'}]},
+{id:'rt3_4',q:'How does sharding work in RethinkDB?',a:'RethinkDB divides each table into shards based on primary key ranges. Each shard is owned by one primary replica with optional secondaries. Sharding is configured per-table with reconfigure(). Unlike MongoDB\'s automatic balancing, RethinkDB requires manual reconfiguration to redistribute shards. Use r.table("t").reconfigure({ shards: 4, replicas: 2 }) to change the shard count.',followup:[{q:'Can you reshard an existing table without downtime?',a:'Yes. Resharding in RethinkDB is live — data is migrated in the background while the table remains available for reads and writes. The table enters a transitional state during resharding. Monitor progress with r.table("t").status().'},{q:'What is the optimal number of shards in RethinkDB?',a:'A common guideline: 1-2 shards per server for balanced distribution. Too few shards underutilizes servers; too many adds overhead per shard. The right number depends on data size, query patterns, and server count. Avoid sharding tables smaller than a few hundred MB.'}]},
+{id:'rt3_5',q:'How do you design schemas in RethinkDB?',a:'RethinkDB has no enforced schema, but good design matters. Options: (1) Embedding — nest related data in a single document for data that is always read together. (2) Referencing — use id references and joins for large or frequently-updated sub-data. (3) Avoid documents that grow unboundedly (append-only arrays). (4) Design for changefeeds — if you plan to watch for changes, design queries to be changefeed-compatible.',followup:[{q:'How should you model a many-to-many relationship in RethinkDB?',a:'Use a junction table (like in SQL): create a memberships table with user_id and group_id fields, each with secondary indexes. Query with eqJoin on user_id or group_id. This is more flexible than embedding arrays of IDs in both documents and avoids document size issues.'},{q:'What is a good use case for embedding in RethinkDB?',a:'Embed when: data is always accessed together (profile + preferences), the sub-document has a bounded size, and the sub-document is not shared between multiple parent documents. For example, embed user profile metadata, settings, and address in the user document if they are always read together.'}]},
+{id:'rt3_6',q:'How does RethinkDB compare to Apache Kafka for real-time data?',a:'These solve different problems. RethinkDB is a primary database with built-in changefeeds for real-time query subscriptions — good for collaborative apps and live dashboards. Kafka is a distributed event log for high-throughput event streaming and event sourcing — good for data pipelines, microservices communication, and event replay at scale. They are complementary: use RethinkDB as an operational store with Kafka for downstream event processing.',followup:[{q:'Can RethinkDB handle Kafka-level throughput?',a:'No. RethinkDB is designed as a consistent, queryable database — not a pure event log. Its throughput for writes is in the tens of thousands of writes per second per shard. Kafka handles millions of events per second because it is append-only with no indexing or query processing overhead.'},{q:'Can you use RethinkDB changefeeds to feed Kafka?',a:'Yes. A common architecture: applications write to RethinkDB; a separate worker subscribes to changefeeds and publishes each change to Kafka topics. This creates an event stream from database changes without application-layer coupling, similar to CDC (Change Data Capture) with Debezium.'}]},
+{id:'rt3_7',q:'What was RethinkDB\'s storage engine?',a:'RethinkDB used a custom B-tree storage engine called B-tree-on-disk with a log-structured approach. Key features: document-level concurrency control, write-ahead logging for durability, transparent on-disk compression (LZ4), and MVCC for consistent reads. The storage engine was designed to avoid write amplification while maintaining good read performance for document lookups.',followup:[{q:'What is write amplification?',a:'Write amplification is when a database writes significantly more data to disk than the logical size of the write (e.g., writing 1 KB of user data causes 10 KB of disk I/O due to index updates, WAL, copy-on-write pages, etc.). RethinkDB\'s storage engine was designed to minimize write amplification compared to LSM-tree-based engines.'},{q:'How does RethinkDB handle durability on crash?',a:'RethinkDB uses write-ahead logging (WAL). Before writing data to its main B-tree pages, it writes the operation to the WAL (redo log). On crash recovery, the WAL is replayed to restore any committed writes not yet flushed to main storage. Hard durability mode (default) ensures the WAL is synced to disk before acknowledging writes.'}]},
+{id:'rt3_8',q:'How do you scale RethinkDB horizontally?',a:'Scale RethinkDB by: (1) Adding servers to the cluster — start new instances with --join. (2) Reconfiguring tables to use more shards and replicas — r.table("t").reconfigure({ shards: n, replicas: m }). (3) Using read replicas for read-heavy workloads. (4) Separating changefeed-heavy and write-heavy tables onto different servers. Unlike MongoDB, there is no separate mongos/config server architecture.',followup:[{q:'Does RethinkDB have a maximum cluster size?',a:'RethinkDB has been tested with clusters of hundreds of servers. There is no hard limit, but the gossip-based cluster membership protocol becomes chattier at very large sizes. For extreme scale (1000+ nodes), purpose-built systems like Cassandra or CockroachDB are better suited.'},{q:'How do you do rolling upgrades in a RethinkDB cluster?',a:'Upgrade one server at a time: stop the server, install the new version, restart. RethinkDB is backward compatible within major versions. If a shard loses its primary during the upgrade (the upgraded server had the primary), Raft automatically elects a new primary from the remaining replicas, keeping the table available.'}]}
+],
+4:[
+{id:'rt4_1',q:'What happened to RethinkDB as a company?',a:'RethinkDB Inc. launched in 2009, raised ~$12M, and shut down in October 2016 — citing inability to find product-market fit in time despite strong developer interest. The core issue was timing: the real-time web use case RethinkDB was built for was just emerging. In February 2017, the Linux Foundation acquired the RethinkDB source code and relicensed it from AGPL to Apache 2.0. Community maintenance continues but at a slow pace.',imp:true,followup:[{q:'What are the lessons from RethinkDB\'s failure?',a:'RethinkDB\'s founders wrote a post-mortem citing: being too early for the real-time market, optimizing for developer experience over operational simplicity, long development cycles (5 years before v1.0), and difficulty monetizing an open-source database vs. cloud alternatives. The technical product was well-regarded — the business model failed.'},{q:'Can I still download and use RethinkDB?',a:'Yes. RethinkDB is fully open source (Apache 2.0 since 2017) and available on GitHub at rethinkdb/rethinkdb. Packages are available for Ubuntu, Debian, macOS (Homebrew), and Docker. The project is in maintenance mode — bugs are fixed by the community but major features are unlikely.'}]},
+{id:'rt4_2',q:'RethinkDB vs CouchDB vs ArangoDB — when to use each?',a:'RethinkDB: real-time push architecture, changefeeds, ReQL query language — best for collaborative apps and live dashboards. CouchDB: master-master replication, offline-first, sync to mobile (CouchDB sync protocol/PouchDB) — best for mobile sync and offline-capable apps. ArangoDB: multi-model (document + graph + key-value in one), AQL query language, graph traversals — best when you need graph + document queries without separate systems.',followup:[{q:'Is ArangoDB actively maintained?',a:'Yes. ArangoDB is actively developed by ArangoDB GmbH, is open source (Apache 2.0), and has an enterprise edition with additional features. It is a viable choice for multi-model workloads combining document storage with graph traversals.'},{q:'Does CouchDB support real-time like RethinkDB?',a:'CouchDB has a _changes feed endpoint, but it is a poll-based HTTP long-polling mechanism — not a true push stream like RethinkDB changefeeds. For real-time sync to mobile devices, PouchDB (client-side) + CouchDB replication is a compelling pattern, but it is not a push architecture like RethinkDB.'}]},
+{id:'rt4_3',q:'What is RethinkDB\'s CAP theorem position?',a:'RethinkDB is a CP system (Consistency + Partition tolerance). During a network partition, RethinkDB prefers consistency over availability — shards that cannot reach a majority of their replicas become unavailable for writes rather than accepting potentially inconsistent writes. This prevents split-brain and data divergence at the cost of write availability during partitions.',followup:[{q:'What happens to reads during a network partition?',a:'Using the default readMode: "single", reads go to the primary replica. If the primary is in the unreachable partition, reads also fail. Using readMode: "outdated" allows reads from any available replica even during a partition, trading consistency for availability — an AP behavior for reads.'},{q:'How does RethinkDB compare to MongoDB in CAP terms?',a:'Both are primarily CP systems. MongoDB\'s read concern "majority" gives CP behavior. MongoDB allows more tunable AP-like behavior via lower read/write concerns. RethinkDB\'s consistency model is simpler but less flexible. For most real-world usage, the distinction matters only during partial failures.'}]},
+{id:'rt4_4',q:'How does RethinkDB handle network partitions?',a:'When a network partition occurs, RethinkDB uses Raft to determine which partition has quorum. Only the majority partition can elect a primary and accept writes. The minority partition\'s shards enter a "waiting for primary" state. The table shows as "ready for reads" on the minority side only if outdated reads are configured. When the partition heals, the minority replica re-syncs from the primary.',followup:[{q:'What is the emergency repair command in RethinkDB?',a:'r.table("t").reconfigure({ emergencyRepair: "unsafe_rollback" }) can recover a table when a majority of replicas are permanently lost. It force-elects a surviving replica as primary, potentially losing some committed writes. Use only as a last resort after irrecoverable failures.'},{q:'How long does RethinkDB take to detect a failed server?',a:'By default, RethinkDB uses a heartbeat timeout of a few seconds to detect failed cluster members. After detection, Raft leader election takes a few more seconds. Total failover time is typically 10-30 seconds. This is configurable but reducing timeouts trades false-positive detections for faster failover.'}]},
+{id:'rt4_5',q:'When should you use RethinkDB in modern applications?',a:'RethinkDB is a reasonable choice when: (1) Real-time collaborative features are central (multiplayer apps, live docs, dashboards). (2) Your team prefers a programmable ReQL API over MongoDB-style queries. (3) You can accept the community-maintained status and ensure you have operational expertise. (4) You are prototyping — RethinkDB\'s admin UI and ease of setup make it excellent for rapid development.',followup:[{q:'What are the main risks of using RethinkDB in production today?',a:'Key risks: (1) No commercial support or company backing. (2) Slower security patch cadence — community may be slow to fix vulnerabilities. (3) Sparse ecosystem — fewer cloud hosting options, connectors, and monitoring integrations than MongoDB or PostgreSQL. (4) Talent availability — fewer engineers with RethinkDB experience.'},{q:'What would you use instead of RethinkDB today?',a:'For real-time use cases: MongoDB Change Streams (similar push architecture, active commercial support), Firebase Firestore (managed, real-time), or Supabase (PostgreSQL + real-time subscriptions). For general document storage: MongoDB or PostgreSQL with JSONB. For event streaming: Apache Kafka or Redpanda.'}]},
+{id:'rt4_6',q:'How do you implement real-time collaboration with RethinkDB?',a:'Pattern for a collaborative document editor: (1) Users load the document and subscribe via WebSocket to a changefeed on the document. (2) User edits are written to RethinkDB (optimistic client-side + server-side reconciliation). (3) RethinkDB pushes the change to all subscribed WebSocket connections. (4) Clients apply operational transforms (OT) or CRDTs to merge concurrent edits. Libraries like ShareDB pair well with RethinkDB changefeeds.',followup:[{q:'What is the difference between OT and CRDTs for real-time collaboration?',a:'Operational Transformation (OT) transforms operations against concurrent operations to maintain consistency — requires a central server to serialize operations (works well with RethinkDB as the source of truth). CRDTs (Conflict-free Replicated Data Types) are mathematically guaranteed to merge without conflicts and can work peer-to-peer without a central server.'},{q:'How do you handle the initial state load with changefeeds?',a:'Use { includeInitial: true } option to get current document state + subscribe to changes in a single operation. The changefeed first emits all current documents as "add" events, then transitions to streaming real changes. This eliminates the race condition between loading initial state and subscribing to changes.'}]}
+]};
+
+const CODE={
+1:[
+{id:'rtc1_1',title:'Connect and Basic CRUD',diff:'Easy',desc:'Connect to RethinkDB and perform insert, get, update, delete operations',code:`const r = require('rethinkdb');
+
+async function run() {
+  const conn = await r.connect({ host: 'localhost', port: 28015 });
+
+  // Create database and table (idempotent)
+  await r.dbCreate('myapp').run(conn).catch(() => {});
+  await r.db('myapp').tableCreate('users').run(conn).catch(() => {});
+
+  const users = r.db('myapp').table('users');
+
+  // Insert a document
+  const result = await users.insert({
+    name: 'Alice',
+    age: 30,
+    active: true,
+    createdAt: r.now()   // server-side timestamp
+  }).run(conn);
+  console.log('Inserted id:', result.generated_keys[0]);
+
+  // Get by primary key
+  const user = await users.get(result.generated_keys[0]).run(conn);
+  console.log('Got:', user);
+
+  // Update (partial merge)
+  await users.get(user.id).update({ age: 31 }).run(conn);
+
+  // Delete
+  await users.get(user.id).delete().run(conn);
+
+  await conn.close();
+}
+
+run().catch(console.error);`,complexity:'O(1) for get by primary key; O(n) for filter without index'},
+{id:'rtc1_2',title:'Query with Filter and Sort',diff:'Easy',desc:'Filter, sort, paginate, and project documents using ReQL',code:`const r = require('rethinkdb');
+
+async function queryUsers(conn) {
+  const users = r.db('myapp').table('users');
+
+  // Filter active users older than 25
+  const cursor = await users
+    .filter(r.row('active').eq(true).and(r.row('age').gt(25)))
+    .orderBy('name')
+    .pluck('id', 'name', 'age', 'email')   // project fields
+    .limit(20)
+    .run(conn);
+
+  const result = await cursor.toArray();
+  console.log('Users:', result);
+
+  // Filter with a nested object condition
+  const admins = await users
+    .filter({ role: 'admin', active: true })
+    .run(conn);
+  const adminList = await admins.toArray();
+
+  // Count documents
+  const count = await users.count().run(conn);
+  console.log('Total users:', count);
+}`,complexity:'O(n) without index; O(log n + k) with secondary index via between/getAll'},
+{id:'rtc1_3',title:'Upsert and Replace',diff:'Easy',desc:'Insert with conflict handling (upsert) and full document replacement',code:`// Upsert: insert or update if id exists
+await r.table('settings').insert(
+  { id: 'theme', value: 'dark', updatedAt: r.now() },
+  { conflict: 'update' }  // merge new fields into existing doc
+).run(conn);
+
+// Replace: fully replace a document
+await r.table('users').get(userId).replace({
+  id: userId,
+  name: 'Alice Updated',
+  age: 32,
+  active: true,
+  updatedAt: r.now()
+}).run(conn);
+
+// Update with computed value (atomic increment)
+await r.table('counters').get('page_views').update({
+  count: r.row('count').add(1)
+}).run(conn);
+
+// Conditional update: only update if condition is met
+await r.table('inventory').get(itemId).update(
+  r.branch(
+    r.row('stock').gt(0),
+    { stock: r.row('stock').sub(1) },
+    r.error('Out of stock')
+  )
+).run(conn);`}
+],
+2:[
+{id:'rtc2_1',title:'Subscribe to Changefeed',diff:'Medium',desc:'Subscribe to real-time document changes with error handling and reconnection',code:`const r = require('rethinkdb');
+
+async function watchOrders(conn) {
+  // Subscribe to all changes on the orders table
+  const cursor = await r.table('orders')
+    .filter({ status: 'pending' })
+    .changes({
+      includeInitial: true,    // emit current documents first
+      includeTypes:   true,    // include change type (add/change/remove)
+      squash:         0.5      // debounce: batch changes within 500ms
+    })
+    .run(conn);
+
+  cursor.each((err, change) => {
+    if (err) {
+      console.error('Changefeed error:', err);
+      cursor.close();
+      return;
+    }
+
+    const { type, new_val, old_val } = change;
+
+    if (type === 'add' || type === 'initial') {
+      console.log('New pending order:', new_val.id, new_val.total);
+    } else if (type === 'change') {
+      console.log('Order updated:', old_val.status, '->', new_val.status);
+    } else if (type === 'remove') {
+      console.log('Order removed:', old_val.id);
+    }
+  });
+
+  // Return cleanup function
+  return () => cursor.close();
+}`,complexity:'O(1) per change event; server maintains a subscription feed per query'},
+{id:'rtc2_2',title:'Secondary Indexes',diff:'Medium',desc:'Create indexes and use them with getAll, between, and orderBy',code:`// Create secondary indexes
+await r.table('posts').indexCreate('category').run(conn);
+await r.table('posts').indexCreate('created_at').run(conn);
+
+// Compound index on multiple fields
+await r.table('posts').indexCreate(
+  'category_date',
+  [r.row('category'), r.row('created_at')]
+).run(conn);
+
+// Multi-index for array fields
+await r.table('posts').indexCreate('tags', { multi: true }).run(conn);
+
+// Wait for indexes to be ready
+await r.table('posts').indexWait('category', 'created_at').run(conn);
+
+// Query using getAll (equality on index) — O(log n)
+const techPosts = await r.table('posts')
+  .getAll('technology', { index: 'category' })
+  .orderBy({ index: r.desc('created_at') })
+  .limit(20)
+  .run(conn);
+
+// Query using between (range on index) — O(log n + k)
+const recentPosts = await r.table('posts')
+  .between(
+    new Date('2024-01-01'),
+    new Date('2024-12-31'),
+    { index: 'created_at' }
+  )
+  .run(conn);
+
+// Query using multi-index
+const taggedPosts = await r.table('posts')
+  .getAll('javascript', { index: 'tags' })
+  .run(conn);`,complexity:'getAll/between with index: O(log n + k); without index: O(n)'},
+{id:'rtc2_3',title:'Joins with eqJoin',diff:'Medium',desc:'Join users with their posts using eqJoin and merge results with zip()',code:`// eqJoin: join posts with authors using secondary index
+const postsWithAuthors = await r.table('posts')
+  .eqJoin('authorId', r.table('users'))
+  .zip()   // merge left + right into single document
+  .pluck('id', 'title', 'body', 'name', 'email')   // name/email from user
+  .run(conn);
+
+const result = await postsWithAuthors.toArray();
+
+// eqJoin on a secondary index (more efficient for non-PK joins)
+const ordersWithUsers = await r.table('orders')
+  .eqJoin('userId', r.table('users'), { index: 'id' })
+  .map(row => ({
+    orderId:    row('left')('id'),
+    total:      row('left')('total'),
+    status:     row('left')('status'),
+    customerName: row('right')('name'),
+    customerEmail: row('right')('email')
+  }))
+  .run(conn);
+
+// Outer join: include orders with no matching user (LEFT JOIN)
+const allOrders = await r.table('orders')
+  .outerJoin(
+    r.table('users'),
+    (order, user) => order('userId').eq(user('id'))
+  )
+  .zip()
+  .run(conn);`,complexity:'eqJoin: O(n log m) with index on right table; outerJoin: O(n*m) — avoid on large tables'}
+],
+3:[
+{id:'rtc3_1',title:'Complex Changefeed with Transform',diff:'Hard',desc:'Subscribe to aggregated stats changefeed and transform events for dashboard',code:`const r = require('rethinkdb');
+
+// Watch for order status changes and compute running stats
+async function watchOrderStats(conn, io) {
+  // Subscribe to changes on the orders table
+  const cursor = await r.table('orders')
+    .changes({ includeInitial: false })
+    .filter(r.row('new_val')('status').ne(r.row('old_val')('status')))
+    .run(conn);
+
+  cursor.each(async (err, change) => {
+    if (err) return console.error(err);
+
+    const { new_val: order } = change;
+
+    if (order.status === 'paid') {
+      // Compute today's stats
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const stats = await r.table('orders')
+        .between(today, r.maxval, { index: 'created_at' })
+        .filter({ status: 'paid' })
+        .group(r.row('created_at').hours())
+        .ungroup()
+        .map(group => ({
+          hour:    group('group'),
+          count:   group('reduction').count(),
+          revenue: group('reduction').sum('total')
+        }))
+        .run(conn);
+
+      const statsArr = await stats.toArray();
+      io.emit('stats_update', statsArr);   // push to WebSocket clients
+    }
+  });
+
+  return () => cursor.close();
+}`,complexity:'O(k) per change where k = orders today; use pre-aggregated counters for very high throughput'},
+{id:'rtc3_2',title:'Map/Reduce Aggregation',diff:'Hard',desc:'Use group, map, reduce, and ungroup for analytics queries',code:`// Count and sum orders by category and status
+const salesReport = await r.table('orders')
+  .filter(doc => doc('created_at').gt(r.now().sub(86400 * 30)))
+  .group('category', 'status')    // multi-field grouping
+  .ungroup()
+  .map(group => ({
+    category: group('group')(0),
+    status:   group('group')(1),
+    count:    group('reduction').count(),
+    revenue:  group('reduction').sum('total'),
+    avgOrder: group('reduction').avg('total')
+  }))
+  .orderBy(r.desc('revenue'))
+  .run(conn);
+
+// Map/reduce: sum a nested field across all documents
+const totalInventory = await r.table('products')
+  .filter({ active: true })
+  .map(doc => doc('variants').sum('stock'))
+  .reduce((left, right) => left.add(right))
+  .default(0)
+  .run(conn);
+
+// Distinct values (like GROUP BY without aggregation)
+const categories = await r.table('products')
+  .pluck('category')
+  .distinct()
+  .run(conn);`,complexity:'O(n) full scan; for repeated analytics queries use pre-aggregated summary tables'},
+{id:'rtc3_3',title:'Paginated Queries with Cursors',diff:'Hard',desc:'Implement efficient cursor-based pagination on RethinkDB with secondary indexes',code:`// Cursor-based (keyset) pagination — efficient for large tables
+// Page 1: get first N documents ordered by created_at
+async function getPage(conn, lastId, lastCreatedAt, pageSize = 20) {
+  const users = r.db('myapp').table('users');
+
+  let query;
+
+  if (!lastId) {
+    // First page
+    query = users
+      .orderBy({ index: r.asc('created_at') })
+      .limit(pageSize);
+  } else {
+    // Subsequent pages: start after the last seen document
+    query = users
+      .between(
+        [lastCreatedAt, lastId],
+        r.maxval,
+        { index: 'created_at_id', leftBound: 'open' }  // compound index
+      )
+      .orderBy({ index: r.asc('created_at_id') })
+      .limit(pageSize);
+  }
+
+  const cursor = await query.run(conn);
+  const results = await cursor.toArray();
+
+  const last = results[results.length - 1];
+  return {
+    data: results,
+    nextCursor: last ? { id: last.id, createdAt: last.createdAt } : null
+  };
+}
+
+// Create the compound index first:
+// await r.table('users').indexCreate('created_at_id', [r.row('createdAt'), r.row('id')]).run(conn);`,complexity:'O(log n + k) where k = page size; avoids O(offset) cost of skip-based pagination'}
+],
+4:[
+{id:'rtc4_1',title:'Real-Time Collaborative List',diff:'Expert',desc:'Build a real-time shared todo list with conflict resolution via changefeeds',code:`const r = require('rethinkdb');
+const WebSocket = require('ws');
+
+async function setupRealtimeList(conn, wss) {
+  const lists = r.db('collab').table('lists');
+
+  // Handle WebSocket connections
+  wss.on('connection', async (ws, req) => {
+    const listId = new URL(req.url, 'ws://base').searchParams.get('listId');
+
+    // Subscribe to changes for this specific list
+    const cursor = await lists.get(listId)
+      .changes({ includeInitial: true, squash: true })
+      .run(conn);
+
+    // Forward changes to this WebSocket client
+    cursor.each((err, change) => {
+      if (err || ws.readyState !== WebSocket.OPEN) {
+        cursor.close();
+        return;
+      }
+      ws.send(JSON.stringify({
+        type: change.new_val ? 'update' : 'delete',
+        data: change.new_val
+      }));
+    });
+
+    // Handle incoming edits from client
+    ws.on('message', async (data) => {
+      const { action, item } = JSON.parse(data);
+      if (action === 'addItem') {
+        await lists.get(listId).update({
+          items: r.row('items').append(item)
+        }).run(conn);
+      } else if (action === 'toggleItem') {
+        await lists.get(listId).update({
+          items: r.row('items').changeAt(
+            r.row('items').offsetsOf(r.row('id').eq(item.id))(0),
+            r.row('items').nth(r.row('items').offsetsOf(r.row('id').eq(item.id))(0))
+              .merge({ done: r.row('done').not() })
+          )
+        }).run(conn);
+      }
+    });
+
+    ws.on('close', () => cursor.close());
+  });
+}`,complexity:'O(1) per change event; O(n) for array mutations on large item lists — consider storing items as separate documents'},
+{id:'rtc4_2',title:'Distributed Atomic Counter Pattern',diff:'Expert',desc:'Implement a distributed counter that handles concurrent increments atomically',code:`// RethinkDB atomic update: r.row() references current document value
+async function incrementCounter(conn, counterId, by = 1) {
+  const result = await r.table('counters')
+    .insert(
+      { id: counterId, value: by, updatedAt: r.now() },
+      { conflict: (id, oldDoc, newDoc) =>
+          oldDoc.merge({
+            value: oldDoc('value').add(by),
+            updatedAt: r.now()
+          })
+      }
+    )
+    .run(conn);
+  return result;
+}
+
+// Atomic decrement with guard (don't go below zero)
+async function decrementStock(conn, productId, quantity) {
+  const result = await r.table('products').get(productId)
+    .update(
+      r.branch(
+        r.row('stock').ge(quantity),
+        {
+          stock: r.row('stock').sub(quantity),
+          updatedAt: r.now()
+        },
+        r.error('Insufficient stock')
+      )
+    )
+    .run(conn);
+
+  if (result.errors > 0) {
+    throw new Error('Insufficient stock');
+  }
+  return result;
+}
+
+// Watch counter changes in real-time
+async function watchCounter(conn, counterId, callback) {
+  const cursor = await r.table('counters').get(counterId)
+    .changes({ includeInitial: true })
+    .run(conn);
+  cursor.each((err, change) => {
+    if (err) return;
+    callback(change.new_val ? change.new_val.value : 0);
+  });
+  return () => cursor.close();
+}`,complexity:'Atomic writes: O(1); no distributed locking needed — single-document atomicity guaranteed by RethinkDB'},
+{id:'rtc4_3',title:'ReQL Subqueries and Advanced Filtering',diff:'Expert',desc:'Write complex ReQL queries using subqueries, r.expr, and functional patterns',code:`// Subquery: find users who have made orders above a threshold
+const bigSpenders = await r.table('users').filter(user =>
+  r.table('orders')
+    .getAll(user('id'), { index: 'userId' })
+    .sum('total')
+    .gt(1000)
+).run(conn);
+
+// Use r.expr to embed a static value or array in a query
+const targetIds = ['id1', 'id2', 'id3'];
+const specificUsers = await r.table('users')
+  .filter(user => r.expr(targetIds).contains(user('id')))
+  .run(conn);
+
+// Map over documents with computed fields
+const enriched = await r.table('orders')
+  .filter({ status: 'paid' })
+  .map(order => order.merge({
+    totalWithTax: order('total').mul(1.1).round(),
+    year: order('createdAt').year(),
+    month: order('createdAt').month(),
+    dayOfWeek: order('createdAt').dayOfWeek()
+  }))
+  .run(conn);
+
+// forEach: execute a write per document (use updateAll for bulk)
+await r.table('users')
+  .filter({ emailVerified: false })
+  .forEach(user =>
+    r.table('emails').insert({
+      to: user('email'),
+      type: 'verify',
+      userId: user('id'),
+      createdAt: r.now()
+    })
+  )
+  .run(conn);`,complexity:'Subquery filter: O(n*m) — use secondary indexes for join-like patterns instead'}
+]};
+
+const TRICKY={
+3:[
+{q:'Is RethinkDB dead?',a:'RethinkDB Inc. shut down in 2016, but RethinkDB (the software) is not dead — it is open source under Apache 2.0, maintained by the community, and hosted by the Linux Foundation. The codebase is functional and bug fixes are merged. However, feature development has essentially stopped, and there is no company backing it with security patches, cloud hosting, or commercial support. It is in long-term maintenance mode, not active development.'},
+{q:'Does RethinkDB support ACID transactions?',a:'RethinkDB guarantees atomicity for single-document operations — a single write is all-or-nothing. It does not support multi-document ACID transactions spanning multiple tables or multiple documents. Workarounds include using atomic document-level operations (r.row references, branch) and designing schemas to avoid cross-document updates. For multi-document atomicity, you need MongoDB (4.0+) or a SQL database.'},
+{q:'Can RethinkDB handle millions of changefeeds?',a:'Not reliably. RethinkDB changefeeds are suitable for thousands to tens of thousands of concurrent subscriptions per cluster. Beyond that, the per-feed overhead (tracking changes, maintaining connections, fan-out) becomes a bottleneck. Practical architectures use a fan-out layer: a small number of RethinkDB changefeeds feeding a Pub/Sub system (Redis Pub/Sub, Socket.io rooms) that serves many thousands of clients.'}
+],
+4:[
+{q:'Should you use RethinkDB in production today?',a:'It depends on risk tolerance. RethinkDB is functionally solid for smaller-scale use cases. Risks: no commercial support, slow security patching, sparse cloud hosting options (no managed service), and declining ecosystem. For a startup or internal tool, it may be acceptable. For a business-critical system, the safer choice is MongoDB Change Streams (similar feature set, active company) or PostgreSQL + logical replication for real-time needs.'},
+{q:'What is RethinkDB\'s CAP theorem position and what does it mean in practice?',a:'RethinkDB is CP — it prioritizes consistency over availability during network partitions. In practice: a shard that cannot reach a majority of its replicas refuses writes rather than risking split-brain. This means write failures during partial cluster outages, which must be handled by the application. If your use case requires write availability during partitions (AP), RethinkDB is not suitable — consider CouchDB or Cassandra.'},
+{q:'Why did RethinkDB fail as a business despite good technology?',a:'RethinkDB\'s founders cited: (1) Being too early — the real-time web was just emerging in 2009-2016, and developers were not yet broadly asking for push databases. (2) The developer database market is exceptionally hard to monetize vs cloud managed services. (3) Slow development cycles (5+ years to v1.0) delayed market entry. (4) Difficulty competing with MongoDB\'s marketing and sales. The technology was well-regarded — the product-market fit and business timing were the core failures.'}
+]};
+
+const DONE_KEY='retdb_prep_done';
+const BK_KEY='retdb_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1;
+let curTab='qa';
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=pct+'%';
+}
+
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);
+  if(idx>-1)done.splice(idx,1);else done.push(id);
+  saveDone();
+  const c=document.getElementById('card-'+id);
+  if(c)c.classList.toggle('done-card',done.includes(id));
+  renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);
+  if(idx>-1)bkd.splice(idx,1);else bkd.push(id);
+  saveBk();
+  const btn=document.getElementById('bk-'+id);
+  if(btn)btn.classList.toggle('on',bkd.includes(id));
+}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+
+function renderQA(lvl){
+  return (QA[lvl]||[]).map((item,i)=>{
+    const isDone=done.includes(item.id);
+    const isBk=bkd.includes(item.id);
+    const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${item.id}">
+<div class="card-hd" onclick="toggleQ('${item.id}')">
+  <span class="q-num">${i+1}${item.imp?'★':''}</span>
+  <span class="q-text">${item.q}</span>
+  <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')">
+  <button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div>
+</div>`;
+  }).join('');
+}
+
+function renderCoding(lvl){
+  return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}">
+<div class="card-hd" onclick="toggleCP('${item.id}')">
+  <span class="q-num">${i+1}</span>
+  <span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body">
+  <div class="ans">${item.desc}</div>
+  <div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+  ${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}
+</div>
+</div>`).join('');
+}
+
+function renderTricky(lvl){
+  return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card">
+<div class="card-hd" onclick="this.parentElement.classList.toggle('open')">
+  <span class="q-num">${i+1}⚡</span>
+  <span class="q-text">${item.q}</span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div></div>
+</div>`).join('');
+}
+
+function switchTab(t){curTab=t;renderPage();}
+
+function go(lvl){
+  curLvl=lvl;
+  document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));
+  renderPage();
+}
+
+function renderPage(){
+  const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};
+  const tabs=`<div class="tabs">
+    <button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button>
+    <button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>
+    ${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}
+  </div>`;
+  let body='';
+  if(curTab==='qa')body=renderQA(curLvl);
+  else if(curTab==='code')body=renderCoding(curLvl);
+  else if(curTab==='tricky')body=renderTricky(curLvl);
+  document.getElementById('cont').innerHTML=`<h2 class="sec-title">RethinkDB — ${names[curLvl]}</h2>${tabs}${body}`;
+  renderStats();
+}
+
+function resetProg(){
+  if(confirm('Reset all RethinkDB progress?')){
+    done=[];bkd=[];saveDone();saveBk();renderPage();
+  }
+}
+
+(function init(){renderStats();go(1);})();
+<\/script>
+</body>
+</html>

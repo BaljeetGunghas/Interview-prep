@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecfdf5;--sb:#022c22;--acc:#10b981;--txt:#1a2e1f;--card:#fff;--brd:#a7f3d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#000}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.imp-star{color:#f59e0b;font-size:18px}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#f9fafb;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#000}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🍃 MongoDB Prep</h1>
+  <a class="back" href="sql.html">← SQL</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'mg1_1',q:'What is MongoDB?',a:'MongoDB is an open-source document-oriented NoSQL database that stores data as BSON (Binary JSON) documents in collections. Unlike relational databases it has no fixed schema, making it flexible for evolving data structures. It is built for horizontal scalability and high availability and is widely used in web applications, real-time analytics, and content management.',imp:true,followup:[{q:'What does NoSQL mean?',a:'NoSQL (Not Only SQL) refers to databases that do not use the relational table model. They trade strict schema enforcement for flexibility, horizontal scaling, and performance with unstructured or semi-structured data.'},{q:'What is BSON?',a:'BSON (Binary JSON) is a binary-encoded serialization of JSON-like documents. It extends JSON with additional data types like Date, ObjectId, and BinData, and is designed for efficient storage and traversal in MongoDB.'}]},
+{id:'mg1_2',q:'What is a document in MongoDB?',a:'A document is the basic unit of data in MongoDB, stored as BSON. It is a set of field-value pairs similar to a JSON object. Each document has a unique _id field (auto-generated ObjectId if not provided). Documents in the same collection can have different fields and structures, allowing flexible schema design.',imp:true,followup:[{q:'What is the _id field?',a:'_id is a mandatory unique identifier for every document. If not provided, MongoDB auto-generates a 12-byte ObjectId. It is indexed by default and serves as the primary key.'},{q:'What is the maximum document size?',a:'A single BSON document cannot exceed 16 MB. For larger data like files, MongoDB provides GridFS which splits data across multiple documents.'}]},
+{id:'mg1_3',q:'What is a collection in MongoDB?',a:'A collection is a group of MongoDB documents, analogous to a table in a relational database. Collections have no enforced schema by default — documents within the same collection can have different fields and types. Collections are created lazily on first insert and belong to a database.',followup:[{q:'Can a collection have mixed document structures?',a:'Yes. MongoDB does not enforce a schema by default, so documents within a collection can have completely different fields. You can add schema validation using JSON Schema validators at the collection level.'},{q:'How is a collection different from a table?',a:'Unlike SQL tables, collections have no fixed schema, do not require all documents to have the same fields, and have no predefined column types. This makes them more flexible but requires application-level discipline.'}]},
+{id:'mg1_4',q:'What is BSON and how does it differ from JSON?',a:'BSON (Binary JSON) is a binary-encoded format used by MongoDB to store documents. It extends JSON with additional data types — Date, ObjectId, Int32, Int64, Decimal128, BinData, and Timestamp. BSON includes length prefixes enabling fast document traversal and skipping of fields. It is not human-readable like JSON but is more efficient for storage and I/O.',followup:[{q:'Why use BSON instead of plain JSON?',a:'BSON is more efficient for storage and traversal because it is binary-encoded, includes length prefixes (enabling fast skipping), and supports additional data types not available in JSON like dates and binary data.'},{q:'Can I query BSON fields by type?',a:'Yes. The $type operator in MongoDB queries lets you filter documents based on the BSON type of a field. For example: { field: { $type: "date" } } returns only documents where the field is a BSON Date.'}]},
+{id:'mg1_5',q:'How do you insert documents in MongoDB?',a:'Use insertOne() for a single document or insertMany() for multiple. MongoDB auto-generates an ObjectId for _id if not provided.\n\ndb.users.insertOne({ name: "Alice", age: 30 })\ndb.users.insertMany([{ name: "Bob" }, { name: "Carol" }])\n\ninsertOne returns insertedId; insertMany returns an array of insertedIds.',imp:true,followup:[{q:'What is the difference between insertOne and insertMany?',a:'insertOne inserts a single document and returns its insertedId. insertMany inserts an array and returns all insertedIds. If ordered is true (default), insertMany stops on the first error; set ordered: false to continue inserting remaining documents despite errors.'},{q:'What happens if _id already exists?',a:'MongoDB throws a duplicate key error (E11000) if you try to insert a document with an existing _id. Use updateOne with upsert: true to update-or-insert instead of a bare insertOne.'}]},
+{id:'mg1_6',q:'How do you query documents in MongoDB?',a:'Use find() to get multiple documents or findOne() to get the first match. Pass a filter object using query operators like $eq, $gt, $in, $and, $or.\n\ndb.users.find({ age: { $gte: 18 } })\ndb.users.findOne({ name: "Alice" })\ndb.users.find({ $or: [{ age: { $lt: 18 } }, { active: false }] })',imp:true,followup:[{q:'What are common MongoDB query operators?',a:'$eq (equal), $ne (not equal), $gt/$gte (greater than), $lt/$lte (less than), $in (match any in array), $nin (not in array), $exists (field exists check), $type (BSON type), $and/$or/$not/$nor for logical combinations.'},{q:'How do you sort and limit results?',a:'Chain .sort({ field: 1 }) for ascending (or -1 for descending) and .limit(n) on the cursor. For pagination use .skip(n).limit(n), or for large datasets prefer keyset pagination (range query on an indexed field) to avoid scanning skipped documents.'}]},
+{id:'mg1_7',q:'What is an ObjectId in MongoDB?',a:'ObjectId is a 12-byte BSON type used as the default _id value. It consists of: 4-byte Unix timestamp, 5-byte random value (machine + process), and 3-byte incrementing counter. This guarantees global uniqueness without coordination. ObjectIds are sortable by creation time.',followup:[{q:'Can you extract the creation time from an ObjectId?',a:'Yes. The first 4 bytes are a Unix timestamp so objectId.getTimestamp() returns the approximate creation time, accurate to the second. This is useful for range queries on _id when you do not have a separate createdAt field.'},{q:'Can you use a custom _id instead of ObjectId?',a:'Yes. You can set _id to any unique value: a string, number, UUID, or a custom nested object. The only requirement is that _id must be unique within the collection. Custom _ids can improve query patterns but remove the timestamp benefit.'}]},
+{id:'mg1_8',q:'How is MongoDB different from SQL databases?',a:'MongoDB is a NoSQL document store; SQL databases are relational. Key differences: MongoDB has flexible schema vs fixed; uses collections/documents vs tables/rows; queries use JSON operators vs SQL; scales horizontally (sharding) vs vertically; no JOINs (use $lookup or embedding); no foreign key enforcement. SQL suits complex relationships; MongoDB suits hierarchical/unstructured data and high write throughput.',imp:true,followup:[{q:'Can MongoDB replace a relational database?',a:'It depends on the use case. MongoDB excels at hierarchical data, flexible schemas, and high-volume writes. SQL databases are better for complex multi-table relationships, strict consistency, and reporting. Many architectures use both.'},{q:'Does MongoDB support foreign keys?',a:'No. MongoDB does not enforce foreign key constraints. Relationships are either embedded (denormalized) or referenced manually. Your application code is responsible for maintaining referential integrity.'}]}
+],
+2:[
+{id:'mg2_1',q:'What is an aggregation pipeline in MongoDB?',a:'An aggregation pipeline is a sequence of stages that transform documents. Each stage processes its input documents and passes results to the next. Common stages: $match (filter), $group (aggregate values), $project (reshape), $sort, $limit, $skip, $unwind (flatten arrays), $lookup (join collections), $addFields, $replaceRoot, $merge.',imp:true,followup:[{q:'What is $group used for?',a:'$group groups input documents by a specified _id expression and applies accumulator operators like $sum, $avg, $min, $max, $push, $addToSet to compute values across the group — MongoDB\'s equivalent of GROUP BY + aggregate functions in SQL.'},{q:'What is $unwind?',a:'$unwind deconstructs an array field, outputting one document per array element. Use preserveNullAndEmptyArrays: true to keep documents where the array is null, missing, or empty. Commonly paired with $group to aggregate over array elements.'}]},
+{id:'mg2_2',q:'What are indexes in MongoDB and why use them?',a:'Indexes are B-tree data structures that improve query performance by allowing MongoDB to find documents without scanning the entire collection. Without an index, queries perform a full collection scan (COLLSCAN). Index types: single-field, compound, multikey (arrays), text, geospatial (2dsphere), hashed, and wildcard.',imp:true,followup:[{q:'How do you create an index?',a:'Use db.collection.createIndex({ field: 1 }) where 1 is ascending and -1 is descending. For compound indexes, specify multiple fields. Use createIndex options for unique, sparse, partial (partialFilterExpression), or TTL indexes.'},{q:'What is a covered query?',a:'A covered query is one where all query predicate and projection fields are part of an index. MongoDB satisfies covered queries entirely from the index without touching the actual documents, making them extremely fast.'}]},
+{id:'mg2_3',q:'How does $lookup work in MongoDB?',a:'$lookup performs a left outer join between two collections in the same database. It adds an array field containing matching documents from the joined collection.\n\n{ $lookup: {\n  from: "orders",\n  localField: "_id",\n  foreignField: "userId",\n  as: "userOrders"\n}}\n\nThis is MongoDB\'s equivalent of a SQL LEFT JOIN.',followup:[{q:'Is $lookup as fast as a SQL JOIN?',a:'Generally no. $lookup joins happen in memory after data retrieval. Ensure the foreign collection has an index on the foreignField for performance. Very large joins can be slow — embedding related data is preferred when data is always read together.'},{q:'Can you use a pipeline inside $lookup?',a:'Yes, since MongoDB 3.6 the pipeline form of $lookup allows complex joins with multiple match conditions, additional stages, and variables (let). This enables correlated subqueries similar to SQL but with MongoDB operators.'}]},
+{id:'mg2_4',q:'What are MongoDB update operators?',a:'Update operators modify specific fields without replacing the entire document:\n$set — set a field value\n$unset — remove a field\n$inc — increment a numeric field\n$push — append value to array\n$pull — remove array elements matching a condition\n$addToSet — append only if not already present\n$rename — rename a field\n$mul — multiply a numeric field',followup:[{q:'What is the difference between $set and document replacement?',a:'$set only updates specified fields, leaving all other fields unchanged. Document replacement (omitting operators) replaces the entire document, losing any fields not in the new document. Always use $set for partial updates.'},{q:'What is arrayFilters?',a:'arrayFilters lets you update specific elements in an array based on a condition. For example, to update array elements matching a condition: updateMany({}, { $set: { "items.$[elem].discount": 10 } }, { arrayFilters: [{"elem.qty": {$gt: 100}}] })'}]},
+{id:'mg2_5',q:'What is sharding in MongoDB?',a:'Sharding is MongoDB\'s horizontal scaling mechanism. It distributes data across multiple machines (shards) based on a shard key. A mongos router directs queries to appropriate shards. Config servers store cluster metadata and chunk distribution. Each shard is itself a replica set for high availability.',imp:true,followup:[{q:'What makes a good shard key?',a:'A good shard key has high cardinality (many distinct values), even write distribution (not monotonically increasing like dates), and is frequently used in queries (to enable targeted queries vs scatter-gather). Poor shard keys create hotspots.'},{q:'What is a chunk in sharding?',a:'A chunk is a contiguous range of shard key values managed as a unit. MongoDB auto-splits chunks when they exceed the max size (default 128 MB) and the balancer migrates chunks between shards to maintain even distribution.'}]},
+{id:'mg2_6',q:'What is a replica set in MongoDB?',a:'A replica set is a group of MongoDB servers maintaining the same dataset. It has one primary (handles all writes), one or more secondaries (replicate the primary\'s oplog), and optionally an arbiter (votes only). If the primary fails, an automatic election promotes a secondary. Replica sets provide high availability and optional read scaling.',imp:true,followup:[{q:'What is the oplog?',a:'The oplog (operations log) is a special capped collection in the local database on each member that records all write operations as idempotent entries. Secondaries replicate by tailing and re-applying the primary\'s oplog. It also powers change streams.'},{q:'What is write concern?',a:'Write concern specifies the acknowledgment level for writes: 0 (no ack), 1 (primary only), majority (majority of voting members must acknowledge). Using majority prevents data loss on primary failover, at the cost of slightly higher write latency.'}]},
+{id:'mg2_7',q:'What is schema validation in MongoDB?',a:'MongoDB supports JSON Schema validation to enforce document structure. Define validators using $jsonSchema in createCollection() or the collMod command. Validation rules can specify required fields, field types, min/max values, and regex patterns. validationAction: "error" rejects invalid documents; "warn" only logs a warning.',followup:[{q:'What is validationLevel?',a:'validationLevel controls which documents are validated. "strict" (default) validates all inserts and updates. "moderate" only validates inserts and updates to documents that already pass the schema — pre-existing invalid documents are not re-validated on update.'},{q:'Can you add validation to an existing collection?',a:'Yes. Use the collMod command with the validator option. Existing documents are not retroactively checked but will be validated on the next update when validationLevel is "strict".'}]},
+{id:'mg2_8',q:'How does MongoDB support multi-document transactions?',a:'MongoDB supports multi-document ACID transactions since v4.0 (replica sets) and v4.2 (sharded clusters). Transactions provide snapshot isolation and use two-phase commit for distributed operations. They are more expensive than single-document operations and should be used sparingly — favor embedding to avoid them.',imp:true,followup:[{q:'What is the performance cost of transactions?',a:'Transactions add latency due to lock acquisition, oplog writes per operation, and distributed coordination in sharded clusters. They also hold locks longer, increasing contention under high concurrency. Single-document atomicity is free and always preferred.'},{q:'Are single-document operations atomic without transactions?',a:'Yes. All single-document write operations (insertOne, updateOne, replaceOne) are inherently atomic in MongoDB, even without explicit transactions. This covers reading and writing multiple fields within a single document atomically.'}]}
+],
+3:[
+{id:'mg3_1',q:'How do you optimize MongoDB query performance?',a:'Key optimizations: (1) Create indexes matching query patterns — compound indexes covering predicate, sort, and projection. (2) Use explain("executionStats") to find COLLSCAN stages. (3) Use projections to return only needed fields. (4) Avoid leading wildcards in regex (they cannot use indexes). (5) Build covered queries. (6) Use $match as early as possible in aggregation pipelines. (7) Avoid large in-memory sorts — sort on indexed fields.',imp:true,followup:[{q:'What does explain() tell you?',a:'explain() shows the winning query plan (IXSCAN = index scan, COLLSCAN = full scan), nReturned, nDocsExamined, and executionTimeMillis. COLLSCAN on large collections is a performance red flag. Use executionStats mode for detailed metrics.'},{q:'What is the ESR rule for compound indexes?',a:'ESR stands for Equality first, Sort second, Range last. When building compound indexes, place equality fields first, then fields used for sorting, and range predicates last. This ordering maximizes index efficiency and allows sort operations to use the index.'}]},
+{id:'mg3_2',q:'What is the WiredTiger storage engine?',a:'WiredTiger is MongoDB\'s default storage engine since v3.2. Key features: document-level concurrency control via MVCC, transparent compression (Snappy by default, also zlib/zstd), prefix compression for indexes, checkpoint-based durability with write-ahead log (journal), and efficient disk space usage versus the older MMAPv1 engine.',followup:[{q:'What compression algorithms does WiredTiger support?',a:'WiredTiger supports Snappy (default — good balance of speed and compression), zlib (better compression, slower CPU), and zstd (best compression ratio, available since MongoDB 4.2). Compression is transparent to the application and reduces both storage and I/O.'},{q:'How does WiredTiger handle concurrent reads and writes?',a:'WiredTiger uses MVCC (Multi-Version Concurrency Control) with document-level granularity. Readers take snapshots and do not block writers; writers do not block readers. Concurrent writers to the same document use optimistic concurrency with retry on conflict.'}]},
+{id:'mg3_3',q:'How do MongoDB change streams work?',a:'Change streams let applications subscribe to real-time notifications of document changes (insert, update, delete, replace, drop) in a collection, database, or entire deployment. They are built on the oplog, require a replica set or sharded cluster, and provide a resumeToken so clients can restart without missing events.',imp:true,followup:[{q:'What is a resume token?',a:'A resume token is a unique identifier included with each change event. If the stream disconnects, pass the last received token to watch() as resumeAfter or startAfter to resume exactly from that point, ensuring no events are missed.'},{q:'Can you filter change stream events?',a:'Yes. Pass an aggregation pipeline to watch() to filter events, e.g., only watch inserts on specific documents or project to needed fields. This reduces unnecessary network traffic and processing in the application.'}]},
+{id:'mg3_4',q:'How does MongoDB\'s aggregation framework compare to MapReduce?',a:'The aggregation pipeline is MongoDB\'s preferred analytics framework. It is more efficient (runs natively in C++, can use indexes, supports parallel stages), has cleaner syntax, and is actively developed. MapReduce uses JavaScript (slow, cannot use indexes, single-threaded per shard) and has been deprecated since MongoDB 5.0. Use aggregation pipelines instead.',followup:[{q:'What is $merge in aggregation?',a:'$merge writes pipeline results to a collection with a configurable merge strategy (replace, keepExisting, merge documents, or fail on duplicates). It is the recommended replacement for MapReduce output operations and can update existing collections incrementally.'},{q:'Can aggregation pipelines use indexes?',a:'Yes. The $match and $sort stages at the beginning of a pipeline can use collection indexes. Subsequent stages operate on the pipeline\'s intermediate result set. Place $match as early as possible to filter data before heavy transform stages.'}]},
+{id:'mg3_5',q:'How does sharding work internally in MongoDB?',a:'MongoDB divides the shard key space into chunks (default 128 MB). The config servers (a 3-member replica set) store cluster metadata including which chunks live on which shards. mongos instances route queries using this metadata. The balancer runs in the background to migrate chunks and keep shards balanced. Zone sharding can pin data ranges to specific shards.',followup:[{q:'What is a jumbo chunk?',a:'A jumbo chunk exceeds the maximum chunk size but cannot be split because all its documents share the same shard key value. Jumbo chunks cause shard imbalance and are a symptom of a low-cardinality shard key choice.'},{q:'What is scatter-gather in sharding?',a:'A scatter-gather query is one that cannot be routed to a single shard because the shard key is not in the query predicate. The mongos sends the query to all shards and merges results. These are more expensive than targeted queries that go to a single shard.'}]},
+{id:'mg3_6',q:'What are capped collections in MongoDB?',a:'Capped collections are fixed-size collections that maintain insertion order and automatically overwrite the oldest documents (FIFO) when the size limit is reached. They cannot be sharded, do not support document deletion, and have no _id index by default. Use cases: logs, audit trails, event buffers where only recent data matters.',followup:[{q:'Can you delete documents from a capped collection?',a:'You cannot delete individual documents from a capped collection. The collection itself can be dropped or truncated with the cloneCollectionAsCapped command. This restriction preserves the FIFO insertion-order guarantee.'},{q:'What is the difference between capped collections and TTL indexes?',a:'Capped collections enforce a max size in bytes overwriting the oldest documents. TTL indexes delete documents after a specified expiry time (seconds since a date field). TTL is usually preferred for time-based expiry as it supports deletes and is compatible with sharding.'}]},
+{id:'mg3_7',q:'How do you handle time-series data in MongoDB?',a:'MongoDB 5.0+ has native time-series collections optimized for timestamped data. They use an internal bucketing strategy that stores multiple measurements per BSON document, dramatically reducing document count and improving range query performance. Create with timeseries option specifying timeField, metaField, and granularity.',imp:true,followup:[{q:'What is the bucketing strategy in time-series collections?',a:'MongoDB automatically groups time-series documents into internal buckets by time window and metadata value. All measurements from the same metadata value within a time window are stored in a single BSON document, reducing document count by 100x or more versus a naive approach.'},{q:'Can you use aggregations on time-series collections?',a:'Yes. Time-series collections support all standard aggregation pipeline stages including $group and $sort. Special time operators like $dateTrunc, $dateAdd, and the $setWindowFields stage (for rolling window calculations) work particularly well.'}]},
+{id:'mg3_8',q:'What is MVCC in MongoDB?',a:'MongoDB\'s WiredTiger engine uses Multi-Version Concurrency Control (MVCC). When an operation or transaction starts, it sees a consistent snapshot of the data at that point. Writers create new document versions rather than overwriting, so readers are never blocked by concurrent writes. Old versions are cleaned up once no active operation references them.',followup:[{q:'What is snapshot isolation in MongoDB transactions?',a:'Snapshot isolation means a transaction reads data as it existed at the start of the transaction, even if other transactions commit changes during its execution. This prevents dirty reads and non-repeatable reads while allowing high concurrency.'},{q:'How does MongoDB handle write conflicts in transactions?',a:'If two concurrent transactions attempt to write to the same document, one receives a WriteConflict error and must retry. This is by design in optimistic concurrency — applications should implement automatic retry logic for transient write conflicts.'}]}
+],
+4:[
+{id:'mg4_1',q:'What is MongoDB\'s consistency model?',a:'MongoDB\'s consistency is tunable. Write concern controls durability: 1 (primary ack), majority (durable). Read concern controls data freshness: "local" (possibly stale from secondary), "majority" (committed by majority), "linearizable" (most recent globally committed, highest latency). Use causally consistent sessions for cross-operation causal guarantees.',imp:true,followup:[{q:'What is causal consistency in MongoDB?',a:'Causal consistency ensures that read operations within a session always observe the results of that session\'s prior writes, even when reading from secondaries. MongoDB uses logical clocks (cluster times) to enforce happens-before relationships.'},{q:'What is the trade-off of linearizable read concern?',a:'Linearizable read concern guarantees you are reading the most recently committed value but requires waiting for the primary to confirm it has not been stepped down. It has high latency and is not supported inside multi-document transactions.'}]},
+{id:'mg4_2',q:'How does the oplog work in MongoDB replication?',a:'The oplog (operations log) is a special capped collection in the local database on each replica set member. The primary records every write as an idempotent oplog entry. Secondaries tail the primary\'s oplog via replication threads and re-apply entries in order. Oplog size determines maximum secondary lag before a full resync is needed.',followup:[{q:'Why are oplog operations idempotent?',a:'Oplog entries are designed to be safely re-applied multiple times without changing the final result. For example, $set operations are idempotent; insertions use the original _id. This allows secondaries to safely replay after restarts without corrupting data.'},{q:'What happens if a secondary falls too far behind?',a:'If the secondary\'s replication lag causes it to fall off the end of the capped oplog, it enters RECOVERING state and must perform a full initial sync — copying all data from a healthy member. This can take hours for large datasets.'}]},
+{id:'mg4_3',q:'MongoDB vs Cassandra — when to use each?',a:'MongoDB: better for flexible schemas, complex ad-hoc queries, hierarchical documents, secondary indexes, and when ACID transactions are needed. Cassandra: better for extremely high write throughput at massive scale, wide-column time-series, geographically distributed multi-master writes, and when write availability during partitions is paramount. Cassandra has no secondary indexes and limited query flexibility.',followup:[{q:'Can MongoDB match Cassandra\'s write throughput?',a:'For raw write throughput at petabyte scale, Cassandra often wins due to its log-structured merge-tree storage. MongoDB with WiredTiger and tuned write concern handles millions of ops/sec in a properly sized cluster, sufficient for most workloads.'},{q:'Which is better for analytics?',a:'MongoDB\'s aggregation pipeline supports complex ad-hoc analytics. Cassandra has very limited aggregation capability and is optimized for key-based lookups. For heavy analytics, MongoDB Atlas or a dedicated OLAP tool is usually a better fit than either.'}]},
+{id:'mg4_4',q:'How do you design for high availability in MongoDB?',a:'Key HA decisions: (1) Replica sets with at least 3 members spread across availability zones. (2) Write concern "majority" for durability on failover. (3) Enable retryable writes (default in modern drivers) to handle transient failovers transparently. (4) Set appropriate serverSelectionTimeoutMS and socketTimeoutMS. (5) For global HA, use MongoDB Atlas global clusters with zone-based data locality.',followup:[{q:'What is a MongoDB arbiter?',a:'An arbiter is a replica set member that votes in elections but holds no data. It is used to maintain an odd number of voting members, preventing split votes, when you do not want the cost of a third full data-bearing member. Arbiters should not be used in production clusters with important data.'},{q:'What are retryable writes?',a:'Retryable writes (default in modern drivers) automatically retry certain write operations once if a transient network error or primary failover occurs. The server uses a unique operation ID to ensure the write is not applied twice, making retries safe.'}]},
+{id:'mg4_5',q:'How do you handle schema migrations in MongoDB?',a:'MongoDB\'s flexible schema supports several migration strategies: (1) Lazy migration — add new fields to documents as they are accessed, running old and new schemas in parallel. (2) Background migration script — iterate all documents in batches and update them. (3) Schema versioning — add a schemaVersion field and handle multiple versions in application code. (4) Expand-contract pattern for zero-downtime migrations.',followup:[{q:'What is the expand-contract pattern?',a:'Expand-contract (parallel change) is a zero-downtime migration: first expand the schema to support both old and new formats, deploy the application update (reading both, writing new), run a background migration to convert all old documents, then contract by removing old format support.'},{q:'Can MongoDB automatically run migrations?',a:'MongoDB does not have built-in migration tooling like Flyway/Liquibase for SQL. You write migration scripts (Node.js, Python) that iterate documents and apply updates using bulkWrite for performance. MongoDB Atlas does not provide automated migration runners.'}]},
+{id:'mg4_6',q:'What is MongoDB Atlas and its key features?',a:'MongoDB Atlas is the fully managed cloud database service by MongoDB Inc., available on AWS, GCP, and Azure. Key features: auto-scaling (vertical and horizontal), global multi-region clusters, Atlas Search (full-text with Lucene), Atlas Vector Search (ANN for AI/RAG), Atlas Data Lake (query S3 as MongoDB), Charts (BI), App Services (serverless triggers and functions), and automated backups with point-in-time recovery.',followup:[{q:'What is Atlas Search?',a:'Atlas Search is a full-text search engine built on Apache Lucene, integrated directly into MongoDB Atlas. It supports fuzzy matching, autocomplete, synonyms, facets, and relevance scoring via $search and $searchMeta aggregation stages alongside regular MongoDB operators.'},{q:'What is Atlas Vector Search?',a:'Atlas Vector Search stores and queries high-dimensional vector embeddings alongside document data. It uses the HNSW (Hierarchical Navigable Small World) algorithm for approximate nearest neighbor (ANN) search, enabling semantic search, recommendations, and RAG (retrieval-augmented generation) AI applications.'}]}
+]};
+
+const CODE={
+1:[
+{id:'mgc1_1',title:'Insert and Query Documents',diff:'Easy',desc:'Insert a user document and query it back using find()',code:`const { MongoClient } = require('mongodb');
+const client = new MongoClient('mongodb://localhost:27017');
+
+async function run() {
+  await client.connect();
+  const db = client.db('myapp');
+  const users = db.collection('users');
+
+  // Insert single document
+  const result = await users.insertOne({
+    name: 'Alice', age: 30, role: 'engineer',
+    createdAt: new Date()
+  });
+  console.log('Inserted id:', result.insertedId);
+
+  // Find one document
+  const user = await users.findOne({ name: 'Alice' });
+  console.log('Found:', user);
+
+  // Find multiple with filter and projection
+  const seniors = await users.find(
+    { age: { $gte: 30 } },
+    { projection: { name: 1, age: 1, _id: 0 } }
+  ).sort({ age: -1 }).limit(10).toArray();
+  console.log('Seniors:', seniors);
+
+  await client.close();
+}
+run();`,complexity:'O(1) insert; O(n) find without index; O(log n) with index'},
+{id:'mgc1_2',title:'Update Documents with Operators',diff:'Easy',desc:'Update documents using $set, $inc, $push without replacing the whole document',code:`// Update specific fields (partial update)
+await users.updateOne(
+  { name: 'Alice' },
+  {
+    $set: { role: 'senior engineer', updatedAt: new Date() },
+    $inc: { loginCount: 1 }
+  }
+);
+
+// Append to an array
+await users.updateOne(
+  { name: 'Alice' },
+  { $push: { skills: 'MongoDB' } }
+);
+
+// Add to array only if not already present
+await users.updateOne(
+  { name: 'Alice' },
+  { $addToSet: { tags: { $each: ['backend', 'nodejs'] } } }
+);
+
+// Update or insert (upsert)
+await users.updateOne(
+  { email: 'bob@example.com' },
+  { $set: { name: 'Bob', age: 25 }, $setOnInsert: { createdAt: new Date() } },
+  { upsert: true }
+);
+
+// Update all matching documents
+const result = await users.updateMany(
+  { role: 'intern' },
+  { $set: { active: false } }
+);
+console.log('Modified:', result.modifiedCount);`,complexity:'O(log n) with index on query field'},
+{id:'mgc1_3',title:'Delete and Replace Documents',diff:'Easy',desc:'Delete single or multiple documents; replace a document entirely',code:`// Delete one document
+const del = await users.deleteOne({ name: 'Alice' });
+console.log('Deleted:', del.deletedCount);
+
+// Delete all matching documents
+const result = await users.deleteMany({ active: false, age: { $lt: 18 } });
+console.log('Bulk deleted:', result.deletedCount);
+
+// Find one and delete (atomic, returns the deleted document)
+const deleted = await users.findOneAndDelete(
+  { name: 'Bob' },
+  { returnDocument: 'before' }
+);
+console.log('Was:', deleted.value);
+
+// Replace entire document (keeps same _id)
+await users.replaceOne(
+  { email: 'carol@example.com' },
+  { email: 'carol@example.com', name: 'Carol New', age: 28, updatedAt: new Date() }
+);`}
+],
+2:[
+{id:'mgc2_1',title:'Aggregation Pipeline',diff:'Medium',desc:'Summarize order revenue by category using $match, $group, $project, $sort',code:`const result = await db.collection('orders').aggregate([
+  // Stage 1: Filter to completed orders this year
+  {
+    $match: {
+      status: 'completed',
+      createdAt: { $gte: new Date('2024-01-01') }
+    }
+  },
+  // Stage 2: Group by category with accumulators
+  {
+    $group: {
+      _id: '$category',
+      totalRevenue: { $sum: '$amount' },
+      orderCount:  { $sum: 1 },
+      avgOrderValue: { $avg: '$amount' },
+      maxOrder: { $max: '$amount' }
+    }
+  },
+  // Stage 3: Reshape output field names
+  {
+    $project: {
+      _id: 0,
+      category: '$_id',
+      totalRevenue: { $round: ['$totalRevenue', 2] },
+      orderCount: 1,
+      avgOrderValue: { $round: ['$avgOrderValue', 2] }
+    }
+  },
+  // Stage 4: Sort by revenue descending
+  { $sort: { totalRevenue: -1 } },
+  { $limit: 10 }
+]).toArray();`,complexity:'O(n) full scan reduced to O(k) matched docs with early $match index'},
+{id:'mgc2_2',title:'Indexes and Query Plans',diff:'Medium',desc:'Create compound and partial indexes; use explain() to verify index usage',code:`// Single-field unique index
+await users.createIndex({ email: 1 }, { unique: true });
+
+// Compound index for query + sort pattern
+// Supports: find({ userId: X }).sort({ createdAt: -1 })
+await orders.createIndex({ userId: 1, createdAt: -1 });
+
+// Partial index — only index active users (saves space)
+await users.createIndex(
+  { lastLogin: -1 },
+  {
+    partialFilterExpression: { active: true },
+    name: 'active_users_login'
+  }
+);
+
+// TTL index — auto-delete documents after 30 days
+await sessions.createIndex(
+  { createdAt: 1 },
+  { expireAfterSeconds: 2592000 }
+);
+
+// Analyze query plan
+const plan = await users
+  .find({ email: 'alice@example.com' })
+  .explain('executionStats');
+
+const stage = plan.queryPlanner.winningPlan.stage;
+console.log('Stage:', stage); // IXSCAN = good, COLLSCAN = needs index
+console.log('Docs examined:', plan.executionStats.totalDocsExamined);
+console.log('Time ms:', plan.executionStats.executionTimeMillis);`,complexity:'Index creation O(n); indexed queries O(log n)'},
+{id:'mgc2_3',title:'$lookup — Join Collections',diff:'Medium',desc:'Join users with their orders using $lookup in an aggregation pipeline',code:`const result = await db.collection('users').aggregate([
+  // Start with specific user
+  { $match: { active: true } },
+
+  // Left outer join: attach orders array
+  {
+    $lookup: {
+      from: 'orders',
+      localField: '_id',
+      foreignField: 'userId',
+      as: 'orders'
+    }
+  },
+
+  // Add computed fields
+  {
+    $addFields: {
+      orderCount: { $size: '$orders' },
+      totalSpent: { $sum: '$orders.amount' }
+    }
+  },
+
+  // Reshape output
+  {
+    $project: {
+      name: 1,
+      email: 1,
+      orderCount: 1,
+      totalSpent: { $round: ['$totalSpent', 2] },
+      orders: 0   // exclude raw orders array
+    }
+  },
+
+  { $sort: { totalSpent: -1 } }
+]).toArray();
+// Ensure orders collection has index on userId for performance`,complexity:'O(n log m) with index on orders.userId; O(n*m) without'}
+],
+3:[
+{id:'mgc3_1',title:'Change Streams with Resume',diff:'Hard',desc:'Subscribe to real-time document changes with resume capability on reconnect',code:`async function watchOrders(db) {
+  const col = db.collection('orders');
+
+  const pipeline = [
+    {
+      $match: {
+        operationType: { $in: ['insert', 'update'] },
+        'fullDocument.status': 'pending'
+      }
+    },
+    {
+      $project: {
+        operationType: 1,
+        'fullDocument._id': 1,
+        'fullDocument.amount': 1,
+        'fullDocument.status': 1
+      }
+    }
+  ];
+
+  const opts = { fullDocument: 'updateLookup' };
+  let resumeToken = null;
+
+  function startStream() {
+    const opts2 = resumeToken
+      ? { ...opts, resumeAfter: resumeToken }
+      : opts;
+
+    const stream = col.watch(pipeline, opts2);
+
+    stream.on('change', (event) => {
+      resumeToken = event._id;
+      console.log(event.operationType, event.fullDocument);
+      // process event...
+    });
+
+    stream.on('error', (err) => {
+      console.error('Stream error, reconnecting...', err.message);
+      setTimeout(startStream, 1000);
+    });
+  }
+
+  startStream();
+}`,complexity:'O(1) per event; backed by oplog tailing on replica set'},
+{id:'mgc3_2',title:'Complex Aggregation with $unwind',diff:'Hard',desc:'Analyze product tag frequency with ranking using $unwind and $group',code:`const tagAnalysis = await db.collection('products').aggregate([
+  { $match: { active: true } },
+
+  // Flatten the tags array — one doc per tag
+  { $unwind: '$tags' },
+
+  // Count per tag
+  {
+    $group: {
+      _id: '$tags',
+      count: { $sum: 1 },
+      avgPrice: { $avg: '$price' },
+      products: { $addToSet: '$name' }
+    }
+  },
+
+  // Filter to tags with significant use
+  { $match: { count: { $gte: 3 } } },
+
+  { $sort: { count: -1 } },
+
+  // Add rank via $setWindowFields (MongoDB 5.0+)
+  {
+    $setWindowFields: {
+      sortBy: { count: -1 },
+      output: {
+        rank: { $rank: {} }
+      }
+    }
+  },
+
+  {
+    $project: {
+      _id: 0,
+      tag: '$_id',
+      count: 1,
+      avgPrice: { $round: ['$avgPrice', 2] },
+      rank: 1
+    }
+  }
+]).toArray();`,complexity:'O(n * avg_tags) for unwind; O(k log k) for final sort'},
+{id:'mgc3_3',title:'Geospatial Query',diff:'Hard',desc:'Find nearby locations using 2dsphere index and $near/$geoWithin operators',code:`// 1. Create 2dsphere index (required for geospatial queries)
+await db.collection('places').createIndex({ location: '2dsphere' });
+
+// 2. Insert a place with GeoJSON Point
+await db.collection('places').insertOne({
+  name: 'Central Park',
+  category: 'park',
+  location: {
+    type: 'Point',
+    coordinates: [-73.9654, 40.7829]  // [longitude, latitude]
+  }
+});
+
+// 3. Find places within 500m using $near (returns sorted by distance)
+const nearby = await db.collection('places').find({
+  location: {
+    $near: {
+      $geometry: { type: 'Point', coordinates: [-73.9857, 40.7484] },
+      $maxDistance: 500,  // meters
+      $minDistance: 0
+    }
+  },
+  category: 'restaurant'
+}).limit(10).toArray();
+
+// 4. Find places within a polygon using $geoWithin
+const inBounds = await db.collection('places').find({
+  location: {
+    $geoWithin: {
+      $geometry: {
+        type: 'Polygon',
+        coordinates: [[
+          [-74.01, 40.70], [-73.97, 40.70],
+          [-73.97, 40.78], [-74.01, 40.78],
+          [-74.01, 40.70]
+        ]]
+      }
+    }
+  }
+}).toArray();`,complexity:'O(log n) with 2dsphere index'}
+],
+4:[
+{id:'mgc4_1',title:'Multi-Document ACID Transaction',diff:'Expert',desc:'Transfer funds between accounts atomically using MongoDB transactions',code:`async function transferFunds(client, fromId, toId, amount) {
+  const session = client.startSession();
+  const db = client.db('bank');
+  const accounts = db.collection('accounts');
+
+  try {
+    const result = await session.withTransaction(async () => {
+      // Read source account
+      const from = await accounts.findOne({ _id: fromId }, { session });
+      if (!from) throw new Error('Source account not found');
+      if (from.balance < amount) throw new Error('Insufficient funds');
+
+      // Debit source account
+      await accounts.updateOne(
+        { _id: fromId },
+        { $inc: { balance: -amount }, $set: { updatedAt: new Date() } },
+        { session }
+      );
+
+      // Credit destination account
+      await accounts.updateOne(
+        { _id: toId },
+        { $inc: { balance: amount }, $set: { updatedAt: new Date() } },
+        { session }
+      );
+
+      // Log the transaction
+      await db.collection('transfers').insertOne({
+        from: fromId, to: toId, amount,
+        timestamp: new Date(), status: 'completed'
+      }, { session });
+    }, {
+      readConcern:  { level: 'snapshot' },
+      writeConcern: { w: 'majority' }
+    });
+
+    console.log('Transfer completed');
+  } catch (err) {
+    console.error('Transaction failed:', err.message);
+    throw err;
+  } finally {
+    await session.endSession();
+  }
+}`,complexity:'Uses 2PC in sharded clusters; avoid for high-throughput hot paths'},
+{id:'mgc4_2',title:'Time-Series Collection',diff:'Expert',desc:'Create and query a native MongoDB time-series collection for sensor data',code:`// Create time-series collection (MongoDB 5.0+)
+await db.createCollection('sensorReadings', {
+  timeseries: {
+    timeField:   'timestamp',
+    metaField:   'sensorId',
+    granularity: 'seconds'   // 'seconds' | 'minutes' | 'hours'
+  },
+  expireAfterSeconds: 86400 * 90  // 90-day TTL
+});
+
+// Insert sensor measurements
+await db.collection('sensorReadings').insertMany([
+  { timestamp: new Date(), sensorId: 'sensor-A', temp: 22.5, humidity: 60 },
+  { timestamp: new Date(), sensorId: 'sensor-B', temp: 23.1, humidity: 55 }
+]);
+
+// Aggregate hourly averages for last 24 hours
+const hourlyAvg = await db.collection('sensorReadings').aggregate([
+  {
+    $match: {
+      sensorId: 'sensor-A',
+      timestamp: { $gte: new Date(Date.now() - 86400000) }
+    }
+  },
+  {
+    $group: {
+      _id: { $dateTrunc: { date: '$timestamp', unit: 'hour' } },
+      avgTemp: { $avg: '$temp' },
+      avgHumidity: { $avg: '$humidity' },
+      readings: { $sum: 1 }
+    }
+  },
+  { $sort: { _id: 1 } }
+]).toArray();`,complexity:'O(b) where b = number of time buckets; much faster than regular collection for time-range queries'},
+{id:'mgc4_3',title:'Bulk Write Operations',diff:'Expert',desc:'Perform mixed insert/update/delete operations in a single network round trip',code:`const { ObjectId } = require('mongodb');
+
+const operations = [
+  // Insert new products
+  { insertOne: { document: { sku: 'P001', name: 'Widget A', price: 9.99, stock: 100 } } },
+  { insertOne: { document: { sku: 'P002', name: 'Widget B', price: 14.99, stock: 50 } } },
+
+  // Upsert a product
+  {
+    updateOne: {
+      filter: { sku: 'P100' },
+      update: {
+        $inc: { stock: -5 },
+        $set: { updatedAt: new Date() },
+        $setOnInsert: { name: 'Widget C', price: 19.99 }
+      },
+      upsert: true
+    }
+  },
+
+  // Update all products in a category
+  {
+    updateMany: {
+      filter: { category: 'clearance' },
+      update: { $mul: { price: 0.9 } }  // 10% discount
+    }
+  },
+
+  // Delete discontinued items
+  { deleteMany: { filter: { discontinued: true, stock: 0 } } }
+];
+
+// ordered: false — continue on error, operations may run in parallel
+const result = await db.collection('products').bulkWrite(operations, {
+  ordered: false
+});
+
+console.log('Inserted:', result.insertedCount);
+console.log('Modified:', result.modifiedCount);
+console.log('Deleted:', result.deletedCount);`,complexity:'O(n) documents affected; single network round trip regardless of operation count'}
+]};
+
+const TRICKY={
+3:[
+{q:'Does MongoDB support JOINs?',a:'Not in the SQL sense. MongoDB provides $lookup in the aggregation pipeline for a similar left outer join effect. However, $lookup is typically less efficient because MongoDB is optimized for denormalized documents, not normalized relations. The idiomatic MongoDB pattern is to embed related data in a single document or use $lookup sparingly with proper indexes on the foreign field.'},
+{q:'Is MongoDB truly schemaless?',a:'By default, yes — MongoDB does not enforce a schema, allowing documents in the same collection to have different fields and types. However, in practice you should add schema validation using JSON Schema validators at the collection level. MongoDB is better described as "schema-flexible" or "schema-optional" rather than schemaless.'},
+{q:'Can MongoDB do ACID transactions?',a:'Yes, since version 4.0 for replica sets and 4.2 for sharded clusters. However, MongoDB transactions have higher overhead than single-document operations. Single-document writes are always atomic. The best practice is to use embedding to avoid cross-document transactions where possible, and only use multi-document transactions when truly necessary.'}
+],
+4:[
+{q:'Is MongoDB eventually consistent?',a:'It depends on configuration. With write concern "majority" and read concern "majority" or "linearizable", MongoDB provides strong consistency. With the default read concern "local" reading from a secondary, you may read stale data (eventual consistency). MongoDB is tunable — you choose the consistency vs. performance trade-off per operation.'},
+{q:'Should you always embed documents in MongoDB?',a:'Not always. Embed when data is always accessed together, has a 1:few relationship, and doesn\'t change independently. Reference when sub-documents are large, frequently updated independently, have many-to-many relationships, or when the embedded array would grow unboundedly. The rule: embed for read performance, reference for write flexibility.'},
+{q:'Can MongoDB replace Redis for caching?',a:'No. Redis is an in-memory data structure store optimized for microsecond-latency key-value operations, pub/sub, Lua scripting, and atomic data structures. MongoDB stores data primarily on disk with much higher latency for simple key lookups. Use Redis for application-level caching and MongoDB for your primary document store.'}
+]};
+
+const DONE_KEY='mongo_prep_done';
+const BK_KEY='mongo_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1;
+let curTab='qa';
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=pct+'%';
+}
+
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);
+  if(idx>-1)done.splice(idx,1);else done.push(id);
+  saveDone();
+  const c=document.getElementById('card-'+id);
+  if(c)c.classList.toggle('done-card',done.includes(id));
+  renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);
+  if(idx>-1)bkd.splice(idx,1);else bkd.push(id);
+  saveBk();
+  const btn=document.getElementById('bk-'+id);
+  if(btn)btn.classList.toggle('on',bkd.includes(id));
+}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+
+function renderQA(lvl){
+  return (QA[lvl]||[]).map((item,i)=>{
+    const isDone=done.includes(item.id);
+    const isBk=bkd.includes(item.id);
+    const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${item.id}">
+<div class="card-hd" onclick="toggleQ('${item.id}')">
+  <span class="q-num">${i+1}${item.imp?'★':''}</span>
+  <span class="q-text">${item.q}</span>
+  <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')">
+  <button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div>
+</div>`;
+  }).join('');
+}
+
+function renderCoding(lvl){
+  return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}">
+<div class="card-hd" onclick="toggleCP('${item.id}')">
+  <span class="q-num">${i+1}</span>
+  <span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body">
+  <div class="ans">${item.desc}</div>
+  <div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+  ${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}
+</div>
+</div>`).join('');
+}
+
+function renderTricky(lvl){
+  return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card">
+<div class="card-hd" onclick="this.parentElement.classList.toggle('open')">
+  <span class="q-num">${i+1}⚡</span>
+  <span class="q-text">${item.q}</span>
+  <span class="arrow">▶</span>
+</div>
+<div class="card-body"><div class="ans">${item.a}</div></div>
+</div>`).join('');
+}
+
+function switchTab(t){curTab=t;renderPage();}
+
+function go(lvl){
+  curLvl=lvl;
+  document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));
+  renderPage();
+}
+
+function renderPage(){
+  const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};
+  const tabs=`<div class="tabs">
+    <button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button>
+    <button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>
+    ${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}
+  </div>`;
+  let body='';
+  if(curTab==='qa')body=renderQA(curLvl);
+  else if(curTab==='code')body=renderCoding(curLvl);
+  else if(curTab==='tricky')body=renderTricky(curLvl);
+  document.getElementById('cont').innerHTML=`<h2 class="sec-title">MongoDB — ${names[curLvl]}</h2>${tabs}${body}`;
+  renderStats();
+}
+
+function resetProg(){
+  if(confirm('Reset all MongoDB progress?')){
+    done=[];bkd=[];saveDone();saveBk();renderPage();
+  }
+}
+
+(function init(){renderStats();go(1);})();
+<\/script>
+</body>
+</html>
