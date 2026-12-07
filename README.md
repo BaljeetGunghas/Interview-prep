@@ -26,6 +26,14 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🍃 MongoDB | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/mongodb.html) |
 | 🐬 MySQL | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/mysql.html) |
 | 🔄 RethinkDB | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/rethinkdb.html) |
+| 🤖 AI & ML | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/ai.html) |
+| 🧠 LLM | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/llm.html) |
+| 🔵 Google GenAI | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/genai.html) |
+| 🔀 Chatflow API | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/chatflow.html) |
+| 🔊 TTS API | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/tts.html) |
+| 🎭 Anam AI Avatars | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/anam.html) |
+| 🤖 Chatbots | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/chatbots.html) |
+| 📊 Skill Assessment | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/skill-assessment.html) |
 
 ---
 

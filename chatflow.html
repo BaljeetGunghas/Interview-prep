@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chatflow / Flowise Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f1;--sb:#431407;--acc:#f97316;--txt:#3a1206;--card:#fff;--brd:#fed7aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#000}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#fff8f1;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#000}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🌊 Chatflow Prep</h1>
+  <a class="back" href="genai.html">← Google GenAI</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const DONE_KEY='chatflow_prep_done';
+const BK_KEY='chatflow_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1,curTab='qa';
+
+const QA={
+  1:[
+    {id:'cf1_1',imp:true,q:'What is Flowise / Chatflow?',
+     a:'Flowise is an open-source, low-code drag-and-drop UI tool for building LLM-powered flows and chatbot applications. It is built on top of LangChain.js and lets you visually wire together nodes representing LLM models, vector stores, memory, tools, and document loaders. The resulting "chatflow" is then exposed as a REST API endpoint at /api/v1/prediction/{chatflowId}, which any client can call. Flowise eliminates the need to write boilerplate LangChain code for common use cases like RAG pipelines and conversational agents, making LLM application prototyping extremely fast.',
+     followup:[
+       {q:'Is Flowise only for prototyping?',a:'No — many teams run Flowise in production, though for very high-traffic or complex business logic use cases, a hand-coded LangChain app gives more control.'},
+       {q:'What language is Flowise written in?',a:'TypeScript / Node.js — it uses LangChain.js under the hood.'}
+     ]},
+    {id:'cf1_2',imp:false,q:'What is a chatflow and how is it different from a simple API call?',
+     a:'A chatflow is a visual graph of connected nodes that defines the entire logic of an LLM interaction — from document loading and embedding, through retrieval, to the LLM call and response formatting. When you save a chatflow, Flowise compiles it and exposes it as a single prediction endpoint. Calling that endpoint is similar to a simple API call, but the server-side logic can be arbitrarily complex (multi-step chains, retrieval, tool use) rather than a direct model invocation. The caller only needs to send a question; the chatflow handles everything else internally.',
+     followup:[
+       {q:'Can a chatflow call another chatflow?',a:'Yes — using the Chatflow node you can chain flows together, treating a child flow as a node inside a parent flow.'}
+     ]},
+    {id:'cf1_3',imp:false,q:'How do you call a chatflow via REST API?',
+     a:'Send a POST request to /api/v1/prediction/{chatflowId} with a JSON body containing at minimum the "question" field.\n\nExample:\nPOST http://localhost:3000/api/v1/prediction/abc123\nContent-Type: application/json\n{ "question": "What is RAG?" }\n\nThe response is a JSON object with a "text" field containing the answer. You can also include "sessionId" for conversation memory and "overrideConfig" to override node settings at runtime.',
+     followup:[
+       {q:'What HTTP methods does the prediction endpoint support?',a:'POST only for predictions. GET endpoints exist for listing chatflows, retrieving configs, etc.'},
+       {q:'What does the response body look like?',a:'{ "text": "...", "question": "...", "chatId": "...", "sessionId": "..." } — the main answer is in the "text" field.'}
+     ]},
+    {id:'cf1_4',imp:false,q:'What are nodes in Flowise?',
+     a:'Nodes are the building blocks of a chatflow. Each node represents a discrete piece of functionality: an LLM (ChatOpenAI, ChatAnthropic), a vector store (Pinecone, Chroma), a document loader (PDF, URL), a text splitter, a retriever, a chain (ConversationalRetrievalQAChain), a tool, or a memory component. Nodes have input and output handles; you wire them together by connecting output handles to input handles. The final node in the flow is typically the chain or agent node whose output becomes the API response.',
+     followup:[
+       {q:'Can you create custom nodes?',a:'Yes — Flowise supports custom nodes written in TypeScript that you drop into the packages/components/nodes directory.'}
+     ]},
+    {id:'cf1_5',imp:false,q:'What is a chatflow ID and how do you find it?',
+     a:'Every chatflow saved in Flowise has a unique UUID assigned to it, called the chatflowId. This ID is used in the prediction endpoint URL. You can find it in three ways:\n1. In the Flowise UI — open the chatflow and look at the URL in the browser address bar; it shows /chatflows/{chatflowId}.\n2. Via the GET /api/v1/chatflows endpoint which returns a list of all chatflows with their IDs.\n3. In the "API Endpoint" dialog inside the chatflow editor, which shows the full curl command with the ID embedded.',
+     followup:[
+       {q:'Can you rename a chatflow without changing its ID?',a:'Yes — the chatflowId is a UUID independent of the display name.'}
+     ]},
+    {id:'cf1_6',imp:true,q:'How do you send messages to a chatflow?',
+     a:'You send a POST request to /api/v1/prediction/{chatflowId} with a JSON body. The minimum payload is:\n{ "question": "your message here" }\n\nFor stateful conversations include "sessionId" so Flowise can maintain conversation history:\n{ "question": "follow-up question", "sessionId": "user-session-123" }\n\nYou can also pass "overrideConfig" to override node-level settings dynamically, and "uploads" for file attachments. The endpoint returns JSON with the "text" answer plus metadata.',
+     followup:[
+       {q:'What happens if you omit sessionId?',a:'Each request is treated as a new conversation — no prior context is retained between calls.'},
+       {q:'Can you pass system prompt overrides at call time?',a:'Yes — overrideConfig lets you override chatModel settings like systemMessagePrompt at runtime.'}
+     ]},
+    {id:'cf1_7',imp:false,q:'What authentication options does Flowise support?',
+     a:'Flowise supports several auth mechanisms:\n1. API Key — generate a key in the Flowise UI under Settings > API Keys. Pass it as the Authorization header: "Bearer {apiKey}" or as a query param ?apiKey={key}.\n2. Username/Password — set FLOWISE_USERNAME and FLOWISE_PASSWORD environment variables to protect the entire Flowise UI and API with HTTP Basic Auth.\n3. Chatflow-level API key — assign a specific API key to a chatflow so only callers with that key can invoke it.\n4. No auth (default) — suitable for local development only.',
+     followup:[
+       {q:'Can different chatflows use different API keys?',a:'Yes — each chatflow can be associated with a specific API key, enabling per-flow access control.'}
+     ]},
+    {id:'cf1_8',imp:false,q:'What is the difference between a chatflow and an agentflow?',
+     a:'A chatflow is a deterministic, pre-wired chain — the execution path is fixed at design time. Data flows linearly (or through fixed branches) from input to output via nodes you connected. An agentflow (Flowise v2 feature) uses an LLM-driven agent that dynamically decides which tools or sub-flows to call based on the user query. Agentflows have a planning loop, can call multiple tools in sequence, and are non-deterministic. Chatflows are more predictable and faster; agentflows are more flexible but slower and can produce unexpected paths.',
+     followup:[
+       {q:'When would you choose an agentflow over a chatflow?',a:'When the task requires dynamic tool selection, multi-step reasoning, or the number of tools is large and the LLM should decide which ones to invoke.'}
+     ]}
+  ],
+  2:[
+    {id:'cf2_1',imp:true,q:'How do you integrate Flowise chatflow into a web application?',
+     a:'There are two main integration approaches:\n\n1. Direct REST API — your backend or frontend makes a POST to /api/v1/prediction/{chatflowId}. This is the most flexible approach. You handle auth headers, session IDs, and UI rendering yourself.\n\n2. Flowise Embed Widget — Flowise provides a pre-built chat widget you embed with a single script tag. It renders a chat bubble and handles the API calls internally. Configure it with chatflowid, apiHost, and optional theme overrides.\n\nFor production apps, proxy through your own backend rather than calling Flowise directly from the browser — this hides your Flowise URL and API key from clients.',
+     followup:[
+       {q:'Can the embed widget be styled?',a:'Yes — it accepts a "theme" config object with colors, fonts, and avatar settings.'},
+       {q:'What is the risk of calling Flowise directly from the browser?',a:'Your Flowise URL and API key are exposed in client-side code — anyone can call your chatflows directly or exhaust your LLM quota.'}
+     ]},
+    {id:'cf2_2',imp:false,q:'How do you upload files to a chatflow?',
+     a:'File uploads are sent as multipart/form-data to the same prediction endpoint. Flowise accepts the file under the "uploads" key alongside the question. The chatflow must include a document loader node that expects file input (e.g., PDF File Loader, Image node).\n\nFor image inputs to vision models, the upload is base64-encoded and passed in the uploads array:\n{ "question": "what is in this image?", "uploads": [{ "data": "data:image/png;base64,...", "type": "file", "name": "img.png", "mime": "image/png" }] }\n\nFor document Q&A, the PDF is uploaded and processed through a text splitter and vector store node.',
+     followup:[
+       {q:'Are file uploads stored permanently?',a:'By default files are processed in memory for the request. For persistent storage you configure a vector store node that persists embeddings.'}
+     ]},
+    {id:'cf2_3',imp:true,q:'What is streaming in Flowise and how do you consume it?',
+     a:'Streaming allows the chatflow to send tokens back to the client as they are generated by the LLM, rather than waiting for the full response. Flowise uses Server-Sent Events (SSE) for streaming.\n\nTo enable streaming, add "streaming: true" to your request body:\n{ "question": "explain RAG", "streaming": true }\n\nThe response content-type changes to "text/event-stream". Each event has the format:\ndata: {"event":"token","data":"hello"}\n\nEvent types: "token" (a text chunk), "sourceDocuments" (retrieved docs), "end" (stream complete), "error" (failure). Parse them with the EventSource API or a manual fetch+ReadableStream approach.',
+     followup:[
+       {q:'Can you stream from an agentflow?',a:'Yes — agentflows also support SSE streaming and emit additional event types like "agentReasoning" and "tool".'},
+       {q:'What event signals the end of the stream?',a:'"data: [DONE]" or an event with type "end" — always listen for both to safely close your reader.'}
+     ]},
+    {id:'cf2_4',imp:false,q:'How do you pass variables and overrides to a chatflow API call?',
+     a:'Flowise supports two mechanisms:\n\n1. overrideConfig — a JSON object in the request body that overrides node configuration at runtime. Keys are node parameter names. Example: { "overrideConfig": { "systemMessagePrompt": "You are a helpful assistant", "temperature": 0.2 } }\n\n2. vars — custom variables injected into prompt templates using {{variableName}} syntax. Pass them as: { "vars": [{ "name": "language", "value": "French" }] }\n\nThis allows a single chatflow design to serve multiple use cases or tenants by varying the configuration per request.',
+     followup:[
+       {q:'Can you override the LLM model at runtime?',a:'Yes — modelName is an overrideable parameter for most LLM nodes.'}
+     ]},
+    {id:'cf2_5',imp:false,q:'How does memory / conversation history work in chatflows?',
+     a:'Memory in Flowise is managed via a Memory node (Buffer Memory, Redis Memory, Zep Memory, etc.) connected to the chain or agent node. When you send a sessionId with each request, Flowise uses it as the key to store and retrieve conversation history from the configured memory backend.\n\nBuffer Memory stores history in-process (lost on restart). For production use Redis Memory or a database-backed store to persist across restarts and multiple server instances. The memory node provides the chat history to the LLM as prior context, enabling multi-turn conversations.\n\nWithout a sessionId, each call gets an empty history regardless of the memory node.',
+     followup:[
+       {q:'What happens to memory when the Flowise server restarts with Buffer Memory?',a:'All conversation history is lost — Buffer Memory is in-process only. Use Redis or Zep for persistence.'},
+       {q:'Can you clear a session\'s memory programmatically?',a:'Yes — DELETE /api/v1/memory/{sessionId} clears history for that session.'}
+     ]},
+    {id:'cf2_6',imp:false,q:'What are chatflow webhooks and how do you use them?',
+     a:'Flowise webhooks allow external systems to trigger a chatflow via a POST to /api/v1/webhook/{chatflowId} instead of the prediction endpoint. This is useful for integrations with services like Zapier, Make, or custom event-driven pipelines where you want asynchronous processing rather than a synchronous response.\n\nThe webhook endpoint accepts the same body schema as the prediction endpoint. Responses can be configured to call back a URL you specify, or the response is returned synchronously in the webhook reply. Webhooks can also be triggered via GET for simple integrations that only pass query parameters.',
+     followup:[
+       {q:'How is a webhook different from the prediction endpoint?',a:'The prediction endpoint is for synchronous interactive use; webhooks are for event-driven or integration scenarios where the caller may not wait for the response.'}
+     ]},
+    {id:'cf2_7',imp:false,q:'How do you handle errors from the Flowise API?',
+     a:'Flowise returns standard HTTP status codes:\n• 200 — success\n• 400 — bad request (malformed body, missing chatflowId)\n• 401 — unauthorized (missing or invalid API key)\n• 404 — chatflow not found\n• 500 — internal server error (chain execution failed, LLM API error)\n\nThe error response body is { "message": "error description" }. Best practices: always check HTTP status before parsing the response body; display user-friendly messages for 500 errors; implement exponential back-off and retry for transient 500s caused by LLM provider rate limits; log the full error response body for debugging.',
+     followup:[
+       {q:'How do you distinguish an LLM provider rate limit error from a Flowise bug?',a:'Check the error message — Flowise propagates the upstream provider error message in the 500 response body, so you will see "RateLimitError" or similar.'}
+     ]},
+    {id:'cf2_8',imp:false,q:'How do you embed a Flowise chatbot on a website?',
+     a:'Flowise provides a ready-made web component you embed with two lines:\n\n<script type="module" src="https://{your-flowise-host}/web.js"></script>\n<flowise-fullchatbot\n  chatflowid="{chatflowId}"\n  apihost="https://{your-flowise-host}"\n></flowise-fullchatbot>\n\nOr as a floating chat bubble:\n<flowise-chatbot chatflowid="..." apihost="..."></flowise-chatbot>\n\nThe widget accepts a "theme" attribute for color and avatar customization, a "chatflowConfig" attribute to pass overrideConfig values, and an "observersConfig" for event callbacks. For security, proxy the Flowise host behind your own domain and handle authentication server-side.',
+     followup:[
+       {q:'Can the embed widget be used without exposing the Flowise host?',a:'Yes — point the apihost at your own backend proxy that adds the API key and forwards to Flowise.'}
+     ]}
+  ],
+  3:[
+    {id:'cf3_1',imp:true,q:'How do you build a RAG chatflow in Flowise?',
+     a:'A RAG (Retrieval-Augmented Generation) chatflow requires these node types wired together:\n\n1. Document Loader — load source documents (PDF, URL, text file, Notion, etc.)\n2. Text Splitter — chunk documents into manageable pieces (RecursiveCharacterTextSplitter is most common)\n3. Embeddings — convert chunks to vectors (OpenAI Embeddings, HuggingFace, etc.)\n4. Vector Store — store and index embeddings (Pinecone, Chroma, Qdrant, Supabase pgvector)\n5. Vector Store Retriever — retrieve top-k relevant chunks at query time\n6. LLM / Chat Model — the generative model\n7. Retrieval QA Chain or Conversational Retrieval QA Chain — ties retriever + LLM together\n\nFor ingestion (one-time), connect Loader → Splitter → Embeddings → Vector Store (upsert mode). For query time, the retriever node queries the store and feeds context into the QA chain.',
+     followup:[
+       {q:'What is the difference between RetrievalQAChain and ConversationalRetrievalQAChain?',a:'ConversationalRetrievalQAChain includes a memory node and rephrases follow-up questions using chat history before retrieval, enabling multi-turn RAG conversations.'},
+       {q:'How do you re-ingest documents when they are updated?',a:'Call the upsert API endpoint or use the Flowise UI\'s "Upsert" button on the vector store node — this re-processes and re-embeds the documents.'}
+     ]},
+    {id:'cf3_2',imp:false,q:'How do you use custom tools / agents in Flowise?',
+     a:'Flowise supports tools in two ways:\n\n1. Built-in tools — Calculator, SerpAPI, BraveSearch, Zapier, custom API tool (HTTP request with configurable URL/method/headers/body).\n\n2. Custom Function Tool — a node where you write arbitrary JavaScript code that the agent can call. The function receives input as a string, performs logic (API calls, computation, DB queries), and returns a string result.\n\nTo wire an agent: connect Tool nodes to an Agent node (OpenAI Function Agent, ReAct Agent, etc.) and connect an LLM node to the agent. The agent will decide which tools to call based on the user query. For custom function tools you specify the tool name, description (critical — the LLM uses this to decide when to call it), and the JS function body.',
+     followup:[
+       {q:'Why is the tool description so important?',a:'The LLM reads tool descriptions to decide which tool to invoke. A vague or inaccurate description causes the agent to call wrong tools or skip tools it should use.'}
+     ]},
+    {id:'cf3_3',imp:false,q:'What is the difference between chatflow and agentflow architectures?',
+     a:'Chatflow (classic): a fixed directed graph of LangChain nodes. Execution follows the wired path deterministically — input enters, traverses the chain, output returns. No runtime decision-making about which path to take. Suitable for well-defined tasks like RAG Q&A.\n\nAgentflow (Flowise v2): a multi-agent orchestration graph. Nodes can be LLM agents, human input gates, condition branches, loops, and sub-flows. The LLM drives the execution — it decides when to call tools, when to loop, and when to escalate to a human. Introduces concepts like supervisor agents, worker agents, and sequential/parallel execution. Much more flexible but harder to debug and more expensive per interaction due to multiple LLM calls.',
+     followup:[
+       {q:'Can you mix chatflow nodes inside an agentflow?',a:'Yes — a chatflow can be used as a tool node inside an agentflow, letting you reuse existing flows.'}
+     ]},
+    {id:'cf3_4',imp:true,q:'How do you secure a Flowise deployment in production?',
+     a:'Production security checklist:\n\n1. Enable auth — set FLOWISE_USERNAME, FLOWISE_PASSWORD env vars for UI; create API keys for programmatic access.\n2. HTTPS only — put Flowise behind a reverse proxy (nginx, Caddy) with TLS termination.\n3. Network isolation — run Flowise in a private VPC/subnet; expose only the prediction endpoint publicly via the reverse proxy.\n4. API key rotation — regularly rotate keys; use separate keys per client/team.\n5. Rate limiting — implement at the reverse proxy or an API gateway layer.\n6. Environment secrets — store LLM provider keys in environment variables or a secret manager (AWS Secrets Manager, Vault), never hardcode them.\n7. Input validation — validate and sanitize user inputs before passing to the chatflow to prevent prompt injection.\n8. Audit logging — log all prediction requests with timestamps, sessionIds, and IP addresses.',
+     followup:[
+       {q:'What is the biggest security risk in a Flowise deployment?',a:'Exposing the Flowise UI port (3000) to the public internet without authentication — it gives full access to create, modify, and delete chatflows and credentials.'}
+     ]},
+    {id:'cf3_5',imp:false,q:'How do you implement custom memory in Flowise?',
+     a:'Flowise offers multiple memory node types:\n\n• Buffer Memory — in-process, lost on restart; for development only.\n• Redis Chat Memory — persists history in Redis; best for production multi-instance deployments.\n• Zep Memory — persists and summarizes long conversation histories; reduces token usage.\n• Motor Memory / Postgres Memory — SQL-backed persistence.\n• DynamoDB Chat Memory — serverless AWS-native option.\n\nAll memory nodes accept a sessionId to namespace conversations. For custom behavior you can write a Custom JS Memory node. Configure the memory window size to limit how many past turns are included (reduces token cost). Zep adds automatic summarization so very long conversations don\'t blow up the context window.',
+     followup:[
+       {q:'How do you share memory across multiple chatflows for the same user?',a:'Use the same sessionId and the same external memory backend (Redis/Zep) in both chatflows — they will read/write to the same conversation history key.'}
+     ]},
+    {id:'cf3_6',imp:false,q:'What vector stores does Flowise support and how do you choose?',
+     a:'Flowise supports: Pinecone, Chroma, Qdrant, Weaviate, Milvus, Supabase pgvector, Redis (vector), Elasticsearch, OpenSearch, MongoDB Atlas, Faiss, HNSWLib (in-memory).\n\nHow to choose:\n• Development/local — HNSWLib or Chroma (no cloud account needed).\n• Managed cloud, simple setup — Pinecone (serverless) or Supabase pgvector (SQL + vectors in one DB).\n• High scale + filtering — Qdrant or Weaviate (powerful metadata filtering, horizontal scaling).\n• Existing infrastructure — if you already use Postgres, Supabase pgvector avoids another service. If you use Elasticsearch, use its vector search.\n• Latency-sensitive — Faiss for low-latency in-process search on a single machine.',
+     followup:[
+       {q:'What is the most important factor in vector store selection?',a:'Metadata filtering capability — if you need to scope retrieval by tenant, date, or document type at query time, choose a store with strong filter support like Qdrant or Weaviate.'}
+     ]},
+    {id:'cf3_7',imp:false,q:'How do you monitor and log chatflow interactions?',
+     a:'Flowise provides built-in analytics integrations:\n\n1. Langfuse — configure LANGFUSE_SECRET_KEY and LANGFUSE_PUBLIC_KEY env vars; Flowise auto-traces every prediction with inputs, outputs, latency, and token usage.\n2. LangSmith — set LANGCHAIN_TRACING_V2=true and LANGCHAIN_API_KEY to send traces to LangSmith.\n3. Flowise Analytic nodes — Langfuse, Lunary, Langwatch nodes can be added directly to a chatflow.\n4. Custom logging — use a middleware or proxy layer to capture request/response before forwarding to Flowise.\n5. Database logging — Flowise can be configured to persist chat logs to a database; query them via GET /api/v1/chatmessages/{chatflowId}.',
+     followup:[
+       {q:'How do you get token usage metrics per chatflow call?',a:'Langfuse and LangSmith traces include token counts per LLM call automatically — no extra code needed once the env vars are set.'}
+     ]},
+    {id:'cf3_8',imp:false,q:'How do you version and deploy chatflows?',
+     a:'Flowise stores chatflow definitions as JSON. Versioning strategies:\n\n1. Export/Import — use the Flowise UI export button to download chatflow JSON; commit it to Git. Use the import button to restore.\n2. API-based CI/CD — GET /api/v1/chatflows/{id} returns the full definition; POST /api/v1/chatflows creates a new flow from JSON. Automate this in a CI pipeline.\n3. Environment promotion — maintain separate Flowise instances for dev/staging/prod. Export from dev, import to prod via API.\n4. Flowise Cloud — if using the hosted service, it has built-in versioning.\n\nBest practice: store chatflow JSON in Git alongside your application code; use a deployment script that calls the Flowise management API to push the latest flow to each environment.',
+     followup:[
+       {q:'Can two versions of the same chatflow run simultaneously?',a:'Yes — each version is a separate chatflowId; your router or feature flag layer decides which ID to call.'}
+     ]}
+  ],
+  4:[
+    {id:'cf4_1',imp:true,q:'How do you scale Flowise for high-traffic production?',
+     a:'Flowise scaling strategies:\n\n1. Horizontal scaling — run multiple Flowise instances behind a load balancer. Requires shared state: use a PostgreSQL database (DATABASE_TYPE=postgres) instead of the default SQLite, and Redis for memory.\n2. Queue mode — enable FLOWISE_QUEUE_MODE=bull with a Redis-backed Bull queue to process predictions asynchronously; prevents one slow LLM call from blocking others.\n3. Rate limiting — implement at the API gateway (nginx rate_limit, AWS API Gateway throttling) to protect from abuse.\n4. Vector store scaling — use a managed vector store (Pinecone, Qdrant Cloud) rather than in-process Faiss; don\'t let vector search bottleneck on the Flowise process.\n5. LLM provider rate limits — implement client-side back-off and retry; consider multiple provider API keys with round-robin.\n6. Caching — Flowise supports semantic caching (InMemory or Redis) for identical or near-identical queries to avoid redundant LLM calls.',
+     followup:[
+       {q:'What is the first thing to change when moving from single to multi-instance Flowise?',a:'Switch from SQLite to PostgreSQL — SQLite is a file-based database that cannot be shared across multiple processes/containers.'}
+     ]},
+    {id:'cf4_2',imp:false,q:'How do you implement multi-tenant chatflows?',
+     a:'Multi-tenancy patterns in Flowise:\n\n1. Per-tenant chatflow — create a separate chatflow per tenant, each with its own vector store namespace and system prompt. Use API keys to control access per chatflow. Isolates data but multiplies admin overhead.\n\n2. Shared chatflow + overrideConfig — a single chatflow uses template variables for tenant-specific settings. At call time pass { "overrideConfig": { "pineconeNamespace": "{tenantId}", "systemMessagePrompt": "..." } } to scope retrieval to the tenant\'s data.\n\n3. sessionId namespacing — prefix sessionIds with tenantId to isolate conversation memory: "tenant123::user456".\n\n4. Proxy layer — a backend service authenticates the tenant, resolves which chatflowId and config to use, then calls Flowise on behalf of the tenant, injecting credentials that tenants never see.',
+     followup:[
+       {q:'What is the safest multi-tenancy approach?',a:'The proxy layer approach — tenants never interact with Flowise directly, so their isolation depends on your backend logic, not Flowise configuration.'}
+     ]},
+    {id:'cf4_3',imp:false,q:'What are the limitations of Flowise vs building a custom LangChain app?',
+     a:'Flowise limitations:\n\n• Complex conditional logic — multi-branch conditionals and loops are limited in chatflows; agentflows help but add complexity.\n• Custom data processing — transformations beyond text splitting require custom JS nodes; a code-first app is cleaner.\n• Testing — no built-in unit/integration test framework for chatflows; a code app can use Jest.\n• Type safety — no compile-time checks on the flow graph; wiring errors surface only at runtime.\n• Performance tuning — limited ability to optimize batching, parallelism, caching at fine granularity.\n• Complex auth integration — integrating with internal SSO, RBAC, or multi-step auth requires a wrapper layer.\n• Debugging — debugging a visual flow with many nodes is harder than stepping through code.\n\nFlowise wins at: speed of prototyping, non-developer collaboration, quick UI changes, and standard RAG/agent patterns that fit its node library.',
+     followup:[
+       {q:'When is Flowise the wrong tool?',a:'When you need fine-grained performance optimization, complex stateful workflows, strong type guarantees, or existing CI/CD pipelines that code-first development integrates with better.'}
+     ]},
+    {id:'cf4_4',imp:false,q:'How do you implement human-in-the-loop in Flowise?',
+     a:'Human-in-the-loop (HITL) in Flowise agentflows:\n\n1. Human Input Node (agentflow only) — pause execution and surface a question to a human via a callback mechanism. The flow waits until the human provides input, then resumes.\n\n2. Interrupt mechanism — the agentflow emits an "interrupt" event over SSE; your client UI shows the agent\'s current reasoning and prompts the user to approve, reject, or modify before the flow continues.\n\n3. Webhook callback pattern — the flow posts to a webhook with the intermediate result; a human reviews it in an external UI and POSTs approval back to Flowise via a resume endpoint.\n\n4. Custom tool approval — wrap critical tool calls in a tool that sends a Slack/email notification and blocks until a human responds.\n\nUse HITL when agents might call irreversible operations (send email, delete record, make payment) that require human verification.',
+     followup:[
+       {q:'What event does the Flowise agentflow emit to signal it needs human input?',a:'"interrupt" event in the SSE stream, with the current agent state and the question for the human.'}
+     ]},
+    {id:'cf4_5',imp:false,q:'How do you handle long documents in a Flowise RAG pipeline?',
+     a:'Strategies for long documents:\n\n1. Chunking strategy — RecursiveCharacterTextSplitter with chunk size 512–1024 tokens and 10–20% overlap is a good default. For structured docs (PDFs with headers) use MarkdownHeaderTextSplitter or PDFWithHeaderFooter loader to preserve structure.\n\n2. Hierarchical indexing — store both small chunks (for precise retrieval) and larger parent chunks (for context); use the ParentDocumentRetriever pattern.\n\n3. Semantic chunking — split on semantic boundaries rather than fixed token counts using the SemanticChunker node.\n\n4. Multi-vector retrieval — generate summaries per section and embed summaries; retrieve by summary, return full section.\n\n5. Re-ranking — after initial retrieval, use a cross-encoder re-ranker (Cohere Rerank, FlashRank) to re-score and filter to the most relevant chunks before passing to LLM.\n\n6. Context window budget — cap the number of retrieved chunks to fit within the LLM\'s context window minus the expected response length.',
+     followup:[
+       {q:'What is the most common mistake in RAG chunk sizing?',a:'Chunks that are too large — large chunks contain too much irrelevant content and dilute the signal; smaller focused chunks improve retrieval precision.'}
+     ]},
+    {id:'cf4_6',imp:false,q:'How do you A/B test different chatflow configurations?',
+     a:'A/B testing chatflow configurations:\n\n1. Multiple chatflowIds — create variant flows (A: GPT-4o, B: Claude 3.5 Sonnet). Your routing layer assigns users to variants and calls the corresponding chatflowId. Log which variant served each session.\n\n2. overrideConfig variants — a single chatflow, different overrideConfig payloads per variant (different temperatures, prompts, retrieval k values). Simpler to manage but couples variant logic to the client.\n\n3. Feature flags — integrate a feature flag service (LaunchDarkly, Unleash). Your backend resolves the flag for the user, selects the chatflowId or config, and calls Flowise.\n\n4. Metrics collection — log response time, user satisfaction (thumbs up/down), task completion rate, and token cost per variant. Use Langfuse or LangSmith dashboards to compare.\n\n5. Statistical significance — run variants long enough to reach statistical significance before concluding a winner; LLM quality differences can be subtle and require many samples.',
+     followup:[
+       {q:'What is the most important metric when A/B testing chatflows?',a:'User-reported quality (thumbs up/down or explicit rating) — latency and cost matter but answer quality is the primary goal.'}
+     ]}
+  ]
+};
+
+const CODE={
+  1:[
+    {id:'cfc1_1',diff:'Easy',title:'Call Flowise chatflow API with fetch (Node.js)',
+     desc:'Basic POST request to the Flowise prediction endpoint using Node.js fetch (Node 18+).',
+     code:`// callChatflow.js
+const FLOWISE_URL = 'http://localhost:3000';
+const CHATFLOW_ID = 'your-chatflow-id-here';
+
+async function askChatflow(question) {
+  const response = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question })
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(\`Flowise error \${response.status}: \${err.message}\`);
+  }
+
+  const data = await response.json();
+  return data.text; // The LLM answer
+}
+
+// Usage
+askChatflow('What is retrieval-augmented generation?')
+  .then(answer => console.log('Answer:', answer))
+  .catch(console.error);`,
+     complexity:'O(1) — single HTTP round-trip'},
+    {id:'cfc1_2',diff:'Easy',title:'Send a message with session ID for conversation memory',
+     desc:'Include sessionId in every request so Flowise maintains multi-turn conversation history.',
+     code:`// chatSession.js
+const FLOWISE_URL = 'http://localhost:3000';
+const CHATFLOW_ID = 'your-chatflow-id-here';
+const SESSION_ID  = 'user-session-' + Date.now(); // unique per user session
+
+async function chat(question) {
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question,
+        sessionId: SESSION_ID // ties this message to the conversation
+      })
+    }
+  );
+  if (!res.ok) throw new Error(await res.text());
+  const { text } = await res.json();
+  return text;
+}
+
+// Multi-turn conversation
+(async () => {
+  console.log(await chat('My name is Alice.'));
+  console.log(await chat('What is my name?')); // should remember "Alice"
+})();`,
+     complexity:'O(n) memory — each turn appends to conversation history'},
+    {id:'cfc1_3',diff:'Easy',title:'Add API key authentication to chatflow request',
+     desc:'Pass the Flowise API key in the Authorization header to call a protected chatflow.',
+     code:`// authRequest.js
+const FLOWISE_URL = 'http://localhost:3000';
+const CHATFLOW_ID = 'your-chatflow-id-here';
+const API_KEY     = process.env.FLOWISE_API_KEY; // never hardcode secrets
+
+async function askSecure(question) {
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': \`Bearer \${API_KEY}\`
+      },
+      body: JSON.stringify({ question })
+    }
+  );
+
+  if (res.status === 401) throw new Error('Invalid or missing API key');
+  if (!res.ok) throw new Error(\`Error \${res.status}: \${await res.text()}\`);
+
+  const data = await res.json();
+  return data.text;
+}
+
+askSecure('Summarise the latest quarter results.')
+  .then(console.log)
+  .catch(console.error);`}
+  ],
+  2:[
+    {id:'cfc2_1',diff:'Medium',title:'Stream chatflow response using SSE (Server-Sent Events)',
+     desc:'Enable streaming so tokens appear in real-time as the LLM generates them.',
+     code:`// streamChatflow.js
+const FLOWISE_URL = 'http://localhost:3000';
+const CHATFLOW_ID = 'your-chatflow-id-here';
+
+async function streamAnswer(question) {
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, streaming: true })
+    }
+  );
+
+  if (!res.ok) throw new Error(\`Error \${res.status}\`);
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\\n');
+    buffer = lines.pop(); // keep incomplete line
+
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue;
+      const payload = line.slice(6).trim();
+      if (payload === '[DONE]') return;
+
+      try {
+        const event = JSON.parse(payload);
+        if (event.event === 'token') process.stdout.write(event.data);
+        if (event.event === 'end') console.log('\\n[stream complete]');
+        if (event.event === 'error') throw new Error(event.data);
+      } catch { /* skip malformed lines */ }
+    }
+  }
+}
+
+streamAnswer('Explain LangChain in simple terms.').catch(console.error);`,
+     complexity:'O(n) where n = response token count'},
+    {id:'cfc2_2',diff:'Medium',title:'Upload a PDF file to chatflow for document Q&A',
+     desc:'Send a PDF as a base64-encoded upload alongside a question to a document-aware chatflow.',
+     code:`// uploadPDF.js
+const fs   = require('fs');
+const path = require('path');
+
+const FLOWISE_URL = 'http://localhost:3000';
+const CHATFLOW_ID = 'your-rag-chatflow-id';
+
+async function askAboutPDF(pdfPath, question) {
+  const fileBuffer = fs.readFileSync(pdfPath);
+  const base64     = fileBuffer.toString('base64');
+  const mimeType   = 'application/pdf';
+  const fileName   = path.basename(pdfPath);
+
+  const body = {
+    question,
+    uploads: [
+      {
+        data: \`data:\${mimeType};base64,\${base64}\`,
+        type: 'file',
+        name: fileName,
+        mime: mimeType
+      }
+    ]
+  };
+
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }
+  );
+
+  if (!res.ok) throw new Error(\`Upload failed: \${res.status}\`);
+  const { text } = await res.json();
+  return text;
+}
+
+askAboutPDF('./report.pdf', 'What are the key findings?')
+  .then(console.log)
+  .catch(console.error);`,
+     complexity:'O(n) where n = PDF size for base64 encoding'},
+    {id:'cfc2_3',diff:'Medium',title:'Embed Flowise chatbot widget in HTML page',
+     desc:'Drop the Flowise web component into any HTML page with custom theming.',
+     code:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My App with Chatbot</title>
+  <!-- Load the Flowise web component from your Flowise host -->
+  <script type="module"
+    src="https://your-flowise-host.com/web.js">
+  </script>
+</head>
+<body>
+  <h1>Welcome to My App</h1>
+
+  <!-- Floating chat bubble -->
+  <flowise-chatbot
+    chatflowid="your-chatflow-id"
+    apihost="https://your-flowise-host.com"
+    chatflowConfig='{"sessionId":"user-abc"}'
+    theme='{
+      "button":{"backgroundColor":"#f97316"},
+      "chatWindow":{
+        "welcomeMessage":"Hi! How can I help?",
+        "backgroundColor":"#fff8f1",
+        "title":"Support Bot"
+      }
+    }'>
+  </flowise-chatbot>
+
+  <!-- Full embedded chat window (no bubble) -->
+  <!--
+  <flowise-fullchatbot
+    chatflowid="your-chatflow-id"
+    apihost="https://your-flowise-host.com">
+  </flowise-fullchatbot>
+  -->
+</body>
+</html>`}
+  ],
+  3:[
+    {id:'cfc3_1',diff:'Hard',title:'Build a custom tool/function that Flowise agent can call',
+     desc:'Write a Custom JS Function Tool node that the Flowise agent invokes to fetch live weather data.',
+     code:`// Custom Function Tool — paste this into the Flowise
+// "Custom JS Function" tool node body field.
+// Tool name: "GetWeather"
+// Tool description: "Get current weather for a city. Input: city name as a string."
+
+const fetch = require('node-fetch'); // available in Flowise runtime
+
+// $input is the string the agent passes to the tool
+const city = $input.trim();
+
+if (!city) {
+  return JSON.stringify({ error: 'City name is required' });
+}
+
+const apiKey = $vars.WEATHER_API_KEY; // set in Flowise variables
+const url = \`https://api.openweathermap.org/data/2.5/weather\`
+          + \`?q=\${encodeURIComponent(city)}&appid=\${apiKey}&units=metric\`;
+
+try {
+  const res  = await fetch(url);
+  const data = await res.json();
+
+  if (data.cod !== 200) {
+    return JSON.stringify({ error: data.message });
+  }
+
+  return JSON.stringify({
+    city:        data.name,
+    temperature: data.main.temp,
+    feels_like:  data.main.feels_like,
+    description: data.weather[0].description,
+    humidity:    data.main.humidity
+  });
+} catch (err) {
+  return JSON.stringify({ error: err.message });
+}
+// Return value (string/JSON) is passed back to the agent as tool output`,
+     complexity:'O(1) — single external API call per agent tool invocation'},
+    {id:'cfc3_2',diff:'Hard',title:'Implement chatflow API proxy with rate limiting in Express',
+     desc:'Express proxy that adds auth, rate limiting, and request logging before forwarding to Flowise.',
+     code:`// proxy.js — Express API proxy for Flowise
+const express     = require('express');
+const rateLimit   = require('express-rate-limit');
+const { createProxyMiddleware } = require('http-proxy-middleware');
+
+const app = express();
+app.use(express.json());
+
+const FLOWISE_URL = process.env.FLOWISE_URL || 'http://localhost:3000';
+const API_KEY     = process.env.FLOWISE_API_KEY;
+
+// Rate limit: 20 requests per minute per IP
+const limiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: { error: 'Too many requests, please slow down.' }
+});
+
+// Your own auth middleware
+function authenticate(req, res, next) {
+  const token = req.headers['x-client-token'];
+  if (!token || token !== process.env.CLIENT_SECRET) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+}
+
+// Request logger
+function logger(req, _res, next) {
+  console.log(JSON.stringify({
+    ts: new Date().toISOString(),
+    method: req.method,
+    path: req.path,
+    ip: req.ip
+  }));
+  next();
+}
+
+// Proxy to Flowise, injecting the API key
+app.use(
+  '/api/v1/prediction',
+  limiter,
+  authenticate,
+  logger,
+  createProxyMiddleware({
+    target: FLOWISE_URL,
+    changeOrigin: true,
+    on: {
+      proxyReq: (proxyReq) => {
+        proxyReq.setHeader('Authorization', \`Bearer \${API_KEY}\`);
+      }
+    }
+  })
+);
+
+app.listen(4000, () => console.log('Proxy listening on :4000'));`,
+     complexity:'O(1) per request; rate limit window is O(n) in memory'},
+    {id:'cfc3_3',diff:'Hard',title:'Store and retrieve chatflow conversation history from Redis',
+     desc:'Manual Redis-backed conversation history store usable when Flowise memory is bypassed.',
+     code:`// redisHistory.js
+const { createClient } = require('redis');
+const fetch = require('node-fetch');
+
+const redis = createClient({ url: process.env.REDIS_URL || 'redis://localhost:6379' });
+await redis.connect();
+
+const FLOWISE_URL  = 'http://localhost:3000';
+const CHATFLOW_ID  = 'your-chatflow-id';
+const HISTORY_TTL  = 60 * 60 * 24; // 24 hours in seconds
+
+async function getHistory(sessionId) {
+  const raw = await redis.get(\`chat:history:\${sessionId}\`);
+  return raw ? JSON.parse(raw) : [];
+}
+
+async function appendHistory(sessionId, role, content) {
+  const history = await getHistory(sessionId);
+  history.push({ role, content, ts: Date.now() });
+  // Keep last 20 turns to cap token usage
+  const trimmed = history.slice(-20);
+  await redis.setEx(\`chat:history:\${sessionId}\`, HISTORY_TTL, JSON.stringify(trimmed));
+  return trimmed;
+}
+
+async function chat(sessionId, userMessage) {
+  // Store user message
+  await appendHistory(sessionId, 'user', userMessage);
+
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: userMessage, sessionId })
+    }
+  );
+
+  const { text } = await res.json();
+
+  // Store assistant response
+  await appendHistory(sessionId, 'assistant', text);
+  return text;
+}
+
+// Example usage
+const session = 'user-42';
+console.log(await chat(session, 'What is vector search?'));
+console.log(await chat(session, 'Give me a code example'));
+console.log('History:', await getHistory(session));
+await redis.quit();`}
+  ],
+  4:[
+    {id:'cfc4_1',diff:'Expert',title:'Build a multi-chatflow orchestrator that routes queries to specialized flows',
+     desc:'Router that classifies the user query and dispatches it to the most appropriate specialized chatflow.',
+     code:`// orchestrator.js
+const fetch = require('node-fetch');
+
+const FLOWISE_URL = process.env.FLOWISE_URL || 'http://localhost:3000';
+
+// Map topic → chatflowId
+const FLOWS = {
+  legal:    'legal-flow-uuid',
+  finance:  'finance-flow-uuid',
+  hr:       'hr-flow-uuid',
+  general:  'general-flow-uuid'  // fallback
+};
+
+// Step 1: Use an LLM classifier chatflow to determine intent
+async function classifyQuery(question) {
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/classifier-flow-uuid\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question,
+        overrideConfig: {
+          systemMessagePrompt:
+            'Classify the user query into exactly one of: legal, finance, hr, general. ' +
+            'Respond with only the category word.'
+        }
+      })
+    }
+  );
+  const { text } = await res.json();
+  const category = text.trim().toLowerCase();
+  return FLOWS[category] ?? FLOWS.general;
+}
+
+// Step 2: Call the specialized flow
+async function callFlow(chatflowId, question, sessionId) {
+  const res = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${chatflowId}\`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, sessionId })
+    }
+  );
+  if (!res.ok) throw new Error(\`Flow \${chatflowId} error: \${res.status}\`);
+  return (await res.json()).text;
+}
+
+// Orchestrator entry point
+async function orchestrate(question, sessionId = 'default') {
+  console.log(\`[orchestrator] routing: "\${question}"\`);
+  const flowId = await classifyQuery(question);
+  console.log(\`[orchestrator] selected flow: \${flowId}\`);
+  return callFlow(flowId, question, sessionId);
+}
+
+orchestrate('What is the holiday policy?').then(console.log).catch(console.error);`,
+     complexity:'O(2) LLM calls per query — classification + answer'},
+    {id:'cfc4_2',diff:'Expert',title:'Implement chatflow monitoring with request logging and analytics',
+     desc:'Middleware wrapper that tracks latency, token estimates, and error rates per chatflow.',
+     code:`// monitor.js — Chatflow monitoring wrapper
+const fetch = require('node-fetch');
+
+class ChatflowMonitor {
+  constructor(flowiseUrl, apiKey) {
+    this.url    = flowiseUrl;
+    this.apiKey = apiKey;
+    this.stats  = new Map(); // chatflowId → { calls, errors, totalLatency, tokens }
+  }
+
+  _initStats(id) {
+    if (!this.stats.has(id)) {
+      this.stats.set(id, { calls: 0, errors: 0, totalLatency: 0, totalTokens: 0 });
+    }
+  }
+
+  // Rough token estimate: 1 token ≈ 4 chars
+  _estimateTokens(text) { return Math.ceil((text || '').length / 4); }
+
+  async predict(chatflowId, body) {
+    this._initStats(chatflowId);
+    const s     = this.stats.get(chatflowId);
+    const start = Date.now();
+    s.calls++;
+
+    try {
+      const res = await fetch(
+        \`\${this.url}/api/v1/prediction/\${chatflowId}\`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type':  'application/json',
+            'Authorization': \`Bearer \${this.apiKey}\`
+          },
+          body: JSON.stringify(body)
+        }
+      );
+
+      const latency = Date.now() - start;
+      s.totalLatency += latency;
+
+      if (!res.ok) {
+        s.errors++;
+        const err = await res.json();
+        this._log({ chatflowId, latency, error: err.message, status: res.status });
+        throw new Error(err.message);
+      }
+
+      const data = await res.json();
+      const tokens = this._estimateTokens(body.question) + this._estimateTokens(data.text);
+      s.totalTokens += tokens;
+
+      this._log({ chatflowId, latency, tokens, status: 200 });
+      return data;
+    } catch (err) {
+      if (!err.message.includes('status')) s.errors++;
+      throw err;
+    }
+  }
+
+  _log(entry) {
+    console.log(JSON.stringify({ ts: new Date().toISOString(), ...entry }));
+  }
+
+  report() {
+    for (const [id, s] of this.stats) {
+      const avgLatency = s.calls ? (s.totalLatency / s.calls).toFixed(0) : 0;
+      const errRate    = s.calls ? ((s.errors / s.calls) * 100).toFixed(1) : 0;
+      console.log(\`Flow \${id}: calls=\${s.calls} errors=\${s.errors} (\${errRate}%) avg=\${avgLatency}ms tokens≈\${s.totalTokens}\`);
+    }
+  }
+}
+
+// Usage
+const mon = new ChatflowMonitor('http://localhost:3000', process.env.FLOWISE_API_KEY);
+
+(async () => {
+  await mon.predict('flow-abc', { question: 'What is RAG?' });
+  await mon.predict('flow-abc', { question: 'Explain embeddings.' });
+  mon.report();
+})();`,
+     complexity:'O(1) overhead per call; O(n) memory for stats accumulation'},
+    {id:'cfc4_3',diff:'Expert',title:'Create a Flowise chatflow test suite with automated evaluation',
+     desc:'Automated test runner that evaluates chatflow answer quality against expected criteria.',
+     code:`// chatflowEval.js — Automated evaluation suite
+const fetch = require('node-fetch');
+
+const FLOWISE_URL = process.env.FLOWISE_URL || 'http://localhost:3000';
+const CHATFLOW_ID = process.env.TEST_CHATFLOW_ID;
+const EVAL_FLOW   = process.env.EVAL_CHATFLOW_ID; // LLM-as-judge flow
+
+// Test cases: question + acceptance criteria
+const TEST_CASES = [
+  {
+    id: 'tc-001',
+    question: 'What is RAG?',
+    mustContain: ['retrieval', 'generation', 'documents'],
+    maxLatencyMs: 10000
+  },
+  {
+    id: 'tc-002',
+    question: 'How do I add API key auth to Flowise?',
+    mustContain: ['Authorization', 'Bearer', 'API key'],
+    maxLatencyMs: 8000
+  },
+  {
+    id: 'tc-003',
+    question: 'Explain vector stores.',
+    mustContain: ['embedding', 'similarity'],
+    maxLatencyMs: 10000
+  }
+];
+
+async function callFlow(question) {
+  const start = Date.now();
+  const res   = await fetch(
+    \`\${FLOWISE_URL}/api/v1/prediction/\${CHATFLOW_ID}\`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }) }
+  );
+  const latency = Date.now() - start;
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  const { text } = await res.json();
+  return { text, latency };
+}
+
+function checkKeywords(text, keywords) {
+  return keywords.every(kw => text.toLowerCase().includes(kw.toLowerCase()));
+}
+
+async function runTests() {
+  let passed = 0;
+  const results = [];
+
+  for (const tc of TEST_CASES) {
+    console.log(\`Running \${tc.id}: "\${tc.question}"\`);
+    try {
+      const { text, latency } = await callFlow(tc.question);
+      const keywordsOk  = checkKeywords(text, tc.mustContain);
+      const latencyOk   = latency <= tc.maxLatencyMs;
+      const ok          = keywordsOk && latencyOk;
+      if (ok) passed++;
+
+      results.push({
+        id: tc.id, ok, latency,
+        keywordsOk, latencyOk,
+        missing: tc.mustContain.filter(k => !text.toLowerCase().includes(k.toLowerCase()))
+      });
+      console.log(\`  \${ok ? 'PASS' : 'FAIL'} — \${latency}ms | missing: [\${results.at(-1).missing}]\`);
+    } catch (err) {
+      results.push({ id: tc.id, ok: false, error: err.message });
+      console.log(\`  ERROR: \${err.message}\`);
+    }
+  }
+
+  console.log(\`\\nResult: \${passed}/\${TEST_CASES.length} passed\`);
+  if (passed < TEST_CASES.length) process.exit(1);
+}
+
+runTests();`}
+  ]
+};
+
+const TRICKY={
+  3:[
+    {q:'Is Flowise suitable for all production LLM applications?',
+     a:'No — Flowise is excellent for rapid prototyping and standard patterns (RAG, simple agents, chatbots). However, it has real limitations for production: complex business logic requiring deep conditional branching is awkward in a visual graph; there is no built-in unit test framework for flows; debugging a node-graph with many components is harder than stepping through code; and performance tuning (batching, parallelism, custom caching) is limited. For high-complexity, high-scale, or heavily regulated applications, a code-first LangChain.js or LangGraph application gives you full control. Flowise and custom code are not mutually exclusive — many teams use Flowise for the LLM orchestration layer and wrap it with custom code for auth, logging, and business rules.'},
+    {q:'Does using the same sessionId guarantee conversation memory across Flowise restarts?',
+     a:'No — it depends entirely on the memory node configured in the chatflow. With the default Buffer Memory (in-process), all history is lost when Flowise restarts because it is stored in RAM. The same sessionId after a restart starts a fresh conversation. Only external persistence backends (Redis Chat Memory, Zep, Postgres, DynamoDB) survive restarts. Additionally, if you scale to multiple Flowise instances, in-process memory is per-instance, so a session routed to a different instance also loses context. Always use an external memory store for any production chatflow that requires persistent conversation history.'},
+    {q:'Is drag-and-drop flow building always faster than writing code?',
+     a:'Not always. For standard, well-supported patterns (RAG, basic agent with a handful of tools, simple QA chain) Flowise is dramatically faster than writing LangChain code. But as complexity grows — custom retrieval logic, complex branching, custom data transformations, non-standard LLM API integrations — the visual approach can become slower and more error-prone than code. You cannot easily diff, code-review, or unit-test a visual graph. Collaboration with version control is also harder. The sweet spot for Flowise is the initial prototype and standard-pattern deployments; complex custom logic often migrates to code for maintainability.'}
+  ],
+  4:[
+    {q:'Can you trust Flowise agent tool calls for critical business operations?',
+     a:'Not without human-in-the-loop safeguards. LLM agents are non-deterministic — the same query can produce different tool call decisions across runs. Agents can hallucinate tool arguments, call tools in the wrong order, or misinterpret ambiguous instructions. For critical operations (send payment, delete data, trigger external system changes) you must add an approval gate: either use the agentflow Human Input node, implement a webhook callback that requires human sign-off, or wrap the tool in a confirmation step that shows the agent\'s intended action before executing it. Never let an LLM agent execute irreversible operations directly in a fully automated pipeline without a verification step.'},
+    {q:'Is self-hosting Flowise always better than using LangSmith / LangChain hosted solutions?',
+     a:'No — it depends on your constraints. Self-hosting gives full data control, no vendor lock-in, and can be cheaper at scale. But it requires infrastructure management (servers, backups, updates, security patching), operational expertise, and your own monitoring setup. LangSmith and hosted orchestration platforms provide built-in observability, managed scaling, SLAs, and reduce operational burden. For regulated industries (healthcare, finance) where data residency is mandatory, self-hosting may be required. For startups or teams without DevOps resources, managed services are often faster and safer. The \'always better\' framing is a red flag — the right choice depends on data sensitivity, team capabilities, scale, and budget.'},
+    {q:'Does adding more nodes to a chatflow always improve output quality?',
+     a:'No — more nodes can degrade quality and increase latency and cost. Each additional LLM call, retriever step, or transformation is a potential error surface. Retrieval chains with too many re-rankers or reformulation steps can lose the original user intent through repeated paraphrasing. Adding more documents to a vector store improves recall but can reduce precision — the retrieved context becomes noisier. Long prompts assembled from many sources can exceed the LLM\'s effective context window, causing it to ignore later content. Quality improvements come from better data, better chunking strategy, better prompt design, and appropriate model selection — not from adding more nodes. Always evaluate quality metrics empirically when modifying a chatflow, rather than assuming complexity equals quality.'}
+  ]
+};
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){const total=Object.values(QA).flat().length;const pct=total?Math.round(done.length/total*100):0;document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();const c=document.getElementById('card-'+id);if(c)c.classList.toggle('done-card',done.includes(id));renderStats();}
+function toggleBk(id){const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();const btn=document.getElementById('bk-'+id);if(btn)btn.classList.toggle('on',bkd.includes(id));}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+function renderQA(lvl){return (QA[lvl]||[]).map((item,i)=>{const isDone=done.includes(item.id);const isBk=bkd.includes(item.id);const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';return `<div class="card${isDone?' done-card':''}" id="card-${item.id}"><div class="card-hd" onclick="toggleQ('${item.id}')"><span class="q-num">${i+1}${item.imp?'★':''}</span><span class="q-text">${item.q}</span><input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')"><button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div></div>`;}).join('');}
+function renderCoding(lvl){return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}"><div class="card-hd" onclick="toggleCP('${item.id}')"><span class="q-num">${i+1}</span><span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.desc}</div><div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}</div></div>`).join('');}
+function renderTricky(lvl){return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card"><div class="card-hd" onclick="this.parentElement.classList.toggle('open')"><span class="q-num">${i+1}⚡</span><span class="q-text">${item.q}</span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div></div></div>`).join('');}
+function switchTab(t){curTab=t;renderPage();}
+function go(lvl){curLvl=lvl;document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));renderPage();}
+function renderPage(){const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};const tabs=`<div class="tabs"><button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button><button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}</div>`;let body='';if(curTab==='qa')body=renderQA(curLvl);else if(curTab==='code')body=renderCoding(curLvl);else if(curTab==='tricky')body=renderTricky(curLvl);document.getElementById('cont').innerHTML=`<h2 class="sec-title">Chatflow — ${names[curLvl]}</h2>${tabs}${body}`;renderStats();}
+function resetProg(){if(confirm('Reset all Chatflow progress?')){done=[];bkd=[];saveDone();saveBk();renderPage();}}
+(function init(){renderStats();go(1);})();
+</script>
+</body>
+</html>

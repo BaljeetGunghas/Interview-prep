@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTS API Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--sb:#1e1b4b;--acc:#6366f1;--txt:#1e1b4b;--card:#fff;--brd:#c7d2fe}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#eef2ff;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🔊 TTS API Prep</h1>
+  <a class="back" href="chatflow.html">← Chatflow</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const DONE_KEY='tts_prep_done';
+const BK_KEY='tts_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1,curTab='qa';
+
+const QA={
+1:[
+  {id:'ts1_1',imp:true,q:'What is Text-to-Speech (TTS) and how does it work?',
+   a:'Text-to-Speech (TTS) converts written text into spoken audio. Modern TTS pipelines typically involve three stages:\n\n1. Text Analysis — tokenize text, normalize numbers/abbreviations, determine sentence structure\n2. Linguistic Processing — assign phonemes (sound units), handle punctuation pauses, prosody (rhythm/intonation)\n3. Waveform Synthesis — neural models (like WaveNet, Tacotron 2, VITS) generate raw audio waveforms from phoneme sequences\n\nNeural TTS uses deep learning trained on hours of human speech to produce natural-sounding output. The result is returned as audio data (MP3, WAV, OGG, etc.).',
+   followup:[
+     {q:'What is a phoneme?',a:'A phoneme is the smallest unit of sound in a language — e.g., "cat" has 3 phonemes: /k/, /æ/, /t/'},
+     {q:'What is prosody?',a:'Prosody refers to rhythm, stress, and intonation — the "musicality" of speech that makes it sound natural'},
+     {q:'What is WaveNet?',a:'WaveNet is a deep generative model by DeepMind that generates raw audio waveforms and powers many modern TTS systems'}
+   ]
+  },
+  {id:'ts1_2',imp:false,q:'What are the main TTS API providers and their differences?',
+   a:'Major TTS API providers:\n\n• OpenAI TTS — simple REST API, 6 voices, MP3/WAV/FLAC/PCM, fast and cheap ($15/1M chars)\n• ElevenLabs — highest quality, voice cloning, multilingual, emotion control, more expensive\n• Google Cloud TTS — 380+ voices, 50+ languages, WaveNet/Neural2/Studio tiers, SSML support\n• AWS Polly — 60+ voices, 30+ languages, SSML, neural engine, good AWS integration\n• Azure Cognitive Services TTS — 400+ voices, 140+ languages, real-time streaming\n• PlayHT / LMNT / Deepgram Aura — newer players with competitive quality\n\nKey differences: voice quality, language support, cloning capability, streaming support, pricing, and latency.',
+   followup:[
+     {q:'Which provider has the best voice cloning?',a:'ElevenLabs is widely regarded as the best for voice cloning with as little as 1 minute of sample audio'},
+     {q:'Which is cheapest at scale?',a:'AWS Polly and Google Cloud TTS standard voices are cheapest; OpenAI TTS is competitive at ~$15/1M chars'}
+   ]
+  },
+  {id:'ts1_3',imp:true,q:'What is the OpenAI TTS API and what voices does it offer?',
+   a:'The OpenAI TTS API converts text to speech using the endpoint POST /v1/audio/speech.\n\nModels:\n• tts-1 — faster, lower quality, optimized for real-time\n• tts-1-hd — higher quality, slower synthesis\n\nVoices (6 available):\n• alloy — neutral, balanced\n• echo — male, clear\n• fable — expressive, British-accented\n• onyx — deep, authoritative male\n• nova — female, friendly\n• shimmer — female, soft\n\nOutput formats: mp3, opus, aac, flac, wav, pcm\nMax input: 4096 characters per request\nPricing: tts-1 ~$15/1M chars, tts-1-hd ~$30/1M chars',
+   followup:[
+     {q:'What format should you use for streaming?',a:'opus or pcm are best for streaming — lower latency and good compression'},
+     {q:'Can you control speed?',a:'Yes — the speed parameter accepts values from 0.25 to 4.0 (default 1.0)'}
+   ]
+  },
+  {id:'ts1_4',imp:false,q:'What audio formats do TTS APIs support?',
+   a:'Common audio formats in TTS APIs:\n\n• MP3 — most compatible, good compression, slight quality loss (lossy). Best for file storage and delivery\n• WAV — uncompressed PCM, lossless, large files. Best for audio processing pipelines\n• OGG/Opus — open format, excellent compression at low bitrates, good for streaming\n• FLAC — lossless compression, smaller than WAV. Best for archival quality\n• PCM — raw uncompressed audio samples, no container. Best for real-time streaming and processing\n• AAC — Apple\'s format, good quality/size ratio, used in mobile apps\n\nFor real-time streaming: PCM or Opus\nFor web playback: MP3 or OGG\nFor quality archival: FLAC or WAV',
+   followup:[
+     {q:'What sample rate is typical for TTS?',a:'24kHz is common for TTS output; CD quality is 44.1kHz; phone quality is 8kHz'},
+     {q:'What is the difference between bitrate and sample rate?',a:'Sample rate = samples per second (Hz); bitrate = data per second (kbps). Both affect quality and file size'}
+   ]
+  },
+  {id:'ts1_5',imp:false,q:'What is SSML and what can you control with it?',
+   a:'SSML (Speech Synthesis Markup Language) is an XML-based markup language that gives fine-grained control over TTS output.\n\nSupported controls:\n• <break> — insert pauses: <break time="500ms"/>\n• <prosody> — change rate, pitch, volume: <prosody rate="slow" pitch="+5%">\n• <emphasis> — stress words: <emphasis level="strong">important</emphasis>\n• <say-as> — specify how to read: <say-as interpret-as="date">01/01/2024</say-as>\n• <sub> — pronunciation substitution: <sub alias="World Wide Web">WWW</sub>\n• <phoneme> — explicit phoneme: <phoneme alphabet="ipa" ph="təˈmeɪtoʊ">tomato</phoneme>\n• <lang> — inline language switch\n• <voice> — switch voice mid-text\n\nSupported by: Google Cloud TTS, AWS Polly, Azure TTS. OpenAI TTS does NOT support SSML.',
+   followup:[
+     {q:'Does OpenAI TTS support SSML?',a:'No — OpenAI TTS is plain text only; use Google/AWS/Azure for SSML control'},
+     {q:'How do you add a pause in SSML?',a:'Use <break time="1s"/> for a 1-second pause or <break strength="medium"/> for relative pauses'}
+   ]
+  },
+  {id:'ts1_6',imp:false,q:'What is voice cloning in TTS?',
+   a:'Voice cloning creates a synthetic voice that mimics a specific person\'s voice characteristics from audio samples.\n\nHow it works:\n1. Collect audio samples of target voice (quality and quantity matter)\n2. Train or fine-tune a TTS model on the samples to extract voice embedding\n3. Use the voice embedding to synthesize new speech\n\nProviders:\n• ElevenLabs — Instant cloning (1 min audio) and Professional cloning (3+ hrs audio)\n• PlayHT — Voice cloning from 30 seconds of audio\n• Azure Custom Neural Voice — high-quality, requires consent recording\n• Resemble AI — real-time voice cloning\n\nUse cases: personalized assistants, accessibility, content creation, game characters\nEthical concerns: deepfakes, impersonation, consent requirements',
+   followup:[
+     {q:'What is Instant vs Professional voice cloning in ElevenLabs?',a:'Instant uses ~1 min of audio for quick cloning; Professional requires 30+ mins for broadcast-quality results'},
+     {q:'What consent is required for voice cloning?',a:'Most providers require proof of consent from the voice owner; commercial use without consent may violate laws'}
+   ]
+  },
+  {id:'ts1_7',imp:true,q:'How do you choose a voice model — quality vs speed?',
+   a:'The quality vs speed tradeoff in TTS model selection:\n\nSpeed-optimized models:\n• OpenAI tts-1 — ~300ms latency, good for chatbots and real-time\n• Google Cloud Standard voices — fastest, lowest cost\n• AWS Polly standard engine — fastest synthesis\n\nQuality-optimized models:\n• OpenAI tts-1-hd — higher quality, 2-3x slower\n• Google Cloud WaveNet — neural quality, moderate speed\n• Google Cloud Neural2/Studio — highest quality, slowest\n• ElevenLabs Eleven Multilingual v2 — best quality, highest latency\n\nDecision framework:\n1. Latency-sensitive (chatbots, voice assistants): use fast models + streaming\n2. Batch/async (podcasts, audiobooks): use HD models\n3. Voice cloning needed: ElevenLabs or Azure Custom Neural\n4. Budget-sensitive: AWS Polly standard or Google standard',
+   followup:[
+     {q:'What latency is acceptable for real-time voice chat?',a:'Under 300ms time-to-first-audio feels instant; under 500ms is acceptable; over 1s feels laggy'},
+     {q:'Can you pre-generate TTS for common responses?',a:'Yes — caching frequent phrases like greetings eliminates synthesis latency entirely'}
+   ]
+  },
+  {id:'ts1_8',imp:false,q:'What is the difference between neural TTS and concatenative TTS?',
+   a:'Two main paradigms of TTS synthesis:\n\nConcatenative TTS (older):\n• Records large databases of phoneme/diphone/word units from real speech\n• Splices together pre-recorded segments to form words\n• Sounds robotic at joins, limited expressiveness\n• Fast and predictable, no GPU needed\n• Still used in: telephony systems, embedded devices\n\nNeural TTS (modern):\n• End-to-end deep learning models (Tacotron 2, FastSpeech 2, VITS)\n• Learns patterns from training data, generates entirely new waveforms\n• Much more natural, expressive, and controllable\n• Requires significant compute (GPU for training, can run on CPU for inference)\n• Enables voice cloning, multilingual transfer, emotion control\n\nAll major cloud TTS APIs (OpenAI, ElevenLabs, Google Neural2, AWS Neural) use neural synthesis.',
+   followup:[
+     {q:'What is Tacotron 2?',a:'Tacotron 2 is Google\'s neural TTS architecture that uses seq2seq with attention + WaveNet vocoder'},
+     {q:'What is a vocoder in TTS?',a:'A vocoder converts acoustic features (mel spectrograms) into raw audio waveforms — the final synthesis step'}
+   ]
+  }
+],
+2:[
+  {id:'ts2_1',imp:true,q:'How do you call the OpenAI TTS API and save audio?',
+   a:'Use the OpenAI Python SDK or REST API to call /v1/audio/speech.\n\nKey parameters:\n• model: "tts-1" or "tts-1-hd"\n• voice: alloy | echo | fable | onyx | nova | shimmer\n• input: text string (max 4096 chars)\n• response_format: mp3 | opus | aac | flac | wav | pcm\n• speed: 0.25–4.0 (default 1.0)\n\nThe response is binary audio data streamed back. Write it directly to a file or buffer.',
+   followup:[
+     {q:'What happens if text exceeds 4096 characters?',a:'You\'ll get a 400 error — split text into chunks and concatenate audio files'},
+     {q:'Can you set voice speed?',a:'Yes — pass speed=1.5 for 50% faster speech, speed=0.75 for slower'},
+     {q:'How do you handle the binary response?',a:'Use response.iter_bytes() for streaming or response.content for full download; write to file in binary mode'}
+   ]
+  },
+  {id:'ts2_2',imp:false,q:'How does ElevenLabs TTS work and what are its key features?',
+   a:'ElevenLabs is a leading TTS provider known for ultra-realistic voice synthesis.\n\nKey features:\n• Voice Library — 1000+ pre-made voices, various accents/ages/styles\n• Voice Cloning — Instant (1 min audio) and Professional (30+ min) cloning\n• Multilingual — 29+ languages with cross-lingual voice transfer\n• Emotion/Style control — via stability and similarity_boost parameters\n• Projects — full audiobook/podcast production workflow\n• Dubbing — automatic video dubbing with lip sync\n\nAPI endpoints:\n• POST /v1/text-to-speech/{voice_id} — standard synthesis\n• POST /v1/text-to-speech/{voice_id}/stream — streaming\n• POST /v1/text-to-speech/{voice_id}/with-timestamps — word-level timing\n\nVoice settings:\n• stability (0-1): how consistent the voice is (lower = more expressive)\n• similarity_boost (0-1): how closely it adheres to the original voice\n• style (0-1): style exaggeration\n• use_speaker_boost: enhances similarity to original speaker',
+   followup:[
+     {q:'What is the ElevenLabs free tier?',a:'10,000 characters/month free; paid plans start at $5/month for 30K chars'},
+     {q:'What models does ElevenLabs offer?',a:'Eleven Multilingual v2 (best quality), Eleven Turbo v2.5 (fastest), Eleven English v1 (legacy)'}
+   ]
+  },
+  {id:'ts2_3',imp:true,q:'How do you stream TTS audio for real-time playback?',
+   a:'Streaming TTS delivers audio chunks as they are synthesized rather than waiting for full completion.\n\nApproach:\n1. Make request with stream=True (Python) or use streaming endpoint\n2. Read response in chunks as they arrive\n3. Feed chunks to audio player or WebSocket client\n\nIn browsers, use:\n• MediaSource API + SourceBuffer for chunk-based playback\n• Web Audio API for PCM data\n• AudioContext.decodeAudioData() per chunk\n\nKey insight: Time-to-first-audio (TTFA) is the critical metric — users hear sound within 200-400ms even if full synthesis takes 2-3 seconds.\n\nStreaming formats: Opus and PCM are preferred for streaming due to lower latency and chunk-friendliness.',
+   followup:[
+     {q:'What is time-to-first-audio (TTFA)?',a:'TTFA is the delay from sending TTS request to hearing the first audio byte — the most important latency metric for voice UX'},
+     {q:'What is the difference between streaming and chunked transfer?',a:'Streaming sends audio as it\'s generated; chunked is HTTP chunked transfer encoding — both achieve similar results but streaming starts earlier'}
+   ]
+  },
+  {id:'ts2_4',imp:false,q:'What is Google Cloud Text-to-Speech and how does it compare to OpenAI TTS?',
+   a:'Google Cloud TTS is a mature, feature-rich TTS service with broader language support.\n\nComparison:\n\nGoogle Cloud TTS:\n• 380+ voices, 50+ languages\n• Voice tiers: Standard → WaveNet → Neural2 → Studio (increasing quality/cost)\n• Full SSML support\n• Custom voice creation\n• $4/1M chars (standard), $16/1M (WaveNet), $160/1M (Studio)\n• Slower setup (service account auth)\n\nOpenAI TTS:\n• 6 voices, primarily English-optimized\n• No SSML support\n• Simple API key auth\n• $15/1M chars (tts-1), $30/1M (tts-1-hd)\n• Extremely fast to integrate\n\nChoose Google when: multilingual, SSML needed, budget-sensitive at scale\nChoose OpenAI when: quick integration, English-focused, already in OpenAI ecosystem',
+   followup:[
+     {q:'What is Google Neural2 vs WaveNet?',a:'Neural2 is Google\'s newer architecture with better prosody; WaveNet is the original deep generative model — Neural2 is preferred'},
+     {q:'How do you authenticate with Google Cloud TTS?',a:'Use Application Default Credentials (ADC) with a service account JSON key or Workload Identity'}
+   ]
+  },
+  {id:'ts2_5',imp:false,q:'How do you handle long text that exceeds TTS API limits?',
+   a:'Most TTS APIs have character limits (OpenAI: 4096, ElevenLabs: 5000, Google: 5000 bytes).\n\nStrategy for long text:\n1. Split at sentence boundaries (not mid-word or mid-sentence)\n2. Use NLP sentence tokenizer (spaCy, NLTK, or regex on .?!)\n3. Respect chunk size limits with overlap buffer for safety (e.g., 4000 chars)\n4. Call TTS API for each chunk (parallel or sequential)\n5. Stitch audio files together using pydub or ffmpeg\n\nStitching approach:\n• pydub: AudioSegment concatenation with optional silence between chunks\n• ffmpeg concat demuxer for lossless MP3/WAV joining\n• Add small silence gaps (200-500ms) at paragraph boundaries\n\nConsider: preserve sentence integrity, avoid splitting mid-abbreviation (e.g., "Dr." + "Smith"), handle Unicode correctly.',
+   followup:[
+     {q:'What Python library splits text into sentences?',a:'spaCy (nlp(text).sents), NLTK sent_tokenize, or simple regex: re.split(r\'(?<=[.!?]) +\', text)'},
+     {q:'How do you join audio files with pydub?',a:'from pydub import AudioSegment; combined = sum([AudioSegment.from_mp3(f) for f in files])'}
+   ]
+  },
+  {id:'ts2_6',imp:false,q:'How do you implement TTS in a web browser?',
+   a:'Three approaches for browser-based TTS:\n\n1. Web Speech API (built-in, free):\n• window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))\n• Uses OS voices, no API key needed, inconsistent cross-browser quality\n• Limited control, no cloud voice quality\n\n2. Cloud TTS + Audio element:\n• Call backend endpoint that calls TTS API, return audio URL or blob\n• const audio = new Audio(blobUrl); audio.play()\n• Simple but no streaming, waits for full synthesis\n\n3. Cloud TTS + Streaming (MediaSource API):\n• Backend streams TTS chunks via SSE or WebSocket\n• Browser uses MediaSource + SourceBuffer to append chunks\n• Achieves low time-to-first-audio\n• Most complex but best UX\n\nFor production voice assistants: use approach 3 with Opus format.',
+   followup:[
+     {q:'What is the MediaSource API?',a:'MediaSource API allows JavaScript to feed media data to an HTMLMediaElement programmatically, enabling adaptive streaming'},
+     {q:'Can you use OpenAI TTS directly from the browser?',a:'You can but should NOT — it exposes your API key. Always proxy through a backend server'}
+   ]
+  },
+  {id:'ts2_7',imp:false,q:'What are speaking rate, pitch, and volume in TTS APIs?',
+   a:'Prosody controls in TTS APIs:\n\nSpeaking Rate / Speed:\n• Controls how fast text is spoken\n• OpenAI: speed parameter (0.25–4.0, default 1.0)\n• Google/AWS SSML: <prosody rate="slow|medium|fast|x-fast"> or percentage\n• ElevenLabs: indirectly via style settings\n\nPitch:\n• Controls fundamental frequency (tone) of voice\n• Only available via SSML in Google/AWS: <prosody pitch="+5%"> or "low/medium/high"\n• OpenAI TTS does not support pitch control\n\nVolume:\n• Loudness of speech output\n• SSML: <prosody volume="loud"> or "+6dB"\n• Often better handled in post-processing with audio normalization\n\nPauses:\n• SSML <break> tags or punctuation (commas, periods naturally add pauses)\n• OpenAI respects punctuation but no explicit pause control',
+   followup:[
+     {q:'How do you add emphasis to a word?',a:'SSML: <emphasis level="strong">very</emphasis> — only supported in Google/AWS/Azure, not OpenAI'},
+     {q:'Can you change pitch in OpenAI TTS?',a:'No — OpenAI TTS has no pitch control; use a different voice or post-process with audio libraries like librosa'}
+   ]
+  },
+  {id:'ts2_8',imp:false,q:'How do you cache TTS audio to reduce API costs?',
+   a:'TTS caching strategy:\n\n1. Hash-based cache key:\n• key = hash(text + voice + speed + format)\n• Use SHA256 of normalized input (lowercased, stripped)\n• Store in Redis (key → S3 path) or local filesystem\n\n2. Storage tiers:\n• Hot cache: Redis with TTL for recent/frequent phrases\n• Cold cache: S3/GCS/Azure Blob for persistent storage\n• Local disk: simple file cache for development\n\n3. What to cache:\n• Static UI phrases: "Processing your request...", greetings\n• Frequently repeated content\n• Avoid caching personalized/dynamic content\n\n4. Cache invalidation:\n• TTL-based for time-sensitive content\n• Manual invalidation when voice/settings change\n• Content-addressed storage never needs invalidation\n\nTypical savings: 60-80% cost reduction for apps with repeated phrases.',
+   followup:[
+     {q:'What Python library for Redis caching?',a:'redis-py: import redis; r = redis.Redis(); r.setex(key, ttl, audio_bytes)'},
+     {q:'How do you normalize text for consistent cache keys?',a:'Lowercase, strip whitespace, expand abbreviations, normalize unicode — same text must always produce same key'}
+   ]
+  }
+],
+3:[
+  {id:'ts3_1',imp:true,q:'How do you build a real-time streaming TTS pipeline?',
+   a:'A real-time streaming TTS pipeline minimizes time-to-first-audio by processing text and audio concurrently.\n\nArchitecture:\n1. Text arrives (from user input or LLM stream)\n2. Buffer text into sentence-complete chunks\n3. Send chunk to TTS API with streaming enabled\n4. Pipe audio bytes to output as they arrive\n5. While chunk N is playing, synthesize chunk N+1\n\nKey optimizations:\n• Sentence detection: flush on .?! to minimize buffer time\n• Double buffering: pre-fetch next chunk while current plays\n• Format: use PCM (no container overhead) or Opus for streaming\n• Async I/O: use asyncio/aiohttp to avoid blocking on API calls\n\nLatency budget (target <500ms TTFA):\n• Network to TTS API: ~50-100ms\n• TTS synthesis start: ~100-200ms\n• First chunk delivery: ~50ms\n• Total: ~200-350ms achievable\n\nTools: asyncio, aiohttp, pyaudio (local playback) or WebSocket to browser.',
+   followup:[
+     {q:'What is double buffering in audio streaming?',a:'While chunk N plays, pre-synthesize chunk N+1 — eliminates gaps between chunks for seamless playback'},
+     {q:'How do you detect sentence boundaries in a streaming LLM response?',a:'Buffer tokens, flush on sentence-ending punctuation (.!?) or after a timeout — balance latency vs. naturalness'}
+   ]
+  },
+  {id:'ts3_2',imp:false,q:'What is voice cloning with ElevenLabs and what are the requirements?',
+   a:'ElevenLabs voice cloning creates a synthetic voice from audio samples.\n\nTypes:\n1. Instant Voice Cloning (IVC):\n• 1 minute minimum of clean audio\n• Available on Creator plan ($22/mo) and above\n• Uses voice embedding, not fine-tuning\n• Ready immediately after upload\n• Quality: good for casual use\n\n2. Professional Voice Cloning (PVC):\n• 30 minutes to 3 hours of studio-quality audio\n• Requires consent verification recording\n• Takes 24-48 hours to train\n• Quality: near-indistinguishable from original\n\nAudio requirements:\n• 44.1kHz or 22kHz sample rate\n• Mono preferred, stereo accepted\n• Clean recording (minimal background noise, reverb)\n• Natural speech (not stage performance)\n• MP3 or WAV format\n\nAPI usage:\n• POST /v1/voices/add with audio file + name\n• Returns voice_id for use in TTS calls\n• Optional voice settings (stability, similarity_boost)',
+   followup:[
+     {q:'What consent is required by ElevenLabs for voice cloning?',a:'Users must confirm they have rights to clone the voice; Professional cloning requires a verbal consent statement in the recording'},
+     {q:'Can you clone your own voice for a commercial app?',a:'Yes if you own the voice rights — ElevenLabs allows commercial use on paid plans with proper consent'}
+   ]
+  },
+  {id:'ts3_3',imp:true,q:'How do you integrate TTS with an LLM pipeline for voice responses?',
+   a:'LLM + TTS integration pattern for voice AI:\n\nBasic pipeline:\nUser speech → STT → LLM (stream) → TTS (stream) → Audio out\n\nImplementation steps:\n1. STT: transcribe user audio (Whisper or Deepgram)\n2. LLM: stream response tokens (OpenAI/Anthropic)\n3. Text buffer: accumulate tokens until sentence boundary\n4. TTS: synthesize each sentence chunk as it completes\n5. Audio queue: play chunks sequentially with minimal gap\n\nOptimizations:\n• Sentence-aware flushing: don\'t wait for full LLM response\n• Interleave synthesis and playback using async tasks\n• Interrupt handling: allow user to interrupt mid-speech\n• Context window management for multi-turn conversation\n\nLatency target: <1.5s end-to-end (STT + LLM TTFT + TTS TTFA)\n\nFrameworks: LangChain, LlamaIndex, Pipecat, LiveKit Agents',
+   followup:[
+     {q:'What is Pipecat?',a:'Pipecat is an open-source framework by Daily specifically for building real-time voice AI pipelines with built-in STT/LLM/TTS integrations'},
+     {q:'How do you handle user interruptions?',a:'Track audio playback state; on new user speech, cancel current TTS stream and playback, reset context, re-invoke LLM'}
+   ]
+  },
+  {id:'ts3_4',imp:false,q:'What is phoneme-level control in TTS?',
+   a:'Phoneme-level control lets you specify exact pronunciations using phonetic alphabets.\n\nWhy it matters:\n• Unusual proper nouns: "Nguyen" (pronunciation varies by origin)\n• Technical terms: "SQL" (sequel vs. S-Q-L)\n• Homographs: "read" (past vs. present tense)\n• Brand names: "Nike" (/ˈnaɪki/ vs. /naɪk/)\n\nIPA (International Phonetic Alphabet):\n• Universal phoneme notation: /ˈtɒmɑːtoʊ/\n• SSML: <phoneme alphabet="ipa" ph="ˈnaɪki">Nike</phoneme>\n\nARPAbet:\n• ASCII-friendly alternative used in US English\n• SSML: <phoneme alphabet="x-arpabet" ph="N AY1 K IY0">Nike</phoneme>\n\nSupport:\n• Google Cloud TTS: IPA and x-arpabet via SSML\n• AWS Polly: IPA and x-arpabet via SSML\n• ElevenLabs: limited, uses pronunciation dictionaries\n• OpenAI TTS: no phoneme control\n\nCustom lexicons: define pronunciation rules for a whole domain (medical, legal terms).',
+   followup:[
+     {q:'What is a custom lexicon in TTS?',a:'A file (PLS format for Google/AWS) mapping words to pronunciations — applied globally to a TTS request'},
+     {q:'How do you handle homographs like "bass" (fish vs. music)?',a:'Use SSML context tags or phoneme markup to specify the correct pronunciation for each occurrence'}
+   ]
+  },
+  {id:'ts3_5',imp:false,q:'How do you handle multilingual TTS?',
+   a:'Multilingual TTS considerations:\n\n1. Language detection:\n• Auto-detect: Google/Azure/ElevenLabs can auto-detect language\n• Explicit: pass language_code parameter (e.g., "fr-FR", "ja-JP")\n• Mixed text: use SSML <lang> tags for language switching\n\n2. Voice selection:\n• Use native language voices for each language (not translated voices)\n• Google: 50+ language codes, 380+ voices\n• ElevenLabs Multilingual v2: 29 languages, single model\n• OpenAI TTS: primarily English, limited multilingual quality\n\n3. Code-switching (mixed language text):\n• Common in real-world usage: "Let\'s meet at café tomorrow"\n• SSML <lang> for explicit switching\n• ElevenLabs Multilingual v2 handles this automatically\n\n4. RTL languages (Arabic, Hebrew):\n• TTS handles directionality automatically\n• Ensure proper Unicode encoding in input\n\n5. Character encoding:\n• Always use UTF-8 for input text\n• Normalize Unicode (NFC) before sending',
+   followup:[
+     {q:'Which TTS API handles Japanese best?',a:'Google Cloud TTS and Azure have excellent Japanese support with proper pitch accent; ElevenLabs Multilingual v2 is also strong'},
+     {q:'What is code-switching in NLP?',a:'Code-switching is alternating between two or more languages within a conversation or even a sentence'}
+   ]
+  },
+  {id:'ts3_6',imp:false,q:'What are the latency characteristics of different TTS APIs?',
+   a:'TTS API latency benchmarks (approximate, varies by load):\n\nTime-to-first-audio (TTFA):\n• OpenAI tts-1: 200-400ms\n• OpenAI tts-1-hd: 400-800ms\n• ElevenLabs Turbo v2.5: 250-400ms\n• ElevenLabs Multilingual v2: 500-1200ms\n• Google Neural2: 300-600ms\n• Google Studio: 800-2000ms\n• AWS Polly Neural: 200-400ms\n\nFactors affecting latency:\n• Model size/quality: larger models = higher latency\n• Text length: longer input = more processing time\n• Geographic proximity to API endpoint\n• Server load / time of day\n• Streaming vs. non-streaming (streaming reduces TTFA by 50-70%)\n\nOptimization strategies:\n• Use streaming endpoints\n• Choose region-specific endpoints\n• Pre-warm connections (keep-alive)\n• Pre-synthesize predictable phrases\n• Use faster models for first response, upgrade for follow-ups',
+   followup:[
+     {q:'What is P95 latency and why does it matter?',a:'P95 = 95th percentile latency — the worst-case latency 95% of users see; more meaningful than average for UX'},
+     {q:'How does connection keep-alive help TTS latency?',a:'Reusing HTTP connections avoids TCP handshake + TLS negotiation overhead (~50-150ms saved per request'}
+   ]
+  },
+  {id:'ts3_7',imp:false,q:'How do you detect and handle TTS API errors and fallbacks?',
+   a:'TTS error handling and fallback strategy:\n\nCommon error types:\n• 400 Bad Request: invalid parameters, text too long, unsupported voice\n• 401 Unauthorized: invalid/expired API key\n• 429 Too Many Requests: rate limit exceeded\n• 500/503: provider outage or temporary failure\n\nRetry strategy:\n• 429: exponential backoff (1s, 2s, 4s) with jitter\n• 500/503: 3 retries with 1s delay\n• 400: do not retry — fix the input\n\nFallback chain (priority order):\n1. Primary: ElevenLabs (best quality)\n2. Fallback 1: OpenAI TTS (fast, reliable)\n3. Fallback 2: Google Cloud TTS (high availability)\n4. Last resort: Web Speech API (browser-native, no API)\n\nCircuit breaker pattern:\n• Track failure rate per provider\n• Open circuit after N consecutive failures\n• Half-open: test with single request after timeout\n• Prevents cascade failures and unnecessary API calls',
+   followup:[
+     {q:'What is a circuit breaker pattern?',a:'A resilience pattern that stops sending requests to a failing service after repeated errors, giving it time to recover'},
+     {q:'How do you handle partial synthesis failures (audio cuts off)?',a:'Check Content-Length vs received bytes; on mismatch, retry the chunk or fall back to alternative provider'}
+   ]
+  },
+  {id:'ts3_8',imp:false,q:'What is the difference between streaming audio chunks and full synthesis?',
+   a:'Two modes of TTS audio delivery:\n\nFull synthesis (non-streaming):\n• TTS API processes entire text, returns complete audio file\n• Higher TTFA (must wait for full synthesis)\n• Simpler client implementation (download file, play)\n• Useful for: batch processing, file generation, short texts\n• Formats: any (MP3, WAV, FLAC)\n\nStreaming synthesis:\n• TTS API begins returning audio before synthesis is complete\n• Low TTFA — first bytes arrive while rest is being synthesized\n• Complex client: must handle partial audio streams\n• Uses HTTP chunked transfer encoding or WebSocket\n• Formats: Opus or PCM preferred (handle mid-stream starts cleanly)\n• Useful for: real-time voice assistants, live captioning\n\nKey tradeoff:\n• Full synthesis = simpler code + better for long content\n• Streaming = lower latency + better UX for conversational AI\n\nOpenAI: stream=True parameter\nElevenLabs: /stream endpoint\nGoogle: gRPC streaming API',
+   followup:[
+     {q:'How does HTTP chunked transfer encoding work?',a:'Server sends data in chunks with size prefixes; client reassembles — allows starting playback before full response is received'},
+     {q:'Can you seek (scrub) through streaming audio?',a:'Not directly in a live stream; buffered chunks can be reassembled into a seekable file after full download'}
+   ]
+  }
+],
+4:[
+  {id:'ts4_1',imp:true,q:'How do you build a production TTS service with low latency?',
+   a:'Production TTS service architecture for low latency:\n\nInfrastructure:\n• Edge deployment: deploy near users (Cloudflare Workers, Lambda@Edge)\n• Connection pooling: persistent HTTP/2 connections to TTS providers\n• Regional endpoints: use provider endpoints in same region as users\n\nCaching layer:\n• L1: in-memory LRU cache for hot phrases (sub-millisecond)\n• L2: Redis with TTL for warm phrases (~1ms)\n• L3: CDN-cached audio files for static content (~10ms)\n\nRequest optimization:\n• Sentence pre-segmentation: split text before API call, parallelize\n• Speculative synthesis: predict likely responses and pre-synthesize\n• Warm-up pings: keep API connections alive between requests\n\nMonitoring:\n• Track P50/P95/P99 TTFA per provider\n• Alert on TTFA > 500ms\n• Provider health dashboard with error rates\n• Cost tracking per character, per provider\n\nTarget SLAs:\n• TTFA < 300ms (P95)\n• Availability: 99.9% (use multi-provider fallback)\n• Error rate < 0.1%',
+   followup:[
+     {q:'What is speculative TTS synthesis?',a:'Pre-generating audio for likely next responses (e.g., "Yes, I can help with that") while user is still speaking'},
+     {q:'How do you implement connection pooling for TTS APIs?',a:'Use aiohttp.ClientSession with connector=aiohttp.TCPConnector(limit=10, keepalive_timeout=30) for async HTTP connection pooling'}
+   ]
+  },
+  {id:'ts4_2',imp:false,q:'How do you implement a voice AI assistant end-to-end (STT + LLM + TTS)?',
+   a:'Full voice AI assistant architecture:\n\nPipeline components:\n1. Audio capture: browser MediaRecorder API or PyAudio\n2. STT: Whisper (OpenAI) or Deepgram Nova-2 for real-time\n3. LLM: GPT-4o or Claude with streaming\n4. TTS: OpenAI tts-1 or ElevenLabs Turbo v2.5\n5. Audio playback: Web Audio API or PyAudio\n\nEnd-to-end flow:\n• Voice Activity Detection (VAD) detects speech end\n• STT transcribes in <300ms\n• LLM starts streaming response\n• TTS starts on first sentence (~200ms after first tokens)\n• Audio plays while LLM + TTS continue in parallel\n• Total target latency: <1.5s\n\nKey libraries/frameworks:\n• Pipecat (Daily) — full pipeline orchestration\n• LiveKit Agents — WebRTC-based voice agents\n• Vocode — open-source voice agent framework\n• Daily.co — WebRTC transport layer\n\nInterruption handling:\n• Detect new user speech during TTS playback\n• Cancel active TTS + LLM streams immediately\n• Acknowledge interruption, re-invoke pipeline',
+   followup:[
+     {q:'What is VAD (Voice Activity Detection)?',a:'VAD algorithms detect when a person starts/stops speaking — critical for knowing when to send audio to STT'},
+     {q:'What is the difference between turn-based and streaming voice AI?',a:'Turn-based waits for complete utterance before responding; streaming can respond mid-sentence for lower perceived latency'}
+   ]
+  },
+  {id:'ts4_3',imp:false,q:'What are the cost optimization strategies for TTS at scale?',
+   a:'TTS cost optimization at scale:\n\nCharacter-level optimizations:\n• Remove redundant whitespace before sending\n• Abbreviate common phrases in cached form\n• Avoid re-synthesizing cached phrases (biggest savings)\n• Truncate overly long responses before TTS\n\nProvider selection:\n• Tiered routing: use cheap providers for simple content, premium for critical paths\n• OpenAI tts-1 for chatbots ($15/1M), ElevenLabs only for brand voice\n• Google standard for high-volume multilingual ($4/1M)\n• AWS Polly standard for telephony ($4/1M)\n\nCaching strategy:\n• Static phrases: pre-generate and store in CDN ($0 per request after)\n• Content-addressed storage: same text hash = same audio file, served from cache\n• TTL tuning: longer TTL for stable content, shorter for dynamic\n\nBatch processing:\n• Queue non-urgent TTS (email notifications, batch reports)\n• Avoid per-character costs by batching into larger requests\n• Use off-peak hours for batch synthesis (some providers offer discounts)\n\nMonitoring:\n• Track cost per conversation, per user, per feature\n• Alert on unusual spikes (runaway loops, scrapers)',
+   followup:[
+     {q:'What is the cheapest way to do high-volume English TTS?',a:'Google Cloud TTS standard voices at $4/1M chars with aggressive caching — can reduce effective cost to <$1/1M chars with 80% cache hit rate'},
+     {q:'How do you calculate TTS cost for a chatbot?',a:'Avg response length (chars) × requests/day × cost/char × 365 = annual cost; typical chatbot response = 150-300 chars'}
+   ]
+  },
+  {id:'ts4_4',imp:false,q:'How do you evaluate TTS output quality programmatically?',
+   a:'TTS quality evaluation methods:\n\nObjective metrics:\n• MOS (Mean Opinion Score): 1-5 scale; approximate with NISQA or UTMOS models\n• WER (Word Error Rate): run STT on TTS output, compare to input text\n• Intelligibility: STOI (Short-Time Objective Intelligibility) score\n• Naturalness: PESQ score for perceptual quality\n• Prosody: pitch/rhythm consistency measurement\n\nAutomated evaluation pipeline:\n1. Generate TTS audio for test sentences\n2. Run Whisper STT on output audio\n3. Compare STT transcript to input text (WER)\n4. Optionally run UTMOS model for MOS approximation\n5. Flag samples with WER > threshold or MOS < threshold\n\nTest suite design:\n• Include tricky cases: numbers, abbreviations, proper nouns\n• Test all supported voices/languages\n• Include edge cases: very short/long text, special characters\n• A/B test provider changes with same test suite\n\nPython tools: librosa (audio analysis), jiwer (WER), NISQA (MOS), transformers (UTMOS)',
+   followup:[
+     {q:'What is UTMOS?',a:'UTMOS is a neural MOS prediction model from UTokyo that scores TTS audio naturalness without human listeners'},
+     {q:'What WER threshold indicates acceptable TTS quality?',a:'WER < 2% is excellent; < 5% is acceptable; > 10% indicates significant pronunciation errors that need attention'}
+   ]
+  },
+  {id:'ts4_5',imp:false,q:'What are the ethical considerations of voice cloning?',
+   a:'Ethical and legal considerations for voice cloning:\n\nConsent requirements:\n• Must have explicit consent from voice owner\n• Consent should be specific: purpose, duration, scope\n• Revocable: person can withdraw consent\n• ElevenLabs, Azure require consent verification recordings\n\nLegal landscape:\n• US: No federal law yet; California AB 2602 (2024) restricts AI voice use in contracts\n• EU: AI Act covers biometric data including voice\n• Right of Publicity laws (US states) protect voice likeness\n• GDPR: voice is biometric data requiring explicit consent\n\nProhibited use cases:\n• Impersonation / fraud\n• Non-consensual content\n• Political disinformation\n• Cloning deceased people without estate consent\n\nBest practices:\n• Always disclose AI-generated voice to end users\n• Watermark or tag synthetic audio (e.g., C2PA standard)\n• Store consent records with timestamps\n• Implement voice ID verification for cloning APIs\n• Regular audits of voice clone usage',
+   followup:[
+     {q:'What is the C2PA standard?',a:'Coalition for Content Provenance and Authenticity — standard for attaching tamper-evident metadata to media declaring its origin (AI-generated or human)'},
+     {q:'Can you clone a celebrity\'s voice for a commercial ad?',a:'Almost certainly not without explicit consent and license — violates Right of Publicity and potentially copyright laws'}
+   ]
+  },
+  {id:'ts4_6',imp:false,q:'How do WebRTC and TTS streaming integrate for real-time voice chat?',
+   a:'WebRTC + TTS integration for real-time voice communication:\n\nWebRTC role:\n• Provides real-time audio/video transport with sub-100ms latency\n• Handles NAT traversal, codec negotiation, jitter buffers\n• Uses SRTP for encrypted audio transport\n\nIntegration pattern:\n1. Browser captures mic audio via getUserMedia()\n2. Audio stream sent to backend via WebRTC DataChannel or WebSocket\n3. Backend runs STT (Whisper) on audio stream\n4. Backend calls LLM + TTS pipeline\n5. TTS PCM audio sent back via WebRTC audio track or DataChannel\n6. Browser plays audio via Web Audio API or AudioContext\n\nAudio track injection:\n• Server-side: use MediaStreamTrack to inject TTS audio into WebRTC connection\n• LiveKit / Daily provide server-side track publishing APIs\n\nCodecs:\n• WebRTC uses Opus by default (ideal for TTS streaming)\n• 48kHz sample rate, 20ms frames\n• TTS PCM → Opus encode → WebRTC → Opus decode → playback\n\nLatency budget with WebRTC:\n• STT: 200-300ms\n• LLM TTFT: 200-400ms\n• TTS TTFA: 200-300ms\n• WebRTC transport: 20-50ms\n• Total: ~700ms-1s achievable',
+   followup:[
+     {q:'What is LiveKit?',a:'LiveKit is an open-source WebRTC infrastructure platform with SDKs for building real-time voice/video apps and AI agents'},
+     {q:'What is a jitter buffer in WebRTC?',a:'A jitter buffer smooths out variable network delays in audio packets, ensuring smooth playback at the cost of small added latency'}
+   ]
+  }
+]
+};
+
+const CODE={
+1:[
+  {id:'ttc1_1',diff:'Easy',title:'Generate speech using OpenAI TTS API and save as MP3',
+   desc:'Call the OpenAI TTS API and save the binary audio response to an MP3 file.',
+   code:`from openai import OpenAI
+import pathlib
+
+client = OpenAI()  # uses OPENAI_API_KEY env var
+
+response = client.audio.speech.create(
+    model="tts-1",
+    voice="nova",
+    input="Hello! Welcome to the TTS API demo.",
+    response_format="mp3",
+    speed=1.0
+)
+
+# Save to file
+output_path = pathlib.Path("output.mp3")
+response.stream_to_file(output_path)
+print(f"Saved {output_path.stat().st_size} bytes to {output_path}")
+
+# Alternative: write bytes directly
+with open("output2.mp3", "wb") as f:
+    f.write(response.content)`,
+   complexity:'O(1) time — single API call; file size ~15KB/min of speech at 128kbps MP3'
+  },
+  {id:'ttc1_2',diff:'Easy',title:'List available voices and generate a sample with each',
+   desc:'Iterate over all 6 OpenAI TTS voices and generate a sample audio file for each.',
+   code:`from openai import OpenAI
+import os
+
+client = OpenAI()
+
+VOICES = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"]
+TEXT = "Hi, I'm {voice}. This is how I sound with the OpenAI TTS API."
+
+os.makedirs("voice_samples", exist_ok=True)
+
+for voice in VOICES:
+    print(f"Generating sample for voice: {voice}...")
+    response = client.audio.speech.create(
+        model="tts-1",
+        voice=voice,
+        input=TEXT.format(voice=voice),
+        response_format="mp3"
+    )
+    path = f"voice_samples/{voice}.mp3"
+    response.stream_to_file(path)
+    print(f"  Saved: {path}")
+
+print("Done! Generated", len(VOICES), "voice samples.")`,
+   complexity:'O(V) where V = number of voices (6) — 6 sequential API calls'
+  },
+  {id:'ttc1_3',diff:'Easy',title:'Convert text to speech using Google Cloud TTS Python client',
+   desc:'Use the Google Cloud Text-to-Speech Python client library to synthesize speech and save as MP3.',
+   code:`from google.cloud import texttospeech
+
+client = texttospeech.TextToSpeechClient()
+
+# Set the text input
+synthesis_input = texttospeech.SynthesisInput(
+    text="Hello from Google Cloud Text-to-Speech!"
+)
+
+# Select voice parameters
+voice = texttospeech.VoiceSelectionParams(
+    language_code="en-US",
+    name="en-US-Neural2-F",        # Neural2 quality
+    ssml_gender=texttospeech.SsmlVoiceGender.FEMALE
+)
+
+# Configure audio output
+audio_config = texttospeech.AudioConfig(
+    audio_encoding=texttospeech.AudioEncoding.MP3,
+    speaking_rate=1.0,  # 0.25 to 4.0
+    pitch=0.0           # -20.0 to 20.0 semitones
+)
+
+# Perform TTS
+response = client.synthesize_speech(
+    input=synthesis_input,
+    voice=voice,
+    audio_config=audio_config
+)
+
+# Save to file
+with open("google_tts_output.mp3", "wb") as f:
+    f.write(response.audio_content)
+    print(f"Saved {len(response.audio_content)} bytes")`
+  }
+],
+2:[
+  {id:'ttc2_1',diff:'Medium',title:'Stream OpenAI TTS response and play in real-time using Node.js',
+   desc:'Use OpenAI Node.js SDK to stream TTS audio and pipe it to ffplay for real-time playback.',
+   code:`import OpenAI from 'openai';
+import { spawn } from 'child_process';
+import { Writable } from 'stream';
+
+const client = new OpenAI();
+
+async function streamAndPlay(text) {
+  // Start ffplay process for audio playback
+  // -nodisp: no video window, -autoexit: exit when done
+  const ffplay = spawn('ffplay', [
+    '-nodisp', '-autoexit', '-loglevel', 'quiet',
+    '-i', 'pipe:0'  // read from stdin
+  ]);
+
+  ffplay.on('exit', (code) => console.log('Playback finished, code:', code));
+  ffplay.stderr.pipe(process.stderr);
+
+  // Stream TTS from OpenAI
+  const response = await client.audio.speech.create({
+    model: 'tts-1',
+    voice: 'nova',
+    input: text,
+    response_format: 'mp3',
+  });
+
+  // Pipe audio stream to ffplay stdin
+  const audioStream = response.body;
+  audioStream.pipe(ffplay.stdin);
+
+  // Track bytes received
+  let bytesReceived = 0;
+  audioStream.on('data', (chunk) => {
+    bytesReceived += chunk.length;
+  });
+  audioStream.on('end', () => {
+    console.log(\`Streamed \${bytesReceived} bytes total\`);
+    ffplay.stdin.end();
+  });
+}
+
+streamAndPlay('Welcome! This audio is streamed in real-time from OpenAI TTS.');`,
+   complexity:'Latency: ~200-400ms to first audio byte; depends on network and tts-1 model'
+  },
+  {id:'ttc2_2',diff:'Medium',title:'Split long text into chunks and stitch TTS audio files',
+   desc:'Split text exceeding 4096 chars at sentence boundaries, generate TTS for each chunk, then join with pydub.',
+   code:`import re
+from openai import OpenAI
+from pydub import AudioSegment
+import io
+
+client = OpenAI()
+
+def split_text(text, max_chars=4000):
+    """Split text at sentence boundaries under max_chars."""
+    sentences = re.split(r'(?<=[.!?]) +', text)
+    chunks = []
+    current = ""
+    for sent in sentences:
+        if len(current) + len(sent) + 1 <= max_chars:
+            current = (current + " " + sent).strip()
+        else:
+            if current:
+                chunks.append(current)
+            current = sent
+    if current:
+        chunks.append(current)
+    return chunks
+
+def text_to_audio_segment(text, voice="nova"):
+    """Convert a text chunk to a pydub AudioSegment."""
+    response = client.audio.speech.create(
+        model="tts-1",
+        voice=voice,
+        input=text,
+        response_format="mp3"
+    )
+    return AudioSegment.from_mp3(io.BytesIO(response.content))
+
+def long_text_to_speech(text, output_file="output.mp3", voice="nova"):
+    chunks = split_text(text)
+    print(f"Split into {len(chunks)} chunks")
+
+    segments = []
+    for i, chunk in enumerate(chunks):
+        print(f"  Synthesizing chunk {i+1}/{len(chunks)}...")
+        seg = text_to_audio_segment(chunk, voice)
+        segments.append(seg)
+        # Add 300ms silence at paragraph ends (optional)
+        segments.append(AudioSegment.silent(duration=300))
+
+    combined = sum(segments[:-1])  # remove trailing silence
+    combined.export(output_file, format="mp3")
+    print(f"Saved {len(combined)/1000:.1f}s of audio to {output_file}")
+
+# Example usage with long text
+long_text = "Your very long text goes here. " * 200  # ~6000 chars
+long_text_to_speech(long_text)`,
+   complexity:'O(N) where N = number of chunks; each chunk is one API call'
+  },
+  {id:'ttc2_3',diff:'Medium',title:'Add TTS to a chatbot — speak the last assistant message in browser',
+   desc:'Browser-side code that takes the last chatbot message, sends to backend TTS endpoint, and plays audio.',
+   code:`<!-- Frontend: speak-last-message.js -->
+async function speakMessage(text) {
+  const btn = document.getElementById('speak-btn');
+  btn.disabled = true;
+  btn.textContent = '🔊 Speaking...';
+
+  try {
+    const response = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice: 'nova', speed: 1.0 })
+    });
+
+    if (!response.ok) throw new Error('TTS request failed');
+
+    const audioBlob = await response.blob();
+    const audioUrl = URL.createObjectURL(audioBlob);
+    const audio = new Audio(audioUrl);
+
+    audio.onended = () => {
+      btn.disabled = false;
+      btn.textContent = '🔊 Speak';
+      URL.revokeObjectURL(audioUrl);  // free memory
+    };
+    audio.play();
+
+  } catch (err) {
+    console.error('TTS error:', err);
+    btn.disabled = false;
+    btn.textContent = '🔊 Speak';
+  }
+}
+
+// --- Backend: /api/tts (Node.js Express) ---
+// app.post('/api/tts', async (req, res) => {
+//   const { text, voice = 'nova', speed = 1.0 } = req.body;
+//   const response = await openai.audio.speech.create({
+//     model: 'tts-1', voice, input: text, speed,
+//     response_format: 'mp3'
+//   });
+//   res.set('Content-Type', 'audio/mpeg');
+//   const buffer = Buffer.from(await response.arrayBuffer());
+//   res.send(buffer);
+// });`,
+   complexity:'TTFA: ~400-700ms (network + synthesis); file download adds 100-300ms for typical response lengths'
+  }
+],
+3:[
+  {id:'ttc3_1',diff:'Hard',title:'Build a full LLM + TTS pipeline: stream text, pipe to TTS, stream audio',
+   desc:'Async pipeline: stream LLM tokens → buffer into sentences → stream TTS → play audio chunks in real time.',
+   code:`import asyncio
+import re
+from openai import AsyncOpenAI
+
+client = AsyncOpenAI()
+
+async def sentence_stream(text_stream):
+    """Buffer tokens into complete sentences."""
+    buffer = ""
+    async for chunk in text_stream:
+        delta = chunk.choices[0].delta.content or ""
+        buffer += delta
+        # Flush on sentence boundaries
+        while re.search(r'[.!?]\s', buffer):
+            match = re.search(r'[.!?]\s', buffer)
+            sentence = buffer[:match.end()].strip()
+            buffer = buffer[match.end():]
+            if sentence:
+                yield sentence
+    if buffer.strip():
+        yield buffer.strip()
+
+async def tts_stream(sentence):
+    """Stream TTS audio for a sentence."""
+    response = await client.audio.speech.create(
+        model="tts-1",
+        voice="nova",
+        input=sentence,
+        response_format="pcm"  # raw PCM for streaming
+    )
+    # Collect chunks
+    async for chunk in response.iter_bytes(chunk_size=4096):
+        yield chunk
+
+async def llm_tts_pipeline(prompt):
+    """Full LLM → TTS pipeline with sentence-level streaming."""
+    # 1. Start LLM streaming
+    llm_stream = await client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        stream=True
+    )
+
+    # 2. Buffer into sentences and synthesize each
+    audio_queue = asyncio.Queue()
+
+    async def producer():
+        async for sentence in sentence_stream(llm_stream):
+            print(f"Synthesizing: {sentence[:50]}...")
+            audio_chunks = []
+            async for chunk in tts_stream(sentence):
+                audio_chunks.append(chunk)
+            await audio_queue.put(b"".join(audio_chunks))
+        await audio_queue.put(None)  # sentinel
+
+    async def consumer():
+        import pyaudio
+        p = pyaudio.PyAudio()
+        stream = p.open(format=pyaudio.paInt16,
+                       channels=1, rate=24000, output=True)
+        while True:
+            audio = await audio_queue.get()
+            if audio is None:
+                break
+            stream.write(audio)
+        stream.stop_stream(); stream.close(); p.terminate()
+
+    await asyncio.gather(producer(), consumer())
+
+asyncio.run(llm_tts_pipeline("Explain how neural TTS works in 3 sentences."))`,
+   complexity:'Latency: LLM TTFT (~200ms) + first sentence (~200ms TTS) = ~400ms TTFA; O(S) sentences processed sequentially'
+  },
+  {id:'ttc3_2',diff:'Hard',title:'Use ElevenLabs voice cloning API to create a custom voice',
+   desc:'Upload audio samples to ElevenLabs API to create a cloned voice, then use it for TTS synthesis.',
+   code:`import requests
+import os
+
+ELEVEN_API_KEY = os.environ["ELEVENLABS_API_KEY"]
+BASE_URL = "https://api.elevenlabs.io/v1"
+
+headers = {"xi-api-key": ELEVEN_API_KEY}
+
+def add_cloned_voice(name, audio_files, description=""):
+    """Upload audio samples and create a cloned voice."""
+    url = f"{BASE_URL}/voices/add"
+
+    # Prepare multipart form data
+    files = []
+    for path in audio_files:
+        files.append(("files", (os.path.basename(path),
+                                open(path, "rb"), "audio/mpeg")))
+
+    data = {
+        "name": name,
+        "description": description,
+        "labels": '{"accent":"american","age":"young"}'
+    }
+
+    response = requests.post(url, headers=headers,
+                             data=data, files=files)
+    response.raise_for_status()
+    voice_id = response.json()["voice_id"]
+    print(f"Created voice '{name}' with ID: {voice_id}")
+    return voice_id
+
+def tts_with_cloned_voice(voice_id, text, output_file="cloned_output.mp3"):
+    """Generate TTS using the cloned voice."""
+    url = f"{BASE_URL}/text-to-speech/{voice_id}/stream"
+
+    payload = {
+        "text": text,
+        "model_id": "eleven_turbo_v2_5",  # fastest model
+        "voice_settings": {
+            "stability": 0.5,        # 0=more variable, 1=consistent
+            "similarity_boost": 0.8, # adherence to original voice
+            "style": 0.0,
+            "use_speaker_boost": True
+        }
+    }
+
+    response = requests.post(url, headers={**headers,
+                             "Content-Type": "application/json"},
+                             json=payload, stream=True)
+    response.raise_for_status()
+
+    with open(output_file, "wb") as f:
+        for chunk in response.iter_content(chunk_size=4096):
+            f.write(chunk)
+    print(f"Saved cloned TTS to {output_file}")
+
+# Usage:
+# voice_id = add_cloned_voice("My Voice", ["sample1.mp3", "sample2.mp3"])
+# tts_with_cloned_voice(voice_id, "Hello, this is my cloned voice!")`,
+   complexity:'Voice creation: O(N) where N = audio file size; TTS synthesis: O(T) characters with streaming'
+  },
+  {id:'ttc3_3',diff:'Hard',title:'Implement TTS audio caching with Redis',
+   desc:'Cache TTS audio by hashing the input parameters. Return cached audio on hit, synthesize and store on miss.',
+   code:`import hashlib
+import json
+import redis
+from openai import OpenAI
+
+openai_client = OpenAI()
+redis_client = redis.Redis(host='localhost', port=6379, db=0)
+
+CACHE_TTL = 86400 * 7  # 7 days in seconds
+
+def make_cache_key(text: str, voice: str, speed: float,
+                   fmt: str, model: str) -> str:
+    """Create a deterministic cache key from TTS parameters."""
+    params = {
+        "text": text.strip().lower(),  # normalize
+        "voice": voice,
+        "speed": round(speed, 2),
+        "format": fmt,
+        "model": model
+    }
+    canonical = json.dumps(params, sort_keys=True)
+    return "tts:" + hashlib.sha256(canonical.encode()).hexdigest()
+
+def get_tts_audio(text: str, voice: str = "nova",
+                  speed: float = 1.0, fmt: str = "mp3",
+                  model: str = "tts-1") -> bytes:
+    """Return TTS audio, using cache when available."""
+    cache_key = make_cache_key(text, voice, speed, fmt, model)
+
+    # 1. Check cache (L1: Redis)
+    cached = redis_client.get(cache_key)
+    if cached:
+        print(f"Cache HIT: {cache_key[:20]}...")
+        return cached
+
+    print(f"Cache MISS: synthesizing {len(text)} chars...")
+
+    # 2. Synthesize via OpenAI TTS
+    response = openai_client.audio.speech.create(
+        model=model,
+        voice=voice,
+        input=text,
+        response_format=fmt,
+        speed=speed
+    )
+    audio_bytes = response.content
+
+    # 3. Store in Redis with TTL
+    redis_client.setex(cache_key, CACHE_TTL, audio_bytes)
+    print(f"Cached {len(audio_bytes)} bytes, TTL={CACHE_TTL}s")
+
+    return audio_bytes
+
+def get_cache_stats() -> dict:
+    """Get cache hit/miss statistics."""
+    keys = redis_client.keys("tts:*")
+    total_size = sum(redis_client.memory_usage(k) or 0 for k in keys)
+    return {
+        "cached_entries": len(keys),
+        "total_size_mb": round(total_size / 1024 / 1024, 2)
+    }
+
+# Usage:
+# audio = get_tts_audio("Hello world!", voice="nova")
+# with open("output.mp3", "wb") as f: f.write(audio)
+# print(get_cache_stats())`,
+   complexity:'Cache hit: O(1) Redis GET ~1ms; Cache miss: O(T) API call + O(1) Redis SET; Space: O(N) cached entries'
+  }
+],
+4:[
+  {id:'ttc4_1',diff:'Expert',title:'Build a real-time voice assistant: Whisper STT → LLM → TTS with sub-2s latency',
+   desc:'Full async pipeline connecting Whisper transcription, GPT-4o streaming, and OpenAI TTS with concurrent processing.',
+   code:`import asyncio
+import pyaudio
+import wave
+import io
+import re
+from openai import AsyncOpenAI
+
+client = AsyncOpenAI()
+
+SAMPLE_RATE = 16000
+CHUNK = 1024
+FORMAT = pyaudio.paInt16
+CHANNELS = 1
+RECORD_SECONDS = 4  # fixed recording window (replace with VAD for production)
+
+async def record_audio() -> bytes:
+    """Record audio from microphone."""
+    p = pyaudio.PyAudio()
+    stream = p.open(format=FORMAT, channels=CHANNELS,
+                    rate=SAMPLE_RATE, input=True,
+                    frames_per_buffer=CHUNK)
+    print("🎙  Listening...")
+    frames = [stream.read(CHUNK) for _ in
+              range(int(SAMPLE_RATE / CHUNK * RECORD_SECONDS))]
+    stream.stop_stream(); stream.close(); p.terminate()
+
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as wf:
+        wf.setnchannels(CHANNELS)
+        wf.setsampwidth(p.get_sample_size(FORMAT))
+        wf.setframerate(SAMPLE_RATE)
+        wf.writeframes(b''.join(frames))
+    return buf.getvalue()
+
+async def transcribe(audio_bytes: bytes) -> str:
+    """Whisper STT transcription."""
+    buf = io.BytesIO(audio_bytes)
+    buf.name = "audio.wav"
+    result = await client.audio.transcriptions.create(
+        model="whisper-1", file=buf, language="en"
+    )
+    return result.text
+
+async def stream_response(transcript: str):
+    """Stream LLM response tokens."""
+    return await client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "You are a helpful voice assistant. Keep responses under 3 sentences."},
+            {"role": "user", "content": transcript}
+        ],
+        stream=True
+    )
+
+async def synthesize_and_play(text: str):
+    """Synthesize TTS and play via PyAudio."""
+    response = await client.audio.speech.create(
+        model="tts-1", voice="nova",
+        input=text, response_format="pcm"
+    )
+    p = pyaudio.PyAudio()
+    stream = p.open(format=pyaudio.paInt16,
+                    channels=1, rate=24000, output=True)
+    async for chunk in response.iter_bytes(chunk_size=4096):
+        stream.write(chunk)
+    stream.stop_stream(); stream.close(); p.terminate()
+
+async def voice_assistant_loop():
+    """Main voice assistant loop."""
+    print("Voice Assistant Ready. Ctrl+C to exit.")
+    while True:
+        # STT
+        audio = await record_audio()
+        transcript = await transcribe(audio)
+        if not transcript.strip():
+            continue
+        print(f"You: {transcript}")
+
+        # LLM stream → sentence buffer → TTS
+        llm_stream = await stream_response(transcript)
+        buffer = ""
+        full_response = ""
+
+        async for chunk in llm_stream:
+            delta = chunk.choices[0].delta.content or ""
+            buffer += delta
+            full_response += delta
+            # Synthesize on sentence boundary
+            if re.search(r'[.!?]\\s', buffer):
+                match = re.search(r'[.!?]\\s', buffer)
+                sentence = buffer[:match.end()].strip()
+                buffer = buffer[match.end():]
+                if sentence:
+                    await synthesize_and_play(sentence)
+
+        if buffer.strip():
+            await synthesize_and_play(buffer.strip())
+        print(f"Assistant: {full_response}")
+
+asyncio.run(voice_assistant_loop())`,
+   complexity:'Target: <1.5s end-to-end; STT ~300ms + LLM TTFT ~200ms + TTS TTFA ~200ms = ~700ms to first audio'
+  },
+  {id:'ttc4_2',diff:'Expert',title:'Implement TTS fallback chain: ElevenLabs → OpenAI → Google Cloud',
+   desc:'Resilient TTS with automatic fallback between providers using circuit breaker pattern.',
+   code:`import time
+import logging
+from dataclasses import dataclass, field
+from typing import Optional
+from openai import OpenAI
+import requests
+from google.cloud import texttospeech
+
+logger = logging.getLogger(__name__)
+
+@dataclass
+class CircuitBreaker:
+    name: str
+    failure_threshold: int = 3
+    reset_timeout: float = 60.0
+    failures: int = 0
+    last_failure: float = 0.0
+    state: str = "closed"  # closed, open, half-open
+
+    def can_attempt(self) -> bool:
+        if self.state == "closed":
+            return True
+        if self.state == "open":
+            if time.time() - self.last_failure > self.reset_timeout:
+                self.state = "half-open"
+                return True
+            return False
+        return self.state == "half-open"
+
+    def record_success(self):
+        self.failures = 0
+        self.state = "closed"
+
+    def record_failure(self):
+        self.failures += 1
+        self.last_failure = time.time()
+        if self.failures >= self.failure_threshold:
+            self.state = "open"
+            logger.warning(f"Circuit {self.name} OPEN")
+
+openai_client = OpenAI()
+google_client = texttospeech.TextToSpeechClient()
+ELEVEN_KEY = "YOUR_ELEVENLABS_KEY"
+
+breakers = {
+    "elevenlabs": CircuitBreaker("elevenlabs"),
+    "openai": CircuitBreaker("openai"),
+    "google": CircuitBreaker("google")
+}
+
+def tts_elevenlabs(text: str) -> bytes:
+    voice_id = "21m00Tcm4TlvDq8ikWAM"  # Rachel voice
+    r = requests.post(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}",
+        headers={"xi-api-key": ELEVEN_KEY, "Content-Type": "application/json"},
+        json={"text": text, "model_id": "eleven_turbo_v2_5"},
+        timeout=10
+    )
+    r.raise_for_status()
+    return r.content
+
+def tts_openai(text: str) -> bytes:
+    r = openai_client.audio.speech.create(
+        model="tts-1", voice="nova", input=text, response_format="mp3"
+    )
+    return r.content
+
+def tts_google(text: str) -> bytes:
+    response = google_client.synthesize_speech(
+        input=texttospeech.SynthesisInput(text=text),
+        voice=texttospeech.VoiceSelectionParams(
+            language_code="en-US", name="en-US-Neural2-F"),
+        audio_config=texttospeech.AudioConfig(
+            audio_encoding=texttospeech.AudioEncoding.MP3)
+    )
+    return response.audio_content
+
+PROVIDERS = [
+    ("elevenlabs", tts_elevenlabs),
+    ("openai", tts_openai),
+    ("google", tts_google),
+]
+
+def tts_with_fallback(text: str) -> Optional[bytes]:
+    """Try providers in priority order with circuit breaker."""
+    for name, fn in PROVIDERS:
+        cb = breakers[name]
+        if not cb.can_attempt():
+            logger.info(f"Skipping {name} (circuit open)")
+            continue
+        try:
+            audio = fn(text)
+            cb.record_success()
+            logger.info(f"TTS success via {name}")
+            return audio
+        except Exception as e:
+            cb.record_failure()
+            logger.warning(f"TTS failed via {name}: {e}")
+    logger.error("All TTS providers failed!")
+    return None`,
+   complexity:'Best case: O(1) first provider; Worst case: O(P) = 3 provider attempts; Circuit breaker prevents timeout stacking'
+  },
+  {id:'ttc4_3',diff:'Expert',title:'Build a TTS quality evaluator using MOS score approximation',
+   desc:'Evaluate TTS output quality by running STT on synthesized audio and computing WER and approximate MOS.',
+   code:`import io
+import jiwer  # pip install jiwer
+import numpy as np
+from openai import OpenAI
+from dataclasses import dataclass
+from typing import Optional
+
+client = OpenAI()
+
+@dataclass
+class TTSQualityReport:
+    input_text: str
+    voice: str
+    model: str
+    wer: float          # Word Error Rate (lower is better)
+    transcript: str     # What STT heard
+    audio_duration_s: float
+    chars_per_second: float
+    approx_mos: float   # 1-5 scale
+
+def synthesize(text: str, voice: str, model: str) -> bytes:
+    """Generate TTS audio."""
+    response = client.audio.speech.create(
+        model=model, voice=voice, input=text,
+        response_format="wav"
+    )
+    return response.content
+
+def transcribe_audio(audio_bytes: bytes) -> str:
+    """Run Whisper STT on audio to check intelligibility."""
+    buf = io.BytesIO(audio_bytes)
+    buf.name = "audio.wav"
+    result = client.audio.transcriptions.create(
+        model="whisper-1", file=buf
+    )
+    return result.text
+
+def compute_wer(reference: str, hypothesis: str) -> float:
+    """Compute Word Error Rate between reference and hypothesis."""
+    transform = jiwer.Compose([
+        jiwer.ToLowerCase(),
+        jiwer.RemovePunctuation(),
+        jiwer.Strip(),
+        jiwer.ReduceToListOfListOfWords()
+    ])
+    return jiwer.wer(reference, hypothesis,
+                     truth_transform=transform,
+                     hypothesis_transform=transform)
+
+def wer_to_mos(wer: float) -> float:
+    """
+    Approximate MOS from WER.
+    WER 0%  → MOS ~4.5 (excellent)
+    WER 5%  → MOS ~3.5 (good)
+    WER 15% → MOS ~2.5 (fair)
+    WER 30% → MOS ~1.5 (poor)
+    """
+    return max(1.0, 4.5 - (wer * 20))
+
+def get_audio_duration(wav_bytes: bytes) -> float:
+    """Get duration of WAV audio in seconds."""
+    import wave
+    with wave.open(io.BytesIO(wav_bytes)) as wf:
+        return wf.getnframes() / wf.getframerate()
+
+def evaluate_tts(text: str, voice: str = "nova",
+                 model: str = "tts-1") -> TTSQualityReport:
+    """Full TTS quality evaluation pipeline."""
+    print(f"Synthesizing with {model}/{voice}...")
+    audio = synthesize(text, voice, model)
+
+    print("Transcribing for WER check...")
+    transcript = transcribe_audio(audio)
+
+    wer = compute_wer(text, transcript)
+    mos = wer_to_mos(wer)
+    duration = get_audio_duration(audio)
+
+    return TTSQualityReport(
+        input_text=text, voice=voice, model=model,
+        wer=round(wer, 4), transcript=transcript,
+        audio_duration_s=round(duration, 2),
+        chars_per_second=round(len(text) / duration, 1),
+        approx_mos=round(mos, 2)
+    )
+
+# Run evaluation across all voices
+test_text = "The pharmaceutical company achieved unprecedented results."
+for voice in ["alloy", "nova", "onyx"]:
+    report = evaluate_tts(test_text, voice=voice)
+    print(f"{voice}: WER={report.wer:.1%} MOS≈{report.approx_mos}")`,
+   complexity:'O(V) where V = voices tested; each evaluation = 2 API calls (TTS + STT); runtime ~2-4s per voice'
+  }
+]
+};
+
+const TRICKY={
+3:[
+  {q:'Is higher quality TTS always worth the extra cost?',
+   a:'No — it depends on the use case. Higher quality models (tts-1-hd, ElevenLabs Multilingual v2) are 2-5x more expensive and slower. For real-time chatbots, the latency cost of HD models often hurts UX more than the quality helps. Standard models are indistinguishable in noisy environments (phone calls, earbuds at moderate volume). Invest in HD quality for: brand voice in marketing content, audiobooks, accessibility features where clarity is critical. Use fast/standard for: chatbots, notifications, internal tools. The best strategy is A/B testing with real users, not assuming premium always wins.'},
+  {q:'Can TTS APIs handle all languages equally well?',
+   a:'No — quality varies dramatically by language. English, Spanish, French, and German are tier-1 and have excellent quality across all providers. Languages like Arabic, Hindi, Mandarin, and Japanese are strong in Google/Azure but weaker in OpenAI TTS. Rarer languages (Swahili, Gujarati) may only be available in lower-quality standard voices. ElevenLabs Multilingual v2 handles 29 languages well but can struggle with tonal languages like Thai. Always test with native speakers before deploying multilingual TTS — automated WER testing misses prosody and naturalness issues. Never assume a provider\'s "29 languages supported" means broadcast-quality in all 29.'},
+  {q:'Does streaming TTS always reduce perceived latency?',
+   a:'Not always. Streaming reduces time-to-first-audio (TTFA) but adds complexity that can introduce new latency sources. If your audio player buffers too aggressively, users hear nothing until the buffer fills — worse than non-streaming. Browser MediaSource API requires careful SourceBuffer management; bugs cause choppy or delayed playback. Opus streaming with small chunks can stutter on poor connections. For short responses (<5 words), full synthesis may finish so quickly that streaming overhead negates the benefit. Streaming helps most for responses >3 sentences where the TTFA improvement (200-400ms) is meaningful. Always profile with real network conditions.'}
+],
+4:[
+  {q:'Is voice cloning legal and ethical for all use cases?',
+   a:'No — voice cloning has significant legal and ethical risks that vary by jurisdiction. Legal issues: Right of Publicity laws (US, EU) protect a person\'s voice likeness; California\'s AB 2602 restricts AI voice in contracts without explicit consent; GDPR treats voice as biometric data. Ethical issues: impersonation risk, non-consensual content creation, deepfake fraud potential. Even with consent, context matters — consent for a podcast doesn\'t extend to adult content or political endorsements. Best practices: always obtain written, specific, revocable consent; disclose AI-generated voice to end users; implement C2PA watermarking; store consent records; audit usage regularly. The technology is not inherently unethical — the deployment context determines legitimacy.'},
+  {q:'Can you replace a human voice actor entirely with TTS for commercial use?',
+   a:'Technically yes, but practically and ethically it\'s complex. For original characters or generic voices: TTS is fully viable and legal. For cloning a real person\'s voice: requires explicit commercial license and raises legal liability. SAG-AFTRA (US actors union) has negotiated protections against AI voice replacement — commercial productions using union talent must comply. Quality gap: for scripted narratives requiring emotional range (audiobooks, games, films), top human voice actors still outperform TTS for many buyers and listeners. TTS excels at: notifications, documentation, accessibility tools, chatbots, real-time synthesis. The economic reality: TTS is replacing certain commercial voice work (IVR, e-learning narration) while premium character work remains human-dominated. Always check union agreements and local laws before deploying.'},
+  {q:'Will WebSpeech API replace cloud TTS APIs?',
+   a:'Unlikely for professional use. WebSpeech API has real advantages: free, no API key, works offline, zero latency. But it has critical limitations: quality varies wildly by OS/browser (Windows sounds robotic, macOS sounds better); no voice consistency across users\' devices; no custom or cloned voices; limited prosody control; no streaming API; availability inconsistent (some browsers restrict it). Cloud TTS advantages that WebSpeech can\'t match: consistent cross-platform voice identity, voice cloning, premium neural quality, fine-grained control, SLA guarantees. Hybrid strategy works well: use WebSpeech for non-critical low-latency responses (typing confirmations, brief status), cloud TTS for brand voice and important content. Web browsers adding better neural voices (Safari on macOS) narrows the gap, but cloud APIs will remain superior for production voice products.'}
+]
+};
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){const total=Object.values(QA).flat().length;const pct=total?Math.round(done.length/total*100):0;document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();const c=document.getElementById('card-'+id);if(c)c.classList.toggle('done-card',done.includes(id));renderStats();}
+function toggleBk(id){const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();const btn=document.getElementById('bk-'+id);if(btn)btn.classList.toggle('on',bkd.includes(id));}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+function renderQA(lvl){return (QA[lvl]||[]).map((item,i)=>{const isDone=done.includes(item.id);const isBk=bkd.includes(item.id);const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';return `<div class="card${isDone?' done-card':''}" id="card-${item.id}"><div class="card-hd" onclick="toggleQ('${item.id}')"><span class="q-num">${i+1}${item.imp?'★':''}</span><span class="q-text">${item.q}</span><input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')"><button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div></div>`;}).join('');}
+function renderCoding(lvl){return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}"><div class="card-hd" onclick="toggleCP('${item.id}')"><span class="q-num">${i+1}</span><span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.desc}</div><div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}</div></div>`).join('');}
+function renderTricky(lvl){return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card"><div class="card-hd" onclick="this.parentElement.classList.toggle('open')"><span class="q-num">${i+1}⚡</span><span class="q-text">${item.q}</span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div></div></div>`).join('');}
+function switchTab(t){curTab=t;renderPage();}
+function go(lvl){curLvl=lvl;document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));renderPage();}
+function renderPage(){const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};const tabs=`<div class="tabs"><button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button><button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}</div>`;let body='';if(curTab==='qa')body=renderQA(curLvl);else if(curTab==='code')body=renderCoding(curLvl);else if(curTab==='tricky')body=renderTricky(curLvl);document.getElementById('cont').innerHTML=`<h2 class="sec-title">TTS API — ${names[curLvl]}</h2>${tabs}${body}`;renderStats();}
+function resetProg(){if(confirm('Reset all TTS API progress?')){done=[];bkd=[];saveDone();saveBk();renderPage();}}
+(function init(){renderStats();go(1);})();
+</script>
+</body>
+</html>

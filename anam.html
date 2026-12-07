@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anam AI Avatars Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf2f8;--sb:#500724;--acc:#ec4899;--txt:#3b0764;--card:#fff;--brd:#fbcfe8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#fdf4ff;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🎭 Anam AI Avatars</h1>
+  <a class="back" href="tts.html">← TTS API</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'anam1_1',q:'What is Anam AI?',a:'Anam AI is a platform for building interactive AI-powered digital avatars — photorealistic or stylized virtual humans that can see, hear, and speak in real time. They combine facial animation, voice synthesis, lip-sync, and LLM conversation into a single SDK.\n\nCore capabilities:\n- Real-time video streaming of a talking avatar\n- Two-way audio (mic input → LLM → TTS → avatar lip-sync)\n- Customizable persona and voice\n- Low-latency WebRTC-based delivery\n- REST API and JavaScript SDK\n\nUse cases: customer support agents, virtual receptionists, e-learning tutors, healthcare intake, interactive product demos, digital companions.',imp:true,followup:[{q:'What makes Anam different from a simple chatbot?',a:'A chatbot is text/audio only. Anam provides a visual embodiment — a human-like face that makes eye contact, shows expressions, and speaks with synchronized lip movements. This dramatically improves perceived engagement and trust in human-computer interaction studies. The visual channel adds a social presence that plain chatbots lack.'},{q:'What technology does Anam use under the hood?',a:'Anam uses WebRTC for real-time video/audio streaming between servers and the browser, neural rendering for avatar animation, neural TTS (ElevenLabs or similar) for voice, Whisper-class ASR for speech recognition, and integration with LLMs (GPT-4, Gemini, Claude) for conversation. The WebRTC stack ensures sub-500ms audio-visual latency.'}]},
+{id:'anam1_2',q:'What is the Anam SDK and how do you get started?',a:'The Anam SDK is a JavaScript library for embedding interactive AI avatars in web applications.\n\nSetup:\n1. Get an API key at anam.ai\n2. Install: npm install @anam-ai/js-sdk\n3. Initialize and stream:\n\n```js\nimport { createClient } from "@anam-ai/js-sdk";\n\nconst client = createClient("YOUR_API_KEY", {\n  personaId: "YOUR_PERSONA_ID"\n});\n\nawait client.streamToVideoAndAudioElements(\n  document.getElementById("video"),\n  document.getElementById("audio")\n);\n```\n\n4. The avatar starts streaming and listening to the user\'s microphone automatically.',imp:true,followup:[{q:'What is a Persona in Anam?',a:'A Persona is a pre-configured avatar identity — it bundles together the avatar appearance (which 3D character/face), the voice (TTS voice ID), and the system-level personality description. You create Personas in the Anam dashboard and reference them by personaId. Multiple Personas let you offer different avatar personalities in one app.'},{q:'Do you need to host the avatar yourself?',a:'No. Anam\'s infrastructure handles all compute: avatar rendering, TTS, ASR, and LLM calls happen server-side. You only embed a lightweight JS SDK client that receives WebRTC streams. This means no GPU required on your side, no rendering costs — you pay Anam\'s usage-based pricing.'}]},
+{id:'anam1_3',q:'What is WebRTC and why does Anam use it?',a:'WebRTC (Web Real-Time Communication) is an open standard for real-time audio, video, and data communication directly between browsers and servers without plugins.\n\nKey concepts:\n- Peer connection: encrypted media channel between client and Anam server\n- ICE / STUN / TURN: protocols for NAT traversal (connecting through firewalls)\n- SDP (Session Description Protocol): negotiates codecs and connection parameters\n- MediaStream: live audio/video track fed into <video> element\n\nWhy Anam uses WebRTC:\n- Sub-200ms latency for video frames\n- Adaptive bitrate (automatically adjusts quality to network conditions)\n- Built into all modern browsers — no plugin install\n- End-to-end encryption (DTLS/SRTP)\n- Handles packet loss gracefully (better than HLS/DASH for live interaction)',followup:[{q:'What is signaling in WebRTC?',a:'WebRTC peers need to exchange connection metadata (SDP offer/answer, ICE candidates) before the media stream starts — this is called signaling. Anam handles signaling server-side. As a developer, you call streamToVideoAndAudioElements() and the SDK manages the signaling handshake automatically.'},{q:'What is adaptive bitrate streaming?',a:'WebRTC automatically adjusts the video quality (bitrate/resolution) based on available bandwidth. On a fast connection you get HD; on a slow connection it drops to lower resolution to maintain smooth playback. For avatars this means fluid motion even on 3G. This is preferable to fixed-quality streams that buffer when bandwidth drops.'}]},
+{id:'anam1_4',q:'What is lip-sync and how does it work in AI avatars?',a:'Lip-sync (lip synchronization) aligns the avatar\'s mouth movements precisely with the audio being spoken, creating the illusion of natural speech.\n\nHow it works in Anam:\n1. TTS generates audio (ElevenLabs or similar)\n2. Audio is analyzed phoneme-by-phoneme (phonemes = individual speech sounds)\n3. Each phoneme maps to a viseme (a visual mouth shape/pose)\n4. The avatar\'s facial rig interpolates between viseme poses in sync with the audio timeline\n5. Head movement, eye blinks, and micro-expressions add realism\n\nNeural approaches: modern systems train neural networks (like NVIDIA Audio2Face) end-to-end from (audio → facial landmarks), producing more natural movement than rule-based phoneme-viseme tables.\n\nQuality factors: audio clarity, language/accent accuracy, rendering resolution.',followup:[{q:'What is a viseme?',a:'A viseme is the visual representation of a phoneme — the mouth/jaw/lip shape produced when speaking a sound. English has about 15-20 distinct viseme shapes. For example: open mouth for /a/, rounded lips for /o/, teeth together for /s/. Mapping phonemes to visemes is the core of rule-based lip-sync. Neural approaches skip this and directly predict facial parameters from audio waveform.'},{q:'What is blend shape animation?',a:'Blend shapes (morph targets) are pre-sculpted 3D facial poses (e.g., "mouth open", "left smile", "brow raise"). The animation system linearly blends between these shapes with weights between 0 and 1. For lip-sync, the viseme system sets blend shape weights per frame. Blend shapes are efficient on GPU and are the standard technique in real-time 3D character animation.'}]},
+{id:'anam1_5',q:'What are the main components of a real-time AI avatar system?',a:'A full real-time AI avatar pipeline:\n\n1. User Input:\n   - Microphone → WebRTC audio stream to server\n   - Text input (alternative to voice)\n\n2. Speech Recognition (ASR):\n   - Convert audio to text in real time (Whisper, Deepgram, Google STT)\n   - Interim results enable early response triggering\n\n3. LLM Conversation:\n   - User text → LLM (GPT-4, Gemini, Claude) → response text\n   - Streaming: first tokens available in ~200-500ms\n\n4. Text-to-Speech (TTS):\n   - Response text → audio waveform (ElevenLabs, OpenAI TTS)\n   - Streaming TTS: generate audio while LLM is still producing tokens\n\n5. Avatar Rendering + Lip-Sync:\n   - Audio → viseme sequence → animate 3D face\n   - Add expressions, head motion, eye contact\n\n6. Delivery:\n   - WebRTC stream video+audio back to client browser\n   - Latency target: <500ms end-to-end (spoken word to avatar speaking)',imp:true,followup:[{q:'What is the most latency-sensitive step in the pipeline?',a:'The LLM step (200-800ms TTFT) is typically the bottleneck. Mitigations: use fast models (GPT-4o-mini, Gemini Flash), stream LLM tokens directly to TTS (don\'t wait for full response), use speculative prefill, and cache common responses. Streaming TTS overlaps LLM generation with audio synthesis, cutting perceived latency significantly.'},{q:'What is barge-in handling?',a:'Barge-in means the user interrupts the avatar while it is speaking. The system must: detect the interrupt (VAD — Voice Activity Detection on user mic), immediately stop avatar audio and animation, cancel the remaining LLM/TTS pipeline, and start a new turn. Without barge-in, the avatar talks over the user, which is jarring. Good barge-in handling is essential for natural conversation.'}]},
+{id:'anam1_6',q:'How do you handle user microphone permissions in a web app?',a:'Web apps must explicitly request microphone access via the MediaDevices API:\n\n```js\nasync function requestMic() {\n  try {\n    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });\n    return stream;\n  } catch (err) {\n    if (err.name === "NotAllowedError") {\n      // User denied permission\n      showUI("Please allow microphone access in browser settings");\n    } else if (err.name === "NotFoundError") {\n      showUI("No microphone found");\n    } else {\n      console.error("Mic error:", err);\n    }\n    return null;\n  }\n}\n```\n\nBest practices:\n- Request permissions only when the user clicks "Start conversation" (not on page load)\n- Explain why the mic is needed before the browser prompt\n- Provide a text-input fallback for users who deny mic access\n- On iOS Safari, permissions must be triggered by a direct user gesture (button click)',followup:[{q:'How do you check mic permission state without requesting it?',a:'Use the Permissions API: const { state } = await navigator.permissions.query({ name: "microphone" }). States: "granted" (can use without prompt), "denied" (blocked), "prompt" (will ask). Check this on page load to show appropriate UI — e.g., a "Grant microphone access" button if denied, or proceed directly if granted.'},{q:'What is VAD (Voice Activity Detection)?',a:'VAD detects whether audio contains speech or silence/background noise. Used to: (1) automatically start speech recognition when the user starts talking (instead of holding a push-to-talk button), (2) stop capturing when the user stops, (3) implement barge-in detection. Web SDK: use a WebAudio API AnalyserNode to monitor audio levels, or a dedicated library like rnnoise or @ricky0123/vad-web.'}]},
+{id:'anam1_7',q:'What are personas and how do you configure them?',a:'In Anam, a Persona defines the complete identity of an avatar:\n\nPersona properties (configured via dashboard or API):\n- Avatar appearance: which character model (photorealistic human, animated, etc.)\n- Voice: TTS voice ID (e.g., ElevenLabs voice)\n- Name: the avatar\'s display name ("Aria", "Max")\n- System prompt / personality: LLM system instruction defining behavior, role, knowledge\n- Background: virtual environment behind the avatar\n\nCreate/update via REST API:\n```js\nconst persona = await fetch("https://api.anam.ai/v1/personas", {\n  method: "POST",\n  headers: { "Authorization": `Bearer ${API_KEY}`, "Content-Type": "application/json" },\n  body: JSON.stringify({\n    name: "Aria",\n    personaId: "aria-support",\n    systemPrompt: "You are Aria, a friendly customer support agent for Acme Corp. Help users with product questions. Never discuss competitor products.",\n    voice: "en-US-AriaNeural"\n  })\n}).then(r => r.json());\n```',followup:[{q:'Can you have multiple personas in one app?',a:'Yes — you can offer persona selection in your UI (e.g., "Choose your assistant" with different avatar faces/personalities) and pass the selected personaId to createClient(). Useful for: different languages (each locale gets a native-language persona), different departments (sales vs support), or different communication styles.'},{q:'Can the persona\'s system prompt be changed at runtime?',a:'Yes — when creating a session, you can pass runtime overrides to the system prompt to inject user-specific context (name, account tier, recent orders) without updating the base persona: createClient(key, { personaId, systemPromptOverride: `User: ${userName}, Account: Premium` }). Keep the base persona prompt general; inject per-session context dynamically.'}]},
+{id:'anam1_8',q:'What is a session in Anam AI?',a:'A session is a single interactive conversation instance with an avatar. Each session:\n- Has a unique session ID\n- Maintains conversation history for context\n- Runs on dedicated compute for the duration\n- Ends when stopSession() is called or times out after inactivity\n\nSession lifecycle:\n```js\n// Start session\nconst client = createClient(API_KEY, { personaId: "aria-support" });\nawait client.streamToVideoAndAudioElements(videoEl, audioEl);\n\n// Mid-session: send a text message programmatically\nawait client.sendDataMessage("User just upgraded to Premium plan");\n\n// End session\nawait client.stopSession();\n```\n\nBest practices:\n- Always call stopSession() when done — leaves resources running otherwise\n- One session per concurrent user\n- Store session ID server-side for logging and analytics\n- Handle page unload: window.addEventListener("beforeunload", () => client.stopSession())',followup:[{q:'How do you handle session timeouts?',a:'Sessions auto-expire after a configurable inactivity period (typically 30-60 seconds of silence). Listen for the client "sessionEnded" event and show a "Reconnect" UI. For long-running kiosk applications, send periodic keep-alive messages or restart the session proactively before timeout.'},{q:'Can multiple users share one session?',a:'No — sessions are 1:1 (one conversation per user). For multi-user scenarios (e.g., a webinar where the avatar talks to many viewers), use a broadcast mode where the avatar speaks pre-scripted content and viewer microphones are muted. Anam\'s standard SDK is designed for 1:1 conversations.'}]}
+],
+2:[
+{id:'anam2_1',q:'How do you integrate Anam in a React application?',a:'Anam provides a React package for clean component-based integration:\n\n```jsx\n// npm install @anam-ai/js-sdk\nimport { createClient } from "@anam-ai/js-sdk";\nimport { useRef, useEffect, useState } from "react";\n\nexport function AvatarChat({ personaId }) {\n  const videoRef = useRef(null);\n  const audioRef = useRef(null);\n  const clientRef = useRef(null);\n  const [status, setStatus] = useState("idle");\n\n  async function startSession() {\n    setStatus("connecting");\n    const client = createClient(import.meta.env.VITE_ANAM_API_KEY, { personaId });\n    clientRef.current = client;\n\n    client.addListener("CONNECTION_ESTABLISHED", () => setStatus("live"));\n    client.addListener("SESSION_ENDED", () => setStatus("idle"));\n    client.addListener("MESSAGE_RECEIVED", ({ text }) => console.log("Avatar said:", text));\n\n    await client.streamToVideoAndAudioElements(videoRef.current, audioRef.current);\n  }\n\n  async function endSession() {\n    await clientRef.current?.stopSession();\n    clientRef.current = null;\n    setStatus("idle");\n  }\n\n  useEffect(() => { return () => { clientRef.current?.stopSession(); }; }, []);\n\n  return (\n    <div>\n      <video ref={videoRef} autoPlay playsInline style={{width:"640px",borderRadius:"12px"}} />\n      <audio ref={audioRef} autoPlay />\n      <div>Status: {status}</div>\n      {status === "idle" ?\n        <button onClick={startSession}>Start Chat</button> :\n        <button onClick={endSession}>End</button>}\n    </div>\n  );\n}\n```',imp:true,followup:[{q:'Why use useRef instead of useState for the client?',a:'The Anam client is a mutable object that should not trigger re-renders when it changes. useRef holds the client reference across renders without causing re-renders when assigned. useState would cause an unnecessary re-render every time you set/clear the client, which could interrupt the streaming session.'},{q:'How do you handle the autoplay policy in browsers?',a:'Browsers block autoplay of media with sound unless the user has interacted with the page. For the avatar audio to play automatically, always start the session from a direct user gesture (button click). If you try to start the stream on page load, browsers will block audio autoplay and the user will see a silent avatar. The video-only stream can autoplay if muted.'}]},
+{id:'anam2_2',q:'How do you inject dynamic context into an avatar session?',a:'You can inject user-specific context mid-session using sendDataMessage():\n\n```js\n// Inject context before the user starts talking\nawait client.sendDataMessage(\n  `User profile: { name: "${user.name}", plan: "${user.plan}", lastOrder: "${user.lastOrder}" }. ` +\n  "Greet the user by name and reference their recent order if they ask about it."\n);\n\n// Inject a CRM note when an event occurs\nfunction onOrderStatusChange(order) {\n  client.sendDataMessage(\n    `[SYSTEM UPDATE] Order ${order.id} status changed to: ${order.status}. ` +\n    "If the user asks about their order, mention this update."\n  );\n}\n```\n\nAlternatively, inject context into the persona\'s system prompt override at session creation:\n```js\nconst client = createClient(key, {\n  personaId,\n  systemPromptOverride: `Today\'s promotions: 20% off on all laptops. User\'s loyalty tier: Gold.`\n});\n```\n\nUse session creation for static context (profile, permissions) and sendDataMessage() for dynamic runtime events.',followup:[{q:'Can the avatar remember context across sessions?',a:'Not natively — Anam sessions are stateless. For persistent memory: store a conversation summary in your database when each session ends, and inject it into the next session\'s system prompt: systemPromptOverride: `Previous conversation summary: ${summary}`. Build a "memory service" that maintains key facts about each user and injects them into every new session.'},{q:'What is the character limit for data messages?',a:'Data messages are injected as text into the LLM context, so they consume tokens. Keep them concise — a few hundred tokens max. Avoid injecting entire documents; instead inject a summary or the most relevant facts. Very long injections push earlier conversation history out of the context window.'}]},
+{id:'anam2_3',q:'How do you customize the avatar\'s appearance?',a:'Avatar customization levels:\n\n1. Persona selection: choose from Anam\'s library of pre-built characters (photorealistic humans, stylized)\n2. Voice customization: assign any ElevenLabs or supported TTS voice\n3. Background: select a virtual environment (office, studio, outdoor, custom image)\n4. Branding: overlay a logo, adjust UI chrome colors around the avatar\n\nCustom avatars (Enterprise):\n- Upload your own 3D avatar model (must be compatible format)\n- Or commission a custom photorealistic avatar based on a photo\n- Apply custom clothing, accessories via avatar configuration\n\nRuntime styling:\n```js\nconst client = createClient(key, {\n  personaId: "custom-brand-avatar",\n  avatarSettings: {\n    backgroundColor: "#1a1a2e",\n    cropToHead: true        // show only head/shoulders\n  }\n});\n```',followup:[{q:'Can you use a custom voice with Anam?',a:'Yes — Anam integrates with ElevenLabs, so you can use any ElevenLabs voice including cloned voices (requires ElevenLabs Pro plan). Configure the voice ID in your Persona. For enterprise, Anam also supports custom TTS integrations. Having a branded voice that matches your brand identity significantly improves avatar personality consistency.'},{q:'What aspect ratio and size should the avatar video be?',a:'Standard avatar output is 9:16 (portrait) or 16:9 (landscape) at 720p or 1080p. For web embedding, 400×600px portrait works well for a sidebar chat widget. For full-screen kiosk, 1080×1920. The CSS borderRadius and responsive sizing are your responsibility — Anam delivers a raw video stream that you style in HTML/CSS.'}]},
+{id:'anam2_4',q:'How does the avatar handle different languages?',a:'Anam supports multilingual conversations through:\n\n1. ASR language detection: auto-detects user\'s spoken language or you specify it\n2. LLM: modern LLMs (GPT-4, Gemini) handle 50+ languages natively\n3. TTS voices: configure a locale-appropriate voice per language\n\nMultilingual persona strategy:\n```js\n// Detect user language from browser or profile\nconst lang = navigator.language.split("-")[0];  // "en", "fr", "es"\n\nconst personaMap = {\n  en: "aria-en",\n  fr: "aria-fr",\n  es: "aria-es"\n};\n\nconst client = createClient(key, {\n  personaId: personaMap[lang] ?? "aria-en",\n  systemPromptOverride: `Always respond in ${lang} language.`\n});\n```\n\nEach language persona has the matching voice, ensuring native-language pronunciation.',followup:[{q:'How do you handle code-switching (mixing languages)?',a:'Code-switching (e.g., Spanish with English tech terms) is handled best by configuring the LLM to respond in the primary language but allow domain-specific terms in English: "Respond in Spanish. Technical terms like API, SDK, dashboard may remain in English." Modern TTS voices handle mixed-language output reasonably well, though it is less natural than pure-language responses.'},{q:'What is the latency impact of multilingual TTS?',a:'Neural TTS latency is similar across languages for major languages (English, Spanish, French, German) — typically 200-500ms for first audio chunk. Less-supported languages may have fewer available voices or higher latency. Always benchmark your specific language/voice combination. Streaming TTS (generate audio as text arrives) minimizes perceived latency for all languages.'}]},
+{id:'anam2_5',q:'How do you log and monitor avatar sessions?',a:'Monitoring is essential for quality assurance and debugging:\n\n```js\nconst client = createClient(key, { personaId });\n\n// Log all events\nconst EVENTS = ["CONNECTION_ESTABLISHED","SESSION_ENDED","MESSAGE_RECEIVED",\n                "INPUT_AUDIO_STREAM_STARTED","INPUT_AUDIO_STREAM_STOPPED"];\nEVENTS.forEach(e => client.addListener(e, data =>\n  console.log(new Date().toISOString(), e, data)\n));\n\n// Track session metrics\nlet sessionStart;\nclient.addListener("CONNECTION_ESTABLISHED", () => { sessionStart = Date.now(); });\nclient.addListener("SESSION_ENDED", () => {\n  const duration = Date.now() - sessionStart;\n  analytics.track("avatar_session", {\n    duration, personaId, userId: currentUser.id\n  });\n});\n\n// Capture conversation for review\nconst transcript = [];\nclient.addListener("MESSAGE_RECEIVED", ({ text, role }) => {\n  transcript.push({ role, text, ts: Date.now() });\n});\n```\n\nServer-side: Anam provides session logs via dashboard. For compliance (HIPAA, GDPR), configure data retention policies.',followup:[{q:'What metrics should you track for avatar performance?',a:'Session metrics: session start rate (users who clicked Start / unique visitors), completion rate (ended naturally vs dropped), average duration, turn count. Quality metrics: response latency (time between user stops speaking → avatar starts), interrupt rate (how often users barge in), retry rate (session restart). Business: conversion rate (chat → action), CSAT from post-session survey.'},{q:'How do you debug a session where the avatar is not responding?',a:'Check in order: (1) Confirm API key and personaId are correct (network tab → 401/404?), (2) Check microphone permissions (browser permissions panel), (3) Check WebRTC connection (ICE failures in browser console), (4) Listen for client events — is CONNECTION_ESTABLISHED firing? (5) Check Anam dashboard session logs for server-side errors, (6) Test with Anam\'s example app to isolate if issue is in your code or the platform.'}]},
+{id:'anam2_6',q:'How do you embed an avatar in a customer support widget?',a:'Pattern for a floating support widget:\n\n```html\n<!-- Floating button + expandable chat widget -->\n<button id="chat-fab" style="position:fixed;bottom:24px;right:24px;z-index:999;\n  width:60px;height:60px;border-radius:50%;background:#ec4899;border:none;\n  color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)"\n  onclick="toggleWidget()">🤖</button>\n\n<div id="chat-widget" style="position:fixed;bottom:96px;right:24px;width:360px;\n  height:500px;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15);\n  display:none;z-index:998">\n  <video id="avatar-video" autoplay playsinline\n    style="width:100%;height:100%;object-fit:cover"></video>\n  <audio id="avatar-audio" autoplay></audio>\n  <button onclick="endChat()" style="position:absolute;top:8px;right:8px;\n    background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;\n    width:32px;height:32px;cursor:pointer">✕</button>\n</div>\n```\n\n```js\nlet client = null;\nasync function toggleWidget() {\n  const widget = document.getElementById("chat-widget");\n  if (widget.style.display === "none") {\n    widget.style.display = "block";\n    client = createClient(KEY, { personaId: "support-aria" });\n    await client.streamToVideoAndAudioElements(\n      document.getElementById("avatar-video"),\n      document.getElementById("avatar-audio")\n    );\n  } else endChat();\n}\nasync function endChat() {\n  await client?.stopSession(); client = null;\n  document.getElementById("chat-widget").style.display = "none";\n}\n```',followup:[{q:'How do you show a loading state while the avatar connects?',a:'Show a spinner or placeholder image in the video element while the connection establishes. Listen for the CONNECTION_ESTABLISHED event to hide the spinner. Set the video element background to a still image (a screenshot of the avatar\'s idle face) while loading — this reduces the jarring blank-then-avatar transition. Typical connection time is 1-3 seconds.'},{q:'Should the avatar start immediately or wait for user to click Start?',a:'Best practice: show the avatar visually (idle/static) immediately so users know it exists, then start the full interactive session when they click "Start Conversation." This avoids burning session time and microphone permission prompts when users are just browsing. Use an onClick handler on a prominent CTA button to trigger the session start.'}]},
+{id:'anam2_7',q:'How does speech recognition work in Anam?',a:'Anam handles ASR (Automatic Speech Recognition) server-side:\n\n1. User\'s microphone audio streams via WebRTC to Anam servers\n2. ASR model (Whisper-class or Deepgram) transcribes audio to text in real time\n3. End-of-turn detection: VAD + pause detection determines when the user has finished speaking\n4. Transcript is passed to the LLM to generate a response\n\nWhat this means for developers:\n- You don\'t manage ASR directly — it\'s part of the session pipeline\n- The SDK emits events when user speech starts/stops\n- For text-only input (no mic): use client.talk(text) to inject text as if the user said it\n\n```js\n// Text injection (bypass microphone)\nawait client.talk("What are your business hours?");\n// Avatar responds as if the user asked via voice\n```\n\nThis is useful for: accessibility (keyboard users), testing, and hybrid text+voice interfaces.',followup:[{q:'What is end-of-turn detection?',a:'End-of-turn detection decides when the user has stopped speaking and the system should respond. Too aggressive = interrupts the user mid-sentence. Too conservative = long silence before the avatar responds. Approaches: silence duration threshold (respond after 500-700ms of silence), VAD probability (respond when VAD drops below threshold for N consecutive frames), semantic completeness (use LLM to judge if the utterance is complete). Anam handles this server-side.'},{q:'How do you handle noisy environments?',a:'Anam\'s server-side ASR handles moderate background noise well (similar to Whisper\'s robustness). For very noisy environments: add a noise suppression preprocessing step client-side using WebAudio API + rnnoise (open-source noise suppressor), or use the Krisp SDK for professional-grade noise cancellation. These process audio before sending to WebRTC.'}]},
+{id:'anam2_8',q:'What events does the Anam SDK emit?',a:'The SDK is event-driven — subscribe to lifecycle and conversation events:\n\n```js\n// Connection events\nclient.addListener("CONNECTION_ESTABLISHED", () => { /* session live */ });\nclient.addListener("SESSION_ENDED", ({ reason }) => { /* cleanup */ });\nclient.addListener("CONNECTION_STATE_CHANGED", ({ state }) => console.log(state));\n\n// Audio events (user speaking)\nclient.addListener("INPUT_AUDIO_STREAM_STARTED", () => { /* user started talking */ });\nclient.addListener("INPUT_AUDIO_STREAM_STOPPED", () => { /* user stopped */ });\n\n// Message events\nclient.addListener("MESSAGE_RECEIVED", ({ text, role }) => {\n  if (role === "assistant") console.log("Avatar:", text);\n  if (role === "user") console.log("User transcript:", text);\n});\n\n// Error events\nclient.addListener("ERROR", ({ message, code }) => {\n  console.error("Anam error:", code, message);\n});\n\n// Remove listener\nclient.removeListener("MESSAGE_RECEIVED", handler);\n```\n\nUse events for: updating transcript UI, tracking analytics, showing "avatar is thinking" indicators, managing barge-in UI.',followup:[{q:'How do you show a "typing indicator" while the avatar is thinking?',a:'Listen for user speech stop (INPUT_AUDIO_STREAM_STOPPED) — this is when processing starts. Show a "thinking..." animation until MESSAGE_RECEIVED fires or the avatar starts speaking. The gap between speech stop and avatar response start is the pipeline latency (ASR + LLM + TTS + lip-sync) — typically 500ms-2s.'},{q:'Can you pause the avatar mid-speech?',a:'Call client.interrupt() to immediately stop the avatar\'s current speech. This is used to implement manual barge-in (user presses interrupt button) or to inject an urgent system message. After interrupt(), the conversation context includes a note that the avatar was interrupted, and the LLM continues from that state on the next turn.'}]}
+],
+3:[
+{id:'anam3_1',q:'How do you build a secure Anam integration with server-side session tokens?',a:'Exposing your Anam API key in client-side code is a security risk. Use short-lived session tokens instead:\n\nBackend (creates session token):\n```js\n// POST /api/avatar/session-token\napp.post("/api/avatar/session-token", authenticate, async (req, res) => {\n  // Validate user is authorized for the requested persona\n  const { personaId } = req.body;\n  if (!allowedPersonas[req.user.role]?.includes(personaId)) {\n    return res.status(403).json({ error: "Not authorized for this persona" });\n  }\n\n  // Exchange API key for a short-lived session token\n  const response = await fetch("https://api.anam.ai/v1/auth/session-token", {\n    method: "POST",\n    headers: { "Authorization": `Bearer ${process.env.ANAM_API_KEY}`,\n                "Content-Type": "application/json" },\n    body: JSON.stringify({ personaId, userId: req.user.id,\n      metadata: { plan: req.user.plan } })\n  });\n  const { sessionToken } = await response.json();\n  res.json({ sessionToken });\n});\n```\n\nFrontend:\n```js\nconst { sessionToken } = await fetch("/api/avatar/session-token",\n  { method:"POST", body: JSON.stringify({ personaId }) }).then(r=>r.json());\nconst client = createClient(sessionToken, { personaId });\n```',imp:true,followup:[{q:'What is the difference between API key and session token auth?',a:'API keys are long-lived credentials — if leaked, an attacker can create unlimited sessions at your expense. Session tokens are short-lived (minutes to hours), scoped to a single session, and generated per-user request. Even if intercepted, they expire quickly. Session tokens also let you inject per-user metadata server-side without exposing user data to the client.'},{q:'How do you rate limit avatar sessions per user?',a:'Track session creation in Redis: increment a counter per userId per time window (e.g., 10 sessions per hour). Check the counter before issuing a session token — return 429 if exceeded. Also track active sessions: prevent a user from opening multiple concurrent sessions (each session runs on dedicated compute). Store session ID in Redis with expiry matching the max session duration.'}]},
+{id:'anam3_2',q:'How do you implement conversation memory across sessions?',a:'Anam sessions are stateless — build your own memory layer:\n\n```js\n// Memory service\nclass AvatarMemoryService {\n  constructor(db) { this.db = db; }\n\n  async loadContext(userId) {\n    const memory = await this.db.memories.findOne({ userId });\n    if (!memory) return "";\n    return `Previous interactions summary:\n- User\'s name: ${memory.name ?? "unknown"}\n- Key topics discussed: ${memory.topics.join(", ")}\n- Last session summary: ${memory.lastSummary}\n- Preferences: ${JSON.stringify(memory.preferences)}`;\n  }\n\n  async saveSession(userId, transcript) {\n    // Summarize with LLM\n    const summary = await summarizeWithLLM(transcript);\n    // Extract facts\n    const facts = await extractFacts(transcript);   // { name, preferences, topics }\n    await this.db.memories.updateOne(\n      { userId },\n      { $set: { lastSummary: summary, updatedAt: new Date() },\n        $addToSet: { topics: { $each: facts.topics } } },\n      { upsert: true }\n    );\n  }\n}\n\n// Use in session creation\nconst memory = await memoryService.loadContext(userId);\nconst client = createClient(token, {\n  personaId,\n  systemPromptOverride: memory\n});\n\n// Save on session end\nclient.addListener("SESSION_ENDED", () => {\n  memoryService.saveSession(userId, transcript);\n});\n```',followup:[{q:'What information is worth persisting across sessions?',a:'High-value memory: user name and pronouns, stated preferences (language, communication style), problem history (open tickets, previous issues resolved), key facts (account tier, product they use), and emotional context (frustrated last session → extra patience this session). Avoid persisting: conversation verbatim (too large), sensitive PII unless explicitly needed, or trivial small talk.'},{q:'How do you handle memory for GDPR compliance?',a:'Users have the right to access, correct, and delete their data. Implement: a "clear my history" button that calls db.memories.deleteOne({ userId }), data export (return memory JSON on request), explicit consent before collecting conversation data, and automatic expiry (delete memories older than 90 days unless user is active). Never send memory data to Anam\'s API without ensuring it is in scope for your DPA.'}]},
+{id:'anam3_3',q:'How do you handle accessibility in avatar applications?',a:'AI avatars must be accessible to users with disabilities:\n\nAudio/Visual alternatives:\n```js\n// Always show live transcript\nclient.addListener("MESSAGE_RECEIVED", ({ text, role }) => {\n  const transcript = document.getElementById("transcript");\n  transcript.innerHTML += `<p><strong>${role}:</strong> ${text}</p>`;\n  transcript.scrollTop = transcript.scrollHeight;\n});\n\n// Text input alternative to voice\ndocument.getElementById("text-input").addEventListener("keypress", async (e) => {\n  if (e.key === "Enter") {\n    await client.talk(e.target.value);\n    e.target.value = "";\n  }\n});\n```\n\nAccessibility checklist:\n- Live transcript panel (required for deaf/HoH users)\n- Keyboard-only navigation (all buttons reachable by Tab/Enter)\n- ARIA roles: role="log" on transcript, aria-live="polite"\n- Text-input fallback (for users who cannot use microphone)\n- Pause/resume avatar animation (for users with motion sensitivity)\n- Closed captions on the video element (use WebVTT from transcript)\n- Screen reader compatibility: announce avatar responses via aria-live',followup:[{q:'How do you add closed captions to the avatar video?',a:'Generate a WebVTT track dynamically from MESSAGE_RECEIVED events. Create a <track> element and update its src as new captions arrive, or use a custom overlay div that positions text over the video element (simpler for real-time). The overlay approach is more practical for live streaming: position a semitransparent text div at the bottom of the video element and update its textContent with the latest avatar utterance.'},{q:'What is WCAG compliance for AI avatar applications?',a:'WCAG 2.1 Level AA requires: captions for all live audio (1.2.4), audio description or transcript for video (1.2.5), sufficient color contrast (4.5:1 for text), all functionality accessible by keyboard (2.1.1), and no content that flashes more than 3 times/second (2.3.1 — relevant for avatar expressions). The transcript panel and text-input fallback address most audio/video WCAG requirements.'}]},
+{id:'anam3_4',q:'How do you implement A/B testing for avatar personas?',a:'Test different personas to optimize engagement and conversion:\n\n```js\n// Server-side A/B assignment\napp.get("/api/session-config", authenticate, async (req, res) => {\n  const userId = req.user.id;\n\n  // Consistent assignment: same user always gets same variant\n  const variant = hashUserId(userId) % 2 === 0 ? "A" : "B";\n\n  const config = {\n    A: { personaId: "aria-formal", voiceId: "professional-en",\n         systemPrompt: "Be formal and concise." },\n    B: { personaId: "aria-casual", voiceId: "friendly-en",\n         systemPrompt: "Be warm, friendly, and conversational." }\n  };\n\n  // Log assignment\n  await analytics.track({ userId, event: "avatar_variant_assigned", variant });\n\n  res.json({ variant, ...config[variant] });\n});\n\n// Track key outcomes per variant\nclient.addListener("SESSION_ENDED", ({ duration }) => {\n  analytics.track({ userId, event: "session_complete", variant, duration,\n    turns: transcript.length, converted: didUserConvert() });\n});\n```\n\nMetrics to compare: session duration, turn count, task completion rate, CSAT score, conversion rate.',followup:[{q:'What statistical significance do you need for avatar A/B tests?',a:'Standard threshold: p < 0.05 with 80% power. For a 10% conversion rate and 5% minimum detectable effect, you need ~3,000 sessions per variant (~6,000 total). Calculate sample size before starting — underpowered tests produce misleading results. Use a tool like Evan Miller\'s sample size calculator. Run tests for at least 2 weeks to capture weekly behavioral cycles.'},{q:'Can you test avatar appearance vs persona vs voice independently?',a:'For independent testing you need factorial design (all combinations) or sequential testing (fix one variable, test another). With 3 variables at 2 levels each = 8 combinations → need 8× the sample size. In practice, test one variable at a time (persona first, then voice), or test the highest-impact variable only. Persona/system prompt differences typically have larger effects than voice differences.'}]},
+{id:'anam3_5',q:'How do you handle emotion and sentiment in avatar responses?',a:'Build an emotionally aware avatar that adapts tone to user sentiment:\n\n```js\n// Classify user sentiment on each turn\nasync function classifySentiment(text) {\n  const r = await openai.chat.completions.create({\n    model: "gpt-4o-mini",\n    response_format: { type: "json_object" },\n    messages: [{\n      role: "user",\n      content: `Classify sentiment and emotion: "${text}". ` +\n        `Return JSON: { sentiment: "positive|negative|neutral", ` +\n        `emotion: "happy|frustrated|confused|sad|neutral", intensity: 1-5 }`\n    }]\n  });\n  return JSON.parse(r.choices[0].message.content);\n}\n\nclient.addListener("MESSAGE_RECEIVED", async ({ text, role }) => {\n  if (role !== "user") return;\n  const { sentiment, emotion, intensity } = await classifySentiment(text);\n\n  // Inject emotional context into next response\n  if (emotion === "frustrated" && intensity >= 3) {\n    client.sendDataMessage(\n      "[SYSTEM] User seems frustrated. Acknowledge their frustration, apologize, " +\n      "and focus on resolving their issue immediately. Be extra empathetic."\n    );\n  }\n\n  // Log for analytics\n  analytics.track({ event: "user_sentiment", emotion, intensity, userId });\n});\n```',followup:[{q:'Can the avatar show emotions through facial expressions?',a:'Anam supports expression parameters on some avatar models — you can trigger expressions like smile, concerned, or thinking via API calls. This allows the avatar to visually mirror the conversation tone: express concern when discussing a problem, smile when solving it. Check Anam\'s current API documentation for the specific expressions available per avatar model.'},{q:'What is the ethical consideration of emotion-adaptive avatars?',a:'Manipulative risk: an avatar that detects frustration and becomes extra agreeable could manipulate users into decisions they would not otherwise make. Principles: be transparent that it is an AI, do not exploit emotional state to push sales, escalate to human agents for high-distress users (not more AI empathy), and audit emotional adaptation logic for bias (e.g., different responses based on detected accent/language).'}]},
+{id:'anam3_6',q:'How do you integrate Anam with a CRM or ticketing system?',a:'Build an avatar that creates tickets and looks up customer data:\n\n```js\n// Define CRM tools for the LLM to call\nconst crmTools = [{\n  type: "function",\n  function: {\n    name: "create_support_ticket",\n    description: "Create a customer support ticket for the user\'s issue",\n    parameters: {\n      type: "object",\n      properties: {\n        subject: { type: "string" },\n        description: { type: "string" },\n        priority: { type: "string", enum: ["low","medium","high"] }\n      },\n      required: ["subject", "description"]\n    }\n  }\n}];\n\n// In your Anam persona system prompt:\nconst systemPrompt = `You are a support agent with access to CRM tools.\nWhen a user reports an issue, create a support ticket using create_support_ticket.\nAlways confirm the ticket number to the user.`;\n\n// Anam can be configured to call your webhook when function calls are made:\n// Configure function call webhook URL in Anam dashboard:\n// POST https://yourserver.com/api/anam-function-call\napp.post("/api/anam-function-call", async (req, res) => {\n  const { functionName, args, sessionId } = req.body;\n  if (functionName === "create_support_ticket") {\n    const ticket = await crm.tickets.create({ ...args, userId: sessions[sessionId].userId });\n    res.json({ ticketId: ticket.id, estimatedResolution: "2 business days" });\n  }\n});\n```',followup:[{q:'How do you handle handoff from avatar to human agent?',a:'Detect escalation triggers: sentiment analysis (high frustration), explicit request ("talk to a human"), failed resolution (3+ failed attempts), or topic outside avatar scope. Escalation flow: (1) avatar says "I\'m connecting you with a human agent," (2) end avatar session, (3) transfer conversation context (transcript + user profile) to agent platform (Zendesk, Intercom), (4) transition UI from avatar to live chat widget.'},{q:'Can the avatar make outbound calls or initiate conversations?',a:'Anam is primarily for inbound interactions (user opens widget → avatar responds). For outbound (avatar proactively contacts user), you would need to trigger the session from server-side and deliver it via a different channel (web push → user opens widget, or embed in email link). True outbound voice calling is a different product category (voice AI call platforms like Bland AI or Vapi).'}]},
+{id:'anam3_7',q:'How do you test and QA an Anam avatar integration?',a:'Testing strategy for avatar applications:\n\n1. Unit testing (no SDK):\n```js\n// Mock the Anam client\nconst mockClient = { \n  addListener: jest.fn(), \n  streamToVideoAndAudioElements: jest.fn().mockResolvedValue(),\n  stopSession: jest.fn(),\n  talk: jest.fn()\n};\njest.mock("@anam-ai/js-sdk", () => ({ createClient: () => mockClient }));\n// Test your component logic without real API calls\n```\n\n2. Integration testing:\n- Create a test persona with scripted responses\n- Verify CONNECTION_ESTABLISHED fires within timeout\n- Verify session ends cleanly on stopSession()\n\n3. Conversation quality testing:\n- Create a golden dataset of Q→expected_response pairs\n- Use an LLM judge to score actual vs expected responses\n- Regression test after persona system prompt changes\n\n4. Load testing:\n- Simulate concurrent sessions (check Anam plan limits)\n- Measure session init latency under load\n\n5. Device/browser testing:\n- Test on Chrome, Firefox, Safari (iOS), Edge\n- Test on mobile (mic permissions differ on iOS)',followup:[{q:'How do you test conversation flows that span multiple turns?',a:'Write end-to-end scenario tests: define a script of user inputs and expected avatar behaviors. Use client.talk(text) to inject text without real microphone. Automate: iterate through the script, send each user message, wait for MESSAGE_RECEIVED, compare to expected (with LLM-based fuzzy matching rather than exact string match). Store test transcripts for regression comparison.'},{q:'How do you handle flaky tests with real API calls?',a:'For non-critical tests, skip real API calls using mocks. For integration tests that must use the real API: set a generous timeout (30s+), retry flaky tests up to 3 times, use a dedicated test API key with separate rate limits, and tag these tests as "integration" so they run only in CI, not on every commit. Flakiness often indicates a network or service availability issue, not a code bug.'}]},
+{id:'anam3_8',q:'What are the latency components in a real-time avatar pipeline?',a:'Understanding each latency component helps you optimize the right bottleneck:\n\n| Component | Typical Range | Optimization |\n|-----------|---------------|--------------|\n| ASR (speech-to-text) | 100-300ms | Streaming ASR with interim results |\n| LLM TTFT | 200-800ms | Faster model (Flash vs Pro), streaming |\n| TTS first chunk | 150-400ms | Start TTS as first LLM tokens arrive |\n| Lip-sync computation | 50-150ms | Runs in parallel with TTS |\n| WebRTC delivery | 10-100ms | Edge nodes near user |\n| **Total perceived latency** | **~500-1500ms** | Pipeline parallelism is key |\n\nKey optimization: pipeline parallelism — don\'t wait for the full LLM response before starting TTS. Start TTS on the first sentence boundary (~50 tokens), and start lip-sync as TTS audio arrives. This cuts perceived latency from 1500ms to ~600ms.\n\nMonitor: measure each component with server-side timing, not just end-to-end. The bottleneck changes with model load and network conditions.',followup:[{q:'What is first token latency vs end-to-end latency?',a:'First Token Time (TTFT): time from sending the prompt to receiving the first output token from the LLM — this is what determines when TTS can start. End-to-end latency: time from user stops speaking to avatar starts speaking — includes ASR + LLM TTFT + TTS first chunk + lip-sync. For conversational feel, TTFT < 300ms is the target. Use streaming everywhere to minimize end-to-end latency.'},{q:'How do edge servers help avatar latency?',a:'WebRTC media servers (TURN/media relay) placed close to the user reduce network RTT. Anam\'s infrastructure uses distributed PoPs (Points of Presence) to route media through the nearest server. For enterprise deployments in specific regions (e.g., EU-only for data residency), Anam can configure regional endpoints. Users in the same region as a PoP typically experience <50ms WebRTC latency.'}]}
+],
+4:[
+{id:'anam4_1',q:'How do you build a production-grade avatar service with fault tolerance?',a:'Production architecture for a reliable avatar service:\n\n```\n[User Browser]\n  → [Load Balancer]\n    → [Session Token API] (Node.js)\n      → [Anam REST API]\n    → [WebRTC Media] (Anam infrastructure)\n    → [Memory Service] (Redis + MongoDB)\n    → [Analytics] (Kafka → ClickHouse)\n```\n\nFault tolerance patterns:\n\n```js\nclass ResilientAvatarService {\n  async createSession(userId, personaId) {\n    // Circuit breaker: fail fast if Anam API is degraded\n    if (this.circuitBreaker.isOpen()) {\n      return this.fallbackToTextChat(userId);\n    }\n    \n    try {\n      const token = await Promise.race([\n        this.getSessionToken(personaId),\n        new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 5000))\n      ]);\n      this.circuitBreaker.recordSuccess();\n      return token;\n    } catch (err) {\n      this.circuitBreaker.recordFailure();\n      if (this.circuitBreaker.shouldOpen()) {\n        logger.error("Anam API circuit opened — switching to text fallback");\n      }\n      return this.fallbackToTextChat(userId);\n    }\n  }\n\n  fallbackToTextChat(userId) {\n    // Fall back to plain LLM chat without avatar\n    return { mode: "text", sessionId: crypto.randomUUID() };\n  }\n}\n```\n\nMonitoring: track circuit state, session creation rate/latency/failures, fallback rate.',imp:true,followup:[{q:'What is a circuit breaker pattern?',a:'A circuit breaker monitors calls to an external service. After N consecutive failures (or failures within a time window), it "opens" — subsequent calls immediately return an error/fallback without hitting the external service. After a cooldown period, it "half-opens" to test if the service has recovered. This prevents cascading failures and fast-fails for users when Anam has an outage.'},{q:'How do you implement blue-green deployment for avatar persona changes?',a:'Blue-green for personas: maintain two persona versions (current → "blue", new → "green"). Route 0% traffic to green initially. Gradually shift: 5% → 25% → 50% → 100% using a feature flag per session. If quality metrics drop on green, shift back to 0% instantly. This avoids the risk of a bad system prompt reaching all users simultaneously.'}]},
+{id:'anam4_2',q:'How do you scale a multi-tenant avatar application?',a:'Multi-tenant considerations:\n\nTenant isolation:\n- Each tenant (business customer) has their own personas, voices, and system prompts\n- Session tokens scoped to tenant: encode tenant ID + user ID in JWT\n- Rate limits per tenant: Redis counter keyed by tenantId\n- Separate analytics per tenant\n\n```js\n// Multi-tenant session creation\nasync function createTenantSession(tenantId, userId, personaId) {\n  const tenant = await tenantDb.findById(tenantId);\n  if (!tenant.active) throw new Error("Tenant suspended");\n\n  // Check tenant quota\n  const sessionsThisHour = await redis.incr(`sessions:${tenantId}:${getCurrentHour()}`);\n  await redis.expire(`sessions:${tenantId}:${getCurrentHour()}`, 3600);\n  if (sessionsThisHour > tenant.sessionQuotaPerHour) throw new Error("Quota exceeded");\n\n  // Build system prompt from tenant config\n  const systemPrompt = `${tenant.baseSystemPrompt}\nCompany name: ${tenant.companyName}\nSupported products: ${tenant.products.join(", ")}\nEscalation email: ${tenant.supportEmail}`;\n\n  return getSessionToken(personaId, { systemPromptOverride: systemPrompt, tenantId, userId });\n}\n```\n\nBilling: track tokens and session-minutes per tenant, aggregate hourly, generate invoices monthly.',followup:[{q:'How do you handle data isolation between tenants?',a:'Store all tenant data with tenantId as partition key. Never cross-query across tenants. For logs and transcripts: separate tables/collections per tenant, or row-level security in Postgres (RLS policy WHERE tenant_id = current_tenant_id()). Encryption: use separate encryption keys per tenant (envelope encryption) for maximum isolation. This ensures one tenant\'s data can be purged without affecting others.'},{q:'What SLAs should you offer for a multi-tenant avatar service?',a:'Tier-based SLAs: Starter (best-effort, no SLA), Professional (99.5% uptime, 2h response), Enterprise (99.9% uptime, 15min response, dedicated support, custom DPA). For 99.9%: allow max 8.7 hours downtime/year. Implement: redundant Anam regions, health checks with auto-failover, status page (Statuspage.io), incident runbooks, and scheduled maintenance windows.'}]},
+{id:'anam4_3',q:'What are the ethical and legal considerations for AI avatars?',a:'AI avatars raise significant ethical and legal questions:\n\n1. Disclosure:\n- Mandatory in many jurisdictions: clearly disclose the user is talking to an AI\n- California AB 2273 (AADC), EU AI Act require disclosure\n- Best practice: "Hi, I\'m Aria, an AI assistant" in the first message\n\n2. Deepfake / Identity impersonation:\n- Do not create avatars that impersonate real people without consent\n- Synthetic media laws (Illinois BIPA, EU AI Act Article 52) apply\n- Voice cloning of real people requires explicit consent\n\n3. Data privacy:\n- GDPR/CCPA: audio recordings and transcripts are personal data\n- Obtain explicit consent before recording\n- Right to deletion: implement transcript purge per user request\n\n4. Vulnerable populations:\n- Mental health: avatars should escalate to human for crisis detection\n- Children: COPPA compliance for under-13, additional consent\n\n5. Bias and fairness:\n- Audit avatar responses for demographic bias\n- Test with diverse accents/languages\n\n6. Manipulation:\n- Restrict emotional manipulation tactics\n- Clear escalation path to human agents',imp:true,followup:[{q:'What is the EU AI Act\'s impact on AI avatars?',a:'The EU AI Act classifies AI systems by risk. Avatars used for customer service are generally "limited risk" — requiring transparency obligations (must disclose as AI). Avatars used for real-time biometric identification, credit scoring, or in critical infrastructure are "high risk" requiring conformity assessments, human oversight, and accuracy documentation. Avatars using deepfake technology must label output as AI-generated.'},{q:'How do you implement consent management for voice data?',a:'Before the first session: show explicit consent notice (what data is collected, how long retained, how used). Store consent record with timestamp and version. Implement withdrawal: users can withdraw consent → delete all their recordings and transcripts. For GDPR: consent must be freely given, specific, informed, and unambiguous. Do not bundle with terms of service. Consult a data protection attorney for your specific use case.'}]},
+{id:'anam4_4',q:'How do you build a knowledge-grounded avatar with RAG?',a:'A knowledge-grounded avatar answers from your company\'s docs, not just LLM training data:\n\n```js\nclass KnowledgeGroundedAvatar {\n  constructor({ knowledgeBase, anamClient }) {\n    this.kb = knowledgeBase;   // vector store (Qdrant, pgvector)\n    this.client = anamClient;\n  }\n\n  async handleUserMessage(userText) {\n    // Retrieve relevant knowledge\n    const chunks = await this.kb.search(userText, { topK: 3 });\n    const context = chunks.map(c => `[${c.source}]: ${c.text}`).join("\\n\\n");\n\n    // Inject as system context for this turn\n    if (chunks.length > 0) {\n      await this.client.sendDataMessage(\n        `[KNOWLEDGE BASE]\\n${context}\\n` +\n        "[INSTRUCTION] Use the above information to answer the user\'s question. " +\n        "Cite the source when relevant. If not in the knowledge base, say you\'ll check with the team."\n      );\n    }\n  }\n}\n\n// Hook into user speech events\nclient.addListener("INPUT_AUDIO_STREAM_STOPPED", async () => {\n  // We know the user just finished speaking — transcription is coming\n  // Listen for the transcript, then trigger retrieval\n});\n\nclient.addListener("MESSAGE_RECEIVED", async ({ text, role }) => {\n  if (role === "user") {\n    await groundedAvatar.handleUserMessage(text);\n  }\n});\n```',followup:[{q:'What is the timing challenge with RAG in real-time avatar conversations?',a:'The challenge: you need the user\'s transcript text to perform retrieval, but by the time you retrieve and inject context, the LLM may have already started generating a response. Solution: use a "pre-retrieval" approach — listen for INPUT_AUDIO_STREAM_STOPPED, do retrieval based on partial ASR interim results, and inject the context before the full transcript arrives. Or: implement a small deliberate delay (200-300ms) in the pipeline to allow retrieval before the LLM fires.'},{q:'What knowledge base format works best for avatar Q&A?',a:'FAQ format works extremely well: short, direct question-answer pairs embed with high precision. For longer documents: chunk at paragraph level (200-400 words), use a descriptive header as prefix ("Product pricing: ...") to give each chunk more context. For product catalogues: embed as structured summaries. Avoid embedding raw HTML/markdown — strip formatting first. Test retrieval quality with a set of real user questions before deployment.'}]},
+{id:'anam4_5',q:'How do you implement proactive avatar interactions?',a:'Proactive interactions have the avatar initiate or react without user input:\n\n```js\n// 1. Scheduled proactive message (e.g., after page idle time)\nlet idleTimer;\nfunction resetIdleTimer() {\n  clearTimeout(idleTimer);\n  idleTimer = setTimeout(async () => {\n    // User has been on page for 30s without interacting\n    await client.talk(\n      "It looks like you might need some help. Can I assist you with anything?"\n    );\n  }, 30000);\n}\ndocument.addEventListener("mousemove", resetIdleTimer);\n\n// 2. Event-triggered proactive message\nshoppingCart.on("abandonedCheckout", async (cartData) => {\n  if (client.isSessionActive) {\n    await client.talk(\n      `I noticed you have items in your cart — ${cartData.topItem}. ` +\n      "Would you like help completing your purchase?"\n    );\n  }\n});\n\n// 3. Context-aware page reaction\nrouter.on("pageChange", async (newPage) => {\n  if (newPage === "/pricing" && client.isSessionActive) {\n    client.sendDataMessage(\n      "[SYSTEM] User is now on the pricing page. " +\n      "Offer to explain the differences between plans proactively."\n    );\n  }\n});\n```',followup:[{q:'How do you avoid making proactive avatars feel intrusive?',a:'Throttle proactive messages: maximum 1 unprompted message per session, only trigger after the user has been on the page long enough to show genuine intent (not 2 seconds in). Never interrupt the user while they are actively interacting. Give the user an easy way to dismiss the avatar (X button, keyboard shortcut). A/B test proactive vs passive — users often prefer not to be interrupted.'},{q:'What is the difference between proactive messaging and push notifications?',a:'Proactive messaging interrupts the current session synchronously (avatar speaks now). Push notifications are asynchronous (browser notification when user is not on the page). For avatar apps: proactive messaging makes sense for in-session context (user on pricing page), while push notifications work for re-engagement (user abandoned cart 2 hours ago). Push requires Web Push API + service worker + explicit permission.'}]},
+{id:'anam4_6',q:'How do you evaluate and iterate on avatar conversation quality?',a:'Systematic quality improvement process:\n\n1. Data collection:\n```js\n// Collect every conversation turn with metadata\nconst turn = {\n  sessionId, userId, turnIndex,\n  userText, avatarText,\n  responseLatencyMs,\n  timestamp: new Date()\n};\nawait db.turns.insertOne(turn);\n```\n\n2. Automated evaluation pipeline:\n```js\nasync function evaluateTurn(turn) {\n  const judge = genAI.getGenerativeModel({ model: "gemini-1.5-pro",\n    generationConfig: { responseMimeType: "application/json" } });\n  const result = await judge.generateContent(\n    `Rate this avatar response (1-5) for: relevance, helpfulness, tone, groundedness.\n    User: ${turn.userText}\n    Avatar: ${turn.avatarText}\n    Return: { relevance, helpfulness, tone, groundedness, issues: [] }`);\n  return JSON.parse(result.response.text());\n}\n\n// Run nightly on 5% sample\nawait db.turns.aggregate([\n  { $sample: { size: 500 } }\n]).forEach(async turn => {\n  const scores = await evaluateTurn(turn);\n  await db.evaluations.insertOne({ ...turn, scores });\n});\n```\n\n3. Human review: flag turns with low scores for human labeler review\n4. Persona iteration: use findings to refine system prompt\n5. Regression testing: run evaluation benchmark on each system prompt change',followup:[{q:'What is a good process for iterating on the system prompt?',a:'Track system prompt versions in Git. For each change: run your golden evaluation dataset, compare scores to previous version, check for regressions on specific turn types. Use a staging persona for testing before promoting to production. Document the reason for each change. Build a prompt changelog — this is invaluable when you need to roll back after a quality regression that takes days to notice in production.'},{q:'How do you detect when the avatar gives wrong information?',a:'Ground-truth validation: for factual questions (product prices, policies), compare avatar answers to a reference database. Contradiction detection: flag if avatar says X in one turn and ¬X in another. Confidence calibration: if the LLM was uncertain (checked via log probabilities or by asking "how confident are you?"), flag for review. User signals: short sessions after certain turns (user gave up), explicit "that\'s wrong" statements, repeat questions on the same topic.'}]}
+]};
+
+const CODE={
+1:[
+{id:'anamc1_1',title:'Basic Avatar Component',diff:'Easy',desc:'Minimal Anam avatar in a React component with start/stop controls',code:`import { createClient } from "@anam-ai/js-sdk";
+import { useRef, useState } from "react";
+
+const PERSONA_ID = "YOUR_PERSONA_ID";
+const API_KEY = import.meta.env.VITE_ANAM_API_KEY;
+
+export function AvatarChat() {
+  const videoRef = useRef(null);
+  const audioRef = useRef(null);
+  const clientRef = useRef(null);
+  const [status, setStatus] = useState("idle");  // idle | connecting | live
+
+  async function start() {
+    setStatus("connecting");
+    const client = createClient(API_KEY, { personaId: PERSONA_ID });
+    clientRef.current = client;
+
+    client.addListener("CONNECTION_ESTABLISHED", () => setStatus("live"));
+    client.addListener("SESSION_ENDED", () => { setStatus("idle"); clientRef.current = null; });
+    client.addListener("ERROR", ({ message }) => { console.error(message); setStatus("idle"); });
+
+    await client.streamToVideoAndAudioElements(videoRef.current, audioRef.current);
+  }
+
+  async function stop() {
+    await clientRef.current?.stopSession();
+  }
+
+  return (
+    <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:16 }}>
+      <video ref={videoRef} autoPlay playsInline
+        style={{ width:400, borderRadius:16, background:"#111",
+                 display: status==="idle" ? "none" : "block" }} />
+      <audio ref={audioRef} autoPlay />
+      <span style={{ color:"#666" }}>
+        {status === "idle" ? "Ready" : status === "connecting" ? "Connecting..." : "🟢 Live"}
+      </span>
+      {status === "idle" ?
+        <button onClick={start}>Start Chat</button> :
+        <button onClick={stop} disabled={status==="connecting"}>End Chat</button>
+      }
+    </div>
+  );
+}`,complexity:'Session init: ~1-3s; ongoing: WebRTC streams at ~1-2 Mbps'},
+{id:'anamc1_2',title:'Live Transcript Panel',diff:'Easy',desc:'Show real-time transcript of avatar conversation alongside video',code:`import { createClient } from "@anam-ai/js-sdk";
+import { useRef, useState } from "react";
+
+export function AvatarWithTranscript({ apiKey, personaId }) {
+  const videoRef = useRef(null);
+  const audioRef = useRef(null);
+  const clientRef = useRef(null);
+  const [messages, setMessages] = useState([]);
+  const [active, setActive] = useState(false);
+
+  async function start() {
+    const client = createClient(apiKey, { personaId });
+    clientRef.current = client;
+
+    client.addListener("MESSAGE_RECEIVED", ({ text, role }) => {
+      setMessages(prev => [...prev, { role, text, id: Date.now() }]);
+    });
+
+    client.addListener("SESSION_ENDED", () => setActive(false));
+
+    await client.streamToVideoAndAudioElements(videoRef.current, audioRef.current);
+    setActive(true);
+  }
+
+  return (
+    <div style={{ display:"flex", gap:24, padding:24 }}>
+      {/* Avatar video */}
+      <div>
+        <video ref={videoRef} autoPlay playsInline
+          style={{ width:360, borderRadius:12, background:"#1a1a2e" }} />
+        <audio ref={audioRef} autoPlay />
+        <button onClick={active ? ()=>clientRef.current?.stopSession() : start}
+          style={{ marginTop:12, width:"100%", padding:"10px", borderRadius:8,
+                   background: active ? "#ef4444" : "#ec4899", color:"#fff", border:"none" }}>
+          {active ? "End Session" : "Start Chat"}
+        </button>
+      </div>
+
+      {/* Transcript */}
+      <div style={{ flex:1, maxHeight:480, overflowY:"auto", display:"flex",
+                    flexDirection:"column", gap:8 }}>
+        {messages.map(m => (
+          <div key={m.id} style={{
+            alignSelf: m.role==="user" ? "flex-end" : "flex-start",
+            background: m.role==="user" ? "#ec4899" : "#f3f4f6",
+            color: m.role==="user" ? "#fff" : "#111",
+            padding:"8px 14px", borderRadius:12, maxWidth:"80%", fontSize:14
+          }}>
+            <strong>{m.role === "user" ? "You" : "Avatar"}:</strong> {m.text}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}`,complexity:'Message rendering O(n); use virtualized list for very long conversations'},
+{id:'anamc1_3',title:'Text Input Fallback',diff:'Easy',desc:'Text input as microphone fallback for accessibility',code:`import { createClient } from "@anam-ai/js-sdk";
+import { useRef, useState } from "react";
+
+export function AvatarTextFallback({ apiKey, personaId }) {
+  const videoRef = useRef(null);
+  const audioRef = useRef(null);
+  const clientRef = useRef(null);
+  const [inputMode, setInputMode] = useState("voice");   // voice | text
+  const [inputText, setInputText] = useState("");
+  const [sending, setSending] = useState(false);
+
+  async function init() {
+    const client = createClient(apiKey, { personaId });
+    clientRef.current = client;
+    await client.streamToVideoAndAudioElements(videoRef.current, audioRef.current);
+  }
+
+  async function sendText() {
+    if (!inputText.trim() || !clientRef.current) return;
+    setSending(true);
+    try {
+      await clientRef.current.talk(inputText.trim());
+      setInputText("");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div>
+      <video ref={videoRef} autoPlay playsInline
+        style={{ width:400, borderRadius:12 }} />
+      <audio ref={audioRef} autoPlay />
+
+      {/* Mode toggle */}
+      <div style={{ display:"flex", gap:8, margin:"12px 0" }}>
+        <button onClick={() => setInputMode("voice")}
+          style={{ background: inputMode==="voice" ? "#ec4899" : "#e5e7eb",
+                   color: inputMode==="voice" ? "#fff" : "#374151",
+                   border:"none", borderRadius:6, padding:"6px 14px", cursor:"pointer" }}>
+          🎙 Voice
+        </button>
+        <button onClick={() => setInputMode("text")}
+          style={{ background: inputMode==="text" ? "#ec4899" : "#e5e7eb",
+                   color: inputMode==="text" ? "#fff" : "#374151",
+                   border:"none", borderRadius:6, padding:"6px 14px", cursor:"pointer" }}>
+          ⌨️ Type
+        </button>
+      </div>
+
+      {/* Text input (shown in text mode) */}
+      {inputMode === "text" && (
+        <div style={{ display:"flex", gap:8 }}>
+          <input value={inputText} onChange={e => setInputText(e.target.value)}
+            onKeyPress={e => e.key === "Enter" && sendText()}
+            placeholder="Type your message..." style={{ flex:1, padding:"8px 12px",
+              borderRadius:8, border:"1px solid #e5e7eb", fontSize:14 }} />
+          <button onClick={sendText} disabled={sending}
+            style={{ background:"#ec4899", color:"#fff", border:"none",
+                     borderRadius:8, padding:"8px 16px", cursor:"pointer" }}>
+            Send
+          </button>
+        </div>
+      )}
+
+      <button onClick={init} style={{ marginTop:12 }}>Start Session</button>
+    </div>
+  );
+}`,complexity:'client.talk() injects text directly into ASR bypass — same latency as voice turn'}
+],
+2:[
+{id:'anamc2_1',title:'Server-Side Session Token',diff:'Medium',desc:'Secure session token generation on Express backend',code:`// backend/routes/avatar.js
+import express from "express";
+import { authenticate } from "../middleware/auth.js";
+
+const router = express.Router();
+
+router.post("/session-token", authenticate, async (req, res) => {
+  const { personaId } = req.body;
+  const user = req.user;
+
+  // Authorization: check user can access this persona
+  const allowedPersonas = {
+    free:    ["support-basic"],
+    pro:     ["support-basic", "support-pro", "sales-aria"],
+    admin:   ["*"]  // all personas
+  };
+  const allowed = allowedPersonas[user.plan] ?? [];
+  if (!allowed.includes("*") && !allowed.includes(personaId)) {
+    return res.status(403).json({ error: "Not authorized for this persona" });
+  }
+
+  // Rate limiting: max 20 sessions per hour per user
+  const key = \`avatar:sessions:\${user.id}:\${Math.floor(Date.now()/3600000)}\`;
+  const count = await redis.incr(key);
+  await redis.expire(key, 3600);
+  if (count > 20) return res.status(429).json({ error: "Session limit exceeded. Try again in 1 hour." });
+
+  try {
+    // Build dynamic system prompt with user context
+    const systemOverride = \`User profile:
+- Name: \${user.name}
+- Plan: \${user.plan}
+- Account since: \${user.createdAt.getFullYear()}
+Greet the user by name. Provide \${user.plan}-tier support.\`;
+
+    // Exchange API key for a short-lived session token
+    const response = await fetch("https://api.anam.ai/v1/auth/session-token", {
+      method: "POST",
+      headers: {
+        "Authorization": \`Bearer \${process.env.ANAM_API_KEY}\`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ personaId, systemPromptOverride: systemOverride, metadata: { userId: user.id } })
+    });
+
+    if (!response.ok) {
+      const err = await response.json();
+      return res.status(502).json({ error: "Failed to create session", detail: err });
+    }
+
+    const { sessionToken } = await response.json();
+
+    // Log session creation for billing/auditing
+    await db.sessions.insertOne({ userId: user.id, personaId, createdAt: new Date(), sessionToken: sessionToken.slice(-8) });
+
+    res.json({ sessionToken });
+  } catch (err) {
+    console.error("Session token error:", err);
+    res.status(500).json({ error: "Internal error" });
+  }
+});
+
+export default router;`,complexity:'O(1) per token request; Redis incr is O(1)'},
+{id:'anamc2_2',title:'Session Memory with MongoDB',diff:'Medium',desc:'Persist and restore conversation memory across avatar sessions',code:`import { MongoClient } from "mongodb";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const db = (await MongoClient.connect(process.env.MONGODB_URI)).db("avatarapp");
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+
+class SessionMemory {
+  async load(userId) {
+    const mem = await db.collection("memories").findOne({ userId });
+    if (!mem) return null;
+    return \`Past conversation context (from \${mem.updatedAt.toDateString()}):
+\${mem.summary}
+Key facts: \${JSON.stringify(mem.facts)}\`;
+  }
+
+  async save(userId, transcript) {
+    if (transcript.length < 2) return;  // skip very short sessions
+
+    // Summarize the conversation
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash",
+      generationConfig: { responseMimeType: "application/json",
+        responseSchema: { type: "OBJECT", properties: {
+          summary: { type: "STRING" },
+          facts: { type: "OBJECT" },
+          sentiment: { type: "STRING" }
+        }}
+      }
+    });
+
+    const result = await model.generateContent(
+      \`Summarize this conversation and extract key facts (name, preferences, issues, resolutions):
+\${transcript.map(t => \`\${t.role}: \${t.text}\`).join("\\n")}\`
+    );
+    const { summary, facts, sentiment } = JSON.parse(result.response.text());
+
+    await db.collection("memories").updateOne(
+      { userId },
+      { $set: { summary, facts, sentiment, updatedAt: new Date() } },
+      { upsert: true }
+    );
+  }
+}
+
+export const memory = new SessionMemory();
+
+// In your session creation:
+// const ctx = await memory.load(userId);
+// createClient(token, { personaId, systemPromptOverride: ctx ?? "" });
+// client.addListener("SESSION_ENDED", () => memory.save(userId, transcript));`,complexity:'Save: 1 LLM call per session end; Load: 1 DB read per session start'},
+{id:'anamc2_3',title:'Emotion-Aware Context Injection',diff:'Medium',desc:'Classify user emotion and inject adaptive context mid-conversation',code:`import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+
+const sentimentModel = genAI.getGenerativeModel({
+  model: "gemini-2.0-flash",
+  generationConfig: {
+    responseMimeType: "application/json",
+    responseSchema: {
+      type: "OBJECT",
+      properties: {
+        emotion:   { type: "STRING", enum: ["happy","frustrated","confused","sad","neutral"] },
+        intensity: { type: "NUMBER" },
+        topic:     { type: "STRING" }
+      },
+      required: ["emotion","intensity"]
+    }
+  }
+});
+
+class EmotionAwareAvatar {
+  constructor(client) {
+    this.client = client;
+    this.lastEmotion = "neutral";
+    this.frustrationCount = 0;
+
+    client.addListener("MESSAGE_RECEIVED", async ({ text, role }) => {
+      if (role === "user") await this.handleUserMessage(text);
+    });
+  }
+
+  async handleUserMessage(text) {
+    const r = await sentimentModel.generateContent(
+      \`Classify emotion in: "\${text}". Return JSON.\`
+    );
+    const { emotion, intensity } = JSON.parse(r.response.text());
+
+    if (emotion === "frustrated") this.frustrationCount++;
+    else if (emotion === "happy") this.frustrationCount = Math.max(0, this.frustrationCount - 1);
+
+    // Adapt avatar behavior based on emotion
+    if (emotion === "frustrated" && intensity >= 3) {
+      await this.client.sendDataMessage(
+        "[SYSTEM] User is frustrated (intensity: " + intensity + "). " +
+        "Acknowledge their frustration immediately. Apologize. Focus on resolution. " +
+        "Offer to escalate to a human if unresolved in this turn."
+      );
+    } else if (emotion === "confused" && intensity >= 3) {
+      await this.client.sendDataMessage(
+        "[SYSTEM] User seems confused. Use simpler language. " +
+        "Break down your answer into numbered steps."
+      );
+    }
+
+    // Auto-escalate after 3 frustrated turns
+    if (this.frustrationCount >= 3) {
+      await this.client.sendDataMessage(
+        "[SYSTEM URGENT] User has been frustrated for 3+ turns. " +
+        "Immediately offer to connect them with a human agent."
+      );
+    }
+  }
+}`,complexity:'1 LLM call per user turn for sentiment; parallelize with main response generation'}
+],
+3:[
+{id:'anamc3_1',title:'RAG-Grounded Avatar',diff:'Hard',desc:'Avatar that answers from a vector knowledge base using real-time retrieval injection',code:`import { createClient } from "@anam-ai/js-sdk";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+import { QdrantClient } from "@qdrant/js-client-rest";
+
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const qdrant = new QdrantClient({ url: process.env.QDRANT_URL });
+const embedder = genAI.getGenerativeModel({ model: "text-embedding-004" });
+
+async function embed(text) {
+  const r = await embedder.embedContent({ content: { parts:[{text}], role:"user" },
+    taskType: "RETRIEVAL_QUERY" });
+  return r.embedding.values;
+}
+
+async function retrieve(query, topK = 3) {
+  const vec = await embed(query);
+  const hits = await qdrant.search("knowledge_base", {
+    vector: vec, limit: topK, with_payload: true
+  });
+  return hits.map(h => ({ text: h.payload.text, source: h.payload.source, score: h.score }));
+}
+
+export function setupRAGAvatar(videoEl, audioEl) {
+  const client = createClient(import.meta.env.VITE_ANAM_SESSION_TOKEN, {});
+  let retrievalQueue = Promise.resolve();  // serialize retrievals
+
+  client.addListener("MESSAGE_RECEIVED", async ({ text, role }) => {
+    if (role !== "user") return;
+    // Queue retrieval — resolve before LLM fires for next turn
+    retrievalQueue = retrievalQueue.then(async () => {
+      const chunks = await retrieve(text);
+      if (chunks.length === 0) return;
+      const ctx = chunks.map((c,i) => \`[Source \${i+1} - \${c.source}]: \${c.text}\`).join("\\n\\n");
+      await client.sendDataMessage(
+        \`[KNOWLEDGE BASE CONTEXT]\\n\${ctx}\\n\` +
+        "[INSTRUCTION] Answer using the above context. Cite sources as 'According to [source]...'. " +
+        "If not in the context, say 'I don't have that specific information — let me check with the team.'"
+      );
+    });
+  });
+
+  client.streamToVideoAndAudioElements(videoEl, audioEl);
+  return client;
+}`,complexity:'Retrieval per user turn: ~300ms (embed + ANN search); inject before LLM fires'},
+{id:'anamc3_2',title:'Circuit Breaker with Fallback',diff:'Hard',desc:'Fault-tolerant avatar service with text chat fallback when Anam is unavailable',code:`class CircuitBreaker {
+  constructor({ failThreshold = 3, cooldownMs = 60000 } = {}) {
+    this.failures = 0;
+    this.failThreshold = failThreshold;
+    this.cooldownMs = cooldownMs;
+    this.state = "closed";   // closed | open | half-open
+    this.lastOpenTime = 0;
+  }
+
+  isOpen() {
+    if (this.state === "open") {
+      if (Date.now() - this.lastOpenTime > this.cooldownMs) {
+        this.state = "half-open";
+        return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  record(success) {
+    if (success) {
+      this.failures = 0;
+      this.state = "closed";
+    } else {
+      this.failures++;
+      if (this.failures >= this.failThreshold) {
+        this.state = "open";
+        this.lastOpenTime = Date.now();
+        console.warn("Circuit OPENED — switching to fallback");
+      }
+    }
+  }
+}
+
+class ResilientAvatarService {
+  constructor() {
+    this.breaker = new CircuitBreaker({ failThreshold: 3, cooldownMs: 60000 });
+  }
+
+  async createSession(videoEl, audioEl) {
+    if (this.breaker.isOpen()) {
+      console.info("Circuit open — using text fallback");
+      return this.createTextFallback();
+    }
+
+    try {
+      const { sessionToken } = await Promise.race([
+        fetch("/api/avatar/session-token", { method:"POST" }).then(r=>r.json()),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 5000))
+      ]);
+
+      const client = createClient(sessionToken, {});
+      await client.streamToVideoAndAudioElements(videoEl, audioEl);
+      this.breaker.record(true);
+      return { type: "avatar", client };
+    } catch (err) {
+      this.breaker.record(false);
+      console.error("Avatar session failed:", err.message);
+      return this.createTextFallback();
+    }
+  }
+
+  createTextFallback() {
+    // Return a plain LLM chat interface instead
+    return { type: "text", send: (msg) => callLLMAPI(msg) };
+  }
+}`,complexity:'Circuit check: O(1); retry after cooldown window (60s default)'},
+{id:'anamc3_3',title:'A/B Testing Avatar Personas',diff:'Hard',desc:'Consistent user-to-variant assignment with analytics tracking',code:`import crypto from "crypto";
+
+const VARIANTS = {
+  A: { personaId: "aria-formal", label: "Professional",
+       systemPrompt: "Be formal, precise, and professional." },
+  B: { personaId: "aria-casual", label: "Friendly",
+       systemPrompt: "Be warm, conversational, and use emojis occasionally 😊" }
+};
+
+// Consistent hash: same user always gets same variant
+function assignVariant(userId) {
+  const hash = parseInt(crypto.createHash("md5").update(userId).digest("hex").slice(0,8), 16);
+  return hash % 2 === 0 ? "A" : "B";
+}
+
+class ABTestAvatarSession {
+  constructor(analytics) {
+    this.analytics = analytics;
+  }
+
+  async start(userId, videoEl, audioEl) {
+    const variant = assignVariant(userId);
+    const config = VARIANTS[variant];
+
+    this.analytics.track({ event: "avatar_variant_assigned", userId, variant, label: config.label });
+    const sessionStart = Date.now();
+
+    const { sessionToken } = await fetch("/api/avatar/session-token", {
+      method: "POST",
+      body: JSON.stringify({ personaId: config.personaId, systemOverride: config.systemPrompt })
+    }).then(r => r.json());
+
+    const client = createClient(sessionToken, {});
+    let turnCount = 0;
+    client.addListener("MESSAGE_RECEIVED", ({ role }) => { if (role==="user") turnCount++; });
+    client.addListener("SESSION_ENDED", () => {
+      this.analytics.track({
+        event: "avatar_session_complete",
+        userId, variant,
+        durationMs: Date.now() - sessionStart,
+        turns: turnCount
+      });
+    });
+
+    await client.streamToVideoAndAudioElements(videoEl, audioEl);
+    return { client, variant };
+  }
+}`,complexity:'Hashing: O(userId length); O(1) variant lookup; analytics async (non-blocking)'}
+],
+4:[
+{id:'anamc4_1',title:'Multi-Tenant Avatar Service',diff:'Expert',desc:'Tenant-scoped sessions, quotas, billing tracking, and audit logging',code:`import { MongoClient } from "mongodb";
+import Redis from "ioredis";
+import express from "express";
+import { createHmac } from "crypto";
+
+const db = (await MongoClient.connect(process.env.MONGODB_URI)).db("avatarplatform");
+const redis = new Redis(process.env.REDIS_URL);
+const app = express();
+app.use(express.json());
+
+// Middleware: validate tenant API key
+async function validateTenant(req, res, next) {
+  const key = req.headers["x-api-key"];
+  if (!key) return res.status(401).json({ error: "Missing API key" });
+
+  const tenant = await db.collection("tenants").findOne({
+    apiKeyHash: createHmac("sha256", process.env.SECRET).update(key).digest("hex")
+  });
+  if (!tenant || !tenant.active) return res.status(403).json({ error: "Invalid or suspended tenant" });
+  req.tenant = tenant;
+  next();
+}
+
+app.post("/v1/sessions", validateTenant, async (req, res) => {
+  const { personaId, userId, metadata } = req.body;
+  const { tenant } = req;
+
+  // Quota check: tenant session limit per hour
+  const hourKey = \`quota:\${tenant._id}:\${Math.floor(Date.now()/3600000)}\`;
+  const sessionCount = await redis.incr(hourKey);
+  await redis.expire(hourKey, 3600);
+  if (sessionCount > tenant.sessionQuotaPerHour) {
+    return res.status(429).json({ error: "Hourly session quota exceeded", quota: tenant.sessionQuotaPerHour });
+  }
+
+  // Validate personaId belongs to this tenant
+  const persona = await db.collection("personas").findOne({ id: personaId, tenantId: tenant._id });
+  if (!persona) return res.status(404).json({ error: "Persona not found" });
+
+  // Build tenant-branded system prompt
+  const systemPrompt = \`\${persona.basePrompt}
+Company: \${tenant.companyName}
+Branding guidelines: \${tenant.brandingNote ?? "none"}
+User ID: \${userId ?? "anonymous"}
+\${metadata ? "Context: " + JSON.stringify(metadata) : ""}\`;
+
+  // Get session token from Anam
+  const anamResp = await fetch("https://api.anam.ai/v1/auth/session-token", {
+    method: "POST",
+    headers: { "Authorization": \`Bearer \${process.env.ANAM_API_KEY}\`, "Content-Type": "application/json" },
+    body: JSON.stringify({ personaId, systemPromptOverride: systemPrompt })
+  });
+  const { sessionToken } = await anamResp.json();
+
+  // Audit log
+  const sessionId = crypto.randomUUID();
+  await db.collection("sessions").insertOne({
+    sessionId, tenantId: tenant._id, personaId, userId, createdAt: new Date()
+  });
+
+  res.json({ sessionToken, sessionId });
+});`,complexity:'O(1) quota check (Redis); O(1) persona lookup with index on tenantId+personaId'},
+{id:'anamc4_2',title:'Production Observability',diff:'Expert',desc:'Full session observability with structured logging, metrics, and alerts',code:`import { createClient } from "@anam-ai/js-sdk";
+import { metrics } from "./monitoring.js";   // OpenTelemetry or custom
+
+export class ObservableAvatarSession {
+  constructor({ sessionToken, personaId, userId, traceId }) {
+    this.client = createClient(sessionToken, {});
+    this.meta = { personaId, userId, traceId, sessionId: crypto.randomUUID() };
+    this.sessionStart = null;
+    this.turns = [];
+    this.errors = [];
+
+    this._setupListeners();
+  }
+
+  _setupListeners() {
+    const { client, meta } = this;
+
+    client.addListener("CONNECTION_ESTABLISHED", () => {
+      this.sessionStart = Date.now();
+      this._log("info", "session_started", {});
+      metrics.increment("avatar.sessions.started", { personaId: meta.personaId });
+    });
+
+    client.addListener("INPUT_AUDIO_STREAM_STOPPED", () => {
+      this._turnStart = Date.now();
+    });
+
+    client.addListener("MESSAGE_RECEIVED", ({ text, role }) => {
+      if (role === "assistant" && this._turnStart) {
+        const latencyMs = Date.now() - this._turnStart;
+        this._turnStart = null;
+        metrics.histogram("avatar.turn.latency_ms", latencyMs);
+        this._log("info", "turn_completed", { latencyMs, textLength: text.length });
+      }
+      this.turns.push({ role, text, ts: Date.now() });
+    });
+
+    client.addListener("SESSION_ENDED", ({ reason }) => {
+      const durationMs = Date.now() - (this.sessionStart ?? Date.now());
+      metrics.histogram("avatar.session.duration_ms", durationMs);
+      metrics.increment("avatar.sessions.ended", { reason });
+      this._log("info", "session_ended", { durationMs, turnCount: this.turns.length, reason });
+      this._flush();
+    });
+
+    client.addListener("ERROR", ({ message, code }) => {
+      this.errors.push({ message, code, ts: Date.now() });
+      metrics.increment("avatar.errors", { code });
+      this._log("error", "session_error", { message, code });
+    });
+  }
+
+  _log(level, event, data) {
+    console[level === "error" ? "error" : "log"](JSON.stringify({
+      ts: new Date().toISOString(), level, event, ...this.meta, ...data
+    }));
+  }
+
+  async _flush() {
+    // Send session summary to analytics pipeline
+    await fetch("/api/analytics/session", {
+      method: "POST",
+      body: JSON.stringify({ ...this.meta, turns: this.turns, errors: this.errors,
+                             durationMs: Date.now() - this.sessionStart })
+    });
+  }
+
+  async start(videoEl, audioEl) {
+    return this.client.streamToVideoAndAudioElements(videoEl, audioEl);
+  }
+}`,complexity:'Constant overhead per event; _flush async (non-blocking on session end)'},
+{id:'anamc4_3',title:'Knowledge Base Ingestion Pipeline',diff:'Expert',desc:'Ingest documents, chunk, embed, and store for avatar RAG retrieval',code:`import { GoogleGenerativeAI } from "@google/generative-ai";
+import { QdrantClient } from "@qdrant/js-client-rest";
+import { PDFLoader } from "langchain/document_loaders/fs/pdf";
+import { RecursiveCharacterTextSplitter } from "langchain/text_splitter";
+import crypto from "crypto";
+
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const qdrant = new QdrantClient({ url: process.env.QDRANT_URL });
+const embedder = genAI.getGenerativeModel({ model: "text-embedding-004" });
+
+// Ensure collection exists
+await qdrant.createCollection("avatar_kb", {
+  vectors: { size: 768, distance: "Cosine" },
+  on_disk_payload: true
+}).catch(() => {});   // ignore if already exists
+
+async function embedBatch(texts) {
+  const r = await embedder.batchEmbedContents({
+    requests: texts.map(text => ({
+      content: { parts: [{ text }], role: "user" },
+      taskType: "RETRIEVAL_DOCUMENT"
+    }))
+  });
+  return r.embeddings.map(e => e.values);
+}
+
+export async function ingestDocument(filePath, metadata = {}) {
+  console.log(\`Ingesting: \${filePath}\`);
+
+  // Load and split
+  const loader = new PDFLoader(filePath);
+  const docs = await loader.load();
+  const splitter = new RecursiveCharacterTextSplitter({ chunkSize: 500, chunkOverlap: 50 });
+  const chunks = await splitter.splitDocuments(docs);
+
+  // Process in batches of 10 (API limit)
+  const BATCH = 10;
+  for (let i = 0; i < chunks.length; i += BATCH) {
+    const batch = chunks.slice(i, i + BATCH);
+    const texts = batch.map(c => c.pageContent);
+    const embeddings = await embedBatch(texts);
+
+    const points = batch.map((chunk, j) => ({
+      id: parseInt(crypto.randomBytes(4).toString("hex"), 16),
+      vector: embeddings[j],
+      payload: {
+        text: chunk.pageContent,
+        source: filePath,
+        page: chunk.metadata.loc?.pageNumber ?? null,
+        ...metadata
+      }
+    }));
+
+    await qdrant.upsert("avatar_kb", { wait: true, points });
+    console.log(\`  Indexed \${i + batch.length}/\${chunks.length} chunks\`);
+  }
+  console.log(\`✅ Done: \${chunks.length} chunks from \${filePath}\`);
+}
+
+// Ingest a folder of PDFs
+import { readdirSync } from "fs";
+const files = readdirSync("./knowledge").filter(f => f.endsWith(".pdf"));
+for (const f of files) await ingestDocument(\`./knowledge/\${f}\`, { tenantId: "acme" });`,complexity:'O(n_chunks) embed calls, batched 10x; O(n) upserts with wait:true for durability'}
+]};
+
+const TRICKY={
+3:[
+{q:'Is a photorealistic avatar always better than a stylized one?',a:'Not always. Photorealistic avatars can trigger the uncanny valley — if the face is almost but not perfectly human, users may feel uncomfortable or creeped out. Stylized avatars (cartoons, illustrated characters) avoid the uncanny valley entirely and can be more memorable. The choice depends on context: a healthcare intake avatar may benefit from photorealism to build medical trust, while a gaming assistant may work better as a stylized character. Always test with real users in your specific context.'},
+{q:'Can you just increase response speed by using a faster LLM model?',a:'Faster LLM reduces one component of end-to-end latency but is not always the bottleneck. The pipeline has multiple stages: ASR → LLM → TTS → lip-sync → WebRTC. If ASR takes 300ms and TTS takes 400ms, cutting LLM from 500ms to 200ms only saves 300ms out of 1200ms total. Profile each component first. Often the biggest gain comes from streaming (starting TTS on first LLM tokens, not waiting for full response) rather than switching models.'},
+{q:'Is it safe to put your Anam API key in React environment variables (VITE_)?',a:'No. VITE_ prefixed environment variables are bundled into client-side JavaScript and visible to anyone who opens DevTools. Never put API keys with any real usage cost in VITE_ variables. For Anam: create a backend endpoint that generates short-lived session tokens using the API key (server-side only). The client receives a session token that is scoped to one session and expires in minutes — even if intercepted, the damage is limited.'}
+],
+4:[
+{q:'Can an AI avatar fully replace a human customer support agent?',a:'For a narrow set of well-defined tasks (FAQs, order status, password reset), avatars can automate successfully. But full replacement is risky: complex issues, edge cases, and emotionally charged situations (complaints, billing disputes, refunds) often require human judgment, empathy, and authority to override systems. The more pragmatic strategy is augmentation: avatar handles 80% of routine queries automatically, escalates the 20% requiring human judgment. Pure automation of all support typically increases CSAT risk.'},
+{q:'Will users always know they are talking to an AI avatar?',a:'Not without explicit disclosure. Modern avatars are convincing enough that many users initially believe they are talking to a human, especially with photorealistic faces and natural TTS voices. This creates an ethical and legal obligation to disclose. Beyond legality, deception erodes trust when users discover the truth — and they often do. Transparent disclosure ("I\'m an AI assistant") with a clear path to human escalation consistently outperforms deceptive approaches in long-term user trust and retention metrics.'},
+{q:'Is latency only about technical optimization?',a:'No — perceived latency is also psychological. A 1-second delay feels shorter when: the avatar shows a "thinking" animation (indicator that something is happening), audio feedback confirms the user was heard (a chime or brief acknowledgment), and partial responses stream in rather than arriving all at once. Conversely, a 500ms silent gap can feel longer than a 1-second gap with visual/audio feedback. Perceived latency = actual latency × (1 - feedback quality). Invest in both technical pipeline optimization and UI feedback design.'}
+]};
+
+const DONE_KEY='anam_prep_done';
+const BK_KEY='anam_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1,curTab='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){const total=Object.values(QA).flat().length;const pct=total?Math.round(done.length/total*100):0;document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();const c=document.getElementById('card-'+id);if(c)c.classList.toggle('done-card',done.includes(id));renderStats();}
+function toggleBk(id){const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();const btn=document.getElementById('bk-'+id);if(btn)btn.classList.toggle('on',bkd.includes(id));}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+function renderQA(lvl){return (QA[lvl]||[]).map((item,i)=>{const isDone=done.includes(item.id);const isBk=bkd.includes(item.id);const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';return `<div class="card${isDone?' done-card':''}" id="card-${item.id}"><div class="card-hd" onclick="toggleQ('${item.id}')"><span class="q-num">${i+1}${item.imp?'★':''}</span><span class="q-text">${item.q}</span><input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')"><button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div></div>`;}).join('');}
+function renderCoding(lvl){return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}"><div class="card-hd" onclick="toggleCP('${item.id}')"><span class="q-num">${i+1}</span><span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.desc}</div><div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}</div></div>`).join('');}
+function renderTricky(lvl){return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card"><div class="card-hd" onclick="this.parentElement.classList.toggle('open')"><span class="q-num">${i+1}⚡</span><span class="q-text">${item.q}</span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div></div></div>`).join('');}
+function switchTab(t){curTab=t;renderPage();}
+function go(lvl){curLvl=lvl;document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));renderPage();}
+function renderPage(){const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};const tabs=`<div class="tabs"><button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button><button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}</div>`;let body='';if(curTab==='qa')body=renderQA(curLvl);else if(curTab==='code')body=renderCoding(curLvl);else if(curTab==='tricky')body=renderTricky(curLvl);document.getElementById('cont').innerHTML=`<h2 class="sec-title">Anam AI Avatars — ${names[curLvl]}</h2>${tabs}${body}`;renderStats();}
+function resetProg(){if(confirm('Reset all Anam AI progress?')){done=[];bkd=[];saveDone();saveBk();renderPage();}}
+(function init(){renderStats();go(1);})();
+</script>
+</body>
+</html>

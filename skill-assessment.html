@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Skill Assessment Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--sb:#0f172a;--acc:#3b82f6;--txt:#0f172a;--card:#fff;--brd:#bfdbfe}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#eff6ff;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>📊 Skill Assessment Prep</h1>
+  <a class="back" href="chatbots.html">← Chatbots</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const DONE_KEY='skillassess_prep_done';
+const BK_KEY='skillassess_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1,curTab='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+
+const QA={
+1:[
+  {id:'sa1_1',imp:true,q:'What is a skill assessment system?',a:'A skill assessment system is a platform or process that evaluates an individual\'s knowledge, abilities, or competencies in a specific domain. It uses structured tests, challenges, or tasks to measure proficiency levels, identify strengths and gaps, and generate actionable insights. Modern AI-powered systems automate question generation, grading, and reporting — enabling scalable evaluation at speed and with consistency that manual methods cannot match.',followup:[
+    {q:'What are common use cases?',a:'Hiring screening, employee upskilling, certification programs, e-learning platforms, and academic testing.'},
+    {q:'How is it different from a simple quiz?',a:'A skill assessment system tracks history, adapts difficulty, produces structured reports, and ties results to competency frameworks — not just a one-off score.'}
+  ]},
+  {id:'sa1_2',imp:false,q:'What are the main types of assessments (MCQ, coding, open-ended)?',a:'The main types are:\n\n1. Multiple Choice Questions (MCQ): Fast, easy to auto-grade, good for factual recall. Risk of guessing.\n2. Coding Challenges: Candidates write and run code. Automated test cases verify correctness.\n3. Open-Ended / Essay: Candidates write free-form text. Requires human or AI grading.\n4. Project-based: Submitting a completed project or portfolio work.\n5. Video/Oral: Recorded or live responses, graded on communication and content.\n6. Simulation / hands-on: Realistic tasks in a sandboxed environment (e.g., SQL query on a sample DB).\n\nMost enterprise platforms combine types to reduce bias and game-ability.',followup:[
+    {q:'Which type is hardest to auto-grade?',a:'Open-ended and video responses, since they require understanding context, creativity, and nuance — areas where LLMs are now being applied.'},
+    {q:'What is a hybrid assessment?',a:'A mix of MCQ for breadth coverage and coding/open-ended for depth — balancing speed with accuracy.'}
+  ]},
+  {id:'sa1_3',imp:true,q:'What is adaptive testing?',a:'Adaptive testing adjusts the difficulty of questions in real time based on how the candidate is performing. If a candidate answers correctly, the next question is harder; if they answer incorrectly, the next is easier. This approach — called Computer-Adaptive Testing (CAT) — produces more accurate ability estimates in fewer questions compared to fixed-form tests. The algorithm is typically powered by Item Response Theory (IRT) which models the probability of a correct answer as a function of ability and item difficulty.',followup:[
+    {q:'What is the main advantage of adaptive testing?',a:'Efficiency — it can achieve the same measurement precision as a full fixed test in roughly half the number of questions.'},
+    {q:'What is the stopping criterion in CAT?',a:'Typically when standard error of ability estimate drops below a threshold, or after a maximum number of items.'}
+  ]},
+  {id:'sa1_4',imp:false,q:'What is a rubric-based assessment?',a:'A rubric is a scoring guide that defines explicit criteria and performance levels for an answer or task. For example, a rubric for a code answer might have criteria: Correctness (0–3), Code Quality (0–2), Edge Cases (0–2), Documentation (0–1). Each criterion has descriptors for what earns each score.\n\nRubrics make grading transparent, consistent, and defensible. In AI-powered systems, the rubric is passed to an LLM as a prompt component, so the model scores each dimension separately and provides a rationale.',followup:[
+    {q:'What is an analytic rubric vs. holistic rubric?',a:'Analytic: separate score per criterion. Holistic: single overall score based on overall impression.'},
+    {q:'How do rubrics reduce bias?',a:'By anchoring graders (human or AI) to explicit, agreed-upon criteria rather than gut feel.'}
+  ]},
+  {id:'sa1_5',imp:false,q:'What is automated grading and when can it be used?',a:'Automated grading uses software to evaluate submitted answers without human intervention. It is well-suited for:\n\n• MCQ: exact match against answer key\n• Coding: run test cases and check output/correctness\n• Fill-in-the-blank: pattern or keyword matching\n• Short answers: LLM-based semantic comparison to model answers\n• Essays: LLM rubric scoring with multi-dimensional feedback\n\nIt is NOT yet fully reliable for creative writing, ethical reasoning, or tasks requiring deep contextual judgment — though AI is narrowing this gap. Hybrid approaches (AI grading + human review for edge cases) are increasingly standard.',followup:[
+    {q:'What is the main risk of automated grading?',a:'False positives/negatives due to surface-level pattern matching, or LLM hallucinations producing inconsistent scores.'},
+    {q:'How do you validate an auto-grader?',a:'Compare its scores to expert human graders on a held-out set and measure inter-rater agreement (Cohen\'s kappa).'}
+  ]},
+  {id:'sa1_6',imp:false,q:'What is plagiarism detection in assessments?',a:'Plagiarism detection identifies when a candidate has copied or closely paraphrased content from external sources, other candidates, or AI-generated text, rather than producing original work.\n\nTechniques include:\n• String matching / fingerprinting (Moss, JPlag for code)\n• Semantic similarity via embeddings (cosine similarity)\n• AI-generated content detection (perplexity scores, watermarking)\n• Behavioral signals: paste events, tab switches, timing anomalies\n\nFor code specifically, structural similarity after variable renaming is checked. No single method is 100% accurate — combining signals is best practice.',followup:[
+    {q:'What is Moss?',a:'Measure of Software Similarity — a widely used system for detecting code plagiarism by tokenizing and fingerprinting code submissions.'},
+    {q:'Can LLM-generated answers be detected reliably?',a:'Not reliably yet. Detectors like GPTZero have high false positive rates, especially for non-native English writers. Behavioral proctoring is more dependable.'}
+  ]},
+  {id:'sa1_7',imp:true,q:'What are competency frameworks and skill taxonomies?',a:'A competency framework is a structured model that defines the knowledge, skills, and behaviors required to perform effectively in a role or organization. Examples: SFIA (IT skills), O*NET (occupational skills), DigComp (digital competencies).\n\nA skill taxonomy is a hierarchical classification of skills — e.g., Programming > Backend > Python > Django. Taxonomies enable:\n• Consistent tagging of questions to skills\n• Gap analysis (what skills a candidate lacks)\n• Career path mapping (what skills to build next)\n• Personalized learning recommendations\n\nAI systems use embeddings to map free-text skill mentions to taxonomy nodes.',followup:[
+    {q:'What is SFIA?',a:'Skills Framework for the Information Age — a globally used competency framework for IT and digital professionals with 7 responsibility levels.'},
+    {q:'How do you map a job description to a taxonomy?',a:'Use NLP/NER to extract skill mentions, then embed them and find nearest taxonomy nodes via cosine similarity.'}
+  ]},
+  {id:'sa1_8',imp:false,q:'What is the difference between formative and summative assessment?',a:'Formative assessments are ongoing, low-stakes evaluations during a learning process — their purpose is to give feedback and guide improvement (e.g., quizzes during a course, weekly coding exercises).\n\nSummative assessments evaluate learning at the end of a period — high-stakes, final judgments (e.g., certification exams, end-of-bootcamp projects, hiring assessments).\n\nKey differences:\n• Timing: during learning vs. after learning\n• Stakes: low vs. high\n• Purpose: improve vs. certify/judge\n• Feedback: immediate and detailed vs. final score\n\nAI-powered platforms can blur this line by offering formative-style feedback even in summative contexts.',followup:[
+    {q:'Which type does a hiring screening fall under?',a:'Summative — it makes a high-stakes pass/fail decision about a candidate.'},
+    {q:'Can the same question be used in both types?',a:'Yes — the same MCQ can be formative in a training module and summative in a certification exam; context and stakes define the type.'}
+  ]}
+],
+2:[
+  {id:'sa2_1',imp:true,q:'How do LLMs enable automated assessment of open-ended answers?',a:'LLMs evaluate open-ended answers by comparing the candidate\'s response to a model answer and a scoring rubric. The workflow is:\n\n1. Prompt construction: include the question, model answer, rubric criteria, and candidate response\n2. LLM scoring: model assigns scores per rubric dimension and writes a rationale\n3. Post-processing: parse structured output (JSON), apply grade boundaries\n4. Confidence / disagreement flags: if score variance is high across multiple LLM calls, escalate to human review\n\nKey advantages: handles natural language variation, can score partial credit, provides human-readable feedback. Key risks: hallucination, prompt sensitivity, consistency drift across sessions.',followup:[
+    {q:'How do you ensure consistency across LLM grading calls?',a:'Use temperature=0, structured output (JSON schema enforcement), fixed system prompts, and periodic calibration against expert-graded benchmarks.'},
+    {q:'What is chain-of-thought grading?',a:'Asking the LLM to reason step by step before giving a score — reduces error rate and makes the rationale auditable.'}
+  ]},
+  {id:'sa2_2',imp:false,q:'What is Item Response Theory (IRT)?',a:'IRT is a psychometric framework that models the relationship between a latent trait (ability θ) and the probability of a correct response to an item. The 3-parameter logistic model (3PL) is:\n\nP(correct | θ) = c + (1-c) * 1/(1 + exp(-a*(θ-b)))\n\nWhere:\n• a = discrimination (how well the item separates ability levels)\n• b = difficulty (θ at which P=0.5 excluding guessing)\n• c = pseudo-guessing parameter\n\nIRT underpins CAT algorithms: after each response, Bayesian ability estimation updates θ, and the item with maximum information at current θ is selected next.',followup:[
+    {q:'What is the 1PL (Rasch) model?',a:'Simplest IRT model — only difficulty parameter. Assumes all items discriminate equally and no guessing. Used widely in educational assessments.'},
+    {q:'How do you calibrate item parameters?',a:'Using marginal maximum likelihood estimation (MMLE) on a large sample of responses — typically requires 500+ calibration candidates per item.'}
+  ]},
+  {id:'sa2_3',imp:true,q:'How do you build a coding challenge assessment platform?',a:'A coding assessment platform requires:\n\n1. Challenge repository: problems tagged by skill, difficulty, topic\n2. Code editor: browser-based IDE (Monaco, CodeMirror)\n3. Execution sandbox: isolated containers (Docker/gVisor) per submission — no network, resource-limited\n4. Test case runner: compares stdout to expected output, checks edge cases\n5. Static analysis: linting, complexity scoring\n6. Plagiarism detection: AST-based similarity (JPlag, Moss)\n7. Time tracking: per-problem timers\n8. Result aggregation: scores, test pass rates, code quality metrics\n9. AI hints (optional): LLM-powered hints that don\'t give away solutions\n\nSecurity is paramount — untrusted code MUST run in isolated sandboxes.',followup:[
+    {q:'What is gVisor?',a:'A container sandbox from Google that intercepts system calls to provide additional isolation between container and host kernel — used by platforms like Google Cloud Run.'},
+    {q:'How do you prevent infinite loops from freezing the sandbox?',a:'Set hard CPU time limits and wall clock limits on the container. Kill the process if it exceeds the limit and return a TLE (Time Limit Exceeded) verdict.'}
+  ]},
+  {id:'sa2_4',imp:false,q:'What is LLM-as-a-judge for evaluating answers?',a:'LLM-as-a-judge is a paradigm where a large language model plays the role of evaluator, scoring or comparing generated outputs against a reference or rubric. In assessment contexts:\n\n• Single-answer scoring: LLM scores one candidate response against a rubric\n• Pairwise comparison: LLM picks the better of two responses (reduces absolute score bias)\n• Reference-free: LLM judges quality without a model answer (useful for creative tasks)\n\nResearch (MT-Bench, Chatbot Arena) shows GPT-4 class models achieve 80–90% agreement with human experts on structured tasks. Key pitfalls: position bias (favors the first option), verbosity bias (favors longer answers), self-enhancement bias.',followup:[
+    {q:'How do you mitigate position bias in pairwise LLM judging?',a:'Swap the order of the two responses and average the verdicts — if the LLM flips its preference, it is likely biased.'},
+    {q:'What is the MT-Bench paper?',a:'A benchmark from LMSYS evaluating chat LLMs using GPT-4 as judge across 80 multi-turn questions — established LLM-as-judge as a scalable eval paradigm.'}
+  ]},
+  {id:'sa2_5',imp:false,q:'How do you generate assessment questions using AI?',a:'AI question generation (QG) pipeline:\n\n1. Source material: topic description, learning objectives, competency tags\n2. LLM prompt: "Generate N MCQ questions at [difficulty] level for [skill] with distractors and correct answers in JSON"\n3. Quality filtering: check for ambiguity, duplicate answers, fact accuracy\n4. Distractor quality: distractors should be plausible but clearly wrong — LLMs can generate common misconceptions\n5. Human review: SME validates a sample, especially for high-stakes assessments\n6. Item calibration: pilot the item with a sample population to estimate IRT parameters\n\nTools: OpenAI GPT-4, Anthropic Claude, fine-tuned models on domain-specific corpora.',followup:[
+    {q:'What is a distractor in MCQ?',a:'An incorrect answer option designed to attract candidates who have a specific misconception — good distractors are diagnostic, not just random wrong answers.'},
+    {q:'How do you ensure factual accuracy in AI-generated questions?',a:'Retrieval-augmented generation (RAG) — ground the LLM in a verified knowledge base and have it cite sources, then verify citations.'}
+  ]},
+  {id:'sa2_6',imp:false,q:'What is proctoring and how does AI enable it?',a:'Proctoring is the supervision of an exam to prevent cheating. AI-enabled remote proctoring uses:\n\n1. Identity verification: face match against ID photo at session start\n2. Continuous face detection: flag when candidate leaves frame or multiple faces detected\n3. Gaze tracking: detect off-screen eye movement patterns\n4. Screen recording + tab monitoring: detect browser tab switches, copy-paste events\n5. Audio monitoring: detect voices indicating external help\n6. Behavioral analytics: keystroke dynamics, timing anomalies, unusual pause patterns\n7. AI anomaly scoring: combine signals into a suspicion score for human review\n\nPrivacy regulations (GDPR) require explicit consent and data minimization.',followup:[
+    {q:'What are the main ethical concerns with AI proctoring?',a:'False positives that disadvantage certain demographics, privacy intrusion, bias against candidates with disabilities or non-standard environments (e.g., multiple people at home).'},
+    {q:'What is keystroke dynamics?',a:'Analyzing typing rhythm — flight time between keys and dwell time per key — to verify identity and detect when someone else takes over typing.'}
+  ]},
+  {id:'sa2_7',imp:false,q:'How do you map skills to job roles and learning paths?',a:'Skill-to-role mapping creates a structured link between what a job requires and what a candidate knows:\n\n1. Job description parsing: NLP/NER extracts skill requirements\n2. Skill normalization: map to taxonomy (O*NET, ESCO, custom)\n3. Role skill profile: weighted list of required skills per level (junior/senior)\n4. Candidate skill profile: assessment scores mapped to same taxonomy\n5. Gap analysis: required minus demonstrated = learning gap\n6. Learning path: order gap skills by dependency and ROI\n\nGraph databases (Neo4j) are excellent for modeling prerequisite chains. Embedding-based similarity handles synonym/variant skill names.',followup:[
+    {q:'What is ESCO?',a:'European Skills, Competences, Qualifications and Occupations — the EU\'s multilingual skills taxonomy with ~13,000 skill concepts.'},
+    {q:'How do you rank which skill gaps to close first?',a:'By impact (critical vs. nice-to-have), learning time cost, and job market demand signals.'}
+  ]},
+  {id:'sa2_8',imp:false,q:'What is a skills gap analysis?',a:'A skills gap analysis compares the skills a person or team currently has against the skills required for a target role, project, or strategic objective. Steps:\n\n1. Define target: role profile, project requirements, or future-state org needs\n2. Assess current state: assessment scores, self-ratings, manager ratings, work samples\n3. Map to taxonomy: normalize both sets to a common framework\n4. Compute gaps: required level minus current level per skill\n5. Prioritize: by business impact, urgency, and development effort\n6. Plan: recommend training, mentoring, or hiring to close gaps\n\nAI enhances this by automating assessment at scale and continuously updating profiles as evidence accumulates.',followup:[
+    {q:'What is a skills heatmap?',a:'A visual matrix showing skill proficiency across a team — rows are people, columns are skills, cells are color-coded by proficiency level.'},
+    {q:'How often should gap analysis be run?',a:'At least annually for strategic planning, and dynamically after each project or assessment event for continuous talent management.'}
+  ]}
+],
+3:[
+  {id:'sa3_1',imp:true,q:'How do you design an adaptive assessment algorithm?',a:'An adaptive assessment algorithm dynamically selects questions to maximize measurement efficiency:\n\n1. Item bank setup: each item tagged with IRT parameters (a, b, c) and content constraints (skill, topic)\n2. Initial ability estimate: start at θ=0 (average)\n3. Item selection: pick item maximizing Fisher Information at current θ\n   I(θ) = a² * P(θ)*(1-P(θ)) / (1-c)²\n4. Response processing: update θ via EAP (Expected A Posteriori) or MAP estimation\n5. Stopping rule: SE(θ) < threshold, item count reached, or content coverage met\n6. Content balancing: shadow test technique ensures blueprint compliance (skill coverage)\n7. Exposure control: limit item reuse to prevent item harvesting\n\nThe algorithm balances precision (maximize info) with fairness (content balance, exposure control).',followup:[
+    {q:'What is the shadow test technique?',a:'At each step, solve a full-length test assembly problem subject to all constraints — the optimal item for the current step is the one selected from the shadow test.'},
+    {q:'What is item exposure control?',a:'Limiting how often any single item is administered to prevent test-takers from sharing items — methods include Sympson-Hetter, maximum priority index.'}
+  ]},
+  {id:'sa3_2',imp:false,q:'How do you evaluate the reliability and validity of an AI-graded assessment?',a:'Reliability measures consistency; validity measures whether the assessment actually measures what it claims.\n\nReliability metrics:\n• Inter-rater reliability: Cohen\'s kappa, Pearson correlation between AI and human scores\n• Test-retest: same candidate scores similarly on equivalent forms\n• Cronbach\'s alpha: internal consistency across items\n\nValidity evidence:\n• Content validity: SME review confirms items cover the domain\n• Construct validity: factor analysis confirms items measure the intended construct\n• Criterion validity: assessment scores predict job performance, learning outcomes\n• Fairness analysis: differential item functioning (DIF) — ensure items are not biased against demographic groups\n\nFor AI graders: calibration studies on 500+ human-graded samples, bias audits by demographic.',followup:[
+    {q:'What is DIF (Differential Item Functioning)?',a:'An item shows DIF if candidates from different groups (e.g., gender, ethnicity) with the same ability level have different probabilities of answering correctly — indicates item bias.'},
+    {q:'What is Cronbach\'s alpha?',a:'A coefficient measuring internal consistency — the degree to which all items in a test measure the same construct. Alpha > 0.7 is generally acceptable.'}
+  ]},
+  {id:'sa3_3',imp:true,q:'How do you detect and prevent cheating in online assessments?',a:'Multi-layered anti-cheat strategy:\n\nPrevention:\n• Question randomization: different question order per candidate\n• Large item banks: randomly sample from pools to reduce collusion\n• Time limits calibrated to legitimate solvers\n• Browser lockdown: prevent copy-paste, tab switching\n• Sandbox code execution: prevent runtime exploits\n\nDetection:\n• AI proctoring: face, gaze, audio monitoring\n• Behavioral analytics: paste events, timing anomalies, unusual edit patterns\n• Plagiarism detection: code AST comparison, text embedding similarity\n• Statistical methods: detect answer copying clusters (ω statistic, person-fit statistics)\n• IP/device fingerprinting: flag proxy/VPN use\n\nResponse:\n• Suspicion score dashboard for human review\n• Tiered response: flag → warning → void result',followup:[
+    {q:'What is the ω statistic?',a:'A statistical test for answer copying — measures whether the pattern of right/wrong answers between two candidates matches more than chance would predict.'},
+    {q:'How do you prevent AI-assisted cheating (ChatGPT)?',a:'Require code execution (AI output often doesn\'t run), include novel/custom datasets, use coding style analysis, add conversational follow-up questions, and use proctoring.'}
+  ]},
+  {id:'sa3_4',imp:false,q:'What is knowledge graph-based skill assessment?',a:'A knowledge graph (KG) represents skills and their relationships as nodes and edges. In assessment:\n\n• Nodes: skills, concepts, roles, learning resources\n• Edges: "requires", "is-part-of", "is-related-to", "leads-to"\n\nApplications:\n1. Prerequisite-aware assessment: test foundational skills before advanced ones\n2. Skill inference: if a candidate passes advanced items, infer competence in prerequisites\n3. Gap propagation: identify which missing skills block others\n4. Adaptive question selection: traverse the graph to build a coherent, non-redundant assessment path\n5. Recommendation: shortest path in the graph from current skill state to target role\n\nImplemented in Neo4j (Cypher queries), or as RDF graphs (SPARQL).',followup:[
+    {q:'What is Cypher?',a:'The declarative query language for Neo4j graph databases — analogous to SQL but for graph pattern matching.'},
+    {q:'How do you populate a skills knowledge graph?',a:'Combine expert-curated taxonomy, job description mining (NLP), course curriculum parsing, and assessment performance data.'}
+  ]},
+  {id:'sa3_5',imp:false,q:'How do you implement real-time feedback in assessments?',a:'Real-time feedback provides candidates with immediate guidance during or after each question:\n\n1. Immediate correctness: show right/wrong after each MCQ (formative only)\n2. Hint system: LLM-powered hints that give a nudge without revealing the answer\n3. Code execution feedback: test case results with diff output\n4. Partial credit explanation: LLM explains which rubric dimensions were met\n5. Progress indicators: show current ability estimate (or just "going well")\n6. Post-assessment report: skill-level breakdown with learning recommendations\n\nArchitecture: WebSocket connection for low latency, streaming LLM responses for feedback generation, Redis for session state.\n\nCaution: real-time feedback in summative exams can be gaming fodder — typically reserved for formative contexts.',followup:[
+    {q:'What is streaming in LLM feedback?',a:'Sending tokens as they are generated (Server-Sent Events or WebSocket) so feedback appears word by word — reduces perceived latency and improves UX.'},
+    {q:'How do you generate non-giving hints?',a:'Prompt the LLM: "Give a hint that helps the candidate think in the right direction without revealing the answer or the key concept directly."'}
+  ]},
+  {id:'sa3_6',imp:false,q:'How do you handle bias in AI-graded assessments?',a:'Bias sources and mitigations:\n\n1. Training data bias: LLMs may penalize non-standard English dialects → use diverse training corpora, test on demographic slices\n2. Rubric bias: poorly written rubrics reflect assessor assumptions → diverse SME panel to author rubrics\n3. Length bias: LLMs favor longer answers → explicitly instruct model to score on quality not length\n4. Name/demographic cues: anonymize submissions before LLM grading\n5. Differential item functioning (DIF): test items for statistical bias across groups\n6. Calibration bias: AI scores that systematically differ by group → recalibrate with human anchor scores\n7. Feedback audit: periodically compare AI scores to human scores stratified by demographic group\n\nBias cannot be eliminated but must be measured, monitored, and minimized.',followup:[
+    {q:'What is demographic parity in assessment?',a:'Ensuring pass rates across demographic groups are not systematically different beyond what ability differences justify — a fairness criterion in algorithmic decision-making.'},
+    {q:'What regulation addresses AI bias in hiring?',a:'EU AI Act classifies hiring AI as high-risk, requiring bias audits, transparency, and human oversight. US EEOC provides guidance on adverse impact analysis.'}
+  ]},
+  {id:'sa3_7',imp:false,q:'What is a CAT (Computer-Adaptive Test) algorithm?',a:'CAT is the full pipeline that selects items in real time based on estimated ability:\n\n1. Item bank: items with calibrated IRT parameters\n2. Starting θ: typically 0 (mean of target population)\n3. Item selection criteria:\n   • Maximum Fisher Information (most common)\n   • Maximum likelihood weighted information\n   • Kullback-Leibler information (better for polytomous items)\n4. Response and θ update: EAP or MAP via Bayesian posterior\n5. Exposure control: Sympson-Hetter randomization\n6. Content constraints: shadow test or weighted deviation model\n7. Termination: fixed-precision (SE < 0.3) or fixed-length (30 items)\n\nCAT reduces test length by 50–60% vs. fixed tests at equivalent precision. Widely used in GRE, GMAT, NCLEX.',followup:[
+    {q:'What is the NCLEX?',a:'National Council Licensure Examination for nurses — one of the most prominent real-world CAT deployments, adapting across 75–265 items until a pass/fail decision is confident.'},
+    {q:'What is EAP ability estimation?',a:'Expected A Posteriori — integrates the product of likelihood and prior over the ability scale to produce the posterior mean as the ability estimate.'}
+  ]},
+  {id:'sa3_8',imp:false,q:'How do you build a skills inference engine from assessment data?',a:'A skills inference engine infers latent skill levels from observed assessment evidence:\n\n1. Evidence collection: item responses, project submissions, peer reviews, job performance signals\n2. Skill-item mapping: each item tags to one or more skills in the taxonomy\n3. Bayesian Knowledge Tracing (BKT): probabilistic model of skill mastery P(mastery | evidence)\n4. IRT-based proficiency: estimate θ per skill domain\n5. Cross-skill inference: knowledge graph propagation — passing advanced items implies basic skill mastery\n6. Temporal decay: reduce confidence in old evidence (skills atrophy)\n7. Confidence intervals: report skill level as a distribution, not a point estimate\n\nOutput: a probabilistic skill profile that updates continuously as new evidence arrives.',followup:[
+    {q:'What is Bayesian Knowledge Tracing?',a:'A hidden Markov model that tracks skill mastery over a learning sequence — four parameters: P(prior mastery), P(learn), P(forget), P(guess), P(slip).'},
+    {q:'How do you handle skills that have never been assessed?',a:'Use graph-based inference from related skills, or collaborative filtering (candidates similar to this person tended to have this skill level).'}
+  ]}
+],
+4:[
+  {id:'sa4_1',imp:true,q:'How do you architect a scalable assessment platform?',a:'A production-grade assessment platform requires:\n\nFrontend:\n• React SPA with Monaco editor for coding challenges\n• WebSocket for real-time feedback and proctoring signals\n• Offline-capable for exam integrity (PWA)\n\nBackend services (microservices):\n• Assessment service: session management, item serving, response collection\n• Grading service: auto-grade + LLM grading with queue-based processing\n• Execution service: sandboxed code runner (Firecracker VMs or Docker + seccomp)\n• Analytics service: score aggregation, reporting, gap analysis\n• Proctoring service: video/audio stream processing, anomaly detection\n\nInfrastructure:\n• PostgreSQL for structured data, Redis for sessions, S3 for artifacts\n• Kafka for event streaming between services\n• Kubernetes for orchestration, auto-scaling grading pods\n• CDN for static assets, edge caching for item delivery\n\nSecurity: mTLS between services, WAF, DDoS protection, end-to-end encryption for all assessment data.',followup:[
+    {q:'How do you scale the grading service during peak load?',a:'Horizontal pod autoscaling in Kubernetes based on queue depth — Kafka consumer groups allow easy scaling of grading workers.'},
+    {q:'What is Firecracker?',a:'AWS\'s open-source microVM technology — provides VM-level isolation with container-like startup speed (125ms). Used in AWS Lambda and an ideal sandbox for untrusted code execution.'}
+  ]},
+  {id:'sa4_2',imp:false,q:'How do you use embeddings for semantic answer similarity scoring?',a:'Semantic scoring compares a candidate answer to one or more reference answers using vector embeddings:\n\n1. Embed model answer(s): use text-embedding-3-large or similar\n2. Embed candidate answer\n3. Compute cosine similarity: sim = dot(a,b)/(|a||b|)\n4. Multi-reference scoring: embed multiple acceptable answer variants, take max or weighted average similarity\n5. Threshold calibration: map similarity scores to point values using a calibration set\n6. Dimension-specific scoring: embed each rubric dimension separately for fine-grained scoring\n\nLimitations: surface similarity ≠ semantic correctness; a confident wrong answer can be lexically similar to the right answer. Combine with LLM-as-judge for best results.\n\nModels: OpenAI text-embedding-3-large, Cohere embed-v3, sentence-transformers/all-mpnet-base-v2.',followup:[
+    {q:'What is cosine similarity?',a:'A measure of the angle between two vectors in embedding space — 1.0 = identical direction (most similar), 0 = orthogonal, -1 = opposite. Formula: cos(θ) = A·B / (|A||B|).'},
+    {q:'What is the problem with single reference scoring?',a:'A single model answer may not capture all valid paraphrases or approaches — multi-reference or rubric-based embedding is more robust.'}
+  ]},
+  {id:'sa4_3',imp:false,q:'What is multi-modal assessment (video, code, text combined)?',a:'Multi-modal assessment evaluates candidates across multiple signal types simultaneously:\n\n• Video responses: LLM + vision model analyzes verbal content, communication clarity, non-verbal cues\n• Code submissions: execution correctness + static analysis + LLM code review\n• Text answers: semantic scoring + rubric-based LLM grading\n• Screen recordings: captures problem-solving approach, not just the answer\n• Whiteboard sessions: OCR + handwriting recognition + solution analysis\n\nFusion strategies:\n1. Late fusion: score each modality independently, combine with learned weights\n2. Early fusion: concatenate features before scoring model\n3. Attention-based fusion: transformer attends over all modalities jointly\n\nChallenges: modality imbalance (some candidates better in one medium), computational cost, bias in video-based features.',followup:[
+    {q:'What bias risks exist in video-based assessment?',a:'Race, gender, and accent bias in automated scoring of video responses — documented in research. Requires careful demographic auditing and may warrant exclusion from high-stakes decisions.'},
+    {q:'What is late fusion?',a:'Each modality is scored independently by its own model, then scores are combined (e.g., weighted average or stacking) — simpler and more interpretable than early fusion.'}
+  ]},
+  {id:'sa4_4',imp:false,q:'How do you implement GDPR-compliant assessment data handling?',a:'GDPR compliance for assessment platforms requires:\n\n1. Lawful basis: legitimate interest or consent for processing; consent must be freely given, documented\n2. Data minimization: collect only what is needed — avoid storing full video when behavioral flags suffice\n3. Purpose limitation: data collected for assessment cannot be repurposed for marketing or other uses\n4. Data subject rights: implement APIs for access, rectification, erasure ("right to be forgotten"), portability\n5. Retention limits: define and enforce retention schedules — delete assessment data after the stated period\n6. Processor agreements: DPA with every sub-processor (LLM API providers, cloud vendors)\n7. Privacy by design: encryption at rest/transit, pseudonymization where possible\n8. DPA notification: breach reporting within 72 hours\n9. DPIA: conduct Data Protection Impact Assessment for high-risk processing (AI proctoring, biometrics)\n\nProctoring involving biometric data (face recognition) is special category data under GDPR requiring explicit consent.',followup:[
+    {q:'What is a DPIA?',a:'Data Protection Impact Assessment — a formal process to identify and mitigate privacy risks before deploying high-risk data processing, mandatory for AI proctoring and biometric systems under GDPR.'},
+    {q:'What is pseudonymization?',a:'Replacing identifying data with tokens so that the data can no longer be attributed to a specific person without additional information held separately — reduces risk but is not full anonymization.'}
+  ]},
+  {id:'sa4_5',imp:false,q:'What are the ethical considerations of AI-based hiring assessments?',a:'Ethical dimensions of AI hiring assessments:\n\n1. Fairness and non-discrimination: AI systems can perpetuate or amplify historical biases; rigorous DIF testing and adverse impact analysis required\n2. Transparency: candidates deserve to know they are being assessed by AI and how scores are used\n3. Explainability: decision-makers need interpretable score rationales — black-box rejections are problematic legally and ethically\n4. Human oversight: high-stakes hiring decisions should have human review, not full automation\n5. Consent: explicit informed consent for proctoring, biometric data, video recording\n6. Accessibility: assessments must be accessible to candidates with disabilities (screen readers, extended time, alternative formats)\n7. Right to contest: candidates should be able to appeal automated decisions\n8. Validity for purpose: assess only skills genuinely relevant to job performance — avoid "general intelligence" proxies\n9. Avoid surveillance creep: proctoring data should not be retained or repurposed\n\nRegulatory context: EU AI Act (high-risk category), EEOC guidelines (US), NYC Local Law 144.',followup:[
+    {q:'What is NYC Local Law 144?',a:'New York City law requiring bias audits of AI tools used in hiring decisions, with results published publicly — a leading example of municipal AI hiring regulation.'},
+    {q:'What is adverse impact analysis?',a:'Statistical test (4/5ths rule) checking whether a selection procedure disproportionately excludes a protected group — a legal and ethical requirement for hiring assessments.'}
+  ]},
+  {id:'sa4_6',imp:false,q:'How do you measure and improve assessment ROI for organizations?',a:'Assessment ROI connects assessment investment to business outcomes:\n\nMeasurement framework:\n1. Cost metrics: per-assessment cost (platform + human review time), time-to-hire reduction\n2. Quality metrics: assessed hire performance vs. non-assessed (90-day performance ratings, manager scores)\n3. Retention: assessed hires\' 1-year retention rate vs. benchmark\n4. Screening efficiency: candidate-to-hire ratio before and after assessment\n5. Skills gap closure: pre- and post-training assessment score gains\n6. Predictive validity: correlation between assessment score and job performance (target r > 0.3)\n\nROI formula: (Value of improved hires + cost savings from faster screening) / (Assessment platform cost + implementation cost)\n\nImprovement levers:\n• Refine assessments that have low predictive validity\n• Remove friction for strong candidates (shorten, mobile-optimize)\n• Use score data to personalize onboarding and training\n• A/B test assessment types against downstream performance',followup:[
+    {q:'What is a good predictive validity coefficient?',a:'r ≈ 0.3-0.5 is considered good for employment selection. Most individual assessment types (interviews, references) have r < 0.3; structured cognitive and skills tests reach 0.4-0.5.'},
+    {q:'How do you calculate cost-per-hire reduction?',a:'Compare average recruiter hours per hire before and after assessment filtering, multiplied by hourly cost — plus subtract cost of false positives (mis-hires requiring replacement).'}
+  ]}
+]
+};
+
+const CODE={
+1:[
+  {id:'sac1_1',diff:'Easy',title:'Simple MCQ quiz engine with scoring',desc:'Build a JavaScript MCQ quiz engine that takes a question bank, presents questions one at a time, tracks answers, and returns a final score with per-question feedback.',code:
+`// MCQ Quiz Engine
+function createQuiz(questions) {
+  let currentIndex = 0;
+  let score = 0;
+  const results = [];
+
+  function getQuestion() {
+    if (currentIndex >= questions.length) return null;
+    return questions[currentIndex];
+  }
+
+  function answer(selectedIndex) {
+    const q = questions[currentIndex];
+    const isCorrect = selectedIndex === q.correctIndex;
+    if (isCorrect) score++;
+    results.push({
+      question: q.question,
+      selected: q.options[selectedIndex],
+      correct: q.options[q.correctIndex],
+      isCorrect,
+      explanation: q.explanation || ''
+    });
+    currentIndex++;
+    return isCorrect;
+  }
+
+  function getResults() {
+    return {
+      score,
+      total: questions.length,
+      percentage: Math.round((score / questions.length) * 100),
+      details: results
+    };
+  }
+
+  return { getQuestion, answer, getResults, isComplete: () => currentIndex >= questions.length };
+}
+
+// Usage
+const quiz = createQuiz([
+  {
+    question: 'What does IRT stand for?',
+    options: ['Item Response Theory', 'Integrated Rating Tool', 'Intelligent Review Test'],
+    correctIndex: 0,
+    explanation: 'IRT models the probability of a correct response as a function of ability.'
+  }
+]);
+
+console.log(quiz.getQuestion());
+quiz.answer(0); // correct
+console.log(quiz.getResults());
+// { score: 1, total: 1, percentage: 100, details: [...] }`,
+  complexity:'Time: O(n) | Space: O(n) where n = number of questions'},
+
+  {id:'sac1_2',diff:'Easy',title:'Generate quiz questions from a topic using OpenAI API',desc:'Call the OpenAI chat completions API to generate structured MCQ questions from a given topic, returning validated JSON.',code:
+`import OpenAI from 'openai';
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+async function generateQuizQuestions(topic, count = 5, difficulty = 'intermediate') {
+  const prompt = \`Generate \${count} multiple-choice quiz questions about "\${topic}".
+Difficulty: \${difficulty}.
+Return ONLY valid JSON in this exact format:
+{
+  "questions": [
+    {
+      "question": "...",
+      "options": ["A) ...", "B) ...", "C) ...", "D) ..."],
+      "correctIndex": 0,
+      "explanation": "Brief explanation of the correct answer"
+    }
+  ]
+}\`;
+
+  const response = await client.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [
+      { role: 'system', content: 'You are an expert assessment designer. Always return valid JSON only.' },
+      { role: 'user', content: prompt }
+    ],
+    temperature: 0.7,
+    response_format: { type: 'json_object' }
+  });
+
+  const raw = response.choices[0].message.content;
+  const parsed = JSON.parse(raw);
+
+  // Validate structure
+  if (!parsed.questions || !Array.isArray(parsed.questions)) {
+    throw new Error('Invalid response structure from LLM');
+  }
+
+  return parsed.questions;
+}
+
+// Usage
+const questions = await generateQuizQuestions('Adaptive Testing', 3, 'beginner');
+console.log(JSON.stringify(questions, null, 2));`,
+  complexity:'API call: ~1-3s | Tokens: ~300-500 per 5 questions'},
+
+  {id:'sac1_3',diff:'Easy',title:'Auto-grade a short text answer using LLM similarity scoring',desc:'Use OpenAI to compare a candidate\'s short answer to a model answer and return a 0-10 score with feedback.',code:
+`import OpenAI from 'openai';
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+async function gradeShortAnswer(question, modelAnswer, candidateAnswer, maxScore = 10) {
+  const systemPrompt = \`You are an objective exam grader. Score answers fairly based on accuracy and completeness.
+Always respond with valid JSON only.\`;
+
+  const userPrompt = \`Grade this answer on a scale of 0 to \${maxScore}.
+
+Question: \${question}
+
+Model Answer: \${modelAnswer}
+
+Candidate Answer: \${candidateAnswer}
+
+Return JSON:
+{
+  "score": <number 0-\${maxScore}>,
+  "feedback": "<specific feedback explaining the score>",
+  "keyPointsCovered": ["point1", "point2"],
+  "keyPointsMissed": ["point1", "point2"]
+}\`;
+
+  const response = await client.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt }
+    ],
+    temperature: 0,  // deterministic grading
+    response_format: { type: 'json_object' }
+  });
+
+  const result = JSON.parse(response.choices[0].message.content);
+  return {
+    ...result,
+    normalizedScore: result.score / maxScore,
+    grade: result.score >= maxScore * 0.9 ? 'A' :
+           result.score >= maxScore * 0.7 ? 'B' :
+           result.score >= maxScore * 0.5 ? 'C' : 'F'
+  };
+}
+
+// Usage
+const result = await gradeShortAnswer(
+  'What is adaptive testing?',
+  'Adaptive testing adjusts question difficulty based on candidate responses to estimate ability efficiently.',
+  'It changes questions based on how you do so it doesn\'t waste time on too easy or too hard questions.',
+  10
+);
+console.log(result);
+// { score: 7, feedback: "Captures the core idea but lacks mention of ability estimation...", grade: "B" }`,
+  complexity:'API call: ~1-2s | Temperature: 0 for consistency'}
+],
+2:[
+  {id:'sac2_1',diff:'Medium',title:'Coding assessment sandbox that runs submitted code safely',desc:'Build a secure code execution API using Docker containers with resource limits, returning test case results.',code:
+`// Docker-based code execution sandbox
+// Requires: dockerode npm package
+
+import Docker from 'dockerode';
+import { v4 as uuidv4 } from 'uuid';
+
+const docker = new Docker();
+
+async function executeCode(code, language, testCases, timeout = 5000) {
+  const sessionId = uuidv4();
+  const results = [];
+
+  const langConfig = {
+    python: { image: 'python:3.11-alpine', cmd: (f) => ['python', f], ext: 'py' },
+    javascript: { image: 'node:18-alpine', cmd: (f) => ['node', f], ext: 'js' },
+    java: { image: 'openjdk:17-alpine', cmd: (f) => ['java', f], ext: 'java' }
+  };
+
+  const config = langConfig[language];
+  if (!config) throw new Error('Unsupported language');
+
+  for (const testCase of testCases) {
+    const wrappedCode = wrapWithInput(code, testCase.input, language);
+    const fileName = \`/tmp/solution_\${sessionId}.\${config.ext}\`;
+
+    try {
+      const container = await docker.createContainer({
+        Image: config.image,
+        Cmd: config.cmd(fileName),
+        AttachStdout: true,
+        AttachStderr: true,
+        HostConfig: {
+          Memory: 256 * 1024 * 1024,  // 256MB
+          NanoCpus: 1e9,               // 1 CPU
+          NetworkMode: 'none',          // No network
+          ReadonlyRootfs: true,
+          Binds: [\`\${fileName}:\${fileName}:ro\`]
+        }
+      });
+
+      await writeFile(fileName, wrappedCode);
+      await container.start();
+
+      const output = await Promise.race([
+        captureOutput(container),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('TLE')), timeout))
+      ]);
+
+      await container.remove({ force: true });
+
+      const passed = output.trim() === testCase.expectedOutput.trim();
+      results.push({ testCase: testCase.id, passed, output: output.trim(), expected: testCase.expectedOutput });
+
+    } catch (err) {
+      results.push({ testCase: testCase.id, passed: false, error: err.message });
+    }
+  }
+
+  const passed = results.filter(r => r.passed).length;
+  return { results, score: passed / testCases.length, passedCount: passed, totalCount: testCases.length };
+}
+
+function wrapWithInput(code, input, language) {
+  if (language === 'python') {
+    return \`import sys\\ninput_data = iter(\\"\\"\\"${input}\\"\\"\\".strip().split('\\\\n'))\\ninput = lambda: next(input_data)\\n\\n\${code}\`;
+  }
+  return code;
+}`,
+  complexity:'Container startup: ~200-500ms | Memory limit: 256MB | CPU: 1 core'},
+
+  {id:'sac2_2',diff:'Medium',title:'LLM-as-a-judge for evaluating open-ended answers with a rubric',desc:'Implement a multi-dimension rubric-based LLM grader that scores structured JSON output and provides calibrated feedback.',code:
+`import OpenAI from 'openai';
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+async function rubricGrader(question, candidateAnswer, rubric) {
+  // rubric = [{ criterion, maxPoints, description }]
+
+  const rubricText = rubric.map(r =>
+    \`- \${r.criterion} (0-\${r.maxPoints}pts): \${r.description}\`
+  ).join('\\n');
+
+  const totalMax = rubric.reduce((sum, r) => sum + r.maxPoints, 0);
+
+  const systemPrompt = \`You are a calibrated exam grader. Score each rubric criterion independently.
+Be strict but fair. Never inflate scores. Return only valid JSON.\`;
+
+  const userPrompt = \`Question: \${question}
+
+Candidate Answer:
+\${candidateAnswer}
+
+Rubric Criteria:
+\${rubricText}
+
+Score each criterion and provide specific feedback. Return:
+{
+  "scores": [
+    { "criterion": "...", "score": <number>, "maxPoints": <number>, "feedback": "..." }
+  ],
+  "totalScore": <number>,
+  "totalMax": \${totalMax},
+  "overallFeedback": "...",
+  "strengths": ["..."],
+  "improvements": ["..."]
+}\`;
+
+  // Run grader twice for consistency check
+  const [run1, run2] = await Promise.all([
+    client.chat.completions.create({
+      model: 'gpt-4o',
+      messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+      temperature: 0,
+      response_format: { type: 'json_object' }
+    }),
+    client.chat.completions.create({
+      model: 'gpt-4o',
+      messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+      temperature: 0,
+      response_format: { type: 'json_object' }
+    })
+  ]);
+
+  const r1 = JSON.parse(run1.choices[0].message.content);
+  const r2 = JSON.parse(run2.choices[0].message.content);
+
+  // Flag for human review if scores diverge significantly
+  const scoreDiff = Math.abs(r1.totalScore - r2.totalScore);
+  const needsReview = scoreDiff > totalMax * 0.15;  // >15% variance
+
+  return {
+    ...r1,
+    percentage: Math.round((r1.totalScore / totalMax) * 100),
+    grade: r1.totalScore >= totalMax * 0.9 ? 'A' :
+           r1.totalScore >= totalMax * 0.7 ? 'B' :
+           r1.totalScore >= totalMax * 0.5 ? 'C' : 'F',
+    needsHumanReview: needsReview,
+    scoreVariance: scoreDiff
+  };
+}
+
+// Usage
+const result = await rubricGrader(
+  'Explain how CAT algorithms work',
+  'CAT selects items based on the current ability estimate to maximize information...',
+  [
+    { criterion: 'Accuracy', maxPoints: 4, description: 'Technically correct explanation of CAT mechanics' },
+    { criterion: 'Completeness', maxPoints: 3, description: 'Covers item selection, ability estimation, and stopping rules' },
+    { criterion: 'Clarity', maxPoints: 3, description: 'Well-organized, clear language' }
+  ]
+);`,
+  complexity:'2x API calls in parallel | ~2-4s | Flags variance >15%'},
+
+  {id:'sac2_3',diff:'Medium',title:'Adaptive question selector based on candidate score',desc:'Build an adaptive question selector using a simplified IRT model that picks the next best question based on estimated ability.',code:
+`// Simplified CAT-style adaptive question selector
+
+class AdaptiveSelector {
+  constructor(itemBank) {
+    // itemBank: [{ id, difficulty (-3 to 3), discrimination, skill, used }]
+    this.items = itemBank.map(item => ({ ...item, used: false }));
+    this.theta = 0;      // current ability estimate (z-score scale)
+    this.responses = []; // { itemId, correct }
+    this.seHistory = [];
+  }
+
+  // 2PL IRT probability of correct response
+  pCorrect(theta, difficulty, discrimination = 1) {
+    return 1 / (1 + Math.exp(-discrimination * (theta - difficulty)));
+  }
+
+  // Fisher Information for item at current theta
+  information(theta, item) {
+    const p = this.pCorrect(theta, item.difficulty, item.discrimination);
+    return item.discrimination ** 2 * p * (1 - p);
+  }
+
+  // Update theta using maximum likelihood estimation
+  updateTheta() {
+    if (this.responses.length === 0) return;
+
+    let theta = this.theta;
+    // Newton-Raphson iterations
+    for (let iter = 0; iter < 20; iter++) {
+      let L1 = 0, L2 = 0; // first and second derivative of log-likelihood
+
+      for (const resp of this.responses) {
+        const item = this.items.find(i => i.id === resp.itemId);
+        const p = this.pCorrect(theta, item.difficulty, item.discrimination);
+        const q = 1 - p;
+        const W = p * q;
+        L1 += item.discrimination * (resp.correct ? q : -p);
+        L2 -= item.discrimination ** 2 * W;
+      }
+
+      if (Math.abs(L2) < 1e-10) break;
+      const delta = -L1 / L2;
+      theta += delta;
+      if (Math.abs(delta) < 0.001) break;
+    }
+
+    this.theta = Math.max(-4, Math.min(4, theta)); // clamp to [-4, 4]
+  }
+
+  // Standard error of theta estimate
+  standardError() {
+    const info = this.responses.reduce((sum, resp) => {
+      const item = this.items.find(i => i.id === resp.itemId);
+      return sum + this.information(this.theta, item);
+    }, 0);
+    return info > 0 ? 1 / Math.sqrt(info) : 999;
+  }
+
+  selectNext(contentConstraints = null) {
+    const available = this.items.filter(item => {
+      if (item.used) return false;
+      if (contentConstraints && contentConstraints.skill) {
+        return item.skill === contentConstraints.skill;
+      }
+      return true;
+    });
+
+    if (available.length === 0) return null;
+
+    // Pick item with maximum information at current theta
+    return available.reduce((best, item) => {
+      const info = this.information(this.theta, item);
+      return info > best.info ? { item, info } : best;
+    }, { item: available[0], info: -Infinity }).item;
+  }
+
+  recordResponse(itemId, correct) {
+    const item = this.items.find(i => i.id === itemId);
+    if (item) item.used = true;
+    this.responses.push({ itemId, correct });
+    this.updateTheta();
+    this.seHistory.push(this.standardError());
+  }
+
+  shouldStop(maxItems = 20, seThreshold = 0.3) {
+    return this.responses.length >= maxItems || this.standardError() < seThreshold;
+  }
+
+  getReport() {
+    return {
+      abilityEstimate: Math.round(this.theta * 100) / 100,
+      standardError: Math.round(this.standardError() * 100) / 100,
+      itemsAdministered: this.responses.length,
+      correctCount: this.responses.filter(r => r.correct).length
+    };
+  }
+}
+
+// Demo usage
+const itemBank = [
+  { id: 'q1', difficulty: -2.0, discrimination: 1.2, skill: 'python' },
+  { id: 'q2', difficulty: -0.5, discrimination: 1.5, skill: 'python' },
+  { id: 'q3', difficulty: 0.0,  discrimination: 1.0, skill: 'python' },
+  { id: 'q4', difficulty: 1.5,  discrimination: 1.8, skill: 'python' },
+  { id: 'q5', difficulty: 2.5,  discrimination: 1.3, skill: 'python' }
+];
+
+const selector = new AdaptiveSelector(itemBank);
+const next = selector.selectNext();
+console.log('First item:', next.id, 'difficulty:', next.difficulty);
+selector.recordResponse(next.id, true); // candidate answered correctly
+console.log('Updated theta:', selector.getReport());`,
+  complexity:'O(n*i) per step where n=bank size, i=iterations | Converges in ~20 N-R steps'}
+],
+3:[
+  {id:'sac3_1',diff:'Hard',title:'Implement a basic IRT ability estimator',desc:'Full 3-parameter logistic IRT model with EAP ability estimation via numerical integration and item calibration via EM algorithm.',code:
+`// 3-Parameter Logistic IRT Model
+// P(correct | theta) = c + (1-c) * 1/(1 + exp(-a*(theta - b)))
+
+class IRT3PL {
+  constructor() {
+    this.priorMean = 0;
+    this.priorSD = 1;
+  }
+
+  probability(theta, a, b, c) {
+    return c + (1 - c) / (1 + Math.exp(-a * (theta - b)));
+  }
+
+  // Likelihood of a response vector given theta and item parameters
+  likelihood(theta, responses, items) {
+    return responses.reduce((prod, resp, i) => {
+      const p = this.probability(theta, items[i].a, items[i].b, items[i].c);
+      return prod * (resp ? p : 1 - p);
+    }, 1);
+  }
+
+  // Normal prior density
+  priorDensity(theta) {
+    const z = (theta - this.priorMean) / this.priorSD;
+    return Math.exp(-0.5 * z * z) / (this.priorSD * Math.sqrt(2 * Math.PI));
+  }
+
+  // EAP (Expected A Posteriori) estimation via quadrature
+  estimateEAP(responses, items, quadPoints = 61) {
+    const thetaMin = -4, thetaMax = 4;
+    const step = (thetaMax - thetaMin) / (quadPoints - 1);
+
+    let weightedSum = 0;
+    let weightedSumSq = 0;
+    let totalWeight = 0;
+
+    for (let k = 0; k < quadPoints; k++) {
+      const theta = thetaMin + k * step;
+      const L = this.likelihood(theta, responses, items);
+      const prior = this.priorDensity(theta);
+      const weight = L * prior;
+
+      weightedSum += theta * weight;
+      weightedSumSq += theta * theta * weight;
+      totalWeight += weight;
+    }
+
+    if (totalWeight < 1e-300) {
+      return { theta: 0, se: 1.0, converged: false };
+    }
+
+    const eap = weightedSum / totalWeight;
+    const variance = (weightedSumSq / totalWeight) - eap * eap;
+    const se = Math.sqrt(Math.max(0, variance));
+
+    return { theta: Math.round(eap * 1000) / 1000, se: Math.round(se * 1000) / 1000, converged: true };
+  }
+
+  // Fisher information at theta for one item
+  itemInformation(theta, a, b, c) {
+    const p = this.probability(theta, a, b, c);
+    const q = 1 - p;
+    const pStar = (p - c) / (1 - c);  // probability without guessing
+    return (a * a * q / p) * (pStar * pStar);
+  }
+
+  // Test information function
+  testInformation(theta, items) {
+    return items.reduce((sum, item) => sum + this.itemInformation(theta, item.a, item.b, item.c), 0);
+  }
+
+  // Conditional standard error of measurement
+  csem(theta, items) {
+    const info = this.testInformation(theta, items);
+    return info > 0 ? 1 / Math.sqrt(info) : 999;
+  }
+}
+
+// Demo
+const irt = new IRT3PL();
+const items = [
+  { a: 1.2, b: -1.5, c: 0.2 },
+  { a: 1.8, b: 0.0,  c: 0.1 },
+  { a: 1.5, b: 1.0,  c: 0.15 },
+  { a: 0.9, b: 2.0,  c: 0.25 }
+];
+const responses = [1, 1, 0, 0]; // candidate got first two right, last two wrong
+
+const estimate = irt.estimateEAP(responses, items);
+console.log('EAP ability estimate:', estimate);
+// { theta: 0.123, se: 0.489, converged: true }
+
+console.log('Test info at theta=0:', irt.testInformation(0, items).toFixed(3));
+console.log('CSEM at theta=0:', irt.csem(0, items).toFixed(3));`,
+  complexity:'EAP: O(q * n) where q=quadrature points (61), n=items | Accuracy improves with more quad points'},
+
+  {id:'sac3_2',diff:'Hard',title:'Plagiarism detection pipeline using embedding cosine similarity',desc:'Build an end-to-end plagiarism detection pipeline that embeds submissions, computes pairwise cosine similarity, clusters suspicious pairs, and generates a report.',code:
+`import OpenAI from 'openai';
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+// Cosine similarity between two vectors
+function cosineSim(a, b) {
+  const dot = a.reduce((sum, ai, i) => sum + ai * b[i], 0);
+  const magA = Math.sqrt(a.reduce((sum, ai) => sum + ai * ai, 0));
+  const magB = Math.sqrt(b.reduce((sum, bi) => sum + bi * bi, 0));
+  return magA && magB ? dot / (magA * magB) : 0;
+}
+
+async function batchEmbed(texts, model = 'text-embedding-3-small') {
+  // OpenAI allows up to 2048 inputs per request
+  const batchSize = 100;
+  const allEmbeddings = [];
+
+  for (let i = 0; i < texts.length; i += batchSize) {
+    const batch = texts.slice(i, i + batchSize);
+    const response = await client.embeddings.create({ model, input: batch });
+    allEmbeddings.push(...response.data.map(d => d.embedding));
+  }
+
+  return allEmbeddings;
+}
+
+async function detectPlagiarism(submissions, threshold = 0.92) {
+  // submissions: [{ id, candidateId, text }]
+  console.log(\`Embedding \${submissions.length} submissions...\`);
+
+  const embeddings = await batchEmbed(submissions.map(s => s.text));
+
+  const suspicious = [];
+  const matrix = [];
+
+  // Compute pairwise similarity (upper triangle only)
+  for (let i = 0; i < submissions.length; i++) {
+    for (let j = i + 1; j < submissions.length; j++) {
+      const sim = cosineSim(embeddings[i], embeddings[j]);
+      matrix.push({ i, j, sim });
+
+      if (sim >= threshold) {
+        suspicious.push({
+          candidate1: submissions[i].candidateId,
+          candidate2: submissions[j].candidateId,
+          submissionId1: submissions[i].id,
+          submissionId2: submissions[j].id,
+          similarity: Math.round(sim * 1000) / 1000,
+          severity: sim >= 0.98 ? 'HIGH' : sim >= 0.95 ? 'MEDIUM' : 'LOW'
+        });
+      }
+    }
+  }
+
+  // Sort suspicious pairs by similarity descending
+  suspicious.sort((a, b) => b.similarity - a.similarity);
+
+  // Cluster analysis: find groups of colluding candidates
+  const clusters = clusterSuspicious(suspicious);
+
+  return {
+    totalSubmissions: submissions.length,
+    suspiciousPairs: suspicious.length,
+    clusters,
+    flaggedCandidates: [...new Set(suspicious.flatMap(p => [p.candidate1, p.candidate2]))],
+    pairs: suspicious,
+    stats: {
+      avgSimilarity: matrix.reduce((s, m) => s + m.sim, 0) / matrix.length,
+      maxSimilarity: Math.max(...matrix.map(m => m.sim))
+    }
+  };
+}
+
+function clusterSuspicious(pairs) {
+  const graph = {};
+  for (const pair of pairs) {
+    if (!graph[pair.candidate1]) graph[pair.candidate1] = new Set();
+    if (!graph[pair.candidate2]) graph[pair.candidate2] = new Set();
+    graph[pair.candidate1].add(pair.candidate2);
+    graph[pair.candidate2].add(pair.candidate1);
+  }
+
+  const visited = new Set();
+  const clusters = [];
+
+  function bfs(start) {
+    const cluster = [];
+    const queue = [start];
+    while (queue.length) {
+      const node = queue.shift();
+      if (visited.has(node)) continue;
+      visited.add(node);
+      cluster.push(node);
+      (graph[node] || new Set()).forEach(n => queue.push(n));
+    }
+    return cluster;
+  }
+
+  for (const candidate of Object.keys(graph)) {
+    if (!visited.has(candidate)) {
+      clusters.push(bfs(candidate));
+    }
+  }
+
+  return clusters.filter(c => c.length > 1);
+}
+
+// Usage
+const result = await detectPlagiarism([
+  { id: 'sub1', candidateId: 'alice', text: 'Adaptive testing adjusts question difficulty in real time...' },
+  { id: 'sub2', candidateId: 'bob', text: 'Adaptive testing adjusts question difficulty in real time...' },
+  { id: 'sub3', candidateId: 'carol', text: 'Computer adaptive testing uses IRT to estimate ability...' }
+], 0.90);
+
+console.log('Flagged pairs:', result.pairs);
+console.log('Clusters:', result.clusters);`,
+  complexity:'O(n²) pairwise comparisons | Embedding API: batched, ~100 texts/request | Clustering: O(n+e) BFS'},
+
+  {id:'sac3_3',diff:'Hard',title:'Skills knowledge graph with Neo4j for competency mapping',desc:'Model a skills taxonomy as a Neo4j knowledge graph, query skill gaps, and find learning paths using Cypher.',code:
+`// Neo4j Skills Knowledge Graph
+// Using neo4j-driver npm package
+
+import neo4j from 'neo4j-driver';
+
+const driver = neo4j.driver(
+  'bolt://localhost:7687',
+  neo4j.auth.basic('neo4j', process.env.NEO4J_PASSWORD)
+);
+
+// Schema setup
+async function setupGraph() {
+  const session = driver.session();
+  try {
+    // Create constraints
+    await session.run('CREATE CONSTRAINT skill_id IF NOT EXISTS FOR (s:Skill) REQUIRE s.id IS UNIQUE');
+    await session.run('CREATE CONSTRAINT role_id IF NOT EXISTS FOR (r:Role) REQUIRE r.id IS UNIQUE');
+    await session.run('CREATE CONSTRAINT candidate_id IF NOT EXISTS FOR (c:Candidate) REQUIRE c.id IS UNIQUE');
+
+    // Insert skills
+    await session.run(\`
+      MERGE (python:Skill {id: 'python', name: 'Python', domain: 'programming', level: 1})
+      MERGE (django:Skill {id: 'django', name: 'Django', domain: 'web', level: 2})
+      MERGE (ml:Skill {id: 'ml', name: 'Machine Learning', domain: 'ai', level: 2})
+      MERGE (irt:Skill {id: 'irt', name: 'Item Response Theory', domain: 'assessment', level: 3})
+      MERGE (cat:Skill {id: 'cat', name: 'Computer Adaptive Testing', domain: 'assessment', level: 3})
+      MERGE (stats:Skill {id: 'stats', name: 'Statistics', domain: 'math', level: 1})
+
+      MERGE (django)-[:REQUIRES]->(python)
+      MERGE (ml)-[:REQUIRES]->(python)
+      MERGE (ml)-[:REQUIRES]->(stats)
+      MERGE (irt)-[:REQUIRES]->(stats)
+      MERGE (cat)-[:REQUIRES]->(irt)
+    \`);
+
+    // Insert roles
+    await session.run(\`
+      MERGE (ae:Role {id: 'assessment_engineer', name: 'Assessment Engineer'})
+      MERGE (ae)-[:REQUIRES {level: 'expert'}]->(cat)
+      MERGE (ae)-[:REQUIRES {level: 'proficient'}]->(irt)
+      MERGE (ae)-[:REQUIRES {level: 'proficient'}]->(python)
+      MERGE (ae)-[:REQUIRES {level: 'familiar'}]->(ml)
+    \`);
+
+    console.log('Graph schema created');
+  } finally {
+    await session.close();
+  }
+}
+
+// Add candidate assessment results
+async function addCandidateResults(candidateId, assessmentScores) {
+  // assessmentScores: { skillId: { score: 0-100, level: 'familiar'|'proficient'|'expert' } }
+  const session = driver.session();
+  try {
+    await session.run('MERGE (c:Candidate {id: $candidateId})', { candidateId });
+
+    for (const [skillId, result] of Object.entries(assessmentScores)) {
+      await session.run(\`
+        MATCH (c:Candidate {id: $candidateId})
+        MATCH (s:Skill {id: $skillId})
+        MERGE (c)-[r:HAS_SKILL]->(s)
+        SET r.score = $score, r.level = $level, r.assessedAt = datetime()
+      \`, { candidateId, skillId, score: result.score, level: result.level });
+    }
+  } finally {
+    await session.close();
+  }
+}
+
+// Find skill gaps for a candidate targeting a role
+async function findSkillGaps(candidateId, roleId) {
+  const session = driver.session();
+  try {
+    const result = await session.run(\`
+      MATCH (r:Role {id: $roleId})-[req:REQUIRES]->(s:Skill)
+      OPTIONAL MATCH (c:Candidate {id: $candidateId})-[has:HAS_SKILL]->(s)
+      WITH s, req.level AS required, has.level AS current, has.score AS score
+      WHERE current IS NULL OR
+            CASE current
+              WHEN 'expert' THEN 0 WHEN 'proficient' THEN 1 WHEN 'familiar' THEN 2 ELSE 3 END >
+            CASE required
+              WHEN 'expert' THEN 0 WHEN 'proficient' THEN 1 WHEN 'familiar' THEN 2 ELSE 3 END
+      RETURN s.name AS skill, s.id AS skillId, required, current, score
+      ORDER BY s.level DESC
+    \`, { candidateId, roleId });
+
+    return result.records.map(r => ({
+      skill: r.get('skill'),
+      skillId: r.get('skillId'),
+      required: r.get('required'),
+      current: r.get('current') || 'none',
+      score: r.get('score')
+    }));
+  } finally {
+    await session.close();
+  }
+}
+
+// Find shortest learning path to close a skill gap
+async function findLearningPath(skillId) {
+  const session = driver.session();
+  try {
+    const result = await session.run(\`
+      MATCH path = (target:Skill {id: $skillId})<-[:REQUIRES*0..5]-(prereq:Skill)
+      WHERE NOT (prereq)<-[:REQUIRES]-()
+      RETURN [node IN nodes(path) | node.name] AS learningPath
+      ORDER BY length(path) ASC
+      LIMIT 1
+    \`, { skillId });
+
+    return result.records[0]?.get('learningPath') || [skillId];
+  } finally {
+    await session.close();
+  }
+}
+
+// Cleanup
+async function close() { await driver.close(); }
+
+// Usage
+await setupGraph();
+await addCandidateResults('candidate_1', {
+  python: { score: 85, level: 'proficient' },
+  stats: { score: 60, level: 'familiar' }
+});
+const gaps = await findSkillGaps('candidate_1', 'assessment_engineer');
+console.log('Skill gaps:', gaps);
+// [{ skill: 'CAT', required: 'expert', current: 'none' }, ...]
+await close();`,
+  complexity:'Graph queries: O(d) where d=depth | Shortest path: O(V+E) BFS | Neo4j handles millions of nodes'}
+],
+4:[
+  {id:'sac4_1',diff:'Expert',title:'Full adaptive assessment API with CAT algorithm and difficulty calibration',desc:'Build a production-ready Express REST API for Computer Adaptive Testing with item bank management, real-time ability estimation, and automatic item difficulty calibration.',code:
+`import express from 'express';
+import { v4 as uuidv4 } from 'uuid';
+
+// ---- IRT Core ----
+function prob3PL(theta, a, b, c) {
+  return c + (1 - c) / (1 + Math.exp(-a * (theta - b)));
+}
+
+function fisherInfo(theta, a, b, c) {
+  const p = prob3PL(theta, a, b, c);
+  const q = 1 - p;
+  const pStar = (p - c) / (1 - c);
+  return a * a * q * pStar * pStar / p;
+}
+
+function eapEstimate(responses, items, quadN = 61) {
+  const pts = Array.from({ length: quadN }, (_, k) => -4 + k * (8 / (quadN - 1)));
+  let wSum = 0, w2Sum = 0, wTotal = 0;
+
+  for (const theta of pts) {
+    let L = 1;
+    for (let i = 0; i < responses.length; i++) {
+      const p = prob3PL(theta, items[i].a, items[i].b, items[i].c);
+      L *= responses[i] ? p : 1 - p;
+    }
+    const prior = Math.exp(-0.5 * theta * theta) / Math.sqrt(2 * Math.PI);
+    const w = L * prior;
+    wSum += theta * w; w2Sum += theta * theta * w; wTotal += w;
+  }
+  if (wTotal < 1e-300) return { theta: 0, se: 1.5 };
+  const eap = wSum / wTotal;
+  return { theta: eap, se: Math.sqrt(Math.max(0, w2Sum / wTotal - eap * eap)) };
+}
+
+// ---- In-Memory Item Bank (replace with DB in production) ----
+class ItemBank {
+  constructor() {
+    this.items = new Map();
+    this.calibrationData = new Map(); // itemId -> [{ theta, correct }]
+  }
+
+  addItem(item) { this.items.set(item.id, { ...item, exposureCount: 0 }); }
+
+  getAvailable(usedIds, skill = null) {
+    return [...this.items.values()].filter(item =>
+      !usedIds.has(item.id) &&
+      (!skill || item.skill === skill) &&
+      item.exposureCount < (item.maxExposure || 50)
+    );
+  }
+
+  selectByMaxInfo(theta, usedIds, constraints = {}) {
+    const available = this.getAvailable(usedIds, constraints.skill);
+    if (!available.length) return null;
+    return available.reduce((best, item) => {
+      const info = fisherInfo(theta, item.a, item.b, item.c);
+      return info > best.info ? { item, info } : best;
+    }, { item: null, info: -Infinity }).item;
+  }
+
+  recordResponse(itemId, theta, correct) {
+    const item = this.items.get(itemId);
+    if (item) item.exposureCount++;
+    if (!this.calibrationData.has(itemId)) this.calibrationData.set(itemId, []);
+    this.calibrationData.get(itemId).push({ theta, correct });
+  }
+
+  // Recalibrate item difficulty using proportion correct at ability levels
+  recalibrateItem(itemId) {
+    const data = this.calibrationData.get(itemId) || [];
+    if (data.length < 30) return null; // insufficient data
+
+    const bins = {};
+    for (const { theta, correct } of data) {
+      const bin = Math.round(theta * 2) / 2; // round to 0.5
+      if (!bins[bin]) bins[bin] = { correct: 0, total: 0 };
+      bins[bin].correct += correct ? 1 : 0;
+      bins[bin].total++;
+    }
+
+    // Estimate new b (difficulty) as theta where ~50% correct (above chance)
+    const sorted = Object.entries(bins)
+      .map(([t, v]) => ({ theta: parseFloat(t), pCorrect: v.correct / v.total }))
+      .sort((a, b) => a.theta - b.theta);
+
+    const item = this.items.get(itemId);
+    const targetP = 0.5 + item.c * 0.5;
+    let newB = item.b;
+    for (let i = 0; i < sorted.length - 1; i++) {
+      if (sorted[i].pCorrect <= targetP && sorted[i + 1].pCorrect >= targetP) {
+        const t = (targetP - sorted[i].pCorrect) / (sorted[i + 1].pCorrect - sorted[i].pCorrect);
+        newB = sorted[i].theta + t * (sorted[i + 1].theta - sorted[i].theta);
+        break;
+      }
+    }
+    item.b = Math.round(newB * 100) / 100;
+    return item;
+  }
+}
+
+// ---- Session Store ----
+class SessionStore {
+  constructor() { this.sessions = new Map(); }
+
+  create(config) {
+    const id = uuidv4();
+    this.sessions.set(id, {
+      id, config,
+      usedItemIds: new Set(),
+      responses: [],
+      theta: 0, se: 1.5,
+      startedAt: Date.now(),
+      status: 'active'
+    });
+    return id;
+  }
+
+  get(id) { return this.sessions.get(id); }
+  complete(id) { if (this.sessions.has(id)) this.sessions.get(id).status = 'completed'; }
+}
+
+// ---- API ----
+const app = express();
+app.use(express.json());
+
+const bank = new ItemBank();
+const store = new SessionStore();
+
+// Seed item bank
+[
+  { id: 'i1', a: 1.2, b: -2.0, c: 0.2, skill: 'python', question: 'What does len() return?', options: ['Length','Index','Type','None'], correct: 0 },
+  { id: 'i2', a: 1.5, b: -0.5, c: 0.15, skill: 'python', question: 'What is a list comprehension?', options: ['A','B','C','D'], correct: 0 },
+  { id: 'i3', a: 1.8, b: 0.5,  c: 0.1,  skill: 'python', question: 'Explain generators.', options: ['A','B','C','D'], correct: 0 },
+  { id: 'i4', a: 1.3, b: 1.5,  c: 0.1,  skill: 'python', question: 'What is the GIL?', options: ['A','B','C','D'], correct: 0 },
+  { id: 'i5', a: 1.6, b: 2.5,  c: 0.1,  skill: 'python', question: 'Explain metaclasses.', options: ['A','B','C','D'], correct: 0 }
+].forEach(item => bank.addItem(item));
+
+// POST /sessions — start new assessment
+app.post('/sessions', (req, res) => {
+  const { skill, maxItems = 20, seTarget = 0.3 } = req.body;
+  const sessionId = store.create({ skill, maxItems, seTarget });
+  const session = store.get(sessionId);
+  const nextItem = bank.selectByMaxInfo(session.theta, session.usedItemIds, { skill });
+  if (!nextItem) return res.status(400).json({ error: 'No items available' });
+  session.currentItemId = nextItem.id;
+  res.json({ sessionId, item: { id: nextItem.id, question: nextItem.question, options: nextItem.options } });
+});
+
+// POST /sessions/:id/responses — submit answer
+app.post('/sessions/:id/responses', (req, res) => {
+  const session = store.get(req.params.id);
+  if (!session || session.status !== 'active') return res.status(404).json({ error: 'Session not found' });
+
+  const { selectedIndex } = req.body;
+  const item = bank.items.get(session.currentItemId);
+  const correct = selectedIndex === item.correct ? 1 : 0;
+
+  session.responses.push({ itemId: item.id, correct });
+  session.usedItemIds.add(item.id);
+  bank.recordResponse(item.id, session.theta, correct);
+
+  // Update ability estimate
+  const responseVec = session.responses.map(r => r.correct);
+  const itemVec = session.responses.map(r => bank.items.get(r.itemId));
+  const est = eapEstimate(responseVec, itemVec);
+  session.theta = est.theta; session.se = est.se;
+
+  // Check stopping conditions
+  const shouldStop = session.responses.length >= session.config.maxItems || session.se < session.config.seTarget;
+  if (shouldStop) {
+    store.complete(session.id);
+    return res.json({ status: 'completed', result: { theta: session.theta, se: session.se, itemCount: session.responses.length } });
+  }
+
+  // Select next item
+  const nextItem = bank.selectByMaxInfo(session.theta, session.usedItemIds, { skill: session.config.skill });
+  session.currentItemId = nextItem.id;
+  res.json({ status: 'continue', currentTheta: session.theta, item: { id: nextItem.id, question: nextItem.question, options: nextItem.options } });
+});
+
+// GET /items/:id/calibrate — trigger recalibration
+app.post('/items/:id/calibrate', (req, res) => {
+  const updated = bank.recalibrateItem(req.params.id);
+  res.json(updated || { message: 'Insufficient calibration data' });
+});
+
+app.listen(3001, () => console.log('CAT API running on port 3001'));`,
+  complexity:'O(q*n) per response where q=61 quad points | Session state: in-memory (use Redis in prod)'},
+
+  {id:'sac4_2',diff:'Expert',title:'Semantic answer scoring with multi-reference embeddings',desc:'Production-grade semantic scoring system using multiple reference answer embeddings, dimensional rubric scoring, and calibrated grade mapping.',code:
+`import OpenAI from 'openai';
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+function cosineSim(a, b) {
+  let dot = 0, magA = 0, magB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i]; magA += a[i] * a[i]; magB += b[i] * b[i];
+  }
+  return dot / (Math.sqrt(magA) * Math.sqrt(magB));
+}
+
+async function embed(texts) {
+  const res = await client.embeddings.create({ model: 'text-embedding-3-large', input: texts });
+  return res.data.map(d => d.embedding);
+}
+
+// Build a scoring profile from multiple reference answers
+async function buildScoringProfile(question, rubricDimensions) {
+  // rubricDimensions: [{ name, maxScore, anchors: [{ text, score }] }]
+  const profile = { question, dimensions: [] };
+
+  for (const dim of rubricDimensions) {
+    const anchorTexts = dim.anchors.map(a => a.text);
+    const anchorEmbeddings = await embed(anchorTexts);
+
+    profile.dimensions.push({
+      name: dim.name,
+      maxScore: dim.maxScore,
+      anchors: dim.anchors.map((a, i) => ({ ...a, embedding: anchorEmbeddings[i] }))
+    });
+  }
+
+  return profile;
+}
+
+// Score a candidate answer against a profile
+async function scoreAnswer(candidateText, profile) {
+  const [candidateEmb] = await embed([candidateText]);
+
+  const dimensionScores = [];
+  let totalScore = 0;
+  let totalMax = 0;
+
+  for (const dim of profile.dimensions) {
+    // Find the anchor with highest cosine similarity
+    let bestSim = -1, bestAnchor = null;
+
+    for (const anchor of dim.anchors) {
+      const sim = cosineSim(candidateEmb, anchor.embedding);
+      if (sim > bestSim) { bestSim = sim; bestAnchor = anchor; }
+    }
+
+    // Interpolate score between nearest anchors
+    // Sort anchors by score
+    const sorted = [...dim.anchors].sort((a, b) => a.score - b.score);
+    const sims = sorted.map(a => cosineSim(candidateEmb, a.embedding));
+
+    // Weighted average score using softmax of similarities
+    const temp = 5; // temperature for softmax sharpness
+    const expSims = sims.map(s => Math.exp(s * temp));
+    const sumExp = expSims.reduce((a, b) => a + b, 0);
+    const weightedScore = sorted.reduce((acc, anchor, i) => acc + anchor.score * (expSims[i] / sumExp), 0);
+
+    const clampedScore = Math.max(0, Math.min(dim.maxScore, weightedScore));
+    dimensionScores.push({
+      dimension: dim.name,
+      score: Math.round(clampedScore * 100) / 100,
+      maxScore: dim.maxScore,
+      nearestAnchor: bestAnchor?.text || '',
+      similarity: Math.round(bestSim * 1000) / 1000
+    });
+
+    totalScore += clampedScore;
+    totalMax += dim.maxScore;
+  }
+
+  const percentage = Math.round((totalScore / totalMax) * 100);
+
+  // Calibrated grade mapping (adjust thresholds to your rubric)
+  const grade = percentage >= 90 ? 'A' : percentage >= 80 ? 'B' : percentage >= 70 ? 'C' :
+                percentage >= 60 ? 'D' : 'F';
+
+  return { totalScore: Math.round(totalScore * 100) / 100, totalMax, percentage, grade, dimensions: dimensionScores };
+}
+
+// Calibrate grade thresholds against expert-graded samples
+async function calibrateThresholds(calibrationSet, profile) {
+  // calibrationSet: [{ answer, humanScore }]
+  const predictions = await Promise.all(
+    calibrationSet.map(({ answer }) => scoreAnswer(answer, profile))
+  );
+
+  const pairs = calibrationSet.map((item, i) => ({
+    human: item.humanScore,
+    model: predictions[i].percentage
+  }));
+
+  // Compute Pearson correlation
+  const n = pairs.length;
+  const meanH = pairs.reduce((s, p) => s + p.human, 0) / n;
+  const meanM = pairs.reduce((s, p) => s + p.model, 0) / n;
+  const cov = pairs.reduce((s, p) => s + (p.human - meanH) * (p.model - meanM), 0) / n;
+  const sdH = Math.sqrt(pairs.reduce((s, p) => s + (p.human - meanH) ** 2, 0) / n);
+  const sdM = Math.sqrt(pairs.reduce((s, p) => s + (p.model - meanM) ** 2, 0) / n);
+  const r = cov / (sdH * sdM);
+
+  // Mean absolute error
+  const mae = pairs.reduce((s, p) => s + Math.abs(p.human - p.model), 0) / n;
+
+  return { pearsonR: Math.round(r * 1000) / 1000, mae: Math.round(mae * 10) / 10, n, pairs };
+}
+
+// Demo usage
+const profile = await buildScoringProfile('Explain Item Response Theory', [
+  {
+    name: 'Accuracy',
+    maxScore: 4,
+    anchors: [
+      { text: 'No correct information about IRT', score: 0 },
+      { text: 'IRT is a testing method involving questions', score: 1 },
+      { text: 'IRT models the probability of correct response based on ability', score: 2.5 },
+      { text: 'IRT models P(correct|theta) using logistic model with difficulty, discrimination, and guessing parameters', score: 4 }
+    ]
+  },
+  {
+    name: 'Completeness',
+    maxScore: 3,
+    anchors: [
+      { text: 'Mentions only one aspect', score: 1 },
+      { text: 'Covers ability estimation and item parameters', score: 2 },
+      { text: 'Covers theta, item parameters, CAT application, and information function', score: 3 }
+    ]
+  }
+]);
+
+const result = await scoreAnswer(
+  'IRT models the probability that a test-taker answers correctly as a function of their latent ability theta and item parameters including difficulty b and discrimination a.',
+  profile
+);
+console.log(result);`,
+  complexity:'Embedding API: O(n) calls where n=anchors | Softmax interpolation: O(a) where a=anchors per dimension'},
+
+  {id:'sac4_3',diff:'Expert',title:'Assessment analytics dashboard with skill gap visualization data',desc:'Build a comprehensive analytics API that computes skill gap matrices, learning velocity, cohort comparisons, and ROI metrics for an assessment platform.',code:
+`// Assessment Analytics Engine
+// Produces data for a React/D3 dashboard
+
+class AssessmentAnalytics {
+  constructor(db) {
+    this.db = db; // abstracted database interface
+  }
+
+  // Skill gap matrix: candidates x skills, value = gap from target
+  async computeSkillGapMatrix(cohortId, roleId) {
+    const candidates = await this.db.getCohortCandidates(cohortId);
+    const roleRequirements = await this.db.getRoleSkillRequirements(roleId);
+    const assessmentResults = await this.db.getCohortResults(cohortId);
+
+    const matrix = candidates.map(candidate => {
+      const candidateScores = assessmentResults.filter(r => r.candidateId === candidate.id);
+
+      const skillGaps = roleRequirements.map(req => {
+        const result = candidateScores.find(r => r.skillId === req.skillId);
+        const currentScore = result ? result.score : 0;
+        const gap = Math.max(0, req.targetScore - currentScore);
+        return { skillId: req.skillId, skillName: req.skillName, currentScore, targetScore: req.targetScore, gap, priority: req.priority };
+      });
+
+      const totalGap = skillGaps.reduce((sum, s) => sum + s.gap, 0);
+      const readinessScore = Math.max(0, 100 - totalGap / skillGaps.length);
+
+      return { candidateId: candidate.id, candidateName: candidate.name, skillGaps, totalGap, readinessScore: Math.round(readinessScore) };
+    });
+
+    // Aggregate: skills sorted by average gap across cohort
+    const skillAverages = roleRequirements.map(req => {
+      const gaps = matrix.map(c => c.skillGaps.find(s => s.skillId === req.skillId)?.gap || 0);
+      return {
+        skillId: req.skillId,
+        skillName: req.skillName,
+        averageGap: Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length),
+        maxGap: Math.max(...gaps),
+        percentWithGap: Math.round(gaps.filter(g => g > 0).length / gaps.length * 100)
+      };
+    }).sort((a, b) => b.averageGap - a.averageGap);
+
+    return { matrix, skillAverages, cohortReadiness: Math.round(matrix.reduce((s, c) => s + c.readinessScore, 0) / matrix.length) };
+  }
+
+  // Learning velocity: score improvement over time
+  async computeLearningVelocity(candidateId, skillId, windowDays = 90) {
+    const history = await this.db.getScoreHistory(candidateId, skillId);
+    const cutoff = Date.now() - windowDays * 24 * 60 * 60 * 1000;
+    const recent = history.filter(h => h.timestamp >= cutoff).sort((a, b) => a.timestamp - b.timestamp);
+
+    if (recent.length < 2) return { velocity: 0, trend: 'insufficient_data' };
+
+    // Linear regression on timestamp -> score
+    const n = recent.length;
+    const xs = recent.map(h => (h.timestamp - recent[0].timestamp) / (1000 * 60 * 60 * 24)); // days
+    const ys = recent.map(h => h.score);
+    const xMean = xs.reduce((a, b) => a + b, 0) / n;
+    const yMean = ys.reduce((a, b) => a + b, 0) / n;
+    const slope = xs.reduce((acc, x, i) => acc + (x - xMean) * (ys[i] - yMean), 0) /
+                  xs.reduce((acc, x) => acc + (x - xMean) ** 2, 0);
+
+    return {
+      velocity: Math.round(slope * 100) / 100,  // points per day
+      velocityPer30Days: Math.round(slope * 30 * 10) / 10,
+      trend: slope > 0.5 ? 'accelerating' : slope > 0 ? 'improving' : slope < -0.5 ? 'declining' : 'stable',
+      dataPoints: n,
+      firstScore: recent[0].score,
+      latestScore: recent[n-1].score,
+      totalGain: recent[n-1].score - recent[0].score
+    };
+  }
+
+  // ROI metrics: assessment cost vs. quality of hire improvement
+  async computeROI(programId, timeframeMonths = 12) {
+    const program = await this.db.getProgram(programId);
+    const hires = await this.db.getProgramHires(programId, timeframeMonths);
+
+    const assessedHires = hires.filter(h => h.wasAssessed);
+    const unassessedHires = hires.filter(h => !h.wasAssessed);
+
+    const avgPerfAssessed = assessedHires.reduce((s, h) => s + h.performanceRating, 0) / assessedHires.length;
+    const avgPerfUnassessed = unassessedHires.reduce((s, h) => s + h.performanceRating, 0) / unassessedHires.length;
+    const retentionAssessed = assessedHires.filter(h => h.retained).length / assessedHires.length;
+    const retentionUnassessed = unassessedHires.filter(h => h.retained).length / unassessedHires.length;
+
+    const assessmentCost = program.costPerAssessment * assessedHires.length;
+    const missedHireCostSavings = (1 - retentionUnassessed) * assessedHires.length * program.avgReplacementCost *
+                                  (retentionAssessed - retentionUnassessed);
+    const productivityGain = (avgPerfAssessed - avgPerfUnassessed) * assessedHires.length * program.avgSalary * 0.01;
+    const roi = ((missedHireCostSavings + productivityGain - assessmentCost) / assessmentCost) * 100;
+
+    return {
+      assessedCount: assessedHires.length,
+      performanceImprovement: Math.round((avgPerfAssessed - avgPerfUnassessed) * 100) / 100,
+      retentionLift: Math.round((retentionAssessed - retentionUnassessed) * 100),
+      assessmentCost: Math.round(assessmentCost),
+      estimatedROI: Math.round(roi),
+      roiRating: roi > 300 ? 'excellent' : roi > 100 ? 'good' : roi > 0 ? 'positive' : 'negative',
+      predictiveValidity: await this.computePredictiveValidity(assessedHires)
+    };
+  }
+
+  // Pearson r between assessment score and job performance
+  async computePredictiveValidity(hires) {
+    if (hires.length < 10) return null;
+    const xs = hires.map(h => h.assessmentScore);
+    const ys = hires.map(h => h.performanceRating);
+    const n = xs.length;
+    const xm = xs.reduce((a, b) => a + b) / n;
+    const ym = ys.reduce((a, b) => a + b) / n;
+    const cov = xs.reduce((s, x, i) => s + (x - xm) * (ys[i] - ym), 0) / n;
+    const sdX = Math.sqrt(xs.reduce((s, x) => s + (x - xm) ** 2, 0) / n);
+    const sdY = Math.sqrt(ys.reduce((s, y) => s + (y - ym) ** 2, 0) / n);
+    return { r: Math.round(cov / (sdX * sdY) * 1000) / 1000, n, interpretation: cov/(sdX*sdY) > 0.4 ? 'strong' : cov/(sdX*sdY) > 0.2 ? 'moderate' : 'weak' };
+  }
+}
+
+export default AssessmentAnalytics;`,
+  complexity:'Gap matrix: O(c*s) | Velocity: O(n log n) | ROI: O(h) where h=hires'}
+]
+};
+
+const TRICKY={
+3:[
+  {q:'Can AI grading be as reliable as human grading for open-ended questions?',a:'The nuanced answer: sometimes yes, sometimes no.\n\nFor structured answers with clear rubrics — explaining a concept, describing an algorithm, summarizing a process — GPT-4 class models achieve 80–90% agreement with expert human graders (comparable to inter-human agreement). For creative writing, ethical reasoning, or culturally-specific content, AI graders still lag behind and show systematic biases.\n\nKey factors determining reliability:\n• Rubric quality: more explicit criteria → more reliable AI grading\n• Domain specificity: factual/technical domains work better than humanistic ones\n• Answer length: very short or very long answers are harder\n• Language variety: non-native English speakers get penalized by some models\n\nBest practice: AI grading for efficiency at scale, with human review for borderline cases and ongoing calibration. Never deploy AI-only grading for high-stakes summative decisions without validation.'},
+  {q:'Does adaptive testing always reduce assessment length?',a:'No — this is a common misconception.\n\nAdaptive testing CAN reduce length while maintaining precision, but several conditions can undermine this:\n\n1. Poor item bank: if calibrated items don\'t span the ability range, CAT will administer many items in search of information\n2. Content constraints: if you require coverage of many skill areas, the shadow test may force long tests\n3. Extreme ability candidates: very high or very low ability candidates require more items to achieve a confident estimate at the tails\n4. Stopping criterion too strict: if SE threshold is very low, the test runs longer\n5. Exposure control: if many items are exhausted, CAT has to administer suboptimal items\n\nIn practice, well-designed CAT with a large calibrated bank achieves 40–60% length reduction. But a poorly designed CAT can be LONGER than a fixed test at the same precision. The item bank quality and stopping rules matter more than the adaptive algorithm itself.'},
+  {q:'Is automated plagiarism detection always accurate?',a:'No — both false positives and false negatives are significant problems:\n\nFalse positives (innocent flagged):\n• Two students independently reach similar correct answers to constrained problems\n• Common technical phrasing (e.g., "iterates over the list") appears similar across submissions\n• Short answers have inherently high lexical overlap\n• AI-generated text detectors have high false positive rates for non-native English speakers\n\nFalse negatives (cheating missed):\n• Paraphrase attacks: smart cheaters rewrite enough to evade string matching\n• Code obfuscation: variable renaming, dead code insertion\n• AI-generated answers that are unique each time\n• Collusion via verbal communication (no digital trace)\n\nBest practice:\n• Treat automated flags as hypotheses, not verdicts\n• Require human review before any academic penalty\n• Combine multiple signals (embedding sim + AST + behavioral)\n• Design assessments that are inherently harder to game (novel problems, follow-up questions)'}
+],
+4:[
+  {q:'Should AI assessments replace human judgment in hiring decisions?',a:'No — and in many jurisdictions, regulations are increasingly restricting full automation of high-stakes hiring decisions.\n\nWhy AI alone is insufficient:\n1. Validity ceiling: even the best assessments have predictive validity r ≈ 0.5 for job performance — substantial unexplained variance remains\n2. Construct coverage: assessments measure what can be measured — motivation, cultural alignment, learning agility are harder to test\n3. Bias and fairness: AI systems can amplify historical biases; human oversight provides a check\n4. Accountability: who is responsible when an automated system makes a discriminatory rejection?\n5. Legal risk: EU AI Act requires human oversight for high-risk AI use in hiring; NYC Local Law 144 mandates bias audits\n6. Candidate experience: purely automated rejection damages employer brand\n\nThe appropriate model is AI-assisted human decision-making:\n• AI for screening efficiency (reduce from 500 to 50 candidates)\n• AI score as one structured input alongside interview, reference, work sample\n• Human makes the final decision with awareness of AI score\n• Regular audits of outcomes by demographic group'},
+  {q:'Is a high assessment score always a reliable predictor of job performance?',a:'No — and the gap between assessment score and job performance is well-documented in IO psychology.\n\nReasons high scores don\'t guarantee performance:\n1. Assessment-performance validity gap: even the best cognitive + skills tests have r ≈ 0.5, meaning only ~25% of variance in job performance is explained\n2. Assessment game-ability: coaching, repeated attempts, and AI tools can inflate scores without improving underlying skill\n3. Construct validity mismatch: the test may measure narrow skills, not the holistic job requirements\n4. Performance factors outside skill: motivation, management quality, team dynamics, organizational support\n5. Atrophy and change: skills measured at hiring may be irrelevant 2 years later in a fast-changing role\n6. Faking and impression management: personality and situational judgement tests are especially susceptible\n\nMitigations:\n• Use multiple assessment methods (cognitive + work sample + structured interview)\n• Measure job-relevant skills specifically, not proxies\n• Track and improve predictive validity continuously with performance data\n• Weight assessment as one signal among several in the hiring decision'},
+  {q:'Can you eliminate all bias from AI-powered skill assessments?',a:'No — bias cannot be fully eliminated, only measured, minimized, and monitored.\n\nWhy complete elimination is impossible:\n1. Training data bias: LLMs learn from human-generated text that encodes historical biases — debiasing one dimension often introduces another\n2. Rubric construction bias: rubrics written by homogeneous groups embed cultural and linguistic assumptions\n3. Construct bias: what counts as "good communication" or "clear reasoning" varies across cultures\n4. Language bias: assessments favor candidates who write in the dominant dialect/register\n5. Measurement invariance: the same score may not mean the same skill level across demographic groups\n6. Unknown unknowns: bias audits only test for known demographic dimensions — novel bias sources are invisible\n\nWhat you CAN do:\n• Regular DIF (Differential Item Functioning) analysis to flag biased items\n• Demographic parity audits comparing pass rates across groups\n• Diverse teams authoring rubrics and reviewing AI grading\n• Anonymize submissions before LLM grading\n• Multiple assessment methods to reduce single-method bias\n• Continuous monitoring with feedback loops\n\nBias mitigation is an ongoing process, not a one-time fix. Transparency about known limitations is itself an ethical requirement.'}
+]
+};
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){const total=Object.values(QA).flat().length;const pct=total?Math.round(done.length/total*100):0;document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();const c=document.getElementById('card-'+id);if(c)c.classList.toggle('done-card',done.includes(id));renderStats();}
+function toggleBk(id){const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();const btn=document.getElementById('bk-'+id);if(btn)btn.classList.toggle('on',bkd.includes(id));}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+function renderQA(lvl){return (QA[lvl]||[]).map((item,i)=>{const isDone=done.includes(item.id);const isBk=bkd.includes(item.id);const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';return `<div class="card${isDone?' done-card':''}" id="card-${item.id}"><div class="card-hd" onclick="toggleQ('${item.id}')"><span class="q-num">${i+1}${item.imp?'★':''}</span><span class="q-text">${item.q}</span><input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')"><button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div></div>`;}).join('');}
+function renderCoding(lvl){return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}"><div class="card-hd" onclick="toggleCP('${item.id}')"><span class="q-num">${i+1}</span><span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.desc}</div><div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}</div></div>`).join('');}
+function renderTricky(lvl){return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card"><div class="card-hd" onclick="this.parentElement.classList.toggle('open')"><span class="q-num">${i+1}⚡</span><span class="q-text">${item.q}</span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div></div></div>`).join('');}
+function switchTab(t){curTab=t;renderPage();}
+function go(lvl){curLvl=lvl;document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));renderPage();}
+function renderPage(){const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};const tabs=`<div class="tabs"><button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button><button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}</div>`;let body='';if(curTab==='qa')body=renderQA(curLvl);else if(curTab==='code')body=renderCoding(curLvl);else if(curTab==='tricky')body=renderTricky(curLvl);document.getElementById('cont').innerHTML=`<h2 class="sec-title">Skill Assessment — ${names[curLvl]}</h2>${tabs}${body}`;renderStats();}
+function resetProg(){if(confirm('Reset all Skill Assessment progress?')){done=[];bkd=[];saveDone();saveBk();renderPage();}}
+(function init(){renderStats();go(1);})();
+</script>
+</body>
+</html>

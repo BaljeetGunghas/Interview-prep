@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & ML Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ff;--sb:#3b0764;--acc:#a855f7;--txt:#2e1065;--card:#fff;--brd:#e9d5ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
+aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
+aside#sb .back:hover{color:#fff}
+.lvl-btn{display:block;width:100%;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:15px;padding:8px 12px;text-align:left;cursor:pointer;transition:background .2s}
+.lvl-btn:hover,.lvl-btn.act{background:var(--acc);border-color:var(--acc);color:#000}
+.prog-wrap{margin-top:auto}
+.prog-label{font-size:13px;opacity:.7;margin-bottom:4px}
+.prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.prog-pct{font-size:12px;opacity:.6;text-align:right;margin-top:2px}
+#reset-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Patrick Hand',cursive;font-size:13px;padding:5px 10px;border-radius:6px;cursor:pointer;width:100%}
+#reset-btn:hover{border-color:rgba(255,255,255,.5);color:#fff}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:24px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:2px 2px 0 var(--brd)}
+.card-hd{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.03)}
+.q-num{font-family:'Caveat',cursive;font-size:22px;color:var(--acc);min-width:36px}
+.q-text{flex:1;font-size:16px;line-height:1.4}
+.done-chk{cursor:pointer;width:18px;height:18px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.bk-btn.on{opacity:1}
+.arrow{font-size:12px;opacity:.5;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 18px 16px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:15px;line-height:1.7;white-space:pre-wrap;margin-bottom:10px}
+.fu{background:#fdf4ff;border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:17px;color:var(--acc);margin-bottom:6px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:14px;line-height:1.5;padding-left:4px}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin-top:8px;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--brd);border-radius:8px;padding:7px 16px;font-family:'Patrick Hand',cursive;font-size:15px;cursor:pointer;transition:all .2s}
+.tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#000}
+.done-card{opacity:.6}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🤖 AI &amp; ML Prep</h1>
+  <a class="back" href="rethinkdb.html">← RethinkDB</a>
+  <button class="lvl-btn" onclick="go(1)">🌱 Level 1 — Beginner</button>
+  <button class="lvl-btn" onclick="go(2)">⚙️ Level 2 — Intermediate</button>
+  <button class="lvl-btn" onclick="go(3)">🔥 Level 3 — Advanced</button>
+  <button class="lvl-btn" onclick="go(4)">🏆 Level 4 — Expert</button>
+  <div class="prog-wrap">
+    <div class="prog-label">Overall Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0%</div>
+    <button id="reset-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'ai1_1',q:'What is Artificial Intelligence?',a:'Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems. These processes include learning (acquiring information and rules), reasoning (using rules to reach conclusions), and self-correction. AI encompasses a broad range of techniques from rule-based expert systems to modern deep learning.\n\nCategories: Narrow AI (ANI) — designed for specific tasks like image recognition or playing chess. General AI (AGI) — hypothetical human-level intelligence across all domains. Super AI — theoretical intelligence surpassing human capabilities.\n\nAI powers everyday tools: search engines, recommendation systems, voice assistants, fraud detection, medical diagnosis, autonomous vehicles.',imp:true,followup:[{q:'What is the Turing Test?',a:'The Turing Test (1950) proposes that a machine is intelligent if a human evaluator cannot distinguish its responses from a human\'s in text conversation. While historically influential, it is now considered insufficient — a system can pass by trickery without genuine understanding.'},{q:'What is the difference between AI and automation?',a:'Automation follows explicit pre-programmed rules to perform repetitive tasks — it cannot adapt to new situations. AI learns patterns from data and can generalize to novel inputs. A rule-based email filter is automation; a spam classifier that learns from new examples is AI.'}]},
+{id:'ai1_2',q:'What is the difference between AI, ML, and Deep Learning?',a:'These are nested subfields:\n\nAI (Artificial Intelligence) — the broadest field. Any technique enabling machines to mimic human intelligence, including rule-based systems, search algorithms, and ML.\n\nML (Machine Learning) — a subset of AI where systems learn from data without being explicitly programmed. The algorithm finds patterns and improves with experience. Examples: decision trees, SVMs, random forests, linear regression.\n\nDeep Learning — a subset of ML using multi-layered neural networks (deep neural networks). Excels at unstructured data (images, text, audio). Requires large datasets and significant compute. Powers modern AI breakthroughs: GPT, DALL-E, AlphaFold.',imp:true,followup:[{q:'When should you use classical ML vs deep learning?',a:'Use classical ML (scikit-learn) when you have small-to-medium tabular data, need interpretability, have limited compute, or want fast training. Use deep learning when you have large unstructured data (images, text, audio), sufficient GPU compute, and can tolerate less interpretability for higher accuracy.'},{q:'What is data science vs machine learning?',a:'Data science is the broader discipline of extracting insights from data — it includes data collection, cleaning, exploration, visualization, statistics, and ML. Machine learning is specifically the algorithmic component that builds predictive models. Data scientists often use ML, but also do EDA, A/B testing, and reporting.'}]},
+{id:'ai1_3',q:'What is supervised learning?',a:'Supervised learning trains a model on labeled examples — each input has a corresponding correct output. The model learns a mapping from inputs to outputs and can predict labels for new unseen data.\n\nTypes:\n- Classification: predict a discrete category. Examples: spam detection (spam/not-spam), image classification (cat/dog), sentiment analysis.\n- Regression: predict a continuous value. Examples: house price prediction, stock forecasting, temperature prediction.\n\nWorkflow: collect labeled data → split into train/val/test → train model → evaluate on test set → deploy.\n\nCommon algorithms: Linear/Logistic Regression, Decision Trees, Random Forests, SVMs, Neural Networks.',imp:true,followup:[{q:'What is the difference between classification and regression?',a:'Classification predicts a discrete class label (e.g., cat vs dog, spam vs not-spam). Regression predicts a continuous numeric value (e.g., house price, temperature). Both are supervised — they both require labeled training data.'},{q:'What is a loss function in supervised learning?',a:'A loss function measures the error between the model\'s prediction and the true label. Training minimizes this loss. For regression: Mean Squared Error (MSE). For classification: Cross-Entropy / Log Loss. The choice of loss function directly shapes what the model optimizes for.'}]},
+{id:'ai1_4',q:'What is unsupervised learning?',a:'Unsupervised learning finds patterns in unlabeled data — there are no correct outputs provided. The algorithm discovers structure on its own.\n\nMain tasks:\n- Clustering: group similar data points together. Algorithms: K-Means, DBSCAN, Hierarchical Clustering. Use case: customer segmentation, topic modeling.\n- Dimensionality Reduction: compress data into fewer dimensions while retaining structure. Algorithms: PCA, t-SNE, UMAP. Use case: visualization, feature extraction, noise reduction.\n- Anomaly Detection: identify unusual data points. Use case: fraud detection, manufacturing defects.\n- Generative Models: learn the data distribution to generate new samples. Examples: GANs, VAEs.',followup:[{q:'What is K-Means clustering?',a:'K-Means partitions n data points into k clusters by iteratively assigning each point to the nearest centroid and recomputing centroids. It requires specifying k in advance, is sensitive to initialization (use K-Means++ for better initialization), and assumes spherical clusters of similar size.'},{q:'What is PCA (Principal Component Analysis)?',a:'PCA finds the directions (principal components) of maximum variance in the data and projects data onto a lower-dimensional subspace. The first principal component captures the most variance. Used for visualization (reduce to 2D/3D), noise reduction, and speeding up training by reducing input dimensions.'}]},
+{id:'ai1_5',q:'What is reinforcement learning?',a:'Reinforcement Learning (RL) trains an agent to make sequential decisions in an environment to maximize cumulative reward. Unlike supervised learning, there are no labeled examples — the agent learns by trial and error.\n\nKey concepts:\n- Agent: the learner/decision maker\n- Environment: what the agent interacts with\n- State: current situation\n- Action: choices available to the agent\n- Reward: feedback signal (positive or negative)\n- Policy: the agent\'s strategy (state → action mapping)\n- Value function: expected future reward from a state\n\nApplications: game playing (AlphaGo, OpenAI Five), robotics, recommendation systems, trading, RLHF for LLMs.',imp:true,followup:[{q:'What is the exploration vs exploitation dilemma?',a:'The agent must balance exploring new actions (to discover better strategies) vs exploiting known good actions (to maximize current reward). Pure exploitation gets stuck in local optima; pure exploration never converges. Common solution: epsilon-greedy (explore randomly with probability ε, exploit otherwise).'},{q:'What is Q-learning?',a:'Q-learning is a model-free RL algorithm that learns a Q-function: Q(state, action) = expected cumulative reward. The Bellman equation updates Q values iteratively. Deep Q-Network (DQN) uses a neural network to approximate Q for large state spaces — used by DeepMind to master Atari games.'}]},
+{id:'ai1_6',q:'What is a neural network?',a:'A neural network is a computational model inspired by the brain, composed of layers of interconnected nodes (neurons). Each connection has a weight; each neuron applies an activation function to its weighted inputs.\n\nStructure:\n- Input layer: receives raw features\n- Hidden layers: transform representations\n- Output layer: produces predictions\n\nForward pass: data flows from input → hidden layers → output, producing a prediction.\nBackward pass (backpropagation): computes gradients of the loss with respect to weights using the chain rule, then gradient descent updates weights.\n\nActivation functions: ReLU (most common), Sigmoid, Tanh, Softmax (output layer for classification).',followup:[{q:'Why do we need activation functions?',a:'Without activation functions, stacking linear layers just produces another linear function — no matter how many layers. Nonlinear activation functions (ReLU, Sigmoid) give neural networks the ability to learn complex nonlinear patterns. ReLU (max(0,x)) is preferred: simple, fast, mitigates vanishing gradients.'},{q:'What is a hyperparameter vs a parameter?',a:'Parameters are learned from data during training (weights and biases). Hyperparameters are set before training and control the learning process: learning rate, batch size, number of layers, number of neurons, dropout rate. Hyperparameters are tuned via grid search, random search, or Bayesian optimization.'}]},
+{id:'ai1_7',q:'What is overfitting and underfitting?',a:'Overfitting: the model memorizes training data including noise, performing well on training but poorly on new data. High training accuracy, low validation accuracy. Caused by: too complex model, too little data, too many training epochs.\n\nUnderfitting: the model is too simple to capture the underlying pattern. Poor performance on both training and validation sets. Caused by: too simple model, insufficient features, too few training epochs.\n\nThe goal is the right balance — a model that generalizes well.\n\nFixes for overfitting: regularization (L1/L2), dropout, early stopping, more training data, data augmentation, simpler model.\nFixes for underfitting: more complex model, more features, more training, reduce regularization.',followup:[{q:'What is regularization?',a:'Regularization adds a penalty term to the loss function to discourage large weights, preventing overfitting. L2 (Ridge) adds sum of squared weights — shrinks all weights proportionally. L1 (Lasso) adds sum of absolute weights — can zero out weights (feature selection). L2 is more common in deep learning (weight decay).'},{q:'What is dropout?',a:'Dropout randomly sets a fraction of neuron activations to zero during each training forward pass (e.g., 20-50%). This prevents neurons from co-adapting and forces the network to learn redundant representations. At inference, all neurons are used but outputs are scaled. Dropout is a form of ensemble learning.'}]},
+{id:'ai1_8',q:'What is a training set, validation set, and test set?',a:'Proper data splitting is essential to build models that generalize:\n\nTraining set (60-80%): used to fit model parameters (weights). The model sees and learns from this data.\n\nValidation set (10-20%): used during training to tune hyperparameters and monitor for overfitting. The model does NOT learn from this data, but hyperparameter choices are made based on it.\n\nTest set (10-20%): held out until the very end. Used once to report final model performance. Never used to make modeling decisions — it estimates real-world performance.\n\nK-fold cross-validation: rotate the validation split k times; average the results. Better for small datasets.',imp:true,followup:[{q:'What is data leakage?',a:'Data leakage occurs when information from outside the training set improperly influences the model, causing overly optimistic evaluation. Common causes: fitting a scaler on the full dataset before splitting (use pipelines), including the target variable as a feature, or using future data for a time-series model.'},{q:'Why should you never tune on the test set?',a:'If you use the test set to make decisions (choose model, tune hyperparameters), it is no longer an unbiased estimate of real-world performance — the model has effectively "seen" the test set indirectly. The test set must be a held-out simulation of unseen deployment data.'}]}
+],
+2:[
+{id:'ai2_1',q:'How does backpropagation work?',a:'Backpropagation is the algorithm for computing gradients of the loss with respect to all weights in a neural network, using the chain rule of calculus.\n\nSteps:\n1. Forward pass: compute predictions layer by layer, store activations.\n2. Compute loss: measure error between prediction and true label.\n3. Backward pass: starting from the output layer, compute ∂Loss/∂weights using the chain rule, propagating gradients back through each layer.\n4. Update weights: w = w - lr × ∂Loss/∂w (gradient descent).\n\nChain rule: if y = f(g(x)), then dy/dx = (dy/dg) × (dg/dx). This allows gradients to flow backward through composed functions.\n\nKey insight: each layer computes a local gradient; the backward pass multiplies local gradients together along the computation graph.',imp:true,followup:[{q:'What is the vanishing gradient problem?',a:'In deep networks, gradients are multiplied through many layers during backprop. With sigmoid/tanh activations (outputs between 0-1), repeated multiplication causes gradients to shrink exponentially toward zero in early layers — those layers learn very slowly. Solution: use ReLU activations, batch normalization, residual connections (ResNets).'},{q:'What is automatic differentiation?',a:'Automatic differentiation (autograd) automatically computes exact gradients by tracking operations in a computation graph during the forward pass, then applying the chain rule during the backward pass. PyTorch and TensorFlow use autograd — you define the forward pass and get gradients for free, without manually deriving them.'}]},
+{id:'ai2_2',q:'What are Convolutional Neural Networks (CNNs)?',a:'CNNs are neural networks designed for grid-structured data (images, video). Instead of fully-connected layers, they use convolutional layers that apply learned filters (kernels) across the input, detecting local patterns like edges, textures, and shapes.\n\nKey components:\n- Convolutional layer: applies filters via sliding window → produces feature maps\n- ReLU activation: introduces nonlinearity\n- Pooling layer (MaxPool/AvgPool): downsample feature maps, reduce spatial size\n- Flatten + FC layers: produce final classification output\n\nProperty: translation invariance — a filter detecting an edge works anywhere in the image.\n\nArchitectures: LeNet, AlexNet, VGG, ResNet, EfficientNet, Vision Transformer (ViT).',followup:[{q:'What is a convolution operation?',a:'A convolution slides a small filter (e.g., 3×3) across the input image. At each position, it computes the dot product between the filter and the overlapping image patch, producing a single output value. Multiple filters produce multiple feature maps. Strides control step size; padding preserves spatial dimensions.'},{q:'What are residual connections in ResNets?',a:'Residual connections (skip connections) add the input of a block directly to its output: output = F(x) + x. This allows gradients to flow directly backward without passing through intermediate layers, solving the vanishing gradient problem in very deep networks (100+ layers). ResNet was a breakthrough for training very deep CNNs.'}]},
+{id:'ai2_3',q:'What are RNNs and LSTMs?',a:'RNNs (Recurrent Neural Networks) process sequential data by maintaining a hidden state that is updated at each time step, allowing information to persist across the sequence. Used for time-series, text, speech.\n\nProblem: Vanilla RNNs suffer from vanishing gradients over long sequences — they forget distant context.\n\nLSTM (Long Short-Term Memory): solves this with gating mechanisms:\n- Forget gate: decides what to discard from cell state\n- Input gate: decides what new info to store\n- Output gate: decides what to output\n- Cell state (c_t): long-term memory highway\n\nGRU (Gated Recurrent Unit): simpler variant of LSTM with 2 gates instead of 3, often comparable performance.\n\nLimitation: sequential computation — cannot be parallelized. Transformers replaced RNNs for most NLP tasks.',imp:true,followup:[{q:'What replaced RNNs for NLP?',a:'Transformers (2017, "Attention is All You Need") replaced RNNs for most NLP tasks. Transformers use self-attention to relate all positions in a sequence to each other in parallel — no sequential dependency. This allows massive parallelization on GPUs and better handling of long-range dependencies.'},{q:'Are RNNs/LSTMs still used?',a:'Yes, in specific cases: time-series forecasting on tabular data (where Transformers are overkill), audio/speech processing at the signal level, embedded systems where transformer compute is too expensive, and some robotics/control tasks requiring streaming inference.'}]},
+{id:'ai2_4',q:'What is the attention mechanism?',a:'Attention allows a model to dynamically focus on the most relevant parts of the input when producing an output, rather than compressing all information into a fixed-size vector.\n\nScaled Dot-Product Attention:\n- Query (Q), Key (K), Value (V) are linear projections of the input\n- Attention scores: softmax(QKᵀ / √d_k)\n- Output: weighted sum of Values\n\nIntuition: Q is "what I\'m looking for", K is "what each position offers", V is "the actual content". Softmax(QKᵀ) measures how much each position matches the query.\n\nMulti-Head Attention: run attention h times in parallel with different projections, then concatenate. Lets the model attend to multiple aspects simultaneously.\n\nSelf-attention: Q, K, V all come from the same sequence — each position attends to all other positions.',imp:true,followup:[{q:'What is the complexity of self-attention?',a:'Self-attention has O(n²) time and memory complexity where n is sequence length — each of the n positions attends to all n positions. This is why long sequences are expensive. Efficient attention variants (FlashAttention, Longformer, Linformer) reduce this complexity for long contexts.'},{q:'What is cross-attention?',a:'Cross-attention uses Q from one sequence and K, V from another. Used in encoder-decoder transformers: the decoder uses cross-attention to attend to encoder outputs while generating. Also used in diffusion models where the denoising network attends to text conditioning signals.'}]},
+{id:'ai2_5',q:'What is transfer learning?',a:'Transfer learning reuses a model trained on a large dataset for a different (but related) task, instead of training from scratch. The pre-trained model has learned useful general representations.\n\nApproaches:\n1. Feature extraction: freeze all pre-trained weights, add new classification head, train only the new head on target data.\n2. Fine-tuning: unfreeze some/all pre-trained layers and train on target data with a small learning rate. The whole model adapts.\n\nWhy it works: early layers learn general features (edges, colors, grammar) transferable across tasks; later layers learn task-specific features.\n\nExamples: ImageNet pre-trained CNNs for medical imaging; BERT pre-trained on text for sentiment analysis, NER, QA.',followup:[{q:'What is domain adaptation?',a:'Domain adaptation handles the case where the source domain (training data) and target domain (deployment data) have different distributions. Techniques: fine-tuning on target domain data, adversarial domain adaptation (make features domain-invariant), data augmentation to bridge the gap.'},{q:'What is few-shot learning?',a:'Few-shot learning trains models that generalize from very few labeled examples (1-5 shots). Approaches: meta-learning (learn to learn from few examples — MAML, Prototypical Networks), and large pre-trained models (GPT-4 can do few-shot from examples in the prompt without any weight updates).'}]},
+{id:'ai2_6',q:'What are regularization techniques in ML?',a:'Regularization prevents overfitting by constraining the model complexity.\n\nL2 Regularization (Ridge/Weight Decay): adds λΣw² to the loss. Penalizes large weights, keeping them small. Equivalent to Gaussian prior on weights. Most commonly used in deep learning (via weight_decay in optimizer).\n\nL1 Regularization (Lasso): adds λΣ|w|. Produces sparse weights — many become exactly zero. Useful for feature selection.\n\nDropout: randomly zero activations during training (see ai1_7).\n\nEarly Stopping: monitor validation loss; stop training when it starts increasing. Prevents over-training.\n\nData Augmentation: artificially expand training set (flips, rotations, crops for images; paraphrase, synonym replacement for text).\n\nBatch Normalization: normalizes layer inputs — reduces sensitivity to initialization and learning rate.',followup:[{q:'What is batch normalization and why does it help?',a:'Batch normalization normalizes the input to each layer (zero mean, unit variance) using statistics computed over the mini-batch, then applies learned scale and shift. Benefits: allows higher learning rates, reduces sensitivity to weight initialization, provides slight regularization, stabilizes training of deep networks.'},{q:'What is data augmentation and when do you use it?',a:'Data augmentation creates modified copies of training examples to artificially increase dataset size. For images: random crops, flips, rotations, color jitter, cutout, mixup. For text: synonym replacement, back-translation, random deletion. Most effective when labeled data is limited and you can create realistic variants.'}]},
+{id:'ai2_7',q:'What is batch normalization?',a:'Batch Normalization (BN) normalizes the inputs to each layer across the mini-batch during training:\n1. Compute mean μ and variance σ² of the mini-batch for each feature\n2. Normalize: x̂ = (x - μ) / √(σ² + ε)\n3. Scale and shift: y = γx̂ + β (γ, β are learned parameters)\n\nAt inference: use running mean/variance accumulated during training (not batch statistics).\n\nBenefits:\n- Reduces internal covariate shift (changing distribution of layer inputs)\n- Allows higher learning rates\n- Less sensitive to weight initialization\n- Acts as mild regularization\n- Accelerates training\n\nLayer Norm (used in Transformers): normalizes across features for a single sample, not across the batch. Better for sequence models where batch statistics are unstable.',followup:[{q:'Why is Layer Norm used in Transformers instead of Batch Norm?',a:'Batch Norm normalizes across the batch dimension — problematic for variable-length sequences and small batch sizes (common in NLP). Layer Norm normalizes across the feature dimension for each individual sample, independent of batch size. This makes it stable for recurrent and attention-based models.'},{q:'What is Group Normalization?',a:'Group Normalization divides channels into groups and normalizes within each group for each sample. It is independent of batch size, making it suitable for tasks where batch sizes must be small (object detection, video understanding). Performance is close to BN for large batches but much more stable for small batches.'}]},
+{id:'ai2_8',q:'What is gradient descent and its variants?',a:'Gradient descent minimizes the loss function by iteratively updating weights in the direction of steepest descent (negative gradient).\n\nBatch Gradient Descent: use the entire dataset to compute gradients. Accurate but very slow for large datasets.\n\nStochastic Gradient Descent (SGD): update weights after each single example. Fast but very noisy — high variance.\n\nMini-Batch SGD: use a small batch (32-256 examples). Balances accuracy and speed. Standard in practice.\n\nMomentum: accumulates a velocity vector in the direction of persistent gradients, dampening oscillations and accelerating convergence.\n\nAdam (Adaptive Moment Estimation): combines momentum (first moment) with adaptive learning rates (second moment). Most popular optimizer. Maintains per-parameter learning rates.\n\nAdaGrad, RMSprop, AdamW (Adam with decoupled weight decay) are common variants.',imp:true,followup:[{q:'Why is Adam the most popular optimizer?',a:'Adam adapts the learning rate per parameter using moving averages of gradients (first moment) and squared gradients (second moment). This makes it robust to sparse gradients, insensitive to learning rate scale, and fast to converge. AdamW (Adam + decoupled weight decay) is preferred for training Transformers.'},{q:'What is learning rate scheduling?',a:'The learning rate controls the size of weight updates. Too high: diverges. Too low: very slow. Scheduling adjusts lr during training: step decay (reduce by factor at milestones), cosine annealing (smooth decrease), warmup + cosine (start low, increase, then decrease — common for Transformers), cyclical learning rates.'}]}
+],
+3:[
+{id:'ai3_1',q:'How do transformer architectures work?',a:'Transformers (Vaswani et al., 2017) replaced RNNs as the dominant architecture for sequence modeling. Key insight: replace sequential computation with parallel self-attention.\n\nEncoder-Decoder Transformer:\n- Encoder: stack of N identical blocks, each with Multi-Head Self-Attention + Feed-Forward Network + residual connections + layer norm\n- Decoder: same blocks plus Masked Self-Attention (causal) + Cross-Attention to encoder output\n\nPositional Encoding: since attention is permutation-invariant, positional encodings (sinusoidal or learned) are added to embeddings to inject position information.\n\nDecoder-only (GPT-style): just the decoder stack with causal masking. Used for autoregressive generation.\nEncoder-only (BERT-style): bidirectional attention, used for classification/understanding tasks.\n\nScaling: Transformers scale efficiently — more data + more parameters → better performance. This led to LLMs.',imp:true,followup:[{q:'What is causal masking in transformers?',a:'Causal (autoregressive) masking prevents each position from attending to future positions by masking the upper triangle of the attention matrix with -∞ before softmax. This ensures that during training, the model predicts token t using only tokens 1..t-1. Essential for autoregressive generation in GPT-style models.'},{q:'What is the feed-forward network in a transformer block?',a:'Each transformer block contains a position-wise feed-forward network: two linear transformations with a ReLU/GELU activation in between: FFN(x) = max(0, xW₁+b₁)W₂+b₂. The FFN is applied independently to each position. Its hidden dimension is typically 4× the model dimension. FFN layers store factual knowledge in LLMs.'}]},
+{id:'ai3_2',q:'What are embeddings and how are they used?',a:'Embeddings are dense vector representations of discrete objects (words, sentences, images) in a continuous vector space, where semantic similarity maps to geometric proximity.\n\nWord Embeddings: map words to vectors. Word2Vec (2013) uses skip-gram or CBOW to learn embeddings where king - man + woman ≈ queen. GloVe uses global co-occurrence statistics.\n\nContextual Embeddings (from LLMs): unlike static word2vec, BERT/GPT produce different vectors for the same word in different contexts ("bank" in financial vs river context differ).\n\nSentence Embeddings: encode entire sentences as single vectors for semantic similarity tasks. Models: sentence-transformers, text-embedding-3-small (OpenAI).\n\nUses: semantic search, nearest-neighbor retrieval, clustering, recommendation systems, anomaly detection, RAG pipelines.',followup:[{q:'What is cosine similarity and why use it for embeddings?',a:'Cosine similarity measures the cosine of the angle between two vectors: sim(A,B) = (A·B)/(|A||B|). It ranges from -1 (opposite) to 1 (identical). For embeddings it is preferred over Euclidean distance because it measures directional similarity regardless of vector magnitude — embeddings of different lengths can still be compared accurately.'},{q:'What is a vector database?',a:'A vector database (Pinecone, Weaviate, Qdrant, pgvector) stores embeddings and enables efficient approximate nearest-neighbor (ANN) search. Given a query embedding, it finds the most semantically similar stored vectors in milliseconds, even for billions of vectors. Fundamental infrastructure for RAG, semantic search, and recommendation systems.'}]},
+{id:'ai3_3',q:'What is RAG (Retrieval-Augmented Generation)?',a:'RAG augments LLM generation by retrieving relevant external documents at query time, providing the LLM with up-to-date, domain-specific context it wasn\'t trained on.\n\nBasic RAG pipeline:\n1. Indexing (offline): split documents into chunks → embed each chunk → store in vector DB\n2. Retrieval (online): embed user query → ANN search vector DB → retrieve top-k chunks\n3. Generation: inject retrieved chunks into LLM prompt → generate answer grounded in retrieved context\n\nAdvantages over fine-tuning: no retraining needed for new knowledge, source attribution possible, fresher data.\n\nChallenges: retrieval quality determines generation quality; chunking strategy matters; hallucination still possible if retrieved docs are irrelevant.\n\nAdvanced RAG: query rewriting, hybrid search (dense + BM25), re-ranking, HyDE (hypothetical document embeddings).',imp:true,followup:[{q:'What is the chunking strategy in RAG?',a:'Chunking splits documents into segments for embedding. Fixed-size (e.g., 512 tokens with overlap) is simple but may split mid-sentence. Sentence/paragraph chunking preserves semantic units better. Hierarchical chunking stores both small chunks (precise retrieval) and larger parent chunks (more context). Chunk size is a critical hyperparameter — too small loses context, too large dilutes relevance.'},{q:'What is hybrid search in RAG?',a:'Hybrid search combines dense (embedding-based, semantic) and sparse (BM25/TF-IDF, keyword-based) retrieval, then merges results (e.g., with Reciprocal Rank Fusion). Dense search excels at semantic similarity; sparse search excels at exact keyword/entity matching. Combining them typically outperforms either alone, especially for queries with specific terms like product codes or names.'}]},
+{id:'ai3_4',q:'What are vector databases?',a:'Vector databases store high-dimensional embedding vectors and provide efficient approximate nearest-neighbor (ANN) search at scale. They are core infrastructure for semantic search, RAG, and recommendation systems.\n\nKey concepts:\n- ANN algorithms: HNSW (Hierarchical Navigable Small World) — graph-based, fast and accurate. IVF (Inverted File Index) — cluster-based, scalable. Product Quantization — compression for large-scale storage.\n- Filtering: combine vector search with metadata filters (e.g., find similar documents only within a specific date range or category)\n- Distance metrics: cosine similarity (normalized vectors), dot product, Euclidean distance\n\nOptions:\n- Specialized: Pinecone (managed), Qdrant (open-source), Weaviate, Milvus\n- Extensions: pgvector (PostgreSQL), Redis Stack, Elasticsearch dense_vector\n- In-process: FAISS (Facebook), ChromaDB (local/server)',followup:[{q:'What is HNSW and why is it used?',a:'HNSW (Hierarchical Navigable Small World) builds a multi-layer graph where each node connects to its nearest neighbors at different scales. Search traverses from the top (sparse, high-level) layer down to fine-grained layers, following nearest neighbors. It achieves sub-linear query time (O(log n)) with high recall and is the default index in most vector databases.'},{q:'When should you use a dedicated vector DB vs pgvector?',a:'Use pgvector when: you already use PostgreSQL, have moderate scale (<10M vectors), need transactional consistency with other relational data, and want fewer infrastructure dependencies. Use a dedicated vector DB (Pinecone, Qdrant) when: you have hundreds of millions of vectors, need advanced ANN algorithms, require fine-grained filtering + vector search, or need managed scaling.'}]},
+{id:'ai3_5',q:'What is fine-tuning a pre-trained model?',a:'Fine-tuning adapts a pre-trained model\'s weights to a specific task or domain by continuing training on task-specific data with a small learning rate.\n\nFull fine-tuning: update all model weights. Requires significant GPU memory and can cause catastrophic forgetting (forgetting pre-training knowledge).\n\nParameter-Efficient Fine-Tuning (PEFT):\n- LoRA (Low-Rank Adaptation): freeze base model, add small trainable rank-decomposition matrices to attention layers. 100-1000x fewer trainable params. Can merge weights at inference.\n- Prefix Tuning: prepend trainable tokens to the input.\n- Prompt Tuning: add soft prompts (trainable embeddings) to the input.\n- Adapter layers: insert small trainable modules between frozen layers.\n\nWhen to fine-tune: custom domain vocabulary, specific output format, consistent style, improved accuracy on narrow task.',followup:[{q:'What is catastrophic forgetting?',a:'When you fine-tune a model on new data, it may lose performance on the original pre-training tasks — this is catastrophic forgetting. It is worse with higher learning rates and larger datasets. Mitigations: use small learning rate, mix in some original training data (regularization), use PEFT methods that keep most original weights frozen.'},{q:'When is fine-tuning better than RAG?',a:'Fine-tuning is better when: you need the model to adopt a specific communication style/format, the domain has unique vocabulary/syntax (medical, legal), latency is critical (no retrieval step), or the knowledge is stable and doesn\'t change. RAG is better for dynamic knowledge, source citation needs, and when training data is unavailable.'}]},
+{id:'ai3_6',q:'How do you evaluate ML model performance?',a:'Model evaluation measures how well a model generalizes to new data.\n\nClassification metrics:\n- Accuracy: correct predictions / total. Misleading for imbalanced classes.\n- Precision: TP/(TP+FP) — of predicted positives, how many were correct?\n- Recall (Sensitivity): TP/(TP+FN) — of actual positives, how many did we catch?\n- F1 Score: 2×(P×R)/(P+R) — harmonic mean, balances precision and recall\n- ROC-AUC: area under ROC curve (TPR vs FPR). Threshold-independent.\n- PR-AUC: better than ROC-AUC for imbalanced datasets\n\nRegression metrics:\n- MAE (Mean Absolute Error): robust to outliers\n- MSE/RMSE: penalizes large errors more\n- R² (coefficient of determination): 1 = perfect, 0 = predicts mean\n\nAlways use holdout test set. Use cross-validation for small datasets.',followup:[{q:'What is the confusion matrix?',a:'A confusion matrix shows TP, FP, TN, FN for binary classification (or k×k for multi-class). TP=correctly predicted positive, FP=predicted positive but was negative, TN=correctly predicted negative, FN=predicted negative but was positive. All key metrics (precision, recall, accuracy, F1) are derived from these four values.'},{q:'When should you use F1 vs AUC?',a:'F1 uses a fixed threshold and treats precision/recall equally — good when both matter and you have a fixed operating point. AUC evaluates performance across all thresholds — better for comparing models when the threshold isn\'t fixed. For imbalanced datasets, prefer F1/PR-AUC over accuracy/ROC-AUC.'}]},
+{id:'ai3_7',q:'What is the vanishing gradient problem?',a:'In deep neural networks, backpropagation multiplies gradients through each layer using the chain rule. With sigmoid or tanh activations (derivatives < 1), gradients shrink exponentially as they propagate backward through many layers — early layers receive near-zero gradients and barely update.\n\nEffect: deep networks trained slowly or not at all in early layers.\n\nSolutions:\n1. ReLU activations: derivative is 1 for positive inputs, not compressing gradients\n2. Weight initialization (Xavier/He): initialize weights to keep variance stable across layers\n3. Batch normalization: re-normalizes activations, preventing extreme values\n4. Residual connections (skip connections): gradients flow directly through shortcut paths\n5. Gradient clipping: cap gradient norm to prevent explosion (opposite problem)\n\nExploding gradients (gradients grow exponentially) are more common in RNNs; solved by gradient clipping.',followup:[{q:'What is Xavier initialization?',a:'Xavier (Glorot) initialization sets initial weights from a distribution with variance 2/(n_in + n_out), keeping the variance of activations and gradients stable across layers. He initialization (variance 2/n_in) is preferred with ReLU. Proper initialization prevents vanishing/exploding gradients at the start of training.'},{q:'What is gradient clipping?',a:'Gradient clipping prevents exploding gradients by capping the gradient norm to a maximum value (e.g., 1.0). If the global gradient norm exceeds the threshold, all gradients are scaled down proportionally: g = g × (max_norm / ||g||). Common in RNN training and transformer training (e.g., max_norm=1.0 in GPT training).'}]},
+{id:'ai3_8',q:'What is model distillation?',a:'Knowledge distillation trains a smaller "student" model to mimic a larger "teacher" model, transferring knowledge while reducing model size and inference cost.\n\nProcess:\n1. Train the large teacher model\n2. Run teacher on training data to get soft probability distributions (soft labels)\n3. Train student on a combination of hard labels (true) and soft labels (teacher outputs)\n4. Soft labels contain "dark knowledge" — relative probabilities between classes reveal learned structure\n\nWhy soft labels help: teacher might output [0.9, 0.08, 0.02] for a cat image, revealing that it looks slightly like a dog. This richer signal trains the student better than a hard [1, 0, 0] label.\n\nApplications: DistilBERT (BERT distilled to 60% size, 97% performance), distilled image classifiers for mobile, LLM compression.\n\nVariants: feature distillation (match intermediate representations), response distillation (match logits only).',followup:[{q:'What is model pruning?',a:'Pruning removes redundant parameters (weights close to zero) to reduce model size and inference cost. Unstructured pruning removes individual weights (creates sparse matrices). Structured pruning removes entire neurons, attention heads, or layers. After pruning, fine-tuning recovers lost accuracy. Can achieve 50-90% parameter reduction with minimal accuracy loss.'},{q:'What is model quantization?',a:'Quantization reduces numerical precision of weights and activations (float32 → float16, int8, or int4). INT8 quantization cuts model size by 4x and speeds up inference 2-4x with minimal accuracy loss. INT4 reduces further at some quality cost. Post-training quantization (no retraining) or quantization-aware training (fine-tune with fake quantized ops) are the two main approaches.'}]}
+],
+4:[
+{id:'ai4_1',q:'How does distributed training work in deep learning?',a:'Distributed training splits the training workload across multiple GPUs or machines to handle larger models and datasets.\n\nData Parallelism: replicate the full model on each GPU, split each mini-batch across GPUs. Each GPU computes gradients on its shard; gradients are synchronized (averaged) across GPUs before the weight update. Libraries: PyTorch DDP (DistributedDataParallel), Horovod.\n\nModel Parallelism: split the model itself across GPUs (when model is too large for one GPU). Tensor parallelism: split individual weight matrices. Pipeline parallelism: assign different layers to different GPUs, overlap compute with communication.\n\nFully Sharded Data Parallel (FSDP): shards model weights, gradients, and optimizer states across GPUs. Enables training models much larger than a single GPU\'s memory.\n\nMixed Precision Training (FP16/BF16): halves memory, doubles throughput. Use gradient scaling to prevent underflow.',imp:true,followup:[{q:'What is gradient all-reduce?',a:'In data-parallel training, each GPU computes gradients on its data shard. All-reduce synchronizes these gradients across all GPUs (each GPU gets the sum/average). Ring all-reduce (used in Horovod) is communication-efficient: GPUs pass gradient shards in a ring, requiring 2(N-1) steps for N GPUs, with bandwidth independent of cluster size.'},{q:'What is ZeRO (Zero Redundancy Optimizer)?',a:'ZeRO (DeepSpeed) eliminates memory redundancy in data parallel training by sharding optimizer states (Stage 1), gradients (Stage 2), and model parameters (Stage 3) across GPUs instead of replicating them. ZeRO-3 reduces per-GPU memory by Nx (N = number of GPUs), enabling training of models with hundreds of billions of parameters.'}]},
+{id:'ai4_2',q:'What is RLHF (Reinforcement Learning from Human Feedback)?',a:'RLHF is the technique used to align LLMs with human preferences, making them helpful, harmless, and honest.\n\nThree-stage process:\n1. Supervised Fine-Tuning (SFT): fine-tune a pre-trained LLM on high-quality demonstration data (human-written ideal responses).\n2. Reward Model Training: collect human preference data (show two responses, human picks the better one). Train a reward model to predict human preference scores.\n3. RL Fine-Tuning (PPO): use the reward model as the reward signal. Fine-tune the SFT model with PPO (Proximal Policy Optimization) to maximize reward, with a KL divergence penalty to prevent drifting too far from the SFT model.\n\nResult: a model aligned with human values and preferences.\n\nVariant — DPO (Direct Preference Optimization): directly optimizes on preference pairs without a separate reward model. Simpler, more stable than PPO-based RLHF.',followup:[{q:'What is PPO (Proximal Policy Optimization)?',a:'PPO is an RL algorithm that updates the policy (LLM weights) to maximize expected reward while preventing large policy updates that could destabilize training. It clips the probability ratio between new and old policy (the "proximal" constraint). In RLHF, the LLM is the policy, the input prompt is the state, the generated token is the action, and the reward model provides the reward signal.'},{q:'What is Constitutional AI (CAI)?',a:'Constitutional AI (Anthropic) uses a set of principles (a "constitution") to guide model alignment without relying solely on human feedback for every decision. The model critiques and revises its own outputs based on the constitutional principles (AI feedback), then is trained on these revised outputs. This reduces the need for human labelers on potentially harmful content.'}]},
+{id:'ai4_3',q:'What is MLOps and the ML lifecycle?',a:'MLOps applies DevOps principles to machine learning systems, automating and standardizing the ML lifecycle to enable reliable, scalable production deployment.\n\nML Lifecycle:\n1. Data: collection, labeling, versioning (DVC), validation, feature engineering\n2. Training: experiment tracking (MLflow, W&B), hyperparameter tuning, distributed training\n3. Evaluation: model validation, bias testing, A/B testing\n4. Deployment: model serving (FastAPI, TorchServe, TFServing, Triton), containerization (Docker), orchestration (Kubernetes)\n5. Monitoring: data drift detection, model performance degradation, feature distribution shift\n6. Retraining: automated triggers, continuous training pipelines\n\nKey tools: Kubeflow, Airflow, MLflow, W&B, SageMaker, Vertex AI, BentoML, Seldon.\n\nCI/CD for ML: test data quality + model performance before deploying; rollback if metrics degrade.',followup:[{q:'What is model drift?',a:'Model drift is the degradation of model performance in production over time. Data drift: input distribution changes (e.g., user behavior shifts seasonally). Concept drift: the relationship between inputs and labels changes (e.g., spam tactics evolve). Detection: monitor prediction distributions, feature statistics, and business metrics. Mitigation: scheduled retraining, online learning, drift-triggered retraining.'},{q:'What is a feature store?',a:'A feature store is a centralized repository for computed ML features, enabling feature reuse across models, consistent training/serving features (avoiding train-serve skew), and low-latency online feature lookup. Examples: Feast, Tecton, Hopsworks. Addresses the problem of re-computing the same features for different models and ensuring the same feature logic is used at training time and inference time.'}]},
+{id:'ai4_4',q:'How do you detect and mitigate AI bias?',a:'AI bias arises when models produce systematically unfair outputs, often reflecting and amplifying biases in training data or problem formulation.\n\nTypes:\n- Historical bias: training data reflects past discrimination\n- Representation bias: underrepresentation of groups in data\n- Measurement bias: proxy variables encode protected attributes\n- Aggregation bias: one model for heterogeneous populations\n\nDetection:\n- Fairness metrics: demographic parity, equalized odds, predictive parity, individual fairness\n- Bias auditing tools: Fairlearn, IBM AI Fairness 360, Google What-If Tool\n- Disparate impact analysis across protected groups (race, gender, age)\n\nMitigation:\n- Pre-processing: re-sample, re-weight data\n- In-processing: add fairness constraints to training objective\n- Post-processing: adjust thresholds per group\n- Diverse training data collection\n- Human oversight for high-stakes decisions',followup:[{q:'What is demographic parity?',a:'Demographic parity requires that the model\'s positive prediction rate is equal across protected groups: P(Y_hat=1|A=0) = P(Y_hat=1|A=1). For example, an equal proportion of loan approvals across genders. It is one of several fairness definitions. No single definition satisfies all fairness criteria simultaneously (impossibility theorems show some are mutually exclusive).'},{q:'What is the difference between individual and group fairness?',a:'Group fairness (demographic parity, equalized odds) requires statistical equality across demographic groups at the aggregate level. Individual fairness requires that similar individuals receive similar predictions — if two people are alike in relevant ways, their predictions should be similar. These can conflict: a model can be group-fair but individually unfair and vice versa.'}]},
+{id:'ai4_5',q:'What are multimodal AI models?',a:'Multimodal models process and generate multiple data modalities (text, images, audio, video, code) within a single unified architecture.\n\nFoundational multimodal models:\n- CLIP (OpenAI): encodes images and text into a shared embedding space using contrastive learning. Enables zero-shot image classification.\n- GPT-4V / GPT-4o: processes text + images, generates text. Vision-language model.\n- Gemini 1.5 Pro: natively multimodal — processes text, images, audio, video.\n- DALL-E 3 / Stable Diffusion: text → image generation.\n- Whisper: audio → text (speech recognition).\n\nArchitecture pattern: image encoder (ViT) + text LLM + projection layer connecting the two. The projection layer maps visual features into the LLM\'s token embedding space.\n\nApplications: visual Q&A, image captioning, document understanding, video analysis, multimodal RAG.',followup:[{q:'What is contrastive learning in CLIP?',a:'CLIP trains an image encoder and text encoder jointly on (image, caption) pairs. The contrastive objective maximizes cosine similarity between matched pairs and minimizes it for unmatched pairs. Trained on 400M image-text pairs from the web. Result: a shared embedding space where "a photo of a cat" is close to cat images. Enables zero-shot classification without task-specific training.'},{q:'What is a Vision-Language Model (VLM)?',a:'A VLM combines a vision encoder (ViT or CNN) with a language model. The image is split into patches, encoded by the vision encoder, projected into the LLM\'s embedding space via a linear layer, then processed alongside text tokens by the LLM. Models: LLaVA, PaliGemma, Qwen-VL, GPT-4V. Enable tasks: image Q&A, OCR, chart understanding, grounding.'}]},
+{id:'ai4_6',q:'How do you deploy ML models in production?',a:'Production ML deployment requires reliability, scalability, and maintainability beyond just model accuracy.\n\nServing options:\n- REST API: wrap model in FastAPI/Flask, containerize with Docker, deploy on K8s. Simple, flexible.\n- Model servers: TorchServe, TFServing, Triton Inference Server. Handle batching, model versioning, GPU management.\n- Serverless: AWS Lambda, Google Cloud Functions. Good for low-traffic, spiky loads.\n- Managed: SageMaker Endpoints, Vertex AI Endpoints, Replicate. Fully managed scaling.\n\nOptimization for inference:\n- Batching: process multiple requests together (dynamic batching)\n- Quantization: INT8/INT4 for smaller, faster models\n- ONNX export: cross-platform optimized inference\n- TensorRT: NVIDIA GPU-specific optimization\n- Model caching: cache KV (for LLMs), cache embeddings\n\nMonitoring: track latency (p50, p95, p99), throughput, error rate, prediction distribution, input data quality.',followup:[{q:'What is canary deployment for ML models?',a:'Canary deployment gradually routes a small percentage of traffic (5-10%) to the new model version while keeping the majority on the stable version. If metrics (accuracy, latency, error rate) look good, traffic is gradually increased to 100%. This minimizes risk — a bad model only affects a small fraction of users before rollback.'},{q:'What is shadow mode deployment?',a:'Shadow mode runs a new model in parallel with the production model on real traffic, but only uses the production model\'s responses. The new model\'s predictions are logged but not served. This validates new model behavior on real traffic patterns with zero risk to users, before any traffic is switched to the new model.'}]}
+]};
+
+const CODE={
+1:[
+{id:'aic1_1',title:'Linear Regression from Scratch',diff:'Easy',desc:'Implement linear regression using numpy without sklearn',code:`import numpy as np
+
+class LinearRegression:
+    def __init__(self, lr=0.01, n_iter=1000):
+        self.lr = lr
+        self.n_iter = n_iter
+        self.w = None
+        self.b = 0.0
+
+    def fit(self, X, y):
+        n, d = X.shape
+        self.w = np.zeros(d)
+
+        for _ in range(self.n_iter):
+            y_pred = X @ self.w + self.b
+            error = y_pred - y
+            # Gradients
+            dw = (2/n) * X.T @ error
+            db = (2/n) * np.sum(error)
+            self.w -= self.lr * dw
+            self.b -= self.lr * db
+
+    def predict(self, X):
+        return X @ self.w + self.b
+
+    def mse(self, X, y):
+        return np.mean((self.predict(X) - y) ** 2)
+
+# Example
+np.random.seed(42)
+X = np.random.randn(100, 2)
+y = 3*X[:,0] + 2*X[:,1] + np.random.randn(100)*0.1
+
+model = LinearRegression(lr=0.1, n_iter=500)
+model.fit(X, y)
+print('Weights:', model.w)   # ~[3, 2]
+print('MSE:', model.mse(X, y))`,complexity:'O(n*d) per iteration; O(n_iter * n * d) total'},
+{id:'aic1_2',title:'K-Nearest Neighbors Classifier',diff:'Easy',desc:'Implement KNN from scratch using euclidean distance',code:`import numpy as np
+from collections import Counter
+
+class KNN:
+    def __init__(self, k=3):
+        self.k = k
+
+    def fit(self, X, y):
+        self.X_train = X
+        self.y_train = y
+
+    def predict(self, X):
+        return np.array([self._predict_one(x) for x in X])
+
+    def _predict_one(self, x):
+        # Euclidean distances to all training points
+        dists = np.linalg.norm(self.X_train - x, axis=1)
+        # k nearest indices
+        k_idx = np.argsort(dists)[:self.k]
+        k_labels = self.y_train[k_idx]
+        # Majority vote
+        return Counter(k_labels).most_common(1)[0][0]
+
+# Test with sklearn's iris dataset
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+knn = KNN(k=5)
+knn.fit(X_train, y_train)
+preds = knn.predict(X_test)
+accuracy = (preds == y_test).mean()
+print(f'Accuracy: {accuracy:.2%}')   # ~97%`,complexity:'O(n*d) per prediction; O(n_test * n_train * d) total'},
+{id:'aic1_3',title:'Scikit-learn Pipeline',diff:'Easy',desc:'Build a preprocessing + classification pipeline with cross-validation',code:`from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score, GridSearchCV
+from sklearn.datasets import load_breast_cancer
+import numpy as np
+
+# Load data
+X, y = load_breast_cancer(return_X_y=True)
+
+# Pipeline: scale + classify
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('clf',    LogisticRegression(max_iter=1000))
+])
+
+# Cross-validation
+scores = cross_val_score(pipeline, X, y, cv=5, scoring='f1')
+print(f'F1: {scores.mean():.3f} ± {scores.std():.3f}')
+
+# Hyperparameter search
+param_grid = {
+    'clf__C': [0.01, 0.1, 1.0, 10.0],
+    'clf__penalty': ['l1', 'l2'],
+    'clf__solver': ['liblinear']
+}
+grid = GridSearchCV(pipeline, param_grid, cv=5, scoring='f1', n_jobs=-1)
+grid.fit(X, y)
+print('Best params:', grid.best_params_)
+print('Best F1:', grid.best_score_:.3f)`,complexity:'O(n_folds * n_params * n_samples) for grid search'}
+],
+2:[
+{id:'aic2_1',title:'Neural Network Forward + Backward Pass',diff:'Medium',desc:'Implement a 2-layer neural network with backpropagation using numpy',code:`import numpy as np
+
+def relu(z): return np.maximum(0, z)
+def relu_grad(z): return (z > 0).astype(float)
+def sigmoid(z): return 1 / (1 + np.exp(-z))
+
+class TwoLayerNet:
+    def __init__(self, input_dim, hidden_dim, output_dim, lr=0.01):
+        self.lr = lr
+        # He initialization
+        self.W1 = np.random.randn(input_dim, hidden_dim) * np.sqrt(2/input_dim)
+        self.b1 = np.zeros(hidden_dim)
+        self.W2 = np.random.randn(hidden_dim, output_dim) * np.sqrt(2/hidden_dim)
+        self.b2 = np.zeros(output_dim)
+
+    def forward(self, X):
+        self.X = X
+        self.z1 = X @ self.W1 + self.b1
+        self.a1 = relu(self.z1)
+        self.z2 = self.a1 @ self.W2 + self.b2
+        self.a2 = sigmoid(self.z2)
+        return self.a2
+
+    def backward(self, y):
+        n = y.shape[0]
+        # Output layer gradient
+        dL_da2 = (self.a2 - y) / n
+        da2_dz2 = self.a2 * (1 - self.a2)
+        dz2 = dL_da2 * da2_dz2
+        # Weight gradients
+        dW2 = self.a1.T @ dz2
+        db2 = dz2.sum(axis=0)
+        # Hidden layer gradient
+        da1 = dz2 @ self.W2.T
+        dz1 = da1 * relu_grad(self.z1)
+        dW1 = self.X.T @ dz1
+        db1 = dz1.sum(axis=0)
+        # Update
+        self.W1 -= self.lr * dW1
+        self.b1 -= self.lr * db1
+        self.W2 -= self.lr * dW2
+        self.b2 -= self.lr * db2
+
+    def bce_loss(self, y):
+        eps = 1e-8
+        return -np.mean(y*np.log(self.a2+eps) + (1-y)*np.log(1-self.a2+eps))`,complexity:'O(n * d * h) forward + backward per step'},
+{id:'aic2_2',title:'Text Classification with TF-IDF + LR',diff:'Medium',desc:'Build a text classifier with TF-IDF features and logistic regression',code:`from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+import numpy as np
+
+# Sample data (use real dataset like 20newsgroups)
+from sklearn.datasets import fetch_20newsgroups
+cats = ['sci.space', 'rec.sport.baseball', 'talk.politics.guns']
+data = fetch_20newsgroups(subset='all', categories=cats, remove=('headers','footers','quotes'))
+
+X_train, X_test, y_train, y_test = train_test_split(
+    data.data, data.target, test_size=0.2, stratify=data.target, random_state=42)
+
+pipeline = Pipeline([
+    ('tfidf', TfidfVectorizer(
+        max_features=20000,
+        ngram_range=(1, 2),    # unigrams + bigrams
+        sublinear_tf=True,     # apply log(1+tf) scaling
+        min_df=2               # ignore very rare terms
+    )),
+    ('clf', LogisticRegression(C=1.0, max_iter=1000, multi_class='ovr'))
+])
+
+pipeline.fit(X_train, y_train)
+preds = pipeline.predict(X_test)
+
+print(classification_report(y_test, preds, target_names=data.target_names))
+
+# Predict new text
+sample = ["NASA astronauts launched to the space station"]
+print(data.target_names[pipeline.predict(sample)[0]])`,complexity:'O(n*v) for TF-IDF; O(n*v) for LR training'},
+{id:'aic2_3',title:'K-Means Clustering from Scratch',diff:'Medium',desc:'Implement K-Means with K-Means++ initialization',code:`import numpy as np
+import matplotlib.pyplot as plt
+
+class KMeans:
+    def __init__(self, k=3, max_iter=100, tol=1e-4):
+        self.k, self.max_iter, self.tol = k, max_iter, tol
+
+    def _init_centroids(self, X):
+        # K-Means++ initialization
+        centroids = [X[np.random.randint(len(X))]]
+        for _ in range(1, self.k):
+            dists = np.array([min(np.linalg.norm(x - c)**2 for c in centroids) for x in X])
+            probs = dists / dists.sum()
+            centroids.append(X[np.random.choice(len(X), p=probs)])
+        return np.array(centroids)
+
+    def fit(self, X):
+        self.centroids = self._init_centroids(X)
+        for _ in range(self.max_iter):
+            # Assign clusters
+            dists = np.linalg.norm(X[:, np.newaxis] - self.centroids, axis=2)
+            labels = np.argmin(dists, axis=1)
+            # Update centroids
+            new_centroids = np.array([X[labels==k].mean(axis=0) if (labels==k).any()
+                                       else self.centroids[k] for k in range(self.k)])
+            if np.linalg.norm(new_centroids - self.centroids) < self.tol:
+                break
+            self.centroids = new_centroids
+        self.labels_ = labels
+        self.inertia_ = sum(np.linalg.norm(X[i]-self.centroids[labels[i]])**2 for i in range(len(X)))
+        return self
+
+    def predict(self, X):
+        dists = np.linalg.norm(X[:, np.newaxis] - self.centroids, axis=2)
+        return np.argmin(dists, axis=1)
+
+# Elbow method to find optimal k
+X = np.vstack([np.random.randn(100,2)+c for c in [[0,0],[4,4],[8,0]]])
+inertias = [KMeans(k=k).fit(X).inertia_ for k in range(1, 8)]
+print('Inertias:', inertias)`,complexity:'O(k * n * d) per iteration; O(max_iter * k * n * d) total'}
+],
+3:[
+{id:'aic3_1',title:'Dot-Product Self-Attention',diff:'Hard',desc:'Implement scaled dot-product attention and multi-head attention from scratch',code:`import numpy as np
+
+def softmax(x, axis=-1):
+    e = np.exp(x - x.max(axis=axis, keepdims=True))
+    return e / e.sum(axis=axis, keepdims=True)
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    """
+    Q: (batch, heads, seq, d_k)
+    K: (batch, heads, seq, d_k)
+    V: (batch, heads, seq, d_v)
+    """
+    d_k = Q.shape[-1]
+    # Attention scores
+    scores = Q @ K.transpose(0, 1, 3, 2) / np.sqrt(d_k)  # (B, H, seq, seq)
+    if mask is not None:
+        scores = np.where(mask == 0, -1e9, scores)
+    weights = softmax(scores, axis=-1)
+    return weights @ V, weights   # (B, H, seq, d_v), (B, H, seq, seq)
+
+class MultiHeadAttention:
+    def __init__(self, d_model, n_heads):
+        self.h = n_heads
+        self.d_k = d_model // n_heads
+        # Weight matrices (simplified — no bias)
+        self.W_q = np.random.randn(d_model, d_model) * 0.01
+        self.W_k = np.random.randn(d_model, d_model) * 0.01
+        self.W_v = np.random.randn(d_model, d_model) * 0.01
+        self.W_o = np.random.randn(d_model, d_model) * 0.01
+
+    def split_heads(self, x):
+        B, S, D = x.shape
+        return x.reshape(B, S, self.h, self.d_k).transpose(0, 2, 1, 3)
+
+    def forward(self, x, mask=None):
+        B, S, D = x.shape
+        Q = self.split_heads(x @ self.W_q)
+        K = self.split_heads(x @ self.W_k)
+        V = self.split_heads(x @ self.W_v)
+        attn_out, weights = scaled_dot_product_attention(Q, K, V, mask)
+        # Concatenate heads
+        concat = attn_out.transpose(0,2,1,3).reshape(B, S, -1)
+        return concat @ self.W_o, weights
+
+# Test
+mha = MultiHeadAttention(d_model=64, n_heads=8)
+x = np.random.randn(2, 10, 64)   # (batch=2, seq=10, d_model=64)
+out, attn = mha.forward(x)
+print('Output shape:', out.shape)      # (2, 10, 64)
+print('Attention shape:', attn.shape) # (2, 8, 10, 10)`,complexity:'O(n² * d) for attention; n=sequence length, d=model dimension'},
+{id:'aic3_2',title:'Semantic Search with Embeddings',diff:'Hard',desc:'Build a semantic search system using sentence-transformers and cosine similarity',code:`from sentence_transformers import SentenceTransformer
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Load pre-trained sentence embedding model
+model = SentenceTransformer('all-MiniLM-L6-v2')
+
+# Document corpus
+docs = [
+    "Python is a high-level programming language",
+    "Machine learning enables computers to learn from data",
+    "Neural networks are inspired by the human brain",
+    "Docker containers package applications with their dependencies",
+    "React is a JavaScript library for building user interfaces",
+    "Gradient descent optimizes model parameters iteratively",
+    "Kubernetes orchestrates containerized applications at scale",
+    "Transformers revolutionized natural language processing in 2017",
+]
+
+# Embed all documents (offline / index time)
+doc_embeddings = model.encode(docs, normalize_embeddings=True)
+print('Doc embeddings shape:', doc_embeddings.shape)  # (8, 384)
+
+def semantic_search(query, top_k=3):
+    query_emb = model.encode([query], normalize_embeddings=True)
+    # Cosine similarity (dot product since normalized)
+    scores = (query_emb @ doc_embeddings.T)[0]
+    top_idx = np.argsort(scores)[::-1][:top_k]
+    results = [(docs[i], float(scores[i])) for i in top_idx]
+    return results
+
+# Search
+results = semantic_search("How do neural nets optimize their weights?")
+for doc, score in results:
+    print(f'{score:.3f}: {doc}')`,complexity:'O(n*d) for embedding; O(n*d) for dot-product search with normalized vectors'},
+{id:'aic3_3',title:'Early Stopping and LR Scheduling',diff:'Hard',desc:'Implement early stopping callback and cosine annealing LR schedule in PyTorch',code:`import torch
+import torch.nn as nn
+import math
+
+class EarlyStopping:
+    def __init__(self, patience=5, min_delta=1e-4, restore_best=True):
+        self.patience = patience
+        self.min_delta = min_delta
+        self.restore_best = restore_best
+        self.best_loss = float('inf')
+        self.counter = 0
+        self.best_state = None
+        self.stop = False
+
+    def __call__(self, val_loss, model):
+        if val_loss < self.best_loss - self.min_delta:
+            self.best_loss = val_loss
+            self.counter = 0
+            if self.restore_best:
+                self.best_state = {k: v.clone() for k, v in model.state_dict().items()}
+        else:
+            self.counter += 1
+            if self.counter >= self.patience:
+                self.stop = True
+                if self.restore_best and self.best_state:
+                    model.load_state_dict(self.best_state)
+                    print(f'Restored best weights (loss: {self.best_loss:.4f})')
+
+def cosine_lr(optimizer, epoch, T_max, eta_min=0):
+    """Cosine annealing: lr = eta_min + 0.5*(lr0-eta_min)*(1+cos(pi*epoch/T_max))"""
+    for param_group in optimizer.param_groups:
+        lr0 = param_group.get('initial_lr', param_group['lr'])
+        param_group['initial_lr'] = lr0
+        param_group['lr'] = eta_min + 0.5*(lr0-eta_min)*(1 + math.cos(math.pi*epoch/T_max))
+
+# Training loop example
+model = nn.Sequential(nn.Linear(10, 64), nn.ReLU(), nn.Linear(64, 1))
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+early_stop = EarlyStopping(patience=5)
+
+for epoch in range(100):
+    # ... train ...
+    val_loss = 0.5  # placeholder
+    cosine_lr(optimizer, epoch, T_max=100)
+    early_stop(val_loss, model)
+    if early_stop.stop:
+        print(f'Early stopping at epoch {epoch}')
+        break`,complexity:'Early stopping: O(1) per epoch; LR scheduling: O(n_param_groups) per step'}
+],
+4:[
+{id:'aic4_1',title:'Mini RAG Pipeline with FAISS',diff:'Expert',desc:'Build a full RAG pipeline: embed docs, store in FAISS, retrieve and generate',code:`import faiss
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from openai import OpenAI
+
+client = OpenAI()
+embedder = SentenceTransformer('all-MiniLM-L6-v2')
+
+class RAGPipeline:
+    def __init__(self, chunk_size=200):
+        self.chunk_size = chunk_size
+        self.chunks = []
+        self.index = None
+
+    def _chunk(self, text):
+        words = text.split()
+        return [' '.join(words[i:i+self.chunk_size])
+                for i in range(0, len(words), self.chunk_size)]
+
+    def ingest(self, documents):
+        """Embed and index documents"""
+        for doc in documents:
+            self.chunks.extend(self._chunk(doc))
+        embeddings = embedder.encode(self.chunks, normalize_embeddings=True)
+        embeddings = np.array(embeddings, dtype='float32')
+        # FAISS inner product index (cosine sim with normalized vectors)
+        d = embeddings.shape[1]
+        self.index = faiss.IndexFlatIP(d)
+        self.index.add(embeddings)
+        print(f'Indexed {len(self.chunks)} chunks')
+
+    def retrieve(self, query, top_k=3):
+        q_emb = embedder.encode([query], normalize_embeddings=True)
+        scores, indices = self.index.search(np.array(q_emb, dtype='float32'), top_k)
+        return [(self.chunks[i], float(scores[0][j])) for j, i in enumerate(indices[0])]
+
+    def answer(self, query, top_k=3):
+        context = self.retrieve(query, top_k)
+        context_text = '\n\n'.join([f'[{s:.2f}] {c}' for c, s in context])
+        response = client.chat.completions.create(
+            model='gpt-4o-mini',
+            messages=[
+                {'role': 'system', 'content': 'Answer based only on the provided context.'},
+                {'role': 'user', 'content': f'Context:\n{context_text}\n\nQuestion: {query}'}
+            ]
+        )
+        return response.choices[0].message.content
+
+# Usage
+rag = RAGPipeline()
+rag.ingest(["Machine learning is a subset of AI...", "Neural networks use layers..."])
+print(rag.answer("What is machine learning?"))`,complexity:'Ingest: O(n*d); Query: O(d + log n) FAISS search + LLM generation'},
+{id:'aic4_2',title:'LoRA Fine-Tuning Concept',diff:'Expert',desc:'Implement LoRA (Low-Rank Adaptation) wrapper for a linear layer in PyTorch',code:`import torch
+import torch.nn as nn
+
+class LoRALinear(nn.Module):
+    """
+    LoRA wraps a frozen linear layer with two low-rank trainable matrices A, B.
+    output = (W + B @ A) @ x = W @ x + B @ A @ x
+    Only A and B are trained — 100x fewer params than full fine-tuning.
+    """
+    def __init__(self, linear: nn.Linear, rank: int = 4, alpha: float = 1.0):
+        super().__init__()
+        d_out, d_in = linear.weight.shape
+        self.base = linear
+        self.base.weight.requires_grad_(False)   # freeze base weights
+        if self.base.bias is not None:
+            self.base.bias.requires_grad_(False)
+
+        # LoRA matrices: A (rank x d_in), B (d_out x rank)
+        self.A = nn.Parameter(torch.randn(rank, d_in) * 0.01)
+        self.B = nn.Parameter(torch.zeros(d_out, rank))  # B init to 0 so delta=0 at start
+        self.scale = alpha / rank
+
+    def forward(self, x):
+        # Base output + low-rank delta
+        return self.base(x) + (x @ self.A.T @ self.B.T) * self.scale
+
+def apply_lora(model, rank=4, alpha=1.0):
+    """Replace all Linear layers with LoRA-wrapped versions"""
+    for name, module in model.named_children():
+        if isinstance(module, nn.Linear):
+            setattr(model, name, LoRALinear(module, rank, alpha))
+        else:
+            apply_lora(module, rank, alpha)
+    return model
+
+# Demo
+base_model = nn.Sequential(nn.Linear(768, 512), nn.ReLU(), nn.Linear(512, 10))
+total_params = sum(p.numel() for p in base_model.parameters())
+
+lora_model = apply_lora(base_model, rank=4)
+trainable = sum(p.numel() for p in lora_model.parameters() if p.requires_grad)
+print(f'Total params: {total_params:,}')
+print(f'LoRA trainable: {trainable:,} ({100*trainable/total_params:.1f}%)')`,complexity:'Forward: O(d_in*rank + rank*d_out) extra vs base O(d_in*d_out)'},
+{id:'aic4_3',title:'Feature Pipeline with Drift Detection',diff:'Expert',desc:'Build a feature engineering pipeline with data drift detection using PSI',code:`import numpy as np
+from scipy import stats
+
+class FeaturePipeline:
+    def __init__(self):
+        self.stats = {}   # store training distribution stats
+
+    def fit(self, X):
+        """Compute baseline statistics on training data"""
+        for col in range(X.shape[1]):
+            self.stats[col] = {
+                'mean': X[:, col].mean(),
+                'std':  X[:, col].std(),
+                'hist': np.histogram(X[:, col], bins=10)
+            }
+        return self
+
+    def transform(self, X):
+        """Standardize features"""
+        X_out = X.copy().astype(float)
+        for col in range(X.shape[1]):
+            mu, sigma = self.stats[col]['mean'], self.stats[col]['std']
+            X_out[:, col] = (X[:, col] - mu) / (sigma + 1e-8)
+        return X_out
+
+    def psi(self, X_new, col, buckets=10, eps=1e-8):
+        """Population Stability Index — detects distribution drift"""
+        base_hist, edges = self.stats[col]['hist']
+        new_counts, _ = np.histogram(X_new[:, col], bins=edges)
+        base_pct = base_hist / (base_hist.sum() + eps) + eps
+        new_pct  = new_counts / (new_counts.sum() + eps) + eps
+        psi = np.sum((new_pct - base_pct) * np.log(new_pct / base_pct))
+        return psi
+
+    def check_drift(self, X_new, threshold=0.1):
+        """Flag features with significant drift (PSI > 0.1=warning, >0.2=critical)"""
+        alerts = {}
+        for col in range(X_new.shape[1]):
+            p = self.psi(X_new, col)
+            if p > threshold:
+                alerts[f'feature_{col}'] = {'psi': round(p, 4),
+                    'level': 'critical' if p > 0.2 else 'warning'}
+        return alerts
+
+# Example
+np.random.seed(42)
+X_train = np.random.randn(1000, 5)
+X_prod_drifted = np.random.randn(200, 5) + [0, 0, 1.5, 0, 0]  # col 2 drifted
+
+pipeline = FeaturePipeline().fit(X_train)
+X_transformed = pipeline.transform(X_train)
+drift_alerts = pipeline.check_drift(X_prod_drifted)
+print('Drift alerts:', drift_alerts)`,complexity:'O(n*d) for fit/transform; O(n) per feature for PSI'}
+]};
+
+const TRICKY={
+3:[
+{q:'Can a model with 100% training accuracy be bad?',a:'Yes — it is almost certainly overfitting. 100% training accuracy with poor validation accuracy is the classic sign of a model that memorized training examples (including noise) rather than learning generalizable patterns. This is why validation and test sets are essential. The training accuracy is a measure of memorization, not learning. In extreme cases, even 100% training accuracy with 60% test accuracy makes the model useless in production.'},
+{q:'Is more data always better?',a:'Not necessarily. More data helps when: the model is underfitting, data is representative of the target distribution, and the additional data is correctly labeled. More data can hurt when: the extra data introduces noise or distributional mismatch, it has labeling errors (label noise degrades performance), or the extra data is simply redundant. Quality often matters more than quantity, especially past a certain threshold. A well-curated small dataset often outperforms a massive noisy one.'},
+{q:'Can you use accuracy as the primary metric for imbalanced datasets?',a:'No. With a 95%/5% class split, a model that always predicts the majority class achieves 95% accuracy while being completely useless. For imbalanced datasets, use: F1-score (harmonic mean of precision and recall), ROC-AUC or PR-AUC, Matthews Correlation Coefficient, or confusion matrix analysis. Accuracy is only meaningful when classes are balanced or the cost of different error types is equal.'}
+],
+4:[
+{q:'If two models have the same test accuracy, are they equally good?',a:'No. Same accuracy can hide very different behaviors: one model may fail on a critical minority class while another handles it well (check per-class metrics). They may have different confidence calibration (how well predicted probabilities match actual frequencies). One may be much larger/slower for the same accuracy. One may be robust to input perturbations, the other brittle. Always compare multiple metrics: F1, AUC, latency, memory, calibration, and robustness tests.'},
+{q:'Is deep learning always better than classical ML?',a:'No. Classical ML (gradient boosting, logistic regression, SVMs) often wins on tabular/structured data — XGBoost and LightGBM consistently outperform deep learning on Kaggle tabular competitions. Deep learning excels with unstructured data (images, text, audio) and very large datasets. For small tabular datasets with limited compute, classical ML is faster to train, easier to interpret, requires less hyperparameter tuning, and achieves equal or better accuracy.'},
+{q:'Can AI systems be truly unbiased?',a:'No. All AI systems encode some form of bias because they are trained on human-generated data that reflects historical inequalities and societal biases. Even with careful debiasing, eliminating all bias is mathematically impossible — different fairness criteria are mutually incompatible (Chouldechova\'s impossibility theorem). The goal is not zero bias but transparent, documented, and controlled bias that is acceptable for the use case, with ongoing monitoring and human oversight for high-stakes decisions.'}
+]};
+
+const DONE_KEY='ai_prep_done';
+const BK_KEY='ai_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLvl=1,curTab='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){const total=Object.values(QA).flat().length;const pct=total?Math.round(done.length/total*100):0;document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
+function toggleQ(id){const c=document.getElementById('card-'+id);if(c)c.classList.toggle('open');}
+function toggleDone(id){const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();const c=document.getElementById('card-'+id);if(c)c.classList.toggle('done-card',done.includes(id));renderStats();}
+function toggleBk(id){const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();const btn=document.getElementById('bk-'+id);if(btn)btn.classList.toggle('on',bkd.includes(id));}
+function toggleCP(id){const c=document.getElementById('cp-'+id);if(c)c.classList.toggle('open');}
+function renderQA(lvl){return (QA[lvl]||[]).map((item,i)=>{const isDone=done.includes(item.id);const isBk=bkd.includes(item.id);const fuHtml=item.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${item.followup.map(f=>typeof f==='string'?`<li>${f}</li>`:`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';const codeHtml=item.code?`<div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`:'';return `<div class="card${isDone?' done-card':''}" id="card-${item.id}"><div class="card-hd" onclick="toggleQ('${item.id}')"><span class="q-num">${i+1}${item.imp?'★':''}</span><span class="q-text">${item.q}</span><input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${item.id}')"><button class="bk-btn${isBk?' on':''}" id="bk-${item.id}" onclick="event.stopPropagation();toggleBk('${item.id}')">🔖</button><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div>${codeHtml}${fuHtml}</div></div>`;}).join('');}
+function renderCoding(lvl){return (CODE[lvl]||[]).map((item,i)=>`<div class="card" id="cp-${item.id}"><div class="card-hd" onclick="toggleCP('${item.id}')"><span class="q-num">${i+1}</span><span class="q-text">${item.title} <small style="opacity:.6">[${item.diff}]</small></span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.desc}</div><div class="code-block">${item.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>${item.complexity?`<div class="complexity">⏱ ${item.complexity}</div>`:''}</div></div>`).join('');}
+function renderTricky(lvl){return (TRICKY[lvl]||[]).map((item,i)=>`<div class="card"><div class="card-hd" onclick="this.parentElement.classList.toggle('open')"><span class="q-num">${i+1}⚡</span><span class="q-text">${item.q}</span><span class="arrow">▶</span></div><div class="card-body"><div class="ans">${item.a}</div></div></div>`).join('');}
+function switchTab(t){curTab=t;renderPage();}
+function go(lvl){curLvl=lvl;document.querySelectorAll('.lvl-btn').forEach((b,i)=>b.classList.toggle('act',i+1===lvl));renderPage();}
+function renderPage(){const names={1:'🌱 Beginner',2:'⚙️ Intermediate',3:'🔥 Advanced',4:'🏆 Expert'};const tabs=`<div class="tabs"><button class="tab${curTab==='qa'?' act':''}" onclick="switchTab('qa')">❓ Q&amp;A</button><button class="tab${curTab==='code'?' act':''}" onclick="switchTab('code')">💻 Coding</button>${curLvl>=3?`<button class="tab${curTab==='tricky'?' act':''}" onclick="switchTab('tricky')">⚡ Tricky</button>`:''}</div>`;let body='';if(curTab==='qa')body=renderQA(curLvl);else if(curTab==='code')body=renderCoding(curLvl);else if(curTab==='tricky')body=renderTricky(curLvl);document.getElementById('cont').innerHTML=`<h2 class="sec-title">AI &amp; ML — ${names[curLvl]}</h2>${tabs}${body}`;renderStats();}
+function resetProg(){if(confirm('Reset all AI & ML progress?')){done=[];bkd=[];saveDone();saveBk();renderPage();}}
+(function init(){renderStats();go(1);})();
+</script>
+</body>
+</html>
