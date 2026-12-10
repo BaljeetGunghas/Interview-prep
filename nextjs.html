@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Next.js Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--sb:#0c4a6e;--acc:#0ea5e9;--txt:#0c4a6e;--card:#fff;--brd:#bae6fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#f0f9ff;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.tip-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>⬛ Next.js</h1>
+  <div class="sub">App Router · SSR/SSG · Server Actions</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Level 1 — Fundamentals</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Level 2 — Intermediate</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Level 3 — Advanced</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Level 4 — Expert</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">💻 Coding Examples</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tricky Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'nx11',imp:true,q:'What is Next.js and what problems does it solve over plain React?',
+a:`Next.js is a React framework built by Vercel that adds server-side rendering, static generation, file-based routing, API routes, and production optimisations on top of React.
+
+Plain React SPAs render entirely in the browser — search engines struggle to index JS-heavy pages, there is no built-in routing, and performance depends entirely on the client. Next.js solves all three: it can pre-render pages to HTML (great for SEO), ships with file-based routing (no React Router needed), and handles image optimisation, font loading, and code splitting automatically.
+
+The key mental model: React handles UI, Next.js handles routing + rendering strategy + deployment.`,
+followup:[
+{q:'What is the difference between Next.js and Vite + React?',a:`Vite is a build tool and dev server — it replaces Create React App but still produces a client-side SPA. No SSR, no built-in routing, no API routes. Next.js is a full framework: it handles build, dev server, routing, SSR/SSG, API layer, and deployment config. Use Vite for simple SPAs or non-Next.js frameworks; use Next.js for production apps that need SEO, server rendering, or a backend.`},
+{q:'When would you NOT use Next.js?',a:`Highly interactive SPAs with no SEO concern (internal dashboards, tools), apps where the backend is entirely separate and the frontend is just a thin API consumer, or when the team is already deep in a different meta-framework (Nuxt, Remix, SvelteKit). Next.js adds complexity — if you do not need SSR/SSG/routing, plain Vite + React is lighter and simpler.`}
+]},
+{id:'nx12',imp:true,q:'What is the difference between Pages Router and App Router?',
+a:`Pages Router (pre-Next.js 13): files in the pages/ directory are routes. Data fetching via getStaticProps (SSG) and getServerSideProps (SSR). Components are plain React client components. API routes in pages/api/.
+
+App Router (Next.js 13+): files in the app/ directory. All components are React Server Components by default — they run on the server, can be async, and reduce client JS. Special files: page.tsx (route UI), layout.tsx (persistent wrapper), loading.tsx (Suspense fallback), error.tsx (error boundary). Data fetching is just async/await in components.
+
+App Router is the current standard — use it for all new projects. Pages Router is still supported but no longer receives new features.`,
+followup:[
+{q:'Can you use both Pages Router and App Router in the same project?',a:`Yes — Next.js supports coexisting both during migration. Files in app/ use the App Router; files in pages/ use the Pages Router. They share the same project and can link to each other. During migration, incrementally move pages from pages/ to app/. This makes the transition safe — no big-bang rewrite needed.`}
+]},
+{id:'nx13',q:'How does file-based routing work in the App Router?',
+a:`The app/ directory maps folder structure to URL paths. Each folder segment becomes a URL segment. The page.tsx file inside a folder is the UI for that route.
+
+Special file conventions:
+• app/page.tsx → / (home)
+• app/about/page.tsx → /about
+• app/blog/[id]/page.tsx → /blog/:id (dynamic)
+• app/blog/[...slug]/page.tsx → /blog/a/b/c (catch-all)
+• app/(marketing)/page.tsx → / (route group — no URL segment, just for organisation)
+• app/@modal → parallel route slot
+
+Special files: layout.tsx (wraps children, persists across navigations), loading.tsx (Suspense skeleton), error.tsx (error boundary), not-found.tsx (404 UI).`,
+followup:[
+{q:'What is a route group and why would you use one?',a:`Route groups use (folderName) syntax — the parentheses tell Next.js not to include the folder name in the URL. Used to: (1) organise routes without affecting URLs (e.g., (auth)/login, (auth)/register), (2) apply different layouts to different route groups (e.g., (dashboard) uses DashboardLayout, (marketing) uses MarketingLayout without nesting layouts).`}
+]},
+{id:'nx14',q:'What is Static Site Generation (SSG) and when do you use it?',
+a:`SSG pre-renders pages to HTML at build time. The HTML files are served as static assets — no server work per request. Extremely fast, CDN-cacheable, and reliable.
+
+In App Router: components that use fetch() with default caching (or no fetch at all) are statically rendered. In Pages Router: export getStaticProps.
+
+Best for: blog posts, documentation, marketing pages, product catalogues — any content that does not change per user or per request.
+
+Trade-off: build time increases with more static pages. Very large sites (10,000+ pages) should use generateStaticParams + ISR to avoid building everything upfront.`,
+followup:[
+{q:'What happens to a statically generated page when the data changes?',a:`Without ISR, the page shows stale data until you rebuild and redeploy. With ISR (revalidate period or on-demand revalidation), Next.js regenerates the page in the background without a full rebuild. App Router: set export const revalidate = 60 or call revalidatePath()/revalidateTag() from a Server Action to purge the cache on demand.`}
+]},
+{id:'nx15',q:'What is Server-Side Rendering (SSR) and when do you use it?',
+a:`SSR renders HTML fresh on the server for every incoming request. The user always gets up-to-date content, even for personalised or frequently changing data.
+
+In App Router: opt into dynamic rendering with fetch(url, { cache: 'no-store' }) or export const dynamic = 'force-dynamic'. In Pages Router: export getServerSideProps.
+
+Best for: user-specific pages (account dashboard, cart), pages needing live data (stock prices, real-time scores), pages that require request context (cookies, headers for auth).
+
+Trade-off: every request hits the server — higher latency and cost than static. Use caching (Redis, CDN) in front of SSR pages to mitigate.`,
+followup:[
+{q:'What is the difference between SSR and ISR?',a:`SSR renders on every request — always fresh, always a server round trip. ISR (Incremental Static Regeneration) serves a cached static page and regenerates it in the background after a TTL expires. ISR is much faster (cached response) with acceptable freshness trade-off. Use SSR only when data must be real-time per request (personalised, live); use ISR when occasional staleness (seconds/minutes) is acceptable.`}
+]},
+{id:'nx16',q:'What is next/image and why should you always use it?',
+a:`The <Image> component from next/image automatically handles:
+• Resizing: serves correctly sized images for the viewport (no oversized downloads)
+• Modern formats: converts to WebP or AVIF automatically
+• Lazy loading: only loads when entering the viewport (default)
+• Layout shift prevention: requires width + height (or fill) to reserve space upfront
+• Optimisation API: serves via Next.js's built-in image optimisation pipeline
+
+Using a plain <img> tag bypasses all of this. The result: unoptimised images are one of the biggest performance problems in web apps, and next/image solves all of them with almost no extra work.
+
+For external images, add the domain to next.config.js images.remotePatterns.`},
+{id:'nx17',q:'What is next/link and how does it differ from a plain <a> tag?',
+a:`<Link href="/about"> enables client-side navigation — the page transitions without a full browser reload. JavaScript, CSS, and React state are preserved.
+
+Prefetching: by default, <Link> prefetches the linked route when it enters the viewport (in production). The page loads instantly because assets are already in the browser cache.
+
+Plain <a href="/about"> causes a full page reload — React unmounts completely, all state is lost, and the browser fetches the HTML fresh from the server.
+
+Always use <Link> for internal navigation. Use <a> only for external URLs or file downloads. Set prefetch={false} on <Link> if the target page is rarely visited and prefetching wastes bandwidth.`},
+{id:'nx18',q:'What is the root layout in App Router and what must it contain?',
+a:`app/layout.tsx is the required root layout — every page in the app is wrapped by it. It must include the <html> and <body> tags (unlike Pages Router where _document.js handled this).
+
+Key uses: import global CSS, load fonts with next/font, wrap the app in providers (Redux Provider, ThemeProvider, AuthProvider), add global navigation (Navbar, Footer).
+
+Critical difference from Pages Router: layouts do not re-render on navigation. The layout component persists across route changes — only the page content changes. This means layout state (open menus, scroll position) is preserved during navigation.
+
+Nested layouts: each folder can have its own layout.tsx that wraps only its routes — powerful for section-specific UI (e.g., a sidebar for /dashboard routes only).`}
+],
+2:[
+{id:'nx21',imp:true,q:'What is the difference between Server Components and Client Components?',
+a:`Server Components (default in app/): run only on the server. Can be async, access databases/file system directly, read environment variables, cannot use useState/useEffect/browser APIs. They send HTML + a serialised payload to the client — zero JavaScript bundle for the component itself.
+
+Client Components: add 'use client' at the top. Run in the browser (also SSR-hydrated). Can use all React hooks, event handlers, browser APIs. Add JavaScript to the client bundle.
+
+The golden rule: push 'use client' as deep in the component tree as possible. If a large page has just one interactive button, only that button needs to be a Client Component — the rest of the page stays server-rendered with no client JS.`,
+followup:[
+{q:'What can Server Components NOT do?',a:`useState, useEffect, useRef, useContext, useRouter, event handlers (onClick, onChange), and browser APIs (window, localStorage, document). They also cannot use third-party libraries that rely on these. If a library needs 'use client', wrap it in a thin Client Component and import that wrapper instead.`},
+{q:'Can you pass a Server Component as children to a Client Component?',a:`Yes — this is the composition pattern. A Server Component renders a Client Component and passes server-rendered content as props.children: <ClientModal>{serverContent}</ClientModal>. The serverContent is rendered on the server; ClientModal runs on the client. This keeps the content server-rendered while allowing the wrapper to have client-side interactivity.`}
+]},
+{id:'nx22',q:'How do you fetch data in the App Router?',
+a:`Make the page or component async and use fetch() or query your database directly. No useEffect, no useState, no loading state management needed.
+
+export default async function ProductPage({ params }) {
+  const product = await fetch(\`https://api.example.com/products/\${params.id}\`).then(r => r.json());
+  return <h1>{product.name}</h1>;
+}
+
+For database queries: import your ORM/query function directly — no API round trip needed from Server Components.
+
+Next.js extends the native fetch API with caching options:
+• fetch(url) — cached (static, like SSG)
+• fetch(url, { cache: 'no-store' }) — never cached (like SSR)
+• fetch(url, { next: { revalidate: 60 } }) — revalidate every 60 seconds (ISR)`,
+followup:[
+{q:'How do you fetch data in a Client Component?',a:`Client Components cannot be async directly. Use SWR (useSWR hook), TanStack Query (useQuery), or fetch inside useEffect. SWR and TanStack Query are preferred — they handle caching, deduplication, refetching, and loading/error states automatically. For mutations: use Server Actions from a form, or fetch to a Route Handler.`}
+]},
+{id:'nx23',q:'What are dynamic routes and how do you create them?',
+a:`Dynamic routes use square bracket folder names. The bracket value becomes a URL parameter.
+
+• app/blog/[id]/page.tsx → matches /blog/1, /blog/abc
+• app/blog/[...slug]/page.tsx → catch-all, matches /blog/a/b/c
+• app/blog/[[...slug]]/page.tsx → optional catch-all, matches /blog and /blog/a/b
+
+Access parameters via the params prop:
+export default function BlogPost({ params }: { params: { id: string } }) {
+  return <div>Post ID: {params.id}</div>;
+}
+
+For static generation of dynamic routes, export generateStaticParams() to tell Next.js which param values to pre-build at build time.`},
+{id:'nx24',q:'What are Route Handlers (API routes in App Router)?',
+a:`Route Handlers live in app/api/route.ts (or any app/*/route.ts). Export named HTTP method functions: GET, POST, PUT, DELETE, PATCH.
+
+// app/api/users/route.ts
+export async function GET(request: Request) {
+  const users = await db.query('SELECT * FROM users');
+  return Response.json(users);
+}
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  const user = await db.create(body);
+  return Response.json(user, { status: 201 });
+}
+
+They replace pages/api/ from the Pages Router. Key advantage over Pages Router: they can use Web API standards (Request, Response) and run on Edge Runtime. They support streaming responses and can access Server Component features (direct DB access, file system).`},
+{id:'nx25',q:'What is Middleware in Next.js and what is it used for?',
+a:`middleware.ts at the project root runs before every matching request — before the route is processed. It runs on the Edge Runtime (runs at CDN edge, not on origin server).
+
+Common uses: authentication redirects (check session cookie, redirect to /login if missing), A/B testing (randomly rewrite to /variant-a or /variant-b), geolocation routing, rate limiting, adding security headers.
+
+import { NextResponse } from 'next/server';
+export function middleware(request) {
+  const token = request.cookies.get('token');
+  if (!token) return NextResponse.redirect(new URL('/login', request.url));
+  return NextResponse.next();
+}
+export const config = { matcher: ['/dashboard/:path*'] };
+
+The config.matcher restricts which routes trigger the middleware — always use it to avoid running on every static asset.`},
+{id:'nx26',q:'How do environment variables work in Next.js?',
+a:`Store secrets in .env.local (never commit to git). Next.js loads it automatically in development; in production set vars in your hosting platform (Vercel, etc.).
+
+• NEXT_PUBLIC_ prefix: exposed to the browser AND server
+• No prefix: server-only (never sent to browser)
+
+NEXT_PUBLIC_API_URL=https://api.example.com   ← accessible in browser
+DATABASE_URL=postgres://...                   ← server only
+
+Access: process.env.NEXT_PUBLIC_API_URL (anywhere), process.env.DATABASE_URL (server components, route handlers, server actions only).
+
+Security rule: never put API keys, database passwords, or secrets in NEXT_PUBLIC_ variables — they are embedded in the client JS bundle and visible to anyone.`},
+{id:'nx27',q:'What are loading.tsx and error.tsx in App Router?',
+a:`These are special files that hook into React Suspense and Error Boundary mechanics automatically — no manual setup needed.
+
+loading.tsx: wraps the page in a Suspense boundary. Shown while the async page component is resolving. Create a skeleton UI here for instant visual feedback.
+
+error.tsx: becomes an error boundary for its route segment. Must be a Client Component (add 'use client'). Receives error and reset props. The reset function retries rendering the route.
+
+not-found.tsx: shown when notFound() is called from a page or layout.
+
+These are scoped to their folder — an error in app/dashboard/settings/error.tsx only catches errors from that segment, not the whole app. The root app/error.tsx is the fallback for unhandled errors anywhere.`},
+{id:'nx28',imp:true,q:'What is generateStaticParams and when is it required?',
+a:`generateStaticParams tells Next.js which dynamic route values to pre-render at build time. Without it, dynamic routes are rendered on demand (server-rendered per request).
+
+export async function generateStaticParams() {
+  const posts = await fetch('https://api.example.com/posts').then(r => r.json());
+  return posts.map(post => ({ id: post.id.toString() }));
+}
+
+export default async function BlogPost({ params }) { ... }
+
+This generates /blog/1, /blog/2, /blog/3... as static HTML at build time — fast and CDN-cacheable.
+
+Partial static generation: set export const dynamicParams = true (default) to allow requests for params not in generateStaticParams — they render on demand. Set to false to 404 for unknown params.`}
+],
+3:[
+{id:'nx31',imp:true,q:'What are Server Actions and how do they work?',
+a:`Server Actions are async functions that run on the server, called directly from components. Mark them with the 'use server' directive. Used for form submissions, mutations (create/update/delete data) without writing a separate API route.
+
+'use server';
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  await db.posts.create({ data: { title } });
+  revalidatePath('/blog');
+}
+
+// In a Client Component:
+<form action={createPost}><input name="title"/><button>Create</button></form>
+
+Next.js serialises the arguments, makes an HTTP call transparently, runs the function on the server, and handles the response. After mutation, call revalidatePath() or revalidateTag() to refresh cached data.`,
+followup:[
+{q:'How do Server Actions differ from API Route Handlers?',a:`API routes are HTTP endpoints — called with fetch(), return JSON, consumed by anyone. Server Actions are functions — imported and called like regular async functions from components. No manual fetch, no CORS, no HTTP status code handling. Next.js generates a unique action ID and handles the network transport automatically. Server Actions are simpler for form handling and mutations within the same Next.js app; Route Handlers are better for external API consumers or webhook endpoints.`},
+{q:'How do you handle errors and loading states in Server Actions?',a:`Use the useFormState hook (React 19: useActionState) to track the action result in a Client Component. Wrap in try/catch on the server and return { error: 'message' }. For optimistic updates: useOptimistic hook updates UI immediately while the action runs. For loading: useFormStatus provides a pending boolean inside the form.`}
+]},
+{id:'nx32',q:'What is Streaming with Suspense in Next.js?',
+a:`Streaming sends HTML to the browser in chunks as data becomes available, instead of waiting for all data before sending anything.
+
+Wrap slow components in <Suspense fallback={<Skeleton/>}>. Next.js sends the page shell (layout, fast content) immediately, then streams in the suspended components when their data resolves.
+
+export default function Page() {
+  return (
+    <main>
+      <h1>Dashboard</h1>                     {/* sent immediately */}
+      <Suspense fallback={<ChartSkeleton/>}>
+        <SlowChart/>                           {/* streamed when ready */}
+      </Suspense>
+    </main>
+  );
+}
+
+This dramatically improves Time To First Byte (TTFB) for pages with slow data. The user sees content progressively rather than a blank page while the slowest query runs.`},
+{id:'nx33',imp:true,q:'Explain the Next.js caching model — the 4 layers.',
+a:`Next.js has 4 automatic caching layers:
+
+1. Request Memoization: identical fetch() calls within a single render tree are deduplicated. If two components fetch the same URL, only one HTTP request is made. Scoped to a single request.
+
+2. Data Cache: persists fetch() responses on the server across requests and deployments. Shared across users. Default is indefinite caching — opt out with { cache: 'no-store' } or { next: { revalidate: N } }.
+
+3. Full Route Cache: caches the rendered HTML + React Server Component payload of static routes. Built at build time, invalidated by revalidatePath/revalidateTag.
+
+4. Router Cache: client-side, in-browser cache of visited route segments. Prevents re-fetching pages the user already visited in the same session. Auto-invalidated after 30 seconds (dynamic pages) or 5 minutes (static pages).`,
+followup:[
+{q:'How do you opt out of the Data Cache for a specific fetch?',a:`Pass { cache: 'no-store' } to that fetch call — it bypasses the Data Cache and always fetches fresh. To opt the entire route out of static rendering: export const dynamic = 'force-dynamic' or export const revalidate = 0 at the top of the page file. Reading cookies(), headers(), or searchParams also automatically opts the route into dynamic rendering.`}
+]},
+{id:'nx34',q:'What is Incremental Static Regeneration (ISR) in App Router?',
+a:`ISR lets static pages update after build time without a full redeploy. Two mechanisms:
+
+Time-based: set export const revalidate = 60 on a page. The page is served from cache (fast) and regenerated in the background after 60 seconds. Next request after regeneration gets the fresh page (stale-while-revalidate pattern).
+
+On-demand: call revalidatePath('/blog/[id]') or revalidateTag('blog') from a Server Action or Route Handler (e.g., triggered by a CMS webhook). The specific cached page or all pages tagged with 'blog' are immediately purged — the next request regenerates them.
+
+Tag-based revalidation: add tags to fetch calls: fetch(url, { next: { tags: ['blog'] } }). Then revalidateTag('blog') purges all fetches with that tag across the entire app.`},
+{id:'nx35',q:'What are Parallel Routes and Intercepting Routes?',
+a:`Parallel Routes: render multiple pages simultaneously in the same layout using @folderName slots.
+
+// app/layout.tsx
+export default function Layout({ children, @team, @analytics }) {
+  return <>{children}{team}{analytics}</>;
+}
+// app/@team/page.tsx and app/@analytics/page.tsx are independent routes
+// rendered at the same time in the same layout
+
+Intercepting Routes: show a different UI when navigating to a route internally vs visiting it directly by URL.
+(.) intercepts same-level routes, (..) one level up. Classic use: clicking a photo shows it in a modal (intercepted route), but visiting the URL directly shows the full photo page.`},
+{id:'nx36',q:'How does the Metadata API work in Next.js?',
+a:`Export a metadata object or generateMetadata async function from any page.tsx or layout.tsx. Next.js automatically generates all the right meta tags.
+
+// Static metadata
+export const metadata = {
+  title: 'My Blog',
+  description: 'A blog about web development',
+  openGraph: { images: ['/og-image.png'] }
+};
+
+// Dynamic metadata
+export async function generateMetadata({ params }) {
+  const post = await getPost(params.id);
+  return { title: post.title, description: post.excerpt };
+}
+
+Metadata merges from layout → page. Layout metadata sets defaults; page metadata overrides them. Supports: title templates ({ template: '%s | Site Name' }), robots, canonical, Twitter Cards, and Open Graph automatically.`},
+{id:'nx37',q:'What are the rendering strategies in Next.js App Router?',
+a:`Static (default): HTML pre-rendered at build time. Served from CDN. No server work per request.
+
+Dynamic: re-rendered on every request. Triggered by: fetch with { cache: 'no-store' }, reading cookies()/headers()/searchParams, or export const dynamic = 'force-dynamic'.
+
+ISR (Incremental Static Regeneration): static with automatic background refresh after a TTL. Set export const revalidate = N.
+
+Streaming: static shell delivered immediately, slow parts streamed via Suspense as data resolves.
+
+PPR (Partial Pre-Rendering — experimental): static shell + dynamic holes in a single response. Combines all strategies — the page looks static but dynamic islands stream in.`},
+{id:'nx38',q:'How do you implement authentication in Next.js?',
+a:`Most popular: NextAuth.js (Auth.js v5). Supports OAuth (GitHub, Google, Twitter), credentials (email+password), magic links, database sessions, and JWT sessions with minimal config.
+
+Protect routes in Middleware: check the session cookie before the route renders — redirect to /login if no valid session. This runs at the edge (fast) and protects all matched routes.
+
+In Server Components: import auth() from NextAuth to read the session on the server. Conditionally render content or redirect.
+
+In Client Components: use the useSession() hook from NextAuth.
+
+API protection: check the session in Route Handlers before returning data.
+
+Security rule: never rely only on client-side auth checks — always validate on the server.`}
+],
+4:[
+{id:'nx41',imp:true,q:'Deep dive: explain all 4 caching layers and exactly how to control each.',
+a:`1. Request Memoization (per render, automatic):
+Deduplicates identical fetch() calls in the same server render. Cannot be disabled — it is built into React. Scoped to a single server request lifecycle.
+
+2. Data Cache (server-side, persistent):
+Stores fetch() results on disk. Persists across deployments unless explicitly invalidated.
+Control: { cache: 'no-store' } (bypass entirely), { next: { revalidate: N } } (time-based), { next: { tags: ['name'] } } (tag for on-demand). revalidateTag('name') or revalidatePath('/path') purges from Server Actions or Route Handlers.
+
+3. Full Route Cache (server-side, build-time):
+Caches rendered HTML+RSC payload of static routes. Auto-populated at build time. Invalidated by revalidatePath/revalidateTag or when Dynamic rendering is triggered.
+
+4. Router Cache (client-side, in-browser session):
+Caches RSC payloads of visited routes in the browser. Cannot be bypassed programmatically by the developer. Auto-expires: 30 seconds for dynamic pages, 5 minutes for static. router.refresh() forces a refetch of the current route.`,
+followup:[
+{q:'What is the difference between revalidatePath and revalidateTag?',a:`revalidatePath('/blog/1') purges the cache for a specific URL path. revalidateTag('posts') purges all fetch() calls across the entire app that were tagged { next: { tags: ['posts'] } } — regardless of which pages use them. Use tags for content-type invalidation (e.g., invalidate all pages showing 'posts' data when a post is updated), use paths for specific URL invalidation.`}
+]},
+{id:'nx42',q:'What is the Edge Runtime vs Node.js Runtime in Next.js?',
+a:`Edge Runtime: runs on V8 engine at CDN edge locations (Vercel Edge Network, Cloudflare Workers). Ultra-low latency, global distribution, no cold starts. Limitations: no Node.js built-in modules (no fs, no path, no child_process), limited npm package support, 1-4 MB size limit.
+
+Node.js Runtime: full Node.js environment with all APIs, runs on a traditional server. Required for: heavy DB operations, native Node modules, packages that require Node APIs, large bundles.
+
+Where you configure it:
+• Middleware always runs on Edge Runtime
+• Route Handlers and Server Components: add export const runtime = 'edge' for Edge, default is Node.js
+• Choose Edge for: auth checks, redirects, geolocation, A/B testing (latency-sensitive, lightweight)
+• Choose Node.js for: data processing, complex DB queries, file operations`},
+{id:'nx43',q:'How do you optimise bundle size in Next.js?',
+a:`Dynamic imports: use next/dynamic for components only needed after interaction.
+const HeavyEditor = dynamic(() => import('./Editor'), { ssr: false });
+
+Barrel file anti-pattern: avoid import { X } from './components' where index.ts re-exports 100 things — tree-shaking fails. Import directly: import X from './components/X'.
+
+Bundle Analyser: add @next/bundle-analyzer to visualise what is in your bundle.
+
+server-only package: add import 'server-only' in files that should never reach the client bundle — Next.js throws a build error if they are accidentally imported in a Client Component.
+
+Third-party libraries: check bundle size on bundlephobia.com before adding deps. Use date-fns over moment (tree-shakeable), lodash-es over lodash.
+
+next/font: loads fonts without external network request at runtime — zero layout shift, no flash of unstyled text, fonts are self-hosted automatically.`},
+{id:'nx44',imp:true,q:'How does on-demand revalidation work in depth?',
+a:`On-demand revalidation purges the Data Cache and Full Route Cache without waiting for a TTL to expire. Two mechanisms:
+
+revalidatePath('/blog/[id]', 'page'): purges the specific page. Variants:
+• 'page' (default): purges just that URL
+• 'layout': purges the layout and all nested pages
+• Pass a dynamic segment: revalidatePath('/blog/[id]', 'page') purges all /blog/* pages
+
+revalidateTag('tag-name'): purges all fetch() calls tagged { next: { tags: ['tag-name'] } } across the entire app. One revalidateTag call can invalidate data used by hundreds of pages.
+
+Triggering: call from Server Actions (e.g., after a form submission), Route Handlers (e.g., CMS webhook: POST /api/revalidate), or Scheduled Jobs (cron → Route Handler).
+
+After revalidation: the next request to the affected route regenerates the page fresh and stores it back in cache.`},
+{id:'nx45',q:'How do you handle real-time features in Next.js?',
+a:`Server-Sent Events (SSE): Route Handler returns a streaming Response. The client uses EventSource. Good for one-way server→client push (notifications, live feed updates).
+
+// app/api/events/route.ts
+export async function GET() {
+  const stream = new ReadableStream({ start(controller) {
+    const id = setInterval(() => controller.enqueue('data: ping\n\n'), 1000);
+    // cleanup on close
+  }});
+  return new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } });
+}
+
+WebSockets: Next.js does not natively support WS — run a separate WS server (Socket.IO, ws) alongside Next.js and connect from Client Components.
+
+Third-party real-time services: Pusher, Ably, Supabase Realtime — managed WebSocket infrastructure. The cleanest approach: Next.js handles rendering, the real-time service handles WS connections.
+
+SWR polling: useSWR(url, fetcher, { refreshInterval: 5000 }) — simple polling that refreshes every 5 seconds with deduplication.`},
+{id:'nx46',q:'What are Next.js performance best practices for a production app?',
+a:`Server Components first: default to server rendering, opt into 'use client' only where necessary. Each 'use client' adds to the browser JS bundle.
+
+Lazy load heavy Client Components:
+const Chart = dynamic(() => import('./Chart'), { ssr: false });
+
+Fonts: next/font/google self-hosts fonts at build time — eliminates network request to Google Fonts at runtime, prevents layout shift (font size is known at render time).
+
+Images: always next/image with correct sizing. For LCP images: add priority prop.
+
+Prefetching: <Link> prefetches linked routes automatically in production. Disable with prefetch={false} for rarely visited links to save bandwidth.
+
+Script loading: next/script with strategy='afterInteractive' or 'lazyOnload' to defer third-party scripts (analytics, chat widgets) until after the page is interactive.
+
+Avoid waterfalls: fetch data in parallel using Promise.all in Server Components rather than sequential awaits.`},
+{id:'nx47',q:'How does TypeScript work in Next.js and what types should you know?',
+a:`Next.js has first-class TypeScript support — rename files to .tsx/.ts and Next.js auto-generates tsconfig.json with the correct settings. No separate @types/next package needed.
+
+Key types from the next package:
+• NextPage: type for Pages Router page components
+• NextRequest / NextResponse: for Middleware and Route Handlers
+• Metadata: type for the metadata export object
+• Route Handlers: use Request/Response (Web API types)
+
+App Router component props:
+// page.tsx receives params and searchParams
+interface Props { params: { id: string }; searchParams: { q?: string }; }
+export default function Page({ params, searchParams }: Props) {}
+
+// layout.tsx receives children
+interface LayoutProps { children: React.ReactNode; }
+
+Type-safe route params: Next.js 14.2+ generates a routes.d.ts file for fully typed links with the experimental typedRoutes feature.`},
+{id:'nx48',q:'What is Turborepo and how does it integrate with Next.js in a monorepo?',
+a:`Turborepo is Vercel\'s high-performance build system for monorepos. It caches build outputs locally and remotely, parallelises tasks across packages, and only rebuilds what changed.
+
+A typical Next.js monorepo with Turborepo:
+apps/web — main Next.js app
+apps/admin — separate Next.js admin app
+packages/ui — shared React component library
+packages/config — shared ESLint, TypeScript configs
+
+Turborepo knows if packages/ui changed — it only rebuilds apps that depend on it. CI times go from 20 minutes to 2 minutes for unchanged packages.
+
+Key commands: turbo build, turbo dev --filter=web (run only the web app). Remote caching: Vercel remote cache shares build artifacts across team members and CI.
+
+Create a new Turborepo: npx create-turbo@latest. The scaffold includes two Next.js apps and a shared UI package as a starting point.`}
+]
+};
+
+const TIPS=[
+{title:'Async Server Component — data fetch',tag:'App Router',desc:'Fetch data directly in a Server Component — no useEffect needed.',
+body:`// app/blog/[id]/page.tsx
+export default async function BlogPost({ params }: { params: { id: string } }) {
+  // runs on server — can query DB directly or use fetch
+  const post = await fetch(\`https://api.example.com/posts/\${params.id}\`, {
+    next: { revalidate: 3600 }  // ISR: revalidate every hour
+  }).then(r => r.json());
+
+  if (!post) notFound();  // triggers not-found.tsx
+
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <p>{post.body}</p>
+    </article>
+  );
+}`},
+{title:'Client Component with useState',tag:'Client',desc:'Add interactivity with use client directive.',
+body:`'use client';
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(c => c + 1)}>Increment</button>
+    </div>
+  );
+}
+// Rule: only add 'use client' to components that NEED it
+// Keep this component small — wrap just the interactive part`},
+{title:'Dynamic route with generateStaticParams',tag:'SSG',desc:'Pre-render dynamic routes at build time.',
+body:`// app/blog/[id]/page.tsx
+export async function generateStaticParams() {
+  const posts = await fetch('https://api.example.com/posts').then(r => r.json());
+  // return array of param objects to pre-build
+  return posts.map((post: { id: number }) => ({ id: post.id.toString() }));
+}
+
+export const dynamicParams = true; // allow unknown ids (render on demand)
+
+export default async function BlogPost({ params }: { params: { id: string } }) {
+  const post = await fetch(\`https://api.example.com/posts/\${params.id}\`).then(r => r.json());
+  return <h1>{post.title}</h1>;
+}`},
+{title:'Route Handler — GET and POST',tag:'API',desc:'Create API endpoints with Route Handlers.',
+body:`// app/api/posts/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const page = searchParams.get('page') ?? '1';
+  const posts = await db.posts.findMany({ skip: (Number(page)-1)*10, take: 10 });
+  return NextResponse.json(posts);
+}
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+  const post = await db.posts.create({ data: body });
+  return NextResponse.json(post, { status: 201 });
+}`},
+{title:'Server Action for form submission',tag:'Server Action',desc:'Mutate data on the server without an API route.',
+body:`// app/actions.ts
+'use server';
+import { revalidatePath } from 'next/cache';
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title') as string;
+  if (!title) return { error: 'Title is required' };
+  await db.posts.create({ data: { title } });
+  revalidatePath('/blog');  // purge cache for /blog
+}
+
+// app/blog/new/page.tsx  — Server Component
+import { createPost } from '../actions';
+
+export default function NewPostPage() {
+  return (
+    <form action={createPost}>
+      <input name="title" placeholder="Post title" required />
+      <button type="submit">Create</button>
+    </form>
+  );
+}`},
+{title:'Middleware for auth redirect',tag:'Middleware',desc:'Protect routes by checking session before they render.',
+body:`// middleware.ts (project root)
+import { NextRequest, NextResponse } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  const token = request.cookies.get('auth-token')?.value;
+
+  if (!token) {
+    // redirect to login with original URL as callback
+    const loginUrl = new URL('/login', request.url);
+    loginUrl.searchParams.set('from', request.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.next();
+}
+
+// only run middleware on these routes
+export const config = {
+  matcher: ['/dashboard/:path*', '/account/:path*'],
+};`},
+{title:'Dynamic metadata with generateMetadata',tag:'SEO',desc:'Generate page title and meta tags dynamically from route params.',
+body:`// app/blog/[id]/page.tsx
+import type { Metadata } from 'next';
+
+export async function generateMetadata(
+  { params }: { params: { id: string } }
+): Promise<Metadata> {
+  const post = await fetch(\`https://api.example.com/posts/\${params.id}\`).then(r => r.json());
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [{ url: post.coverImage, width: 1200, height: 630 }],
+    },
+  };
+}`},
+{title:'Suspense streaming with loading skeleton',tag:'Streaming',desc:'Stream slow components progressively instead of blocking the whole page.',
+body:`// app/dashboard/page.tsx
+import { Suspense } from 'react';
+import { ChartSkeleton, StatsSkeleton } from '@/components/skeletons';
+
+// These are async Server Components that fetch their own data
+import RevenueChart from '@/components/RevenueChart';
+import LatestStats from '@/components/LatestStats';
+
+export default function DashboardPage() {
+  return (
+    <main>
+      <h1>Dashboard</h1>  {/* rendered immediately */}
+
+      <Suspense fallback={<ChartSkeleton />}>
+        <RevenueChart />   {/* streamed when ready */}
+      </Suspense>
+
+      <Suspense fallback={<StatsSkeleton />}>
+        <LatestStats />    {/* streamed independently */}
+      </Suspense>
+    </main>
+  );
+}`},
+{title:'next/image — responsive with fill',tag:'Images',desc:'Responsive image that fills its container.',
+body:`import Image from 'next/image';
+
+// Fixed size (know dimensions):
+<Image src="/hero.jpg" alt="Hero" width={1200} height={630} priority />
+
+// Fill parent container (unknown dimensions):
+<div style={{ position: 'relative', aspectRatio: '16/9' }}>
+  <Image
+    src="/hero.jpg"
+    alt="Hero"
+    fill
+    sizes="(max-width: 768px) 100vw, 50vw"
+    style={{ objectFit: 'cover' }}
+    priority  // add for LCP image to disable lazy loading
+  />
+</div>
+
+// next.config.js — allow external images:
+// images: { remotePatterns: [{ hostname: 'images.unsplash.com' }] }`},
+{title:'On-demand revalidation with revalidateTag',tag:'ISR',desc:'Purge cache on demand from a webhook or Server Action.',
+body:`// app/actions.ts
+'use server';
+import { revalidateTag } from 'next/cache';
+
+export async function publishPost(postId: string) {
+  await db.posts.update({ where: { id: postId }, data: { published: true } });
+  revalidateTag('posts');  // purge all fetches tagged 'posts'
+}
+
+// In your data-fetching:
+const posts = await fetch('https://api.example.com/posts', {
+  next: { tags: ['posts'] }  // tag this fetch
+}).then(r => r.json());
+
+// Webhook route handler (e.g., CMS publishes content):
+// POST /api/revalidate
+export async function POST(req: Request) {
+  const { tag } = await req.json();
+  revalidateTag(tag);
+  return Response.json({ revalidated: true });
+}`},
+{title:'Parallel data fetching in Server Component',tag:'Performance',desc:'Fetch multiple independent data sources simultaneously.',
+body:`// ❌ Sequential — slow (waterfall)
+export default async function Page() {
+  const user = await getUser();          // wait...
+  const posts = await getPosts();        // then wait...
+  const stats = await getStats();        // then wait...
+  // total time = sum of all three
+}
+
+// ✅ Parallel — fast
+export default async function Page() {
+  const [user, posts, stats] = await Promise.all([
+    getUser(),
+    getPosts(),
+    getStats(),
+  ]);
+  // total time = slowest of the three
+  return <Dashboard user={user} posts={posts} stats={stats} />;
+}`},
+{title:'next/font — self-hosted Google Font',tag:'Fonts',desc:'Load Google Fonts without external network request at runtime.',
+body:`// app/layout.tsx
+import { Inter, Fira_Code } from 'next/font/google';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',   // CSS variable for Tailwind
+  display: 'swap',
+});
+
+const firaCode = Fira_Code({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  weight: ['400', '700'],
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={\`\${inter.variable} \${firaCode.variable}\`}>
+      <body className="font-sans">{children}</body>
+    </html>
+  );
+}
+// Font files are downloaded at build time — zero runtime network request,
+// no layout shift (size is known), GDPR-safe (no Google request from user's browser)`}
+];
+
+const TRICKY=[
+{q:'When exactly does a Server Component become a Client Component?',
+a:`It becomes a Client Component only when you explicitly add the 'use client' directive at the top of the file. It does NOT automatically become a Client Component just because a parent is a Client Component — but its children imported from a Client Component are treated as Client Components too.
+
+There is one important exception: if a Server Component is passed as props.children to a Client Component, it remains a Server Component — it was rendered by the server and passed through as an opaque React element.
+
+The common mistake: assuming that anything inside a 'use client' file subtree automatically runs on the server. It does not — 'use client' propagates down through imports, not through children passed as props.`},
+{q:'What causes hydration mismatch errors in Next.js?',
+a:`Hydration errors occur when the HTML generated on the server does not match what React renders on the client. Common causes:
+
+1. Using typeof window !== 'undefined' or browser-only APIs (localStorage, navigator) during render — the server renders nothing, the client renders something.
+2. Rendering random values or Date.now() — different on server vs client.
+3. Using the wrong HTML nesting (e.g., <p> inside <p>, <div> inside <p>).
+4. Browser extensions injecting elements into the DOM before React hydrates.
+5. Incorrect locale/timezone formatting — server and client may be in different timezones.
+
+Fix: use dynamic(() => import('./Component'), { ssr: false }) for components that only make sense in the browser. Or use useEffect to set browser-specific values after hydration.`},
+{q:'Why does useSearchParams() require wrapping in a Suspense boundary?',
+a:`useSearchParams() opts the component into dynamic rendering — the search params are only known at request time, not at build time. Without a Suspense boundary, the entire page would have to be dynamically rendered.
+
+By wrapping the component using useSearchParams() in <Suspense>, Next.js can statically render the rest of the page and only make the search-params component dynamic. The page shell is statically served; the Suspense boundary streams in the dynamic part.
+
+If you forget the Suspense boundary, Next.js throws a build error or warning. The fix is always: wrap the component using useSearchParams() in a <Suspense fallback={...}>.`},
+{q:'What is the difference between redirect() and useRouter().push()?',
+a:`redirect() (from next/navigation): server-side redirect. Used in Server Components, Server Actions, and Route Handlers. Throws a special error that Next.js catches and converts to a 307/308 HTTP redirect. Can be used in async functions that run on the server. Cannot be used inside a try/catch block.
+
+useRouter().push(): client-side navigation. Used in Client Components only (hook). Triggers a soft navigation — no full page reload, maintains React state. Used for user-triggered navigations (button click, form success).
+
+Rule of thumb: if the redirect happens on the server (auth guard, post-action redirect), use redirect(). If it happens in response to user interaction in the browser, use useRouter().push().`},
+{q:'Can you use async/await in Client Components?',
+a:`Not directly in the component function itself — React does not support async Client Components (you cannot do export default async function ClientComponent()). This is a Server Component-only feature.
+
+In Client Components you can use async functions inside event handlers and useEffect, and you can call async Server Actions from forms or onClick handlers — Next.js handles the async boundary.
+
+For data fetching in Client Components: use SWR (useSWR), TanStack Query (useQuery), or fetch inside useEffect. These handle the async nature through hooks rather than making the component async.`},
+{q:'What happens when you try to import a Server Component into a Client Component?',
+a:`You cannot import a Server Component into a Client Component — doing so would pull server-only code into the client bundle, which Next.js prevents. If you try, Next.js may strip the server code (losing server-only logic) or throw an error at build time.
+
+The correct pattern is the reverse: a Server Component renders a Client Component, passing server-rendered content as children or props.
+
+// ✅ Correct — Server passes content to Client
+// ServerPage.tsx (Server Component)
+<ClientModal>
+  <ServerContent />  {/* rendered on server, passed as opaque element */}
+</ClientModal>
+
+// ❌ Wrong — Client trying to import Server
+// ClientModal.tsx (Client Component)
+import ServerContent from './ServerContent'; // breaks`}
+];
+
+const DONE_KEY='nextjs_prep_done';
+const BK_KEY='nextjs_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Level 1 — Fundamentals',2:'⚙️ Level 2 — Intermediate',3:'🔥 Level 3 — Advanced',4:'🏆 Level 4 — Expert'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-block">${escHtml(t.body)}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Coding Examples</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Next.js progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

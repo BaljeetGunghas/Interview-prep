@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Design Patterns Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbeb;--sb:#78350f;--acc:#f59e0b;--txt:#78350f;--card:#fff;--brd:#fde68a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#fffbeb;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.tip-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🏗️ Design Patterns</h1>
+  <div class="sub">Creational · Structural · Behavioral · JS/React</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Level 1 — Creational</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Level 2 — Structural</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Level 3 — Behavioral</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Level 4 — JS/React & SOLID</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">💻 Code Examples</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tricky Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'dp11',imp:true,q:'What are design patterns and what are the 3 categories from the GoF?',
+a:`Design patterns are reusable, named solutions to commonly recurring problems in software design. They are not code — they are templates describing how to structure code to solve a category of problem. From the Gang of Four (GoF) book "Design Patterns" (1994).
+
+Three categories:
+1. Creational: how objects are created. Decouple object creation from the code that uses objects. (Singleton, Factory Method, Abstract Factory, Builder, Prototype)
+
+2. Structural: how objects are composed. Use composition and interfaces to form larger structures. (Adapter, Decorator, Facade, Proxy, Composite, Bridge, Flyweight)
+
+3. Behavioral: how objects communicate. Define algorithms and assign responsibilities between objects. (Observer, Strategy, Command, Iterator, State, Chain of Responsibility, Template Method, Mediator, Visitor, Memento)
+
+Why they matter in interviews: they demonstrate you can think about software architecture abstractly, communicate using shared vocabulary ("that is an Observer pattern"), and know when and why to apply proven solutions.`,
+followup:[
+{q:'Are design patterns language-specific?',a:`No — GoF patterns are language-agnostic, originally described with C++ and Smalltalk examples. Some patterns exist to work around limitations (e.g., Singleton is trivial in some languages, complex in others). Some are built into languages: JavaScript iterators are the Iterator pattern; React hooks and closures naturally implement many patterns. In JavaScript/TypeScript, Prototype is built into the language (prototype chain). Focus on the intent and structure, not the boilerplate.`}
+]},
+{id:'dp12',imp:true,q:'What is the Singleton pattern?',
+a:`Singleton ensures a class has only ONE instance, and provides a global access point to that instance.
+
+class DatabaseConnection {
+  private static instance: DatabaseConnection;
+  private constructor() { /* expensive setup */ }
+  static getInstance(): DatabaseConnection {
+    if (!DatabaseConnection.instance) {
+      DatabaseConnection.instance = new DatabaseConnection();
+    }
+    return DatabaseConnection.instance;
+  }
+}
+
+Use when: you need exactly one shared resource — a database connection pool, a logger, a configuration store, an event bus.
+
+Problems: Singleton is a global — it creates hidden dependencies (any code can access it), makes testing hard (you cannot inject a mock), and violates the Single Responsibility Principle (it manages its own lifetime). In JavaScript: a module-level export is a simpler Singleton — the module system caches the export and returns the same object on every import.`,
+followup:[
+{q:'How do you implement Singleton in JavaScript without a class?',a:`Module-level export: const logger = new Logger(); export default logger; — JavaScript modules are singletons by default (the module evaluates once and caches). Every import gets the same logger instance. This is cleaner than the class-based Singleton: no getInstance() boilerplate, no private constructor hack, easier to mock in tests (jest.mock the module).`}
+]},
+{id:'dp13',q:'What is the Factory Method pattern?',
+a:`Factory Method defines an interface for creating an object but lets subclasses decide which class to instantiate. The creation logic is in a "factory" function/method instead of calling new directly.
+
+function createShape(type: string): Shape {
+  switch(type) {
+    case 'circle': return new Circle();
+    case 'square': return new Square();
+    default: throw new Error('Unknown shape: ' + type);
+  }
+}
+
+The caller asks createShape('circle') without knowing the Circle class — it is decoupled from the concrete type.
+
+Use when: the type of object to create is determined at runtime, you want to centralise and standardise object creation, or you need to swap implementations (createLogger() returns ConsoleLogger in dev, CloudLogger in prod).
+
+Difference from new: calling new couples the caller to a specific class. A factory function lets you change the returned class without touching any calling code.`},
+{id:'dp14',q:'What is the Abstract Factory pattern?',
+a:`Abstract Factory creates families of related objects without specifying their concrete classes. It is a factory of factories.
+
+interface UIFactory {
+  createButton(): Button;
+  createCheckbox(): Checkbox;
+}
+class MacUIFactory implements UIFactory {
+  createButton() { return new MacButton(); }
+  createCheckbox() { return new MacCheckbox(); }
+}
+class WindowsUIFactory implements UIFactory {
+  createButton() { return new WindowsButton(); }
+  createCheckbox() { return new WindowsCheckbox(); }
+}
+
+The app receives a UIFactory — it calls createButton() and createCheckbox() without knowing whether it is on Mac or Windows. The whole family (button + checkbox) is consistent.
+
+Use when: you need to create multiple related objects that must be used together, and you want to swap the entire family (theme, OS, environment) in one place.
+
+Relationship: Abstract Factory often uses Factory Methods internally.`},
+{id:'dp15',q:'What is the Builder pattern?',
+a:`Builder separates the construction of a complex object from its representation — allowing the same construction process to create different representations.
+
+class QueryBuilder {
+  private parts: string[] = [];
+  select(fields: string) { this.parts.push('SELECT ' + fields); return this; }
+  from(table: string) { this.parts.push('FROM ' + table); return this; }
+  where(cond: string) { this.parts.push('WHERE ' + cond); return this; }
+  limit(n: number) { this.parts.push('LIMIT ' + n); return this; }
+  build() { return this.parts.join(' '); }
+}
+
+const query = new QueryBuilder().select('*').from('users').where('age > 18').limit(10).build();
+
+The method chaining (fluent interface) is the hallmark of Builder. Each method returns this for chaining. build() produces the final object.
+
+Use when: constructing complex objects with many optional parameters (avoids telescoping constructors with 10+ parameters), or when the construction must happen in a specific order.`},
+{id:'dp16',q:'What is the Prototype pattern?',
+a:`Prototype creates new objects by cloning an existing object (the prototype) instead of constructing from scratch. The clone inherits the prototype\'s data and structure.
+
+interface Cloneable { clone(): this; }
+class UserProfile implements Cloneable {
+  constructor(public name: string, public prefs: object) {}
+  clone() { return Object.assign(Object.create(Object.getPrototypeOf(this)), this); }
+}
+const original = new UserProfile('Alice', { theme: 'dark' });
+const copy = original.clone();  // deep or shallow copy
+
+In JavaScript: Object.create(proto), structuredClone(obj), or spread {...obj} are built-in ways to clone. The prototype chain IS the Prototype pattern at the language level.
+
+Use when: creating a new object is expensive (requires DB lookup, computation) but cloning a known instance is cheap; or when you need a template object with pre-configured state that gets customised per instance.`},
+{id:'dp17',q:'What is the difference between Factory Method and Abstract Factory?',
+a:`Factory Method: a single method that creates one type of object. The concrete class returned depends on a parameter or subclass override. Solves: "how do I create ONE object without being coupled to its concrete class?"
+
+Abstract Factory: a family of factory methods grouped in an interface. All methods in the factory return related types that work together. Solves: "how do I create a CONSISTENT FAMILY of objects without coupling to concrete classes?"
+
+Analogy: a Factory Method is a vending machine button (press for one product). An Abstract Factory is a whole vending machine brand — pressing the brand\'s buttons always gives you that brand\'s consistent products (all Mac-style, or all Windows-style).
+
+In practice: start with a simple Factory function. If you need multiple product types that must be consistent with each other, graduate to Abstract Factory. Most apps never need Abstract Factory.`},
+{id:'dp18',q:'What problem do creational patterns solve collectively?',
+a:`Creational patterns address the problem of object creation complexity. They help in three ways:
+
+1. Decouple: the code using an object does not know the exact class — it only knows the interface. This makes it easy to swap implementations.
+
+2. Control: manage how and when objects are created (lazy creation in Singleton, pooling in Flyweight, staged construction in Builder).
+
+3. Flexibility: create variations of objects without if/switch logic scattered throughout the codebase (the Factory centralises this).
+
+When to reach for them:
+• Too many new ClassName() calls scattered everywhere → Factory
+• Constructor has 5+ optional parameters → Builder
+• Exactly one instance needed → Singleton (or module export)
+• Expensive construction, needs copying → Prototype
+• Consistent family of objects needed → Abstract Factory
+
+Warning: do not force patterns. If new ClassName() is clear and direct, using a Factory just adds indirection for no benefit.`}
+],
+2:[
+{id:'dp21',imp:true,q:'What is the Adapter pattern?',
+a:`Adapter converts the interface of a class into another interface that clients expect. It lets incompatible interfaces work together — like a power adapter for different socket types.
+
+// Existing class with an old interface:
+class OldPaymentAPI { charge(dollars: number) { ... } }
+
+// New interface the app expects:
+interface PaymentProvider { pay(amountInCents: number): void; }
+
+// Adapter bridges the gap:
+class PaymentAdapter implements PaymentProvider {
+  constructor(private old: OldPaymentAPI) {}
+  pay(amountInCents: number) {
+    this.old.charge(amountInCents / 100);  // convert and delegate
+  }
+}
+
+Use when: integrating a third-party library whose interface does not match your codebase, migrating from one library to another without touching all call sites, or wrapping legacy code behind a modern interface.
+
+There are two variants: Object Adapter (composition — holds a reference to the adaptee, preferred) and Class Adapter (inheritance — extends the adaptee, limited by single inheritance).`,
+followup:[
+{q:'What is the difference between Adapter and Facade?',a:`Adapter bridges two incompatible interfaces — it translates calls from one API to another. The goal is compatibility. Facade simplifies a complex subsystem behind a single simple interface — the goal is simplicity. If you wrap a complex API to make it easier to use (hide the complexity), it is a Facade. If you wrap an incompatible API to make it compatible with your existing code (translate the interface), it is an Adapter. In practice they look similar — the intent distinguishes them.`}
+]},
+{id:'dp22',imp:true,q:'What is the Decorator pattern?',
+a:`Decorator adds behaviour to an object dynamically, without modifying the class. It wraps an object in another object with the same interface.
+
+interface Logger { log(msg: string): void; }
+
+class ConsoleLogger implements Logger {
+  log(msg: string) { console.log(msg); }
+}
+
+// Decorator adds timestamp:
+class TimestampLogger implements Logger {
+  constructor(private inner: Logger) {}
+  log(msg: string) { this.inner.log(\`[\${new Date().toISOString()}] \${msg}\`); }
+}
+
+// Stack decorators:
+const logger = new TimestampLogger(new ConsoleLogger());
+logger.log('Hello');  // [2024-01-01T00:00:00.000Z] Hello
+
+Each decorator has the same interface as the wrapped object — decorators are composable and stackable. TypeScript decorators (@decorator syntax) implement this pattern.
+
+Use when: adding cross-cutting concerns (logging, caching, auth, retry) to objects without subclassing, or when you need to combine behaviours flexibly at runtime.`},
+{id:'dp23',q:'What is the Facade pattern?',
+a:`Facade provides a simplified interface to a complex subsystem. It hides the complexity of multiple interconnected classes behind a single, clean API.
+
+// Complex subsystem: Database, EmailService, Analytics, Cache all need coordination
+class OrderService {  // Facade
+  async placeOrder(userId: string, items: CartItem[]) {
+    await this.inventory.reserve(items);
+    const order = await this.db.createOrder(userId, items);
+    await this.payment.charge(userId, order.total);
+    await this.email.sendConfirmation(userId, order.id);
+    await this.analytics.track('order_placed', order.id);
+    await this.cache.invalidate('cart:' + userId);
+    return order;
+  }
+}
+
+The caller just calls orderService.placeOrder() — the complexity of coordinating 6 systems is hidden.
+
+Use when: simplifying access to a complex library or subsystem, providing a clean public API layer over internal implementation, or reducing the number of objects the client must interact with. Node.js libraries often provide a Facade over their internal complexity.`},
+{id:'dp24',q:'What is the Proxy pattern?',
+a:`Proxy provides a substitute for an object that controls access to it. The proxy has the same interface as the real object — the client does not know it is talking to a proxy.
+
+Three types:
+• Virtual Proxy: lazy initialisation — defers expensive object creation until first use
+• Protection Proxy: access control — checks permissions before forwarding to real object
+• Remote Proxy: represents a remote service (HTTP, RPC) locally
+• Caching Proxy: caches results of expensive operations
+
+class CachingProxy implements DataService {
+  private cache = new Map();
+  constructor(private real: DataService) {}
+  async getData(id: string) {
+    if (this.cache.has(id)) return this.cache.get(id);
+    const data = await this.real.getData(id);
+    this.cache.set(id, data);
+    return data;
+  }
+}
+
+JavaScript\'s built-in Proxy object implements this pattern natively — intercept property reads, writes, function calls, and more.`},
+{id:'dp25',q:'What is the Composite pattern?',
+a:`Composite lets clients treat individual objects and compositions of objects uniformly. It creates a tree structure where both leaf nodes and composite nodes implement the same interface.
+
+interface FileSystemItem { getSize(): number; getName(): string; }
+
+class File implements FileSystemItem {
+  constructor(private name: string, private size: number) {}
+  getSize() { return this.size; }
+  getName() { return this.name; }
+}
+
+class Folder implements FileSystemItem {
+  private children: FileSystemItem[] = [];
+  constructor(private name: string) {}
+  add(item: FileSystemItem) { this.children.push(item); }
+  getSize() { return this.children.reduce((sum, c) => sum + c.getSize(), 0); }
+  getName() { return this.name; }
+}
+
+// Treat file and folder identically:
+const root = new Folder('root');
+root.add(new File('a.txt', 100));
+const sub = new Folder('sub');
+sub.add(new File('b.txt', 200));
+root.add(sub);
+root.getSize();  // 300 — same call works on both File and Folder
+
+React\'s component tree is Composite: a parent component contains child components, all implementing the same React component interface.`},
+{id:'dp26',q:'What is the Bridge pattern?',
+a:`Bridge decouples an abstraction from its implementation so that both can vary independently. It replaces inheritance with composition — an abstraction holds a reference to an implementation.
+
+// Without Bridge — 4 classes needed: Circle+Red, Circle+Blue, Square+Red, Square+Blue
+// With Bridge — 2 abstractions (Circle, Square) + 2 implementations (Red, Blue) = 4 needed only if all combos used
+
+interface Renderer { render(shape: string): void; }
+class SVGRenderer implements Renderer { render(s) { console.log('SVG: ' + s); } }
+class CanvasRenderer implements Renderer { render(s) { console.log('Canvas: ' + s); } }
+
+abstract class Shape {
+  constructor(protected renderer: Renderer) {}
+  abstract draw(): void;
+}
+class Circle extends Shape {
+  draw() { this.renderer.render('circle'); }
+}
+
+// Runtime composition:
+new Circle(new SVGRenderer()).draw();
+new Circle(new CanvasRenderer()).draw();
+
+Use when: you have multiple independent dimensions that would otherwise require exponential class combinations.`},
+{id:'dp27',q:'What is the Flyweight pattern?',
+a:`Flyweight reduces memory usage by sharing common state across many similar objects. Split object state into: intrinsic (shared, immutable — stored in flyweight) and extrinsic (unique per instance — passed in at runtime).
+
+// Game with 10,000 trees — most share the same type/texture
+class TreeType {  // Flyweight
+  constructor(public name: string, public texture: string) {}  // intrinsic
+}
+
+class Tree {
+  constructor(public x: number, public y: number, public type: TreeType) {}  // extrinsic
+}
+
+class TreeFactory {
+  private types = new Map<string, TreeType>();
+  getType(name: string, texture: string): TreeType {
+    const key = name + '-' + texture;
+    if (!this.types.has(key)) this.types.set(key, new TreeType(name, texture));
+    return this.types.get(key)!;
+  }
+}
+
+// 10,000 trees, but only 5 TreeType objects in memory — shared among all trees.
+
+Use when: a large number of similar objects is consuming significant memory. Common in: game engines (tiles, particles, characters), text editors (character objects), UI frameworks (icon caches).`},
+{id:'dp28',q:'When should you use structural patterns?',
+a:`Structural patterns solve problems of object composition. Reach for them in these situations:
+
+Adapter: integrating third-party code with a different interface. Never modify the third-party code — adapt it.
+
+Decorator: adding cross-cutting behaviour (logging, auth, caching, rate limiting) without modifying the original class. Prefer over inheritance when you need flexible combinations.
+
+Facade: creating a clean, simple API over complex internals. The entry point to a service layer.
+
+Proxy: adding a layer between client and service (caching proxy, auth proxy, lazy proxy). JavaScript\'s native Proxy object makes this pattern trivial in JS.
+
+Composite: representing part-whole hierarchies (file systems, UI trees, org charts). React component trees are inherently Composite.
+
+Bridge: separating platform/renderer concerns from business logic so each can evolve independently.
+
+Flyweight: memory optimisation for large numbers of similar objects — only worth it when you have measured a memory problem.
+
+Rule of thumb: composition over inheritance. All structural patterns achieve flexibility through composition (hold a reference to something) rather than inheritance (extend something).`}
+],
+3:[
+{id:'dp31',imp:true,q:'What is the Observer pattern?',
+a:`Observer defines a one-to-many relationship: when one object (Subject) changes state, all its dependents (Observers) are notified automatically. Also called Publish-Subscribe or Event Listener.
+
+class EventEmitter<T> {
+  private listeners = new Map<string, Function[]>();
+  on(event: string, fn: Function) {
+    if (!this.listeners.has(event)) this.listeners.set(event, []);
+    this.listeners.get(event)!.push(fn);
+  }
+  emit(event: string, data: T) {
+    this.listeners.get(event)?.forEach(fn => fn(data));
+  }
+  off(event: string, fn: Function) {
+    const fns = this.listeners.get(event) ?? [];
+    this.listeners.set(event, fns.filter(f => f !== fn));
+  }
+}
+
+Real-world: DOM event listeners (addEventListener), Node.js EventEmitter, React useEffect with subscriptions, Redux store subscriptions, WebSocket message handlers.
+
+Use when: changes to one object require updating an unknown number of other objects, or when objects should notify others without knowing who they are.`,
+followup:[
+{q:'What is the difference between Observer and Pub/Sub?',a:`Observer: the subject (publisher) knows about the observers (subscribers) directly — it holds references to them. Tight coupling. Pub/Sub: a message broker (event bus) sits between publishers and subscribers. Publishers send to the bus without knowing subscribers; subscribers listen from the bus without knowing publishers. Loose coupling. Redux is Observer-based (store holds references to subscribers). Redis Pub/Sub and BullMQ events are Pub/Sub (broker in between).`}
+]},
+{id:'dp32',imp:true,q:'What is the Strategy pattern?',
+a:`Strategy defines a family of algorithms, encapsulates each in its own class, and makes them interchangeable. The client selects the algorithm at runtime.
+
+interface SortStrategy { sort(data: number[]): number[]; }
+class BubbleSort implements SortStrategy {
+  sort(data: number[]) { /* bubble sort */ return data; }
+}
+class QuickSort implements SortStrategy {
+  sort(data: number[]) { /* quicksort */ return data; }
+}
+
+class Sorter {
+  constructor(private strategy: SortStrategy) {}
+  setStrategy(s: SortStrategy) { this.strategy = s; }
+  sort(data: number[]) { return this.strategy.sort(data); }
+}
+
+const sorter = new Sorter(new QuickSort());
+sorter.sort([3,1,2]);  // uses QuickSort
+sorter.setStrategy(new BubbleSort());  // swap at runtime
+
+Use when: you have multiple algorithms for the same task and need to switch between them, or to eliminate conditionals: instead of if(type==='bubble') ... else if(type==='quick'), use strategy[type].sort().
+
+In JavaScript: functions are first-class — a strategy can be a simple function instead of a class: const sorter = { sort: (data) => [...data].sort() }.`,
+followup:[
+{q:'What is the difference between Strategy and State patterns?',a:`Strategy: the algorithm (strategy) is selected by the client and does not change autonomously. The object delegates behaviour to the current strategy. The strategies are independent of each other. State: the object\'s behaviour changes based on its internal state, and transitions happen automatically within the state machine. Each state knows about other states and can trigger transitions. Rule: if the behaviour varies based on an external choice (the client decides), it is Strategy. If it varies based on the object\'s own lifecycle (the object transitions itself), it is State.`}
+]},
+{id:'dp33',q:'What is the Command pattern?',
+a:`Command encapsulates a request as an object — with the action to perform and all its parameters. This decouples the sender from the receiver and enables: undo/redo, queuing, logging, and transaction support.
+
+interface Command { execute(): void; undo(): void; }
+
+class SetTextCommand implements Command {
+  private previous: string = '';
+  constructor(private editor: TextEditor, private text: string) {}
+  execute() { this.previous = this.editor.getText(); this.editor.setText(this.text); }
+  undo() { this.editor.setText(this.previous); }
+}
+
+class CommandHistory {
+  private stack: Command[] = [];
+  execute(cmd: Command) { cmd.execute(); this.stack.push(cmd); }
+  undo() { this.stack.pop()?.undo(); }
+}
+
+Use when: implementing undo/redo (each action is a reversible Command), queuing and scheduling operations (store Commands for later execution), audit logging (keep a history of all executed Commands), or macro recording (replay a sequence of Commands).`},
+{id:'dp34',q:'What is the Iterator pattern?',
+a:`Iterator provides a way to sequentially access elements of a collection without exposing the collection\'s underlying structure.
+
+class Range {
+  constructor(private start: number, private end: number) {}
+  [Symbol.iterator]() {
+    let current = this.start;
+    const end = this.end;
+    return {
+      next() {
+        return current <= end
+          ? { value: current++, done: false }
+          : { value: undefined, done: true };
+      }
+    };
+  }
+}
+
+for (const n of new Range(1, 5)) console.log(n);  // 1 2 3 4 5
+
+JavaScript has Iterator built into the language — any object implementing [Symbol.iterator] works with for...of, spread (...), destructuring, Array.from(). Generators (function*) are syntactic sugar for creating iterators.
+
+The pattern separates traversal logic from the collection — the same collection can have multiple iterators (forward, backward, filtered) without modifying the collection class.`},
+{id:'dp35',q:'What is the State pattern?',
+a:`State allows an object to alter its behaviour when its internal state changes. The object will appear to change its class. Encapsulate state-specific behaviour in state objects.
+
+interface TrafficLightState { handle(light: TrafficLight): void; }
+
+class RedState implements TrafficLightState {
+  handle(light: TrafficLight) {
+    console.log('Stop!');
+    light.setState(new GreenState());
+  }
+}
+class GreenState implements TrafficLightState {
+  handle(light: TrafficLight) {
+    console.log('Go!');
+    light.setState(new YellowState());
+  }
+}
+
+class TrafficLight {
+  private state: TrafficLightState = new RedState();
+  setState(s: TrafficLightState) { this.state = s; }
+  change() { this.state.handle(this); }
+}
+
+Use when: an object has complex conditional logic that depends on its state, and that logic must change as state transitions occur. Eliminates large if/switch state-machine conditionals. FSMs (Finite State Machines), UI form wizard steps, game entity states (idle/running/dead) are all State pattern applications.`},
+{id:'dp36',q:'What is the Chain of Responsibility pattern?',
+a:`Chain of Responsibility passes a request along a chain of handlers. Each handler decides to process the request or pass it to the next handler in the chain.
+
+abstract class Handler {
+  constructor(protected next?: Handler) {}
+  handle(request: Request): Response | null {
+    return this.next?.handle(request) ?? null;
+  }
+}
+
+class AuthHandler extends Handler {
+  handle(req: Request) {
+    if (!req.headers.token) return { status: 401, body: 'Unauthorized' };
+    return super.handle(req);  // pass to next
+  }
+}
+
+class RateLimitHandler extends Handler {
+  handle(req: Request) {
+    if (isRateLimited(req.ip)) return { status: 429, body: 'Too many requests' };
+    return super.handle(req);
+  }
+}
+
+const chain = new AuthHandler(new RateLimitHandler(new BusinessLogicHandler()));
+chain.handle(request);
+
+Express middleware IS the Chain of Responsibility pattern — each middleware calls next() to pass the request to the next handler. Use when: processing steps are known but their combination varies, or to decouple senders from receivers without hardcoding the handler.`},
+{id:'dp37',q:'What is the Template Method pattern?',
+a:`Template Method defines the skeleton of an algorithm in a base class, deferring some steps to subclasses. The template controls the order of steps; subclasses override individual steps.
+
+abstract class DataMigrator {
+  // Template method — the algorithm skeleton:
+  migrate() {
+    const data = this.fetchData();      // step 1
+    const transformed = this.transform(data);  // step 2 (overridable)
+    this.saveData(transformed);         // step 3
+    this.cleanup();                     // step 4
+  }
+  protected abstract fetchData(): any[];
+  protected abstract transform(data: any[]): any[];
+  protected saveData(data: any[]) { /* default save */ }
+  protected cleanup() { /* default cleanup */ }
+}
+
+class CSVMigrator extends DataMigrator {
+  fetchData() { return readCSVFile(); }
+  transform(data) { return data.map(convertRow); }
+  // cleanup() not overridden — uses default
+}
+
+Use when: an algorithm has an invariant structure but customisable steps. Avoids code duplication — common steps live in the base class, variable steps in subclasses. Close relative: Strategy pattern, but Strategy uses composition (inject the algorithm), Template Method uses inheritance (extend and override steps).`},
+{id:'dp38',q:'What is the Mediator pattern?',
+a:`Mediator reduces chaotic dependencies between objects. Instead of objects referring to each other directly, they communicate through a central mediator. Changes the topology from fully connected mesh (n² connections) to hub-and-spoke (n connections).
+
+class ChatRoom {  // Mediator
+  private users = new Map<string, User>();
+  register(user: User) { this.users.set(user.name, user); }
+  send(from: string, msg: string, to?: string) {
+    if (to) {
+      this.users.get(to)?.receive(from, msg);  // direct message
+    } else {
+      this.users.forEach(u => { if (u.name !== from) u.receive(from, msg); });
+    }
+  }
+}
+
+class User {
+  constructor(public name: string, private room: ChatRoom) { room.register(this); }
+  send(msg: string, to?: string) { this.room.send(this.name, msg, to); }
+  receive(from: string, msg: string) { console.log(\`\${from} → \${this.name}: \${msg}\`); }
+}
+
+Real-world: React state management (Redux is a mediator for state changes), air traffic control, event buses, chat systems. Use when: many objects communicate in complex ways that make the objects tightly coupled and hard to reuse.`}
+],
+4:[
+{id:'dp41',imp:true,q:'What is the Module pattern in JavaScript?',
+a:`The Module pattern uses closures to create private scope and expose a public API — before ES modules, the only way to encapsulate in JavaScript.
+
+const Counter = (() => {
+  let count = 0;  // private — not accessible outside the IIFE
+  return {
+    increment() { count++; },
+    decrement() { count--; },
+    getCount() { return count; },
+  };
+})();
+
+Counter.increment();
+console.log(Counter.getCount());  // 1
+console.log(Counter.count);       // undefined — private!
+
+Modern JavaScript: ES modules (import/export) replace the IIFE Module pattern. Any variable not exported is effectively private to the module. This is the Module pattern at the language level.
+
+Revealing Module: a variation where all logic is defined privately and the return object exposes selected functions by name — makes the public API explicit.
+
+Use when: you need to encapsulate state and expose a clean public API. In modern JS, prefer ES module files over manual Module pattern.`,
+followup:[
+{q:'What is the IIFE and why was it used?',a:`IIFE (Immediately Invoked Function Expression): (function() { ... })() — a function that runs immediately after definition. Before ES modules, browsers had no built-in module system — all scripts shared the global scope. IIFE created a temporary scope, preventing variable pollution. jQuery wraps itself in an IIFE. Modern tools (Webpack, Vite) bundle ES modules and handle scope isolation automatically — IIFEs are mostly legacy now.`}
+]},
+{id:'dp42',q:'What is the Pub/Sub (EventEmitter) pattern in JavaScript?',
+a:`The EventEmitter (node:events in Node.js) implements the Pub/Sub pattern. Publishers emit events; subscribers listen without direct knowledge of each other.
+
+import { EventEmitter } from 'events';
+const bus = new EventEmitter();
+
+// Subscriber:
+bus.on('user:registered', (user) => sendWelcomeEmail(user));
+bus.on('user:registered', (user) => createUserProfile(user));
+
+// Publisher:
+bus.emit('user:registered', { id: 1, email: 'alice@example.com' });
+
+Both listeners receive the event — decoupled.
+
+Browser: CustomEvent + dispatchEvent on window for global bus. Framework examples: React has no built-in EventEmitter (use state/context); Redux store.subscribe() is a simplified EventEmitter; Zustand subscriptions.
+
+Memory leak risk: always call bus.off() or emitter.removeListener() when the subscriber is no longer needed. Node.js warns by default if more than 10 listeners are added for one event (usually indicates a leak).`},
+{id:'dp43',imp:true,q:'What are the main React component patterns (HOC, Render Props, Hooks)?',
+a:`These patterns solve the same problem: sharing stateful logic between components.
+
+HOC (Higher-Order Component): a function that takes a component and returns a new component with additional props/behaviour. Pattern: withAuth(MyPage) — wraps MyPage, checks auth, redirects if not logged in.
+Problem: HOC hell (deeply nested wrappers in DevTools), props collision, hard to understand.
+
+Render Props: a component receives a function as a prop and calls it to render. Pattern: <DataFetcher url="/api" render={(data) => <List data={data} />} />
+Problem: callback hell / wrapper hell (nesting multiple Render Props).
+
+Custom Hooks (modern standard): extract stateful logic into a function starting with use. Hooks compose naturally — no nesting required.
+function useAuth() { const [user, setUser] = useState(null); useEffect(...); return { user, loading }; }
+function MyPage() { const { user } = useAuth(); ... }
+
+Hooks replaced HOC and Render Props for most use cases. Rule: if you catch yourself writing a HOC or Render Prop in modern React, ask first if a custom hook solves the same problem more cleanly.`,
+followup:[
+{q:'When is a HOC still appropriate in modern React?',a:`HOCs still make sense for: class components that cannot use hooks (legacy code), libraries that need to inject props into consumer components (react-redux connect()), and cases where the component structure itself must change (wrapping with a provider, error boundary wrapping). For new code with function components, prefer hooks or component composition (children as function).`}
+]},
+{id:'dp44',q:'What is the Compound Component pattern in React?',
+a:`Compound Components expose multiple related sub-components that work together as a unit, sharing implicit state via Context.
+
+// Usage:
+<Select value={value} onChange={setValue}>
+  <Select.Option value="a">Apple</Select.Option>
+  <Select.Option value="b">Banana</Select.Option>
+  <Select.Trigger>Open menu</Select.Trigger>
+  <Select.Menu />
+</Select>
+
+// Implementation uses Context to share state:
+const SelectContext = createContext(null);
+function Select({ value, onChange, children }) {
+  return <SelectContext.Provider value={{ value, onChange }}>{children}</SelectContext.Provider>;
+}
+Select.Option = function({ value, children }) {
+  const { onChange } = useContext(SelectContext);
+  return <li onClick={() => onChange(value)}>{children}</li>;
+};
+
+Benefits: flexible composition (consumers arrange sub-components freely), clean API (no prop drilling), behaviour is shared implicitly via Context.
+
+Real examples: React Select, Radix UI, Headless UI, React Aria all use Compound Components. Great for complex UI components: Tabs, Accordion, Dropdown, Modal.`},
+{id:'dp45',imp:true,q:'What are the SOLID principles?',
+a:`SOLID is a set of five principles for object-oriented design that make code more maintainable, flexible, and testable.
+
+S — Single Responsibility Principle: a class (or function/module) should have only one reason to change. Each unit does ONE thing well. Violation: a UserController that validates input, queries the DB, formats email, and sends notifications.
+
+O — Open/Closed Principle: open for extension, closed for modification. Add new behaviour by adding new code (extend), not by changing existing code. Use interfaces and polymorphism. Strategy pattern embodies this.
+
+L — Liskov Substitution Principle: objects of a subclass must be substitutable for the parent class without breaking the program. If Square extends Rectangle but overrides setWidth to also set height (breaking the Rectangle contract), it violates LSP.
+
+I — Interface Segregation Principle: clients should not be forced to depend on interfaces they do not use. Split large interfaces into smaller, specific ones. A Bird interface with fly() should not force Penguin to implement fly().
+
+D — Dependency Inversion Principle: high-level modules should not depend on low-level modules — both should depend on abstractions (interfaces). Your OrderService should depend on an IPaymentGateway interface, not on StripeClient directly — making it easy to swap payment providers.`},
+{id:'dp46',q:'What are common design pattern anti-patterns?',
+a:`Overengineering: applying patterns where plain code is simpler. If you have two classes that never need to change independently, the Strategy/Bridge patterns just add indirection. Write simple code first; introduce patterns when complexity demands them.
+
+Singleton abuse: Singleton becomes a global variable — hidden dependencies, hard to test, violates Dependency Inversion. Use Dependency Injection instead — explicitly pass dependencies.
+
+Anemic Domain Model: domain objects are just data bags (no behaviour); all logic lives in service classes. Violates Object-Oriented principles — behaviour belongs with the data.
+
+God Class: one class does everything — the opposite of Single Responsibility. Usually named Manager, Handler, Controller, or Processor with hundreds of methods.
+
+Golden Hammer: applying a favourite pattern to every problem. "I know Factory Method, so I will add a factory for everything." If your codebase is all patterns with no plain logic, it is over-abstracted.
+
+Premature Abstraction: creating interfaces and abstract classes before you have two concrete implementations. YAGNI (You Aren\'t Gonna Need It) — wait until you have two implementations before abstracting.`},
+{id:'dp47',q:'What is the difference between MVC, MVVM, and Flux/Redux?',
+a:`MVC (Model-View-Controller): Model = data + business logic, View = UI, Controller = handles user input, updates Model, refreshes View. Traditional server-side pattern (Rails, Django). Bidirectional data flow — Controller updates both Model and View; View can directly update Model in some variants.
+
+MVVM (Model-View-ViewModel): Model = data, View = UI (declarative), ViewModel = exposes data from Model to View + handles View logic. Data binding — View and ViewModel sync automatically. Used in: Angular (two-way binding), Vue (reactive properties), WPF.
+
+Flux/Redux (Unidirectional data flow): Action → Dispatcher → Store → View → (new Action). Strict one-way flow. All state in a single Store. Views dispatch Actions; the Reducer produces a new State. No direct mutation.
+
+React + Redux: React is the View layer; Redux is the Store + Reducer. The unidirectional flow makes debugging predictable (time-travel debugging, replay actions).
+
+Modern React with hooks: local state via useState/useReducer follows a mini-Flux pattern. Context replaces prop drilling. Zustand, Jotai, Recoil are lighter alternatives to Redux.`},
+{id:'dp48',q:'What is Dependency Injection (DI) in JavaScript/TypeScript?',
+a:`Dependency Injection means providing an object\'s dependencies from the outside rather than creating them internally. The object does not new up its own dependencies — they are injected.
+
+// Without DI — tightly coupled:
+class OrderService {
+  private payment = new StripeClient();  // hard-coded dependency
+}
+
+// With DI — loosely coupled:
+class OrderService {
+  constructor(private payment: IPaymentGateway) {}  // injected
+}
+
+// Inject mock in tests:
+const service = new OrderService(new MockPaymentGateway());
+
+// Inject real client in production:
+const service = new OrderService(new StripeClient(config));
+
+Benefits: testable (inject mocks), flexible (swap implementations without code changes), explicit dependencies (easy to see what a class needs).
+
+DI Containers: frameworks like NestJS (TypeScript) provide automatic DI via decorators (@Injectable, @Inject). The container resolves the dependency graph. For plain Node.js, manual DI (passing dependencies in constructors) is usually sufficient and simpler.
+
+DI is Dependency Inversion Principle (the D in SOLID) in action.`}
+]
+};
+
+const TIPS=[
+{title:'Singleton — module-level export',tag:'Singleton',desc:'The simplest JavaScript Singleton — the module system caches the instance.',
+body:`// logger.ts — the module IS the singleton
+class Logger {
+  private logs: string[] = [];
+
+  info(msg: string) {
+    const entry = \`[INFO] \${new Date().toISOString()}: \${msg}\`;
+    this.logs.push(entry);
+    console.log(entry);
+  }
+
+  getLogs() { return [...this.logs]; }
+}
+
+export const logger = new Logger();  // created once, cached by module system
+
+// In any file:
+import { logger } from './logger';
+logger.info('App started');  // same instance everywhere`},
+{title:'Factory — shape creator',tag:'Factory',desc:'Create objects without exposing instantiation logic.',
+body:`interface Shape { area(): number; perimeter(): number; }
+
+class Circle implements Shape {
+  constructor(private radius: number) {}
+  area() { return Math.PI * this.radius ** 2; }
+  perimeter() { return 2 * Math.PI * this.radius; }
+}
+
+class Rectangle implements Shape {
+  constructor(private w: number, private h: number) {}
+  area() { return this.w * this.h; }
+  perimeter() { return 2 * (this.w + this.h); }
+}
+
+// Factory function:
+function createShape(type: 'circle', r: number): Shape;
+function createShape(type: 'rectangle', w: number, h: number): Shape;
+function createShape(type: string, ...args: number[]): Shape {
+  if (type === 'circle') return new Circle(args[0]);
+  if (type === 'rectangle') return new Rectangle(args[0], args[1]);
+  throw new Error('Unknown shape: ' + type);
+}
+
+const c = createShape('circle', 5);
+const r = createShape('rectangle', 4, 6);`},
+{title:'Observer — EventEmitter',tag:'Observer',desc:'Decouple publishers and subscribers with an event bus.',
+body:`class EventBus<EventMap extends Record<string, any>> {
+  private listeners = new Map<keyof EventMap, Function[]>();
+
+  on<K extends keyof EventMap>(event: K, fn: (data: EventMap[K]) => void) {
+    const fns = this.listeners.get(event) ?? [];
+    this.listeners.set(event, [...fns, fn]);
+    return () => this.off(event, fn);  // return unsubscribe fn
+  }
+
+  off<K extends keyof EventMap>(event: K, fn: Function) {
+    const fns = this.listeners.get(event) ?? [];
+    this.listeners.set(event, fns.filter(f => f !== fn));
+  }
+
+  emit<K extends keyof EventMap>(event: K, data: EventMap[K]) {
+    this.listeners.get(event)?.forEach(fn => fn(data));
+  }
+}
+
+type AppEvents = { 'user:signup': { userId: string }; 'order:placed': { orderId: string } };
+const bus = new EventBus<AppEvents>();
+
+const unsubscribe = bus.on('user:signup', ({ userId }) => sendWelcomeEmail(userId));
+bus.emit('user:signup', { userId: '123' });
+unsubscribe();  // clean up`},
+{title:'Strategy — sort algorithms',tag:'Strategy',desc:'Swap algorithms at runtime without changing calling code.',
+body:`// Strategy interface
+type SortFn = (arr: number[]) => number[];
+
+// Concrete strategies (can be plain functions in JS):
+const bubbleSort: SortFn = (arr) => {
+  const a = [...arr];
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < a.length - i - 1; j++)
+      if (a[j] > a[j+1]) [a[j], a[j+1]] = [a[j+1], a[j]];
+  return a;
+};
+
+const nativeSort: SortFn = (arr) => [...arr].sort((a, b) => a - b);
+
+// Context holds a reference to the current strategy:
+class Sorter {
+  constructor(private strategy: SortFn) {}
+  setStrategy(fn: SortFn) { this.strategy = fn; }
+  sort(data: number[]) { return this.strategy(data); }
+}
+
+const sorter = new Sorter(nativeSort);
+console.log(sorter.sort([3, 1, 2]));  // [1, 2, 3]
+
+sorter.setStrategy(bubbleSort);  // swap at runtime`},
+{title:'Builder — fluent query builder',tag:'Builder',desc:'Construct complex objects step-by-step with method chaining.',
+body:`class QueryBuilder {
+  private table = '';
+  private fields = '*';
+  private conditions: string[] = [];
+  private orderBy = '';
+  private limitN = 0;
+
+  from(table: string) { this.table = table; return this; }
+  select(fields: string) { this.fields = fields; return this; }
+  where(condition: string) { this.conditions.push(condition); return this; }
+  order(field: string) { this.orderBy = field; return this; }
+  limit(n: number) { this.limitN = n; return this; }
+
+  build(): string {
+    let query = \`SELECT \${this.fields} FROM \${this.table}\`;
+    if (this.conditions.length) query += ' WHERE ' + this.conditions.join(' AND ');
+    if (this.orderBy) query += ' ORDER BY ' + this.orderBy;
+    if (this.limitN) query += ' LIMIT ' + this.limitN;
+    return query;
+  }
+}
+
+const sql = new QueryBuilder()
+  .from('users').select('name, email')
+  .where('age > 18').where('active = true')
+  .order('name').limit(10).build();`},
+{title:'Decorator — caching wrapper',tag:'Decorator',desc:'Wrap a service to add caching without modifying the original.',
+body:`interface DataService { getUser(id: string): Promise<User>; }
+
+class DatabaseService implements DataService {
+  async getUser(id: string) {
+    console.log('DB query for', id);
+    return { id, name: 'Alice' };  // simulate DB call
+  }
+}
+
+class CachingDecorator implements DataService {
+  private cache = new Map<string, User>();
+
+  constructor(private inner: DataService, private ttlMs = 60_000) {}
+
+  async getUser(id: string): Promise<User> {
+    if (this.cache.has(id)) {
+      console.log('Cache hit for', id);
+      return this.cache.get(id)!;
+    }
+    const user = await this.inner.getUser(id);
+    this.cache.set(id, user);
+    setTimeout(() => this.cache.delete(id), this.ttlMs);
+    return user;
+  }
+}
+
+// Stack decorators:
+const service: DataService = new CachingDecorator(new DatabaseService(), 30_000);`},
+{title:'Proxy — access control',tag:'Proxy',desc:'Use JavaScript Proxy to intercept property access.',
+body:`// Protection proxy with native JS Proxy:
+function createSecureObject<T extends object>(target: T, allowedFields: (keyof T)[]): T {
+  return new Proxy(target, {
+    get(obj, prop: string) {
+      if (!allowedFields.includes(prop as keyof T)) {
+        throw new Error(\`Access denied: \${prop}\`);
+      }
+      return Reflect.get(obj, prop);
+    },
+    set(obj, prop: string, value) {
+      if (!allowedFields.includes(prop as keyof T)) {
+        throw new Error(\`Mutation denied: \${prop}\`);
+      }
+      return Reflect.set(obj, prop, value);
+    }
+  });
+}
+
+const user = createSecureObject(
+  { name: 'Alice', email: 'alice@example.com', password: 'secret' },
+  ['name', 'email']  // only these fields are accessible
+);
+
+console.log(user.name);     // 'Alice' ✓
+console.log(user.password); // throws: Access denied: password`},
+{title:'Chain of Responsibility — Express middleware',tag:'Chain',desc:'Express middleware is the Chain of Responsibility pattern.',
+body:`import { Request, Response, NextFunction } from 'express';
+
+// Each middleware is a handler in the chain
+function authenticate(req: Request, res: Response, next: NextFunction) {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'No token' });
+  try {
+    req.user = verifyJWT(token);
+    next();  // pass to next handler in chain
+  } catch {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+}
+
+function requireRole(role: string) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (req.user?.role !== role) return res.status(403).json({ error: 'Forbidden' });
+    next();
+  };
+}
+
+function rateLimiter(req: Request, res: Response, next: NextFunction) {
+  if (isRateLimited(req.ip)) return res.status(429).json({ error: 'Rate limit' });
+  next();
+}
+
+// Chain: rateLimiter → authenticate → requireRole → handler
+app.get('/admin', rateLimiter, authenticate, requireRole('admin'), adminHandler);`},
+{title:'Command — undo/redo',tag:'Command',desc:'Implement undo/redo by storing command objects.',
+body:`interface Command { execute(): void; undo(): void; }
+
+class TextEditor {
+  private text = '';
+  getText() { return this.text; }
+  setText(t: string) { this.text = t; }
+}
+
+class ReplaceCommand implements Command {
+  private previous = '';
+  constructor(
+    private editor: TextEditor,
+    private newText: string
+  ) {}
+
+  execute() {
+    this.previous = this.editor.getText();
+    this.editor.setText(this.newText);
+  }
+
+  undo() { this.editor.setText(this.previous); }
+}
+
+class History {
+  private stack: Command[] = [];
+  execute(cmd: Command) { cmd.execute(); this.stack.push(cmd); }
+  undo() { this.stack.pop()?.undo(); }
+}
+
+const editor = new TextEditor();
+const history = new History();
+
+history.execute(new ReplaceCommand(editor, 'Hello'));
+history.execute(new ReplaceCommand(editor, 'Hello World'));
+console.log(editor.getText());  // 'Hello World'
+history.undo();
+console.log(editor.getText());  // 'Hello'`},
+{title:'HOC pattern in React',tag:'React HOC',desc:'Higher-Order Component that injects auth status.',
+body:`import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function withAuth<P extends object>(WrappedComponent: React.ComponentType<P & { user: User }>) {
+  return function AuthGuard(props: P) {
+    const navigate = useNavigate();
+    const { user, loading } = useCurrentUser();
+
+    useEffect(() => {
+      if (!loading && !user) navigate('/login');
+    }, [user, loading]);
+
+    if (loading) return <Spinner />;
+    if (!user) return null;
+
+    return <WrappedComponent {...props} user={user} />;
+  };
+}
+
+// Usage:
+const ProtectedDashboard = withAuth(Dashboard);
+// <ProtectedDashboard />  — automatically redirects if not logged in
+
+// Modern alternative — custom hook (preferred):
+function useRequireAuth() {
+  const { user } = useCurrentUser();
+  const navigate = useNavigate();
+  useEffect(() => { if (!user) navigate('/login'); }, [user]);
+  return user;
+}`},
+{title:'Custom Hook replaces HOC/Render Props',tag:'React Hooks',desc:'Extract reusable stateful logic into a custom hook.',
+body:`// Before (Render Prop pattern):
+<FetchData url="/api/users">
+  {({ data, loading, error }) => (
+    loading ? <Spinner /> : error ? <Error /> : <UserList users={data} />
+  )}
+</FetchData>
+
+// After (Custom Hook — cleaner, composable):
+function useFetch<T>(url: string) {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    setLoading(true);
+    fetch(url)
+      .then(r => r.json())
+      .then(d => { setData(d); setLoading(false); })
+      .catch(e => { setError(e); setLoading(false); });
+  }, [url]);
+
+  return { data, loading, error };
+}
+
+// In component:
+function UserList() {
+  const { data: users, loading } = useFetch<User[]>('/api/users');
+  if (loading) return <Spinner />;
+  return <ul>{users?.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
+}`},
+{title:'Compound Component — Tabs',tag:'React Compound',desc:'Shared implicit state via Context between sub-components.',
+body:`import { createContext, useContext, useState } from 'react';
+
+const TabsContext = createContext<{ active: string; setActive: (s: string) => void } | null>(null);
+
+function Tabs({ defaultTab, children }: { defaultTab: string; children: React.ReactNode }) {
+  const [active, setActive] = useState(defaultTab);
+  return <TabsContext.Provider value={{ active, setActive }}>{children}</TabsContext.Provider>;
+}
+
+Tabs.List = function({ children }: { children: React.ReactNode }) {
+  return <div role="tablist">{children}</div>;
+};
+
+Tabs.Tab = function({ id, children }: { id: string; children: React.ReactNode }) {
+  const { active, setActive } = useContext(TabsContext)!;
+  return <button role="tab" aria-selected={active === id} onClick={() => setActive(id)}>{children}</button>;
+};
+
+Tabs.Panel = function({ id, children }: { id: string; children: React.ReactNode }) {
+  const { active } = useContext(TabsContext)!;
+  return active === id ? <div role="tabpanel">{children}</div> : null;
+};
+
+// Usage — flexible layout:
+<Tabs defaultTab="home">
+  <Tabs.List><Tabs.Tab id="home">Home</Tabs.Tab><Tabs.Tab id="about">About</Tabs.Tab></Tabs.List>
+  <Tabs.Panel id="home"><HomePage /></Tabs.Panel>
+  <Tabs.Panel id="about"><AboutPage /></Tabs.Panel>
+</Tabs>`}
+];
+
+const TRICKY=[
+{q:'What is wrong with the Singleton pattern and when should you avoid it?',
+a:`Singleton is effectively a global variable — and globals carry all the same problems: hidden dependencies (any code can access the Singleton, so its dependencies are not visible in the function signature), tight coupling (code is coupled to the specific Singleton class, hard to swap), and test difficulty (you cannot inject a mock Singleton without complicated module mocking; tests share state between runs if the Singleton holds data).
+
+The alternative: Dependency Injection. Instead of calling UserService.getInstance() inside a function, pass the userService as a parameter: function processOrder(userService: IUserService, ...) {} . This makes the dependency explicit, allows mocking in tests, and removes global state.
+
+When Singleton IS appropriate: stateless singletons (logger utility that just formats and writes output), inherently single-resource singletons (a hardware device driver, a configuration loaded once from env), or trivial cases where the overhead of DI is not warranted. Modern module systems make Singleton trivial — just export from a module.`},
+{q:'What is the difference between the Decorator pattern and class inheritance?',
+a:`Both add behaviour to a class. The critical difference: inheritance is a compile-time, static relationship. Decorator is a runtime, dynamic relationship.
+
+With inheritance: you must know at compile time which behaviours to combine. If you want a LoggedCachedRetryingService, you need a class hierarchy where each combination is a subclass. With 4 behaviours that can be combined independently, you would need up to 2⁴ = 16 subclasses.
+
+With Decorator: you wrap objects at runtime. new RetryDecorator(new CachingDecorator(new LoggingDecorator(new RealService()))) — 3 wrappers, 4 objects, infinite combinations, no extra classes. Add or remove behaviours by adding or removing wrappers.
+
+Inheritance is tight coupling — a subclass is permanently bonded to its parent. A Decorator is loose coupling — it holds a reference to any object implementing the interface, and can be detached.
+
+Rule: "Favour composition over inheritance" (GoF, Principle 1) — Decorator is composition in action.`},
+{q:'What is the difference between Strategy and State patterns?',
+a:`Both involve an object delegating behaviour to another object via an interface. The key difference is WHO controls the transitions and WHAT changes.
+
+Strategy: the behaviour (algorithm) is selected externally by the client. The strategies are independent — switching strategies does not trigger further switching. The context (object holding the strategy) is unaware of which strategies exist. Example: a sorter with different sort strategies — the user picks the algorithm.
+
+State: the object\'s behaviour changes based on its internal state, and the STATES themselves trigger transitions to other states. Each state knows about other states and decides when to transition. The context\'s behaviour changes as state changes, often without external involvement. Example: a traffic light that automatically transitions Red → Green → Yellow → Red.
+
+Quick test: if the "strategy" objects need to know about each other (to transition), it is State. If they are completely independent algorithms, it is Strategy.`},
+{q:'What is the Liskov Substitution Principle and what is a classic violation?',
+a:`LSP (the L in SOLID): if S is a subtype of T, then objects of type T may be replaced with objects of type S without altering the correctness of the program. A subclass must honour the contract of its parent class.
+
+Classic violation — Square extends Rectangle:
+class Rectangle { setWidth(w); setHeight(h); area() { return w * h; } }
+class Square extends Rectangle {
+  setWidth(w) { super.setWidth(w); super.setHeight(w); }  // also sets height!
+}
+
+A Rectangle contract says you can set width and height independently. Square breaks this — setting the width changes the height. Code that works with Rectangle breaks with Square:
+function test(r: Rectangle) { r.setWidth(5); r.setHeight(4); assert(r.area() === 20); }
+// Passes for Rectangle, fails for Square (area = 25)
+
+Fix: Square and Rectangle should NOT be in an inheritance relationship. Both can implement a Shape interface. LSP violation often signals that an inheritance relationship should be a composition relationship instead.`},
+{q:'What is the Dependency Inversion Principle and how does it relate to Dependency Injection?',
+a:`DIP (the D in SOLID) has two parts:
+1. High-level modules should not depend on low-level modules — both should depend on abstractions.
+2. Abstractions should not depend on details — details should depend on abstractions.
+
+Violation: class OrderService { private payment = new StripeClient(); } — OrderService (high-level) directly depends on StripeClient (low-level concrete class). To switch to PayPal, you must change OrderService.
+
+Correct: define an interface IPaymentGateway with a pay() method. StripeClient and PayPalClient implement it. OrderService depends on IPaymentGateway (the abstraction), not on the concrete class.
+
+Dependency Injection is the MECHANISM that implements DIP: instead of OrderService creating its own StripeClient, inject an IPaymentGateway from the outside — the caller decides which concrete class to inject.
+
+DIP says what the relationship SHOULD be (depend on abstractions). DI is HOW you achieve it (pass dependencies in, don\'t create them inside).`},
+{q:'When should you NOT apply a design pattern?',
+a:`Patterns are solutions to recurring problems. If you do not have the problem, the pattern adds accidental complexity.
+
+Do not use a pattern when:
+1. YAGNI — You Aren\'t Gonna Need It. Adding a Factory for a class that will only ever have one implementation adds indirection for no gain. Wait until you have two implementations.
+2. The code is simpler without it. If a function does one thing and callers never need to swap it, there is no reason for a Strategy object.
+3. You are using it for the wrong reason — to seem "professional" or to demonstrate knowledge in code review. Patterns should solve problems, not signal expertise.
+4. The pattern introduces indirection that obscures what the code does. A well-named function is clearer than a CommandHandlerFactoryBuilder.
+
+The rule: write the simplest code that works. When you feel repeated pain — duplicated algorithms, an unmanageable if/switch, tight coupling that makes testing hard — THEN reach for the pattern that addresses that specific pain. Patterns are discovered in code, not imposed on it.`}
+];
+
+const DONE_KEY='dp_prep_done';
+const BK_KEY='dp_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Level 1 — Creational Patterns',2:'⚙️ Level 2 — Structural Patterns',3:'🔥 Level 3 — Behavioral Patterns',4:'🏆 Level 4 — JS/React & SOLID'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-block">${escHtml(t.body)}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Code Examples</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Design Patterns progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

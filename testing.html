@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Testing (Jest/RTL) Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0fdf4;--sb:#14532d;--acc:#22c55e;--txt:#14532d;--card:#fff;--brd:#bbf7d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#f0fdf4;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.tip-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🧪 Testing</h1>
+  <div class="sub">Jest · React Testing Library · Cypress</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Level 1 — Jest Basics</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Level 2 — React Testing Library</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Level 3 — Advanced Testing</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Level 4 — E2E & Architecture</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">💻 Code Examples</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tricky Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'ts11',imp:true,q:'What is Jest and what does it test?',
+a:`Jest is a JavaScript testing framework by Meta. It runs tests in Node.js using a fake browser environment (jsdom by default), so you can test UI code without a real browser.
+
+Jest provides: a test runner (finds and runs test files), an assertion library (expect().toBe(), etc.), a mocking system (jest.fn(), jest.mock()), code coverage reporting, and snapshot testing.
+
+It is the default testing framework for Create React App and Next.js, and pairs with React Testing Library for component testing.
+
+For pure Node.js code (utilities, services), Jest tests run without jsdom. For React components, pair Jest with React Testing Library (RTL) which provides a way to render components and query the DOM.`,
+followup:[
+{q:'What is the difference between Jest and Vitest?',a:`Vitest is Jest\'s modern replacement built for Vite-based projects. It is faster (leverages Vite\'s native ES module transform), compatible with most Jest APIs (easy migration), and uses the same describe/it/expect syntax. If you are using Vite + React, prefer Vitest over Jest. For Next.js projects, Jest is still the official recommendation (Next.js provides built-in Jest config).`}
+]},
+{id:'ts12',q:'What are describe, it/test, and expect — how do they structure tests?',
+a:`describe(name, fn): groups related tests. Nesting allowed. The name appears in test output for context.
+
+test(name, fn) / it(name, fn): defines a single test case. 'it' reads more like a sentence: it('should return 0 for empty array', ...).
+
+expect(value).matcher(): asserts that value matches the expectation. Throws if the assertion fails, which fails the test.
+
+Basic structure:
+describe('sum function', () => {
+  it('adds two numbers', () => {
+    expect(sum(2, 3)).toBe(5);
+  });
+  it('handles negatives', () => {
+    expect(sum(-1, 1)).toBe(0);
+  });
+});
+
+Rule: one assertion per test where possible — if a test fails you know exactly what broke. Multiple assertions in one test hide which one failed.`},
+{id:'ts13',q:'What are the most important Jest matchers?',
+a:`Equality:
+• toBe(x) — strict equality (===), use for primitives
+• toEqual(x) — deep equality, use for objects/arrays
+• toStrictEqual(x) — toEqual + checks undefined properties and object types
+
+Truthiness: toBeTruthy(), toBeFalsy(), toBeNull(), toBeUndefined(), toBeDefined()
+
+Numbers: toBeGreaterThan(n), toBeLessThan(n), toBeCloseTo(n) — for floats
+
+Strings: toMatch(/regex/) or toMatch('substring')
+
+Arrays/iterables: toContain(item), toHaveLength(n)
+
+Objects: toHaveProperty('key', value), toMatchObject({ key: value }) — partial match
+
+Functions/exceptions: toThrow(), toThrow('message'), toThrow(ErrorClass)
+
+Negation: .not.toBe(x) — prefix any matcher with .not to invert
+
+toMatchSnapshot() — compares to a saved snapshot file`,
+followup:[
+{q:'What is the difference between toBe and toEqual?',a:`toBe uses Object.is (like ===) — it checks reference equality for objects. toEqual recursively checks every property value. For arrays/objects, always use toEqual: expect({a:1}).toBe({a:1}) FAILS (different references); expect({a:1}).toEqual({a:1}) PASSES. For primitives (numbers, strings, booleans), both work but toBe is conventional.`}
+]},
+{id:'ts14',q:'What are beforeEach, afterEach, beforeAll, afterAll?',
+a:`These are lifecycle hooks that run around your tests.
+
+beforeEach(fn): runs before EVERY test in the describe block. Use for: resetting mocks (jest.clearAllMocks()), setting up fresh state.
+
+afterEach(fn): runs after EVERY test. Use for: cleanup, clearing side effects.
+
+beforeAll(fn): runs ONCE before all tests in the describe block. Use for: expensive setup (DB connection, start a server). Shared state risk — tests can interfere with each other.
+
+afterAll(fn): runs ONCE after all tests. Use for: teardown (close DB, stop server).
+
+Scope: hooks inside a describe() only apply to tests in that describe. Outer describe hooks run before inner describe hooks.
+
+Best practice: prefer beforeEach over beforeAll — shared mutable state across tests creates flaky, order-dependent tests.`},
+{id:'ts15',imp:true,q:'What is mocking and why do we use it in tests?',
+a:`Mocking replaces real dependencies with controlled fakes. This lets tests run in isolation — without network calls, database writes, file system access, or slow third-party APIs.
+
+Why mock:
+• Speed: no real network/DB calls → tests run in milliseconds
+• Isolation: test only the unit under test, not its dependencies
+• Control: simulate any response (success, error, edge cases) deterministically
+• Avoid side effects: don\'t actually send emails, charge cards, or write to prod DB
+
+What to mock:
+• External API calls (fetch, axios)
+• Database queries
+• Authentication services
+• Third-party SDKs
+• Timers/dates (jest.useFakeTimers())
+• Browser APIs (localStorage, window.location)
+
+What NOT to mock: the code under test itself, and things that are fast + have no side effects (pure utility functions).`,
+followup:[
+{q:'What is the risk of over-mocking?',a:`When you mock too much, tests pass even when the real integration is broken. Tests become tests of your mock setup, not your real code. The rule: mock at the boundary (the HTTP layer, the DB driver) — not deep inside your own code. If you are mocking your own modules extensively, that often signals a design problem (too many dependencies, poor separation of concerns).`}
+]},
+{id:'ts16',q:'What is jest.fn() and what can you do with it?',
+a:`jest.fn() creates a mock function — a fake function that records every call made to it.
+
+const mockCallback = jest.fn();
+mockCallback(1);
+mockCallback(2);
+
+expect(mockCallback).toHaveBeenCalledTimes(2);
+expect(mockCallback).toHaveBeenCalledWith(1);
+
+Control return values:
+• mockCallback.mockReturnValue('hello') — always returns 'hello'
+• mockCallback.mockReturnValueOnce('first').mockReturnValueOnce('second') — different per call
+• mockCallback.mockResolvedValue({ id: 1 }) — returns a resolved Promise
+• mockCallback.mockRejectedValue(new Error('fail')) — returns a rejected Promise
+• mockCallback.mockImplementation((x) => x * 2) — custom logic
+
+Inspect calls:
+• mockCallback.mock.calls — array of argument arrays for each call
+• mockCallback.mock.results — array of return value objects
+• jest.clearAllMocks() — reset all mock state between tests`},
+{id:'ts17',q:'What is a snapshot test and when should you use it?',
+a:`Snapshot tests capture the rendered output of a component and save it to a .snap file. Future test runs compare the output to the saved snapshot — if anything changed, the test fails.
+
+test('renders correctly', () => {
+  const { container } = render(<Button label="Click me" />);
+  expect(container).toMatchSnapshot();
+});
+
+First run: creates the snapshot file. Subsequent runs: compare to saved snapshot. If you intentionally changed the UI, run jest --updateSnapshot to update the saved snapshot.
+
+When to use: for catching unintentional UI regressions on stable, infrequently changing components. Good for: design system components, email templates.
+
+When NOT to use: for components that change often (snapshot update noise), for asserting specific behaviour (a toHaveTextContent assertion is more meaningful than a full snapshot). Snapshots are brittle — a small style change fails the entire snapshot.`},
+{id:'ts18',q:'What is code coverage and how do you measure it in Jest?',
+a:`Code coverage measures what percentage of your code is executed by tests. Run: jest --coverage.
+
+Jest (using Istanbul) reports 4 metrics:
+• Statements: % of executable statements run
+• Branches: % of if/else/ternary branches taken (both true and false)
+• Functions: % of functions called
+• Lines: % of source lines executed
+
+Coverage target: most teams aim for 70-80%. 100% is not always valuable — trivial getters/setters, generated code, and error paths that are very expensive to test can be excluded.
+
+Configure in package.json or jest.config.js:
+coverageThreshold: { global: { branches: 70, functions: 80, lines: 80 } }
+— builds fail if coverage drops below the threshold.
+
+Limitation: 100% coverage does not mean 100% bug-free — it only means code was executed, not that all edge cases were asserted correctly.`}
+],
+2:[
+{id:'ts21',imp:true,q:'What is React Testing Library and what is its core philosophy?',
+a:`React Testing Library (RTL) is a testing utility for React components. Its philosophy: "Test your software the way users use it."
+
+This means: query elements the way a user would (by text, by role, by label — not by CSS class or test ID). Assert what the user sees (text content, element visibility) — not implementation details (component state, internal methods).
+
+RTL is intentionally limiting: it doesn\'t give you direct access to the component instance or state. This forces you to test behaviour, not implementation.
+
+@testing-library/react provides: render(), which renders a component into jsdom and returns a set of queries. @testing-library/user-event provides realistic user interaction simulation. @testing-library/jest-dom adds custom matchers like toBeInTheDocument(), toHaveTextContent(), toBeVisible().
+
+Key principle: if you refactor a component internally without changing what the user sees, the test should still pass. This is what makes RTL tests resilient.`,
+followup:[
+{q:'What is Enzyme and why was RTL preferred over it?',a:`Enzyme (from Airbnb) lets you test React internals — component state, lifecycle methods, shallow rendering of one component without its children. It encourages testing implementation details. When React internals change (class → hooks, React 18 concurrent mode), Enzyme tests break. RTL tests survive refactors because they only test the user-visible DOM output. Enzyme is effectively unmaintained for React 18+.`}
+]},
+{id:'ts22',imp:true,q:'What are RTL queries and which should you prefer?',
+a:`RTL provides three query variants for each selector:
+• getBy*: finds element, throws if not found or multiple found
+• queryBy*: returns null if not found (does not throw) — use to assert element is NOT present
+• findBy*: async, returns a Promise, retries until element appears or timeout — use for async content
+
+The selectors (by priority order — prefer the top ones):
+1. ByRole — best: screen.getByRole('button', {name: 'Submit'})
+2. ByLabelText — for form fields: getByLabelText('Email')
+3. ByPlaceholderText — when no label: getByPlaceholderText('Search...')
+4. ByText — for visible text: getByText('Sign in')
+5. ByDisplayValue — current form field value
+6. ByAltText — for images: getByAltText('Profile photo')
+7. ByTitle — for title attributes
+8. ByTestId — last resort: add data-testid="..." to element
+
+Always prefer ByRole or ByText over ByTestId. Test IDs are invisible to users and test your DOM structure, not user experience.`,
+followup:[
+{q:'What is the difference between getBy and queryBy?',a:`getBy throws an error when the element is not found — which is what you want when asserting an element IS present (the error message is clear). queryBy returns null silently — use it only when asserting an element is NOT present: expect(screen.queryByText('Error')).not.toBeInTheDocument(). Never use queryBy when you expect the element to be there — the null return gives you a less helpful error.`}
+]},
+{id:'ts23',q:'How do you simulate user interactions in RTL?',
+a:`Option 1: @testing-library/user-event (preferred):
+import userEvent from '@testing-library/user-event';
+const user = userEvent.setup();
+await user.click(screen.getByRole('button'));
+await user.type(screen.getByRole('textbox'), 'Hello{enter}');
+await user.selectOptions(screen.getByRole('combobox'), 'value');
+await user.clear(screen.getByRole('textbox'));
+
+userEvent simulates real browser events (mousedown, mouseup, click, focus, blur, keyboard events) in the right order. It is async — always await it.
+
+Option 2: fireEvent (simpler, less realistic):
+import { fireEvent } from '@testing-library/react';
+fireEvent.click(screen.getByRole('button'));
+fireEvent.change(input, { target: { value: 'Hello' } });
+
+fireEvent dispatches a single synthetic event. Use when you need low-level control or for events that userEvent does not simulate (drag-and-drop, custom events).
+
+Best practice: prefer userEvent for all user-action tests — it is closer to what a real user does.`},
+{id:'ts24',q:'How do you test async components in RTL?',
+a:`For components that load data asynchronously, use findBy* queries or waitFor():
+
+// Component shows "Loading..." then fetches and shows data
+test('loads and displays user', async () => {
+  render(<UserProfile userId="1" />);
+
+  // findBy* retries until element appears (default timeout: 1000ms)
+  const name = await screen.findByText('John Doe');
+  expect(name).toBeInTheDocument();
+});
+
+// waitFor: wait for an assertion to pass
+await waitFor(() => {
+  expect(screen.getByText('John Doe')).toBeInTheDocument();
+});
+
+Always mock fetch/axios so tests don\'t make real network calls:
+jest.spyOn(global, 'fetch').mockResolvedValue({
+  json: () => Promise.resolve({ name: 'John Doe' })
+} as Response);
+
+Or better: use Mock Service Worker (MSW) for realistic API mocking.`},
+{id:'ts25',q:'What is the difference between userEvent and fireEvent?',
+a:`fireEvent dispatches a single DOM event directly — fast and synchronous. It does NOT simulate the full browser event sequence. For example, fireEvent.click does not trigger focus → mousedown → mouseup → click in order.
+
+userEvent simulates the full user interaction sequence — the same events a real browser fires when a user interacts. It is async (returns Promises). It respects element state (disabled buttons are not clicked, hidden elements cannot be interacted with).
+
+Practical differences:
+• Typing: fireEvent.change(input, {target:{value:'hi'}}) sets the value at once. userEvent.type types character by character — triggering keydown/keypress/keyup for each character. This catches bugs in key-event-based logic.
+• Clicking a checkbox: fireEvent.click changes checked but fires no focus events. userEvent.click fires focus, mousedown, click, mouseup, change in order.
+
+Rule: use userEvent for all interaction tests. Use fireEvent only for edge cases userEvent cannot handle (custom low-level events, specific browser quirks in jsdom).`},
+{id:'ts26',q:'How do you test a custom React hook?',
+a:`Use renderHook from @testing-library/react:
+
+import { renderHook, act } from '@testing-library/react';
+import { useCounter } from './useCounter';
+
+test('increments counter', () => {
+  const { result } = renderHook(() => useCounter(0));
+
+  expect(result.current.count).toBe(0);
+
+  act(() => {
+    result.current.increment();
+  });
+
+  expect(result.current.count).toBe(1);
+});
+
+renderHook renders the hook in a minimal React component and exposes result.current as the hook\'s return value. Wrap state-changing calls in act() to flush all effects.
+
+For hooks that need context (useContext), pass a wrapper:
+const wrapper = ({ children }) => <ThemeProvider>{children}</ThemeProvider>;
+renderHook(() => useTheme(), { wrapper });`},
+{id:'ts27',q:'How do you mock a module in Jest?',
+a:`jest.mock() replaces an entire module with a mock at the top of the test file. It is hoisted to the top of the file automatically.
+
+// Auto-mock: replaces all exports with jest.fn()
+jest.mock('./api');
+
+// Manual mock with custom implementation:
+jest.mock('./api', () => ({
+  fetchUser: jest.fn().mockResolvedValue({ id: 1, name: 'Alice' }),
+  createUser: jest.fn().mockResolvedValue({ id: 2 }),
+}));
+
+// Partial mock: keep real implementation, mock one function
+jest.mock('./utils', () => ({
+  ...jest.requireActual('./utils'),  // keep real exports
+  formatDate: jest.fn(() => '2024-01-01'),  // mock only this one
+}));
+
+// Mock a default export:
+jest.mock('./MyComponent', () => () => <div>Mocked</div>);
+
+Always call jest.clearAllMocks() in beforeEach to reset mock state between tests. Configure globally in jest.config.js: clearMocks: true.`},
+{id:'ts28',q:'What is @testing-library/jest-dom and what matchers does it add?',
+a:`@testing-library/jest-dom extends Jest\'s expect with DOM-specific matchers. Import it in your setupTests file: import '@testing-library/jest-dom'.
+
+Key matchers:
+• toBeInTheDocument() — element exists in the DOM
+• toBeVisible() — element is visible (not hidden via CSS)
+• toBeDisabled() / toBeEnabled() — form element disabled state
+• toHaveTextContent('text') — element has this text (partial match by default)
+• toHaveValue('value') — input/select/textarea current value
+• toHaveAttribute('attr', 'value') — element has an attribute
+• toHaveFocus() — element has browser focus
+• toBeChecked() — checkbox/radio is checked
+• toHaveClass('className') — element has CSS class
+• toHaveStyle({ display: 'none' }) — computed styles
+
+These matchers produce far more readable error messages than raw DOM assertions:
+// Before: expect(el.textContent).toBe('Hello')  — generic Jest error
+// After: expect(el).toHaveTextContent('Hello') — RTL error message names the element`}
+],
+3:[
+{id:'ts31',imp:true,q:'What is TDD (Test-Driven Development) and what are its benefits?',
+a:`TDD is a development process where you write tests BEFORE writing the implementation code. The cycle: Red → Green → Refactor.
+
+1. Red: write a failing test for the new feature/function
+2. Green: write the minimum code to make the test pass
+3. Refactor: clean up the code without breaking the test
+
+Benefits:
+• Forces you to think about the interface (API, inputs, outputs) before implementation
+• You always have a test for new code — coverage is automatic
+• Smaller, more focused functions (hard-to-test code usually indicates a design problem)
+• Confidence to refactor — tests catch regressions immediately
+
+Challenges:
+• Slower initially (you write more code up front)
+• Requires discipline — easy to skip for "simple" features
+• Hard to do well for UI (use BDD/acceptance tests for UI features)
+
+Practical advice: TDD works best for business logic, algorithms, and utilities. For UI components, write tests after you have a working version and know what behaviour to assert.`,
+followup:[
+{q:'What is BDD (Behaviour-Driven Development)?',a:`BDD extends TDD — tests are written in business language (Given/When/Then) to describe expected behaviour from the user\'s perspective. Tools: Cucumber (Gherkin syntax), Jest can approximate this with descriptive describe/it names. The goal: tests serve as living documentation that non-developers can read. "Given a user is logged in, when they click Delete, then the item is removed from the list."`}
+]},
+{id:'ts32',q:'What is the difference between unit tests, integration tests, and E2E tests?',
+a:`Unit tests: test a single function or component in complete isolation. All dependencies are mocked. Fast (milliseconds), deterministic, easy to debug. The majority of your tests.
+
+Integration tests: test multiple units working together. Some mocking (usually only external services — HTTP, DB), but internal modules are real. Test that components wire together correctly.
+
+E2E (End-to-End) tests: test the complete user flow in a real browser against a real (or staging) backend. Slow, expensive, flaky (network, timing issues). Tests the full stack. Tools: Cypress, Playwright.
+
+The Testing Trophy (Kent C. Dodds — for React):
+• Unit tests: smallest slice (pure functions, hooks in isolation)
+• Integration tests: largest slice — most valuable, test components with their real children and APIs mocked at the network layer
+• E2E: a few critical user flows only
+• Static analysis (TypeScript, ESLint): catches errors before runtime
+
+RTL tests sit at the integration level by default — components with real children, only network mocked.`},
+{id:'ts33',q:'What is Mock Service Worker (MSW) and why is it better than mocking fetch directly?',
+a:`MSW intercepts network requests at the service worker level (browser) or Node.js HTTP adapter level (Jest). Instead of mocking fetch, you mock the actual HTTP requests — the same way a real browser makes them.
+
+// handlers.ts
+import { http, HttpResponse } from 'msw';
+export const handlers = [
+  http.get('/api/users', () => HttpResponse.json([{ id: 1, name: 'Alice' }])),
+  http.post('/api/users', async ({ request }) => {
+    const user = await request.json();
+    return HttpResponse.json({ ...user, id: 99 }, { status: 201 });
+  }),
+];
+
+// setupTests.ts
+import { setupServer } from 'msw/node';
+const server = setupServer(...handlers);
+beforeAll(() => server.listen());
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+Why better than jest.mock('axios'):
+• Your code runs with real fetch/axios — the mock is at the network layer
+• Same handlers work for both Jest tests and browser development
+• Tests survive switching from fetch to axios (the mock never changes)
+• Realistic: tests show what actually happens when the API returns specific data`},
+{id:'ts34',q:'How do you test a React form with validation?',
+a:`Use userEvent to interact with inputs, findBy/waitFor for async validation, and jest-dom matchers to assert error states.
+
+test('shows error when email is invalid', async () => {
+  const user = userEvent.setup();
+  render(<LoginForm />);
+
+  await user.type(screen.getByLabelText(/email/i), 'not-an-email');
+  await user.click(screen.getByRole('button', { name: /submit/i }));
+
+  expect(await screen.findByText(/invalid email/i)).toBeInTheDocument();
+});
+
+test('calls onSubmit with valid data', async () => {
+  const onSubmit = jest.fn();
+  const user = userEvent.setup();
+  render(<LoginForm onSubmit={onSubmit} />);
+
+  await user.type(screen.getByLabelText(/email/i), 'alice@example.com');
+  await user.type(screen.getByLabelText(/password/i), 'secret123');
+  await user.click(screen.getByRole('button', { name: /submit/i }));
+
+  await waitFor(() => {
+    expect(onSubmit).toHaveBeenCalledWith({ email: 'alice@example.com', password: 'secret123' });
+  });
+});`},
+{id:'ts35',q:'What are the types of test doubles (mock, stub, spy, fake, dummy)?',
+a:`Test doubles are objects that stand in for real dependencies during testing.
+
+Dummy: passed as an argument but never actually used. Fills a required parameter: const dummyLogger = {} as Logger.
+
+Stub: provides canned (predetermined) answers. Does not verify calls. Used to control the code path: mockFetch.mockResolvedValue({ status: 200, json: () => [] }).
+
+Spy: a wrapper around the real implementation that also records calls. Use jest.spyOn(obj, 'method'). The real code runs but you can assert how it was called: expect(consoleSpy).toHaveBeenCalledWith('error message').
+
+Mock: a stub that also verifies it was called correctly. In Jest, jest.fn() is both a stub (control return values) and a mock (verify calls). The term is overloaded — in Jest, 'mock' is used for all doubles.
+
+Fake: a working implementation but simplified. Example: an in-memory database instead of a real one. Used in integration tests.
+
+MSW is a fake — it provides a real-looking HTTP server but backed by handlers in memory.`},
+{id:'ts36',q:'How do you test a component that uses React Context?',
+a:`Either wrap the component in its real provider, or mock the context value.
+
+Option 1: Use the real Provider (preferred for integration tests):
+test('shows theme colour', () => {
+  render(
+    <ThemeProvider initialTheme="dark">
+      <ThemeDisplay />
+    </ThemeProvider>
+  );
+  expect(screen.getByTestId('theme-name')).toHaveTextContent('dark');
+});
+
+Option 2: Mock the context hook (use sparingly):
+jest.mock('./useTheme', () => ({ useTheme: () => ({ theme: 'dark', toggle: jest.fn() }) }));
+
+Option 3: Custom render helper (best practice for large projects):
+// test-utils.tsx
+const customRender = (ui, options) =>
+  render(ui, { wrapper: AllProviders, ...options });
+// Use in tests:
+customRender(<MyComponent />);  // providers are always present
+
+A custom render wrapper that includes all required providers (Theme, Auth, Router, Query) is the cleanest approach — no manual wrapping in every test.`},
+{id:'ts37',q:'How do you test React Router navigation in RTL?',
+a:`Wrap components in MemoryRouter (don\'t use BrowserRouter in tests — it needs a real DOM with history API).
+
+import { MemoryRouter } from 'react-router-dom';
+
+test('navigates to profile on click', async () => {
+  const user = userEvent.setup();
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/profile" element={<Profile />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  await user.click(screen.getByRole('link', { name: /profile/i }));
+  expect(screen.getByText('Your Profile')).toBeInTheDocument();
+});
+
+For testing that a navigation happened without rendering the target:
+const mockNavigate = jest.fn();
+jest.mock('react-router-dom', () => ({ ...jest.requireActual('react-router-dom'), useNavigate: () => mockNavigate }));
+// then: expect(mockNavigate).toHaveBeenCalledWith('/dashboard');`},
+{id:'ts38',q:'How do you achieve high test coverage without testing implementation details?',
+a:`Focus on behaviour, not code paths:
+1. Test what the user sees and does — inputs, outputs, visible state changes
+2. Test all significant user scenarios — happy path, error states, edge cases, loading states
+3. Use RTL queries that mirror user perception (ByRole, ByText), not internal structure
+
+For functions: test with representative inputs including boundary values, empty/null cases, and error cases. Each branch should be tested through its effect on the output, not by directly calling the branch.
+
+Coverage anti-patterns to avoid:
+• Writing tests just to increase the % (testing trivial getters)
+• Asserting implementation details (component state = 42) instead of outcomes
+• One test for all branches in one test case (hard to understand failures)
+
+Useful strategy: when you find a bug, write a test that exposes it BEFORE fixing it. This permanently prevents regressions of that specific bug and naturally grows coverage where it matters.`}
+],
+4:[
+{id:'ts41',imp:true,q:'What is Cypress and how does it differ from Jest + RTL?',
+a:`Cypress runs tests in a real browser (Chrome, Firefox, Edge) against a real (running) application. It is an E2E testing tool — tests simulate what a real user does in the browser.
+
+Key differences from Jest/RTL:
+• Real browser vs jsdom: Cypress sees what users see (actual rendering, CSS, animations)
+• Real network calls vs mocked: Cypress can test real API responses (or intercept with cy.intercept())
+• Full application vs single component: a Cypress test might sign in, navigate to a page, fill a form, and verify the database was updated
+• Slow vs fast: Cypress tests take seconds/minutes; Jest tests take milliseconds
+• Debugging: Cypress has a time-travel debugger with screenshots at each step
+
+Cypress commands:
+cy.visit('/login')
+cy.get('[data-testid="email"]').type('alice@example.com')
+cy.findByLabelText('Password').type('secret')
+cy.findByRole('button', { name: 'Sign in' }).click()
+cy.url().should('include', '/dashboard')
+cy.findByText('Welcome, Alice').should('be.visible')
+
+Use Cypress for: critical user journeys (sign up, checkout, core workflows). Keep the number small — 10-20 E2E tests for the most important flows.`,
+followup:[
+{q:'What is the difference between cy.get() and cy.findBy*()?',a:`cy.get() uses CSS selectors — it queries the DOM by class, id, or attribute. cy.findBy*() comes from @testing-library/cypress plugin and uses the same RTL queries (ByRole, ByText, ByLabel). Using RTL queries in Cypress means your E2E tests use the same query strategy as your unit tests — consistent, accessibility-driven selectors. Install with: npm install @testing-library/cypress.`}
+]},
+{id:'ts42',q:'What is the Testing Trophy vs the Testing Pyramid?',
+a:`Testing Pyramid (traditional, back-end focused):
+• Large base: Unit tests (many, fast, cheap)
+• Middle: Integration tests (fewer)
+• Small top: E2E tests (very few, slow, expensive)
+
+Testing Trophy (Kent C. Dodds — React/frontend focused):
+• Bottom (small): Static analysis — TypeScript, ESLint (cheapest, catches type errors)
+• Lower middle (small): Unit tests — isolated functions and hooks
+• Upper middle (LARGEST): Integration tests — components with real children, MSW for network
+• Top (small): E2E tests — a few critical flows
+
+For React apps, the trophy is more appropriate. Integration tests with RTL give the best ROI: they test real component behaviour, survive refactors, run fast (no real browser), and catch most real user-facing bugs. Pure unit tests are overused in React — testing a single component in complete isolation with all children mocked is usually too granular.`},
+{id:'ts43',q:'How do you test Next.js apps (pages, API routes, Server Components)?',
+a:`Jest + RTL for Client Components: same as standard React — render the component, mock data, assert DOM output. No special setup needed.
+
+Server Components: cannot be tested with RTL directly (they are async and render on the server). Strategy: test the data-fetching function separately (unit test), test the rendered output with integration/E2E tests.
+
+API Route Handlers: use node-mocks-http or just call the handler function directly:
+import { GET } from '@/app/api/users/route';
+test('returns users', async () => {
+  const response = await GET(new Request('http://localhost/api/users'));
+  const data = await response.json();
+  expect(data).toHaveLength(3);
+});
+
+Middleware: test the middleware function directly with a mock NextRequest.
+
+E2E with Playwright/Cypress: start the Next.js dev server and run real browser tests against it. next/jest provides a preset (jest.config.js: preset: 'next/jest') that configures jsdom and module transforms correctly.`},
+{id:'ts44',imp:true,q:'What is Playwright and how does it compare to Cypress?',
+a:`Playwright (Microsoft) and Cypress (Cypress.io) are both E2E testing tools but differ in approach:
+
+Multi-browser: Playwright supports Chromium, Firefox, WebKit (Safari engine) in one run. Cypress has limited Safari support.
+
+Architecture: Playwright uses CDP (Chrome DevTools Protocol) and native browser APIs — runs outside the browser. Cypress runs inside the browser (same event loop), which simplifies some scenarios but creates limitations.
+
+Parallelism: Playwright runs tests in parallel across browsers natively. Cypress requires Cypress Cloud (paid) for parallelism.
+
+Auto-wait: both auto-wait for elements. Playwright\'s auto-wait is considered more robust.
+
+Locators: Playwright uses getByRole(), getByText(), getByLabel() — same philosophy as RTL.
+
+Speed: Playwright is generally faster for multi-browser testing.
+
+Developer experience: Cypress has a better interactive UI debugger. Playwright has VS Code plugin for debugging.
+
+Recommendation: Playwright for new projects (better multi-browser, free parallelism). Cypress if the team already uses it or prefers its debugger.`},
+{id:'ts45',q:'How do you test accessibility (a11y) in React?',
+a:`jest-axe: runs axe-core accessibility rules against rendered components in Jest.
+
+import { axe, toHaveNoViolations } from 'jest-axe';
+expect.extend(toHaveNoViolations);
+
+test('has no accessibility violations', async () => {
+  const { container } = render(<LoginForm />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+What axe catches: missing alt text, insufficient colour contrast, form fields without labels, landmark regions missing, incorrect ARIA usage, keyboard navigation issues.
+
+RTL promotes accessible queries: writing tests with ByRole and ByLabel naturally forces you to build accessible components. If you cannot query an element by its role, it probably lacks proper semantic HTML or ARIA attributes.
+
+Cypress: use cypress-axe for E2E accessibility testing:
+cy.visit('/'); cy.injectAxe(); cy.checkA11y();
+
+Manual testing: also test with keyboard navigation (Tab, Enter, Escape) and screen readers (NVDA, VoiceOver) for critical flows.`},
+{id:'ts46',q:'What is visual regression testing?',
+a:`Visual regression testing takes screenshots of your UI and compares them pixel-by-pixel to baseline screenshots. If anything changed visually, the test fails — even if the DOM output is identical (the difference could be a CSS change, font loading, or a third-party script adding elements).
+
+Tools:
+• Storybook + Chromatic: render stories, compare to baseline, review diffs in CI
+• Playwright + playwright-visual: built-in screenshot comparison
+• Cypress + cypress-image-snapshot: screenshot comparison in Cypress
+
+Workflow: when you intentionally change UI, approve the new screenshot as the baseline. For unintentional changes (regressions), review the diff and investigate.
+
+Trade-offs: visual tests are flaky (font rendering differences across machines, anti-aliasing, timing). Best used for a design system component library or marketing pages where visual consistency is critical. High maintenance cost — reconsider if your team is spending significant time approving/rejecting visual diffs.`},
+{id:'ts47',q:'How do you set up a CI/CD testing pipeline?',
+a:`A typical pipeline stage order:
+1. Lint + type-check (fastest feedback, run first): npm run lint && tsc --noEmit
+2. Unit + integration tests: jest --ci --coverage
+3. Build: next build (or equivalent)
+4. E2E tests: playwright test (against preview/staging URL)
+
+GitHub Actions example for Next.js:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --ci --coverage
+      - run: npm run build
+
+Best practices:
+• --ci flag: disables interactive mode, fails on snapshot mismatches (no auto-update)
+• Cache node_modules between runs (actions/cache) for faster builds
+• Run E2E tests only on merge to main (they are slow and expensive)
+• Coverage reports to Codecov or similar for PR badges
+• Fail fast: lint → unit tests → build → E2E (stop at first failure)`},
+{id:'ts48',q:'What are testing best practices for large-scale React applications?',
+a:`File organisation: colocate tests with source files (Button.tsx + Button.test.tsx in same folder). Some teams use __tests__/ folders — either works, consistency matters.
+
+Test naming: describe what it does, not how: 'renders error state when API fails' not 'calls setError with true'.
+
+Custom render utility: create a test-utils.tsx file that wraps render() with all required providers. Import from this file instead of @testing-library/react.
+
+Factory functions: create helper functions for test data. const makeUser = (overrides) => ({ id: 1, name: 'Alice', ...overrides }). Avoids repetitive inline objects and makes intent clear.
+
+Avoid test interdependence: each test must be runnable in isolation. No shared mutable state across tests. Use beforeEach for fresh setup.
+
+Balance: write tests for things that can break (business logic, user flows, edge cases). Do not test: trivial one-liners, third-party library behaviour, TypeScript type correctness (tsc covers that).
+
+Review tests like production code: bad test code creates maintenance debt. Refactor tests when you refactor the code they test.`}
+]
+};
+
+const TIPS=[
+{title:'Basic Jest unit test',tag:'Jest',desc:'Test a pure function with matchers.',
+body:`// utils/sum.ts
+export function sum(a: number, b: number): number {
+  return a + b;
+}
+
+// utils/sum.test.ts
+import { sum } from './sum';
+
+describe('sum', () => {
+  it('adds two positive numbers', () => {
+    expect(sum(2, 3)).toBe(5);
+  });
+  it('handles negatives', () => {
+    expect(sum(-1, 1)).toBe(0);
+  });
+  it('handles floats', () => {
+    expect(sum(0.1, 0.2)).toBeCloseTo(0.3);  // avoid exact match for floats
+  });
+});`},
+{title:'Mock function — jest.fn()',tag:'Mocking',desc:'Create a mock function and assert how it was called.',
+body:`test('calls callback with correct data', () => {
+  const mockFn = jest.fn().mockReturnValue('result');
+
+  doSomething(mockFn, 'input');
+
+  expect(mockFn).toHaveBeenCalledTimes(1);
+  expect(mockFn).toHaveBeenCalledWith('input');
+  expect(mockFn).toHaveReturnedWith('result');
+
+  // Access raw call data:
+  console.log(mockFn.mock.calls);    // [[['input']]]
+  console.log(mockFn.mock.results);  // [{ type: 'return', value: 'result' }]
+
+  // Async mock:
+  const asyncMock = jest.fn().mockResolvedValue({ id: 1 });
+  await expect(asyncMock()).resolves.toEqual({ id: 1 });
+});`},
+{title:'Module mock — jest.mock()',tag:'Mocking',desc:'Replace an entire module with a mock implementation.',
+body:`// Mocking an API module
+jest.mock('./userApi', () => ({
+  fetchUser: jest.fn().mockResolvedValue({ id: 1, name: 'Alice' }),
+  deleteUser: jest.fn().mockResolvedValue({ success: true }),
+}));
+
+import { fetchUser } from './userApi';
+
+test('displays fetched user', async () => {
+  render(<UserCard userId="1" />);
+
+  expect(await screen.findByText('Alice')).toBeInTheDocument();
+  expect(fetchUser).toHaveBeenCalledWith('1');
+});
+
+// Always clear mocks between tests:
+beforeEach(() => jest.clearAllMocks());
+// Or configure globally: clearMocks: true in jest.config.js`},
+{title:'RTL — render, query, assert',tag:'RTL',desc:'The basic RTL pattern: render → query → assert.',
+body:`import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { Button } from './Button';
+
+test('renders with correct label', () => {
+  render(<Button label="Save" disabled={false} />);
+
+  const btn = screen.getByRole('button', { name: 'Save' });
+
+  expect(btn).toBeInTheDocument();
+  expect(btn).toBeEnabled();
+  expect(btn).not.toHaveClass('btn--loading');
+});
+
+test('shows as disabled when prop is true', () => {
+  render(<Button label="Save" disabled={true} />);
+
+  expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+  // Assert something is NOT present:
+  expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+});`},
+{title:'RTL — userEvent interactions',tag:'RTL',desc:'Simulate realistic user interactions with userEvent.',
+body:`import userEvent from '@testing-library/user-event';
+
+test('submits form with user input', async () => {
+  const onSubmit = jest.fn();
+  const user = userEvent.setup();
+
+  render(<SearchForm onSubmit={onSubmit} />);
+
+  const input = screen.getByRole('textbox', { name: /search/i });
+  const button = screen.getByRole('button', { name: /search/i });
+
+  await user.click(input);           // focus
+  await user.type(input, 'react');   // type character by character
+  await user.click(button);         // click submit
+
+  expect(onSubmit).toHaveBeenCalledWith({ query: 'react' });
+
+  // Clear and re-type:
+  await user.clear(input);
+  await user.type(input, 'redux{Enter}');  // {Enter} presses Enter key
+  expect(onSubmit).toHaveBeenCalledTimes(2);
+});`},
+{title:'RTL — async findBy and waitFor',tag:'RTL Async',desc:'Test components that fetch data asynchronously.',
+body:`// Mock fetch before the test
+beforeEach(() => {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: () => Promise.resolve([{ id: 1, title: 'First Post' }]),
+  } as Response);
+});
+
+test('loads and displays posts', async () => {
+  render(<PostList />);
+
+  // Loading state should show first
+  expect(screen.getByText('Loading...')).toBeInTheDocument();
+
+  // findByText retries until it appears (waits up to 1000ms by default)
+  const post = await screen.findByText('First Post');
+  expect(post).toBeInTheDocument();
+
+  // Loading state should be gone
+  expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+
+  // waitFor: wait for an arbitrary assertion to pass
+  await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/posts'));
+});`},
+{title:'RTL — testing a form',tag:'RTL Form',desc:'Full form test: type, validate, and submit.',
+body:`test('validates email format', async () => {
+  const user = userEvent.setup();
+  render(<RegisterForm />);
+
+  await user.type(screen.getByLabelText(/email/i), 'invalid');
+  await user.tab(); // move focus away to trigger blur validation
+
+  expect(await screen.findByText(/invalid email/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /register/i })).toBeDisabled();
+});
+
+test('submits valid form', async () => {
+  const onSubmit = jest.fn();
+  const user = userEvent.setup();
+  render(<RegisterForm onSubmit={onSubmit} />);
+
+  await user.type(screen.getByLabelText(/email/i), 'alice@example.com');
+  await user.type(screen.getByLabelText(/password/i), 'password123');
+  await user.click(screen.getByRole('button', { name: /register/i }));
+
+  await waitFor(() =>
+    expect(onSubmit).toHaveBeenCalledWith({
+      email: 'alice@example.com', password: 'password123',
+    })
+  );
+});`},
+{title:'Custom hook testing — renderHook',tag:'Hooks',desc:'Test a custom React hook in isolation.',
+body:`import { renderHook, act } from '@testing-library/react';
+import { useLocalStorage } from './useLocalStorage';
+
+test('stores and retrieves value', () => {
+  const { result } = renderHook(() => useLocalStorage('key', 'default'));
+
+  const [value, setValue] = result.current;
+  expect(value).toBe('default');
+
+  act(() => setValue('updated'));
+
+  expect(result.current[0]).toBe('updated');
+  expect(localStorage.getItem('key')).toBe('"updated"');
+});
+
+test('with context provider', () => {
+  const wrapper = ({ children }) => (
+    <AuthProvider><Router>{children}</Router></AuthProvider>
+  );
+  const { result } = renderHook(() => useAuthUser(), { wrapper });
+  expect(result.current.user).toBeNull();
+});`},
+{title:'MSW — mock API requests',tag:'MSW',desc:'Intercept network requests with Mock Service Worker.',
+body:`// src/mocks/handlers.ts
+import { http, HttpResponse } from 'msw';
+export const handlers = [
+  http.get('/api/posts', () => HttpResponse.json([
+    { id: 1, title: 'First Post' },
+  ])),
+  http.post('/api/posts', async ({ request }) => {
+    const post = await request.json();
+    return HttpResponse.json({ id: 2, ...post }, { status: 201 });
+  }),
+];
+
+// src/setupTests.ts
+import { setupServer } from 'msw/node';
+import { handlers } from './mocks/handlers';
+const server = setupServer(...handlers);
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+// Override handler for a specific test:
+server.use(http.get('/api/posts', () => HttpResponse.json([], { status: 500 })));`},
+{title:'Testing React Context',tag:'Context',desc:'Custom render wrapper to provide context in all tests.',
+body:`// test-utils.tsx
+import { render, RenderOptions } from '@testing-library/react';
+import { ReactElement } from 'react';
+
+function AllProviders({ children }) {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <MemoryRouter>
+          {children}
+        </MemoryRouter>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
+
+function customRender(ui: ReactElement, options?: RenderOptions) {
+  return render(ui, { wrapper: AllProviders, ...options });
+}
+
+// Re-export everything
+export * from '@testing-library/react';
+export { customRender as render };
+
+// In tests — import from test-utils, not @testing-library/react:
+import { render, screen } from '../test-utils';
+test('shows user name', () => {
+  render(<NavBar />);  // automatically has all providers
+  expect(screen.getByText('Alice')).toBeInTheDocument();
+});`},
+{title:'Snapshot test',tag:'Snapshot',desc:'Capture and compare component output over time.',
+body:`import { render } from '@testing-library/react';
+
+test('Button renders correctly', () => {
+  const { container } = render(<Button variant="primary" label="Click me" />);
+  expect(container.firstChild).toMatchSnapshot();
+});
+
+// First run creates: __snapshots__/Button.test.tsx.snap
+// Subsequent runs compare against saved snapshot
+// Intentional UI change? Run:
+//   jest --updateSnapshot  (or: jest -u)
+
+// Inline snapshot (for small components — stored in the test file itself):
+test('renders badge', () => {
+  const { container } = render(<Badge count={5} />);
+  expect(container.firstChild).toMatchInlineSnapshot(\`
+    <span class="badge">
+      5
+    </span>
+  \`);
+});`},
+{title:'Cypress E2E test',tag:'Cypress',desc:'Full user flow test in a real browser.',
+body:`// cypress/e2e/auth.cy.ts
+describe('Authentication', () => {
+  beforeEach(() => {
+    cy.visit('/login');
+  });
+
+  it('signs in with valid credentials', () => {
+    // Using @testing-library/cypress for accessible queries:
+    cy.findByLabelText(/email/i).type('alice@example.com');
+    cy.findByLabelText(/password/i).type('password123');
+    cy.findByRole('button', { name: /sign in/i }).click();
+
+    cy.url().should('include', '/dashboard');
+    cy.findByText('Welcome, Alice').should('be.visible');
+  });
+
+  it('shows error on wrong password', () => {
+    cy.findByLabelText(/email/i).type('alice@example.com');
+    cy.findByLabelText(/password/i).type('wrongpassword');
+    cy.findByRole('button', { name: /sign in/i }).click();
+
+    cy.findByText(/invalid credentials/i).should('be.visible');
+    cy.url().should('include', '/login');
+  });
+});`}
+];
+
+const TRICKY=[
+{q:'What is wrong with testing implementation details?',
+a:`Testing implementation details means writing tests that rely on how the code works internally — not what the user experiences. Examples: checking component state values directly, asserting specific function names were called, testing that a prop is passed down three levels.
+
+The problem: when you refactor the implementation without changing the user-facing behaviour, the tests break. This creates a false negative — the code is correct, but the test fails. These tests create maintenance burden without increasing confidence.
+
+The fix: test the effect on the DOM or output, not the internal mechanics. Instead of "state.isOpen === true", test: expect(screen.getByRole('dialog')).toBeVisible(). Instead of "setItems was called with [1,2,3]", test that the list renders three items.
+
+Kent C. Dodds coined the term: "The more your tests resemble the way your software is used, the more confidence they can give you."`},
+{q:'Why does the act() warning appear in tests?',
+a:`The act() warning: "Warning: An update to Component inside a test was not wrapped in act(...)". It appears when state updates happen AFTER the test has finished asserting — the component re-renders but the test is already done.
+
+Causes: an async operation (fetch, setTimeout, state update) resolves after your await/assertions are complete, leaving a dangling React update.
+
+Fix: await all async operations before asserting. The simplest fix for most cases: use findBy* queries or waitFor() — they internally wrap updates in act() automatically.
+
+// Instead of:
+render(<AsyncComponent />);
+expect(something).toBeTruthy(); // ← triggers act() warning
+// Do:
+render(<AsyncComponent />);
+await screen.findByText('loaded text'); // waits for async updates
+expect(something).toBeTruthy(); // safe to assert now
+
+If you see it in event handler tests: await user.click() (from userEvent) wraps in act internally — the warning usually means you are using fireEvent for async operations instead.`},
+{q:'When should you use queryBy vs getBy vs findBy?',
+a:`getBy*: use when you EXPECT the element to be present. Throws immediately if not found — fast failure with a clear error message. This is the default choice for asserting something IS visible.
+
+queryBy*: use ONLY when asserting an element is NOT present. Returns null instead of throwing — allows: expect(screen.queryByText('Error')).not.toBeInTheDocument(). Never use queryBy when you expect the element to be there — the returned null just gives you a confusing "Cannot read property of null" error.
+
+findBy*: use when the element appears ASYNCHRONOUSLY. Returns a Promise that retries the query at intervals until the element appears or times out (default 1000ms). Always await it.
+
+The common mistake: using findBy for everything to avoid thinking about sync vs async. This slows tests unnecessarily — use getBy for synchronous content and only use findBy when the content is genuinely async.`},
+{q:'What is the difference between mockReturnValue and mockImplementation?',
+a:`mockReturnValue(value): the mock always returns this exact value, regardless of arguments. Simple and declarative.
+mockFn.mockReturnValue(42); // always returns 42
+
+mockReturnValueOnce(value): returns the value only on the next call, then falls back to default.
+mockFn.mockReturnValueOnce('first').mockReturnValueOnce('second');
+
+mockImplementation(fn): provides a custom function that runs when the mock is called. Use when: the return value depends on the arguments, you need side effects, or you need to simulate an async operation.
+mockFn.mockImplementation((x, y) => x + y);
+asyncMockFn.mockImplementation(async (id) => ({ id, name: 'User ' + id }));
+
+For async mocks: mockResolvedValue(data) is shorthand for mockImplementation(() => Promise.resolve(data)). Similarly, mockRejectedValue(error) for rejections.`},
+{q:'What causes hydration mismatch errors in tests (and in production)?',
+a:`Hydration errors (Warning: Text content does not match. Server: "X" Client: "Y") happen when the HTML generated during SSR (server rendering) does not match what React renders on the client.
+
+In tests (with RTL): less common since RTL uses jsdom (not real server rendering), but can happen when: a component reads window/document during render (server has no window), a component uses Math.random() or Date.now() (different values server vs client), or conditional rendering based on navigator/screen properties.
+
+In production Next.js: common causes are: 1) rendering browser-only APIs during SSR (wrap in if (typeof window !== "undefined")), 2) Date.now() in render (use suppressHydrationWarning on the element for things like timestamps), 3) third-party scripts modifying the DOM before React hydrates, 4) invalid HTML nesting (<p> inside <p>).
+
+Fix: for browser-only components in Next.js, use next/dynamic with ssr: false to skip server rendering entirely.`},
+{q:'What happens if you do not reset mocks between tests?',
+a:`Mock state from one test bleeds into the next. This creates test interdependency — tests pass or fail depending on the order they run. Jest runs tests in a file sequentially but in a random order across files in parallel mode.
+
+Specific problems:
+• mockReturnValue from test 1 is still active in test 2 — test 2 gets unexpected return values
+• toHaveBeenCalledTimes(1) fails in test 2 because the mock was already called in test 1
+• Spies accumulate call records across tests
+
+Solutions:
+1. jest.clearAllMocks(): resets call history and return values but preserves implementations. Use in beforeEach.
+2. jest.resetAllMocks(): clears history AND removes mockReturnValue/mockImplementation. More thorough.
+3. jest.restoreAllMocks(): restores jest.spyOn mocks to original implementation. Use when you use spyOn extensively.
+4. Configure globally in jest.config.js: clearMocks: true, resetMocks: false, restoreMocks: false — most teams set clearMocks: true.`}
+];
+
+const DONE_KEY='testing_prep_done';
+const BK_KEY='testing_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Level 1 — Jest Basics',2:'⚙️ Level 2 — React Testing Library',3:'🔥 Level 3 — Advanced Testing',4:'🏆 Level 4 — E2E & Architecture'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-block">${escHtml(t.body)}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Code Examples</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Testing progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

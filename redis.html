@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Redis Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f2;--sb:#881337;--acc:#f43f5e;--txt:#881337;--card:#fff;--brd:#fecdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#fff1f2;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.tip-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;white-space:pre}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🔴 Redis</h1>
+  <div class="sub">Caching · Pub/Sub · Sessions · Rate Limiting</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Level 1 — Fundamentals</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Level 2 — Data Structures</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Level 3 — Advanced Features</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Level 4 — Production</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">💻 Code Examples</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tricky Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'rd11',imp:true,q:'What is Redis and what problems does it solve?',
+a:`Redis (Remote Dictionary Server) is an in-memory data store that works as a cache, message broker, and database. It stores data in RAM — operations are sub-millisecond (typically <1ms vs 5-50ms for a traditional DB query).
+
+Core problems it solves:
+• Speed: cache expensive DB queries or computed results in memory — repeat reads are instant
+• Session storage: stateless app servers share session data via Redis (necessary for horizontally scaled apps)
+• Rate limiting: atomic increment operations make Redis ideal for counting requests per time window
+• Real-time features: Pub/Sub for messaging, Streams for event logging
+• Queues and jobs: Lists as lightweight job queues
+
+Redis is not a replacement for a relational or document database — it complements it. Data in Redis is typically derived (cached) or ephemeral (sessions). The authoritative copy stays in your primary DB.`,
+followup:[
+{q:'What is the difference between Redis and Memcached?',a:`Both are in-memory key-value stores. Redis advantages: richer data types (Lists, Sets, Sorted Sets, Hashes, Streams), persistence (can survive restarts), pub/sub messaging, Lua scripting, atomic transactions, cluster mode. Memcached: simpler (only strings), multi-threaded (can use multiple CPUs better), slightly lower overhead for pure string caching. Choose Redis almost always — it does everything Memcached does plus much more. Memcached is only worth considering when multi-core string caching is the sole requirement.`}
+]},
+{id:'rd12',q:'What are Redis\'s core data types?',
+a:`String: the basic type. Can hold text, integers, floats, or binary data (images, serialised JSON). Max 512 MB per value. Most cache use cases use strings.
+
+List: ordered list of strings. Push/pop from both ends (LPUSH, RPUSH, LPOP, RPOP). Use for: queues, activity feeds, recent items.
+
+Hash: map of field-value pairs. Like a JSON object. HSET, HGET, HMSET. Use for: representing objects (user profiles, product data) without serialising to JSON.
+
+Set: unordered collection of unique strings. SADD, SMEMBERS, SISMEMBER. Set operations (SUNION, SINTER, SDIFF). Use for: tags, unique visitors, following/follower relationships.
+
+Sorted Set (ZSET): like a Set but each member has a score (float). Automatically ordered by score. ZADD, ZRANGE, ZRANK. Use for: leaderboards, priority queues, time-series data.
+
+Bitmap, HyperLogLog, Streams: specialised types (covered in L2).`},
+{id:'rd13',q:'How do SET, GET, DEL, EXISTS, and EXPIRE work?',
+a:`SET key value: stores a string value. Options: SET key value EX 60 (expire in 60 seconds), SET key value NX (only set if key does not exist), SET key value XX (only set if key exists).
+
+GET key: retrieves the value. Returns nil if key does not exist.
+
+DEL key [key...]: deletes one or more keys. Returns the count of deleted keys.
+
+EXISTS key: returns 1 if key exists, 0 if not. Can check multiple keys: EXISTS k1 k2 → returns count of existing.
+
+EXPIRE key seconds: sets a TTL (time-to-live). After the TTL expires, Redis automatically deletes the key. PEXPIRE sets TTL in milliseconds.
+
+TTL key: returns remaining time-to-live in seconds (-1 = no expiry, -2 = key does not exist).
+
+PERSIST key: removes the expiry from a key (makes it permanent).`,
+followup:[
+{q:'What is GETSET and GETDEL?',a:`GETSET key newValue: atomically returns the old value AND sets the new value in one operation. Useful for swap patterns. Deprecated in Redis 6.2 — use GETDEL or SET key value GET instead. GETDEL key: returns the value then deletes the key — atomic get-and-delete, useful for one-time tokens or processing queues where you want to claim a value and remove it simultaneously.`}
+]},
+{id:'rd14',q:'What is Redis key expiration (TTL) and how does it work internally?',
+a:`Redis manages expiry lazily (passive) + actively (periodic). Lazy expiry: when you GET a key, Redis checks if it is expired and deletes it on access if so. Active expiry: every 100ms, Redis randomly samples 20 keys with TTLs and deletes expired ones. This keeps memory clean without scanning all keys continuously.
+
+TTL is set in seconds (EXPIRE) or milliseconds (PEXPIRE). To set a key with TTL atomically: SET key value EX 300 (single command, no race condition).
+
+Precision: Redis TTL resolution is 1 millisecond internally. PTTL key returns the remaining milliseconds.
+
+Practical rules:
+• Always set a TTL on cached data — unbounded cache fills memory
+• Add slight randomness to TTL to prevent cache stampedes: 300 + Math.random()*30
+• Use EXPIREAT/PEXPIREAT to expire at a specific Unix timestamp (absolute expiry)`},
+{id:'rd15',q:'What is Redis persistence — RDB vs AOF?',
+a:`By default, Redis is in-memory only. Persistence lets it survive restarts.
+
+RDB (Redis Database Snapshot): periodically takes a snapshot of all data and writes it to disk as a binary .rdb file. Fast to restore (single file), compact, good for backups. Con: data between snapshots is lost on crash. Configure: save 60 1 (every 60 seconds if 1 key changed).
+
+AOF (Append Only File): logs every write operation to a file. On restart, Redis replays the AOF to restore state. Con: larger file, slower restore for huge datasets. Rewrite: Redis can compact the AOF periodically (BGREWRITEAOF). Configure: appendfsync everysec (flush to disk every second — good balance of safety and performance).
+
+Recommended production setup: use both — AOF for durability (minimal data loss), RDB for fast recovery and backups.
+
+No persistence mode (default in many cloud providers): fastest, no disk I/O. Fine if Redis is a pure cache (data in primary DB, Redis is a speed layer).`},
+{id:'rd16',q:'How is Redis different from a traditional relational database?',
+a:`Speed: Redis is in-memory — microsecond to millisecond latency. RDBMS is disk-based — 5-100ms typical.
+
+Data model: Redis stores key-value pairs with typed values (strings, lists, sets, etc.). RDBMS stores structured tables with rows, columns, relationships, and enforces a schema.
+
+Querying: Redis has no query language like SQL. Access is by key. Limited search capability (unless using RedisSearch module). RDBMS supports complex JOIN, WHERE, aggregate queries.
+
+Transactions: Redis transactions (MULTI/EXEC) are simpler — all commands queue and execute atomically, but no rollback on logic errors. RDBMS has full ACID transactions with rollback.
+
+Persistence: Redis is primarily in-memory with optional persistence. RDBMS is disk-primary with memory caching.
+
+Use together: RDBMS as the authoritative data store, Redis as the speed layer in front of it.`},
+{id:'rd17',q:'What makes Redis operations atomic?',
+a:`Every single Redis command is atomic — it executes completely without interruption. Redis is single-threaded for command processing, so commands never run concurrently. This eliminates the read-modify-write race conditions common in multi-threaded systems.
+
+INCR key: atomically increments a counter. The read + increment + write is one operation — impossible for two clients to both read the same value and both increment it. This is why INCR is perfect for counters, rate limiters, and ID generators.
+
+For multi-step atomicity: MULTI/EXEC transaction (all queued commands execute atomically as a block) or Lua scripts (entire script runs atomically, no other command can interrupt).
+
+Important: "atomic" here means indivisible — not that Redis never fails. If Redis crashes mid-write, partial data can be left (AOF mitigates this). Redis\'s atomicity guarantee is against concurrent access, not against hardware failures.`},
+{id:'rd18',q:'What are the main Redis use cases in a Node.js application?',
+a:`1. Caching: cache DB query results, API responses, computed data. Reduce database load by 90%+ for read-heavy apps.
+
+2. Session store: express-session with connect-redis stores user sessions in Redis. All app server instances share the same session store.
+
+3. Rate limiting: use INCR + EXPIRE to count requests per IP per time window. Atomic increment makes this race-condition-free.
+
+4. Job queues: BullMQ (popular Node.js library) uses Redis Lists and Sorted Sets as a job queue. Supports retries, delays, priorities, concurrency.
+
+5. Real-time features: Pub/Sub for broadcasting events (chat, live notifications). Streams for event sourcing / activity feeds.
+
+6. Leaderboards and rankings: Sorted Sets are perfect — ZADD updates scores, ZREVRANGE returns top N, ZRANK gets a user\'s position instantly.
+
+7. Distributed locks: implement mutex locks across multiple server instances using SET key value NX EX ttl.`}
+],
+2:[
+{id:'rd21',imp:true,q:'How do Lists work in Redis and when do you use them?',
+a:`A List is an ordered sequence of strings. It is a doubly linked list under the hood — O(1) push/pop from either end, O(n) for middle access.
+
+Commands:
+• LPUSH key v1 v2 — prepend to left (stack/queue head)
+• RPUSH key v1 v2 — append to right (queue tail)
+• LPOP key — remove and return leftmost element
+• RPOP key — remove and return rightmost element
+• LRANGE key 0 -1 — get all elements (0 to end)
+• LLEN key — length of list
+• LINDEX key 0 — get element at index (0-based)
+
+Queue pattern: RPUSH to enqueue, LPOP to dequeue (FIFO).
+Stack pattern: LPUSH to push, LPOP to pop (LIFO).
+
+BRPOP key timeout: blocking pop — waits until an element is available. Used for job workers that block waiting for new tasks instead of polling.
+
+Capped list: LTRIM key 0 99 — keep only last 100 elements. Run after each RPUSH to maintain a fixed-size recent activity feed.`,
+followup:[
+{q:'What is LMOVE and why is it safer than LPOP + RPUSH?',a:`LMOVE source destination LEFT/RIGHT LEFT/RIGHT: atomically moves an element from one list to another. Use for reliable queues: a worker pops from the main queue and atomically pushes to a processing queue in one operation. If the worker crashes, the item is still in the processing queue — a cleanup job can requeue it. LPOP + RPUSH is two separate commands — a crash between them loses the job.`}
+]},
+{id:'rd22',q:'How do Hashes work in Redis?',
+a:`A Hash stores field-value pairs — like a dictionary or JSON object — all under one key. More memory-efficient than storing each field as a separate string key.
+
+Commands:
+• HSET user:1 name "Alice" age "30" — set multiple fields
+• HGET user:1 name — get one field
+• HMGET user:1 name age — get multiple fields
+• HGETALL user:1 — get all fields and values
+• HDEL user:1 age — delete a field
+• HEXISTS user:1 email — check if field exists
+• HINCRBY user:1 loginCount 1 — atomically increment a numeric field
+• HKEYS user:1 — list all field names
+• HLEN user:1 — number of fields
+
+Use for: user profiles, product metadata, configuration objects, session data with individual field access patterns.
+
+Memory note: Redis internally uses a compact ziplist representation for small hashes (< 128 fields, values < 64 bytes). Very memory-efficient for small objects.`},
+{id:'rd23',q:'How do Sets work in Redis?',
+a:`A Set stores unique unordered strings. Adding a duplicate is a no-op. O(1) add, remove, and membership check.
+
+Commands:
+• SADD tags "redis" "cache" "nosql" — add members
+• SMEMBERS tags — get all members
+• SISMEMBER tags "redis" — check membership → 1 or 0
+• SMISMEMBER tags "redis" "mysql" — check multiple members
+• SCARD tags — count of members
+• SREM tags "nosql" — remove member
+• SUNION set1 set2 — union of two sets
+• SINTER set1 set2 — intersection
+• SDIFF set1 set2 — members in set1 not in set2
+• SPOP tags — remove and return a random member
+• SRANDMEMBER tags 3 — get 3 random members (no remove)
+
+Use cases: unique visitors per day (SADD visits:2024-01-01 userId), user tags/interests, following/follower relationships (SINTER user:1:following user:2:following = mutual friends), shuffle features (SPOP for random element selection).`},
+{id:'rd24',imp:true,q:'How do Sorted Sets (ZSETs) work and what are they used for?',
+a:`A Sorted Set stores unique members, each with a floating-point score. Members are automatically kept sorted by score. O(log n) add and remove, O(log n + m) range queries.
+
+Commands:
+• ZADD leaderboard 1500 "alice" 2300 "bob" — add with scores
+• ZRANGE leaderboard 0 -1 WITHSCORES — all members, lowest to highest
+• ZREVRANGE leaderboard 0 9 — top 10 (highest scores first)
+• ZRANK leaderboard "alice" — 0-indexed rank (lowest = 0)
+• ZREVRANK leaderboard "bob" — rank from highest
+• ZSCORE leaderboard "alice" — get current score
+• ZINCRBY leaderboard 100 "alice" — atomically add 100 to alice\'s score
+• ZRANGEBYSCORE leaderboard 1000 2000 — members with score in range
+• ZCOUNT leaderboard 1000 2000 — count in score range
+
+Use cases: leaderboards (ZINCRBY on game events, ZREVRANGE for top N), priority queues (score = priority), rate limiting (score = timestamp, ZRANGEBYSCORE to count recent requests), delayed jobs (score = execute_at timestamp).`,
+followup:[
+{q:'How do you implement pagination on a sorted set?',a:`Use ZREVRANGE key start stop — it uses 0-based index. For page 1 (10 items): ZREVRANGE key 0 9. Page 2: ZREVRANGE key 10 19. For cursor-based pagination (more efficient for large sets): use ZSCAN for iteration, or ZRANGEBYSCORE with LIMIT offset count combined with the last seen score as the range boundary.`}
+]},
+{id:'rd25',q:'What are Bitmaps and HyperLogLog in Redis?',
+a:`Bitmaps: Redis strings can be treated as arrays of bits. Use for compact boolean tracking at scale.
+SETBIT user:logins:2024-01-01 userId 1 — mark user as logged in today
+GETBIT user:logins:2024-01-01 userId — check if logged in
+BITCOUNT user:logins:2024-01-01 — count of logged-in users
+
+1 bit per user: tracking 10 million daily active users costs only ~1.2 MB. Vastly more compact than a Set.
+BITOP AND/OR/XOR can compare bitmaps (find users active on multiple days).
+
+HyperLogLog: probabilistic data structure for counting unique values. Uses constant memory (~12 KB) regardless of cardinality.
+PFADD visitors "user1" "user2" "user1" — add values
+PFCOUNT visitors — returns approximate unique count (0.81% standard error)
+
+Use for: unique visitor counting when approximate is acceptable and memory is constrained. Perfect for analytics ("~2.4 million unique visitors this month") where exact precision is not required.`},
+{id:'rd26',q:'How do you implement caching patterns with Redis?',
+a:`Cache-Aside (Lazy Loading): app checks Redis first, falls back to DB on miss, writes to cache.
+const cached = await redis.get('user:' + id);
+if (cached) return JSON.parse(cached);
+const user = await db.findUser(id);
+await redis.setex('user:' + id, 300, JSON.stringify(user));
+return user;
+
+Write-Through: on every DB write, also write to cache. Cache is always fresh. Con: writes are slower (two writes), and cache may hold data never read.
+
+Write-Behind (Write-Back): write to cache first, DB write is async. Faster writes. Con: data loss risk if cache fails before DB write.
+
+Cache Invalidation: when source data changes, DELETE the cache key. Next read will re-populate from DB.
+
+Cache Stampede prevention: when cache expires under heavy load, thousands of requests hit DB simultaneously. Solutions: (1) add jitter to TTL, (2) use Redis lock — only one request rebuilds the cache, others wait, (3) use stale-while-revalidate (serve stale data while one request refreshes it).`},
+{id:'rd27',q:'What are Redis Streams and when would you use them?',
+a:`Streams are an append-only log data structure — like a log file or Kafka topic, but in Redis. Each entry has a unique auto-generated ID (timestamp-sequence) and a set of field-value pairs.
+
+XADD stream * event "user_signup" userId "123" — append entry (* = auto ID)
+XREAD COUNT 10 STREAMS stream 0-0 — read entries from start
+XRANGE stream - + — read all entries
+XLEN stream — number of entries
+
+Consumer groups: multiple workers read from the same stream, each getting a unique message. If a worker fails, unacknowledged messages can be re-delivered.
+XGROUP CREATE mystream workers $ — create group
+XREADGROUP GROUP workers worker1 COUNT 10 STREAMS mystream > — read as worker1
+XACK mystream workers messageId — acknowledge processed
+
+Use cases: event sourcing, activity feed (append events, replay history), real-time analytics pipeline, audit logs, job queues with delivery guarantees. Use Streams over Pub/Sub when: you need message persistence, replay capability, or at-least-once delivery.`},
+{id:'rd28',q:'What are common Redis caching strategies in a production API?',
+a:`Object caching: serialize DB records to JSON strings with a TTL matching the data\'s change frequency. User data: 5 minutes. Product catalogue: 1 hour. Config data: 1 day.
+
+Query result caching: cache the result of expensive DB queries. Key = hash of query parameters. Invalidate when underlying data changes.
+
+Fragment caching: cache expensive computed sections (paginated lists, search results, aggregated stats) rather than raw DB records.
+
+Full-page caching: cache the entire API response for frequently requested, rarely changing endpoints (public product pages, blog posts). CDN layer is better for this.
+
+Key design: include all relevant parameters in the key. user:1:profile, search:react:page:1:limit:20. Use consistent separators.
+
+Namespace + version: prefix all keys with app:v2: — allows flushing a logical group without touching others. Increment version to bust all caches instantly.
+
+Memory budget: Redis maxmemory + eviction policy (allkeys-lru most common). Set a memory limit and let Redis evict old data automatically.`}
+],
+3:[
+{id:'rd31',imp:true,q:'What is Redis Pub/Sub and how does it work?',
+a:`Pub/Sub is a messaging pattern where publishers send messages to channels without knowing who is subscribed. Subscribers receive messages in real time.
+
+SUBSCRIBE news:sports — subscribe to a channel (blocks, waits for messages)
+PUBLISH news:sports "Team A wins!" — send a message to all subscribers
+UNSUBSCRIBE news:sports — stop listening
+
+PSUBSCRIBE news:* — pattern subscribe (all channels matching glob)
+
+Key characteristics:
+• Fire-and-forget: if no subscribers are listening when PUBLISH fires, the message is lost
+• No persistence: messages are not stored in Redis — subscriber must be connected when the message is published
+• Real-time only: cannot replay missed messages (use Streams for that)
+
+Node.js: requires a separate Redis connection for subscribe — a subscribing connection cannot send regular commands.
+
+Use cases: real-time notifications (chat messages, live updates), broadcasting events between microservices, invalidating caches across multiple server instances (publish "user:1 changed", all instances delete that key).`,
+followup:[
+{q:'What is the difference between Pub/Sub and Streams for messaging?',a:`Pub/Sub: fire-and-forget, no history, no persistence, no consumer groups. If the subscriber is offline, messages are lost. Streams: persistent append-only log, messages stored indefinitely, consumer groups with acknowledgement, replay from any point. Use Pub/Sub for ephemeral real-time events where losing a message is acceptable (live chat, live score updates). Use Streams for event sourcing, audit logs, job queues, or any scenario requiring message delivery guarantees.`}
+]},
+{id:'rd32',q:'What are Redis Transactions (MULTI/EXEC) and how do they work?',
+a:`MULTI marks the start of a transaction. All commands after MULTI are queued, not executed. EXEC runs all queued commands atomically as a block. DISCARD cancels the queued transaction.
+
+MULTI
+SET counter 0
+INCR counter
+SET lastUpdated "2024-01-01"
+EXEC  → returns array of results
+
+Atomicity: all queued commands execute together — no other client can interleave commands between them. If Redis crashes mid-EXEC, AOF ensures partial writes are replayed consistently.
+
+Important limitation: Redis transactions do NOT roll back on logic errors. If one command errors, the others still execute. MULTI/EXEC is for isolation (no interleaving), not for ACID rollback.
+
+WATCH key: optimistic locking. Watch a key before MULTI. If the key is modified by another client between WATCH and EXEC, EXEC returns nil (transaction aborted). Your code retries.
+WATCH balance; MULTI; DECRBY balance amount; EXEC → aborts if balance was changed by someone else.`},
+{id:'rd33',q:'What is Redis pipelining and when does it help?',
+a:`Normally, each Redis command is a round-trip: send command → wait for response → send next command. With N commands, that is N network round-trips.
+
+Pipelining sends multiple commands to Redis in a single batch without waiting for each response. Redis queues all commands and sends all responses back at once.
+
+// Without pipeline: 1000 round-trips
+for (let id of ids) await redis.get('user:' + id);
+
+// With pipeline: 1 round-trip
+const pipeline = redis.pipeline();
+for (let id of ids) pipeline.get('user:' + id);
+const results = await pipeline.exec();
+
+When to use: bulk reads, bulk writes, initialising data, importing large datasets.
+
+NOT for atomic operations: pipeline is not a transaction — commands still execute in order on the server, but other clients can interleave between them. Use MULTI/EXEC for atomicity.
+
+Performance: can reduce latency by 90%+ for bulk operations. Network latency is the bottleneck, not Redis processing speed.`},
+{id:'rd34',imp:true,q:'How do you implement a rate limiter with Redis?',
+a:`Fixed Window (simplest):
+async function isAllowed(userId, limit = 100, windowSec = 60) {
+  const key = \`ratelimit:\${userId}:\${Math.floor(Date.now()/1000/windowSec)}\`;
+  const count = await redis.incr(key);
+  if (count === 1) await redis.expire(key, windowSec);
+  return count <= limit;
+}
+
+Flaw: burst at window boundary — 100 requests at 11:59 + 100 at 12:00 = 200 in 2 seconds.
+
+Sliding Window Log (using Sorted Sets):
+async function isAllowed(userId, limit = 100, windowMs = 60000) {
+  const key = \`rl:\${userId}\`;
+  const now = Date.now();
+  const windowStart = now - windowMs;
+  await redis.zremrangebyscore(key, 0, windowStart);  // remove old requests
+  const count = await redis.zcard(key);
+  if (count >= limit) return false;
+  await redis.zadd(key, now, \`\${now}-\${Math.random()}\`);
+  await redis.pexpire(key, windowMs);
+  return true;
+}
+
+Token Bucket: use INCR for tokens consumed, refill on a schedule. BullMQ handles rate limiting with this pattern.
+
+For distributed rate limiting across multiple servers: Redis ensures all instances share the same counter — impossible with in-process counters.`,
+followup:[
+{q:'How do you implement a rate limiter as Express middleware?',a:`const rateLimit = async (req, res, next) => { const userId = req.user?.id ?? req.ip; const allowed = await isAllowed(userId); if (!allowed) return res.status(429).json({ error: 'Too many requests' }); next(); }; Apply globally: app.use(rateLimit) or to specific routes: app.post('/api/sms', rateLimit, sendSmsController). Add Retry-After header for better UX: res.set('Retry-After', '60').`}
+]},
+{id:'rd35',q:'How do you implement session management with Redis?',
+a:`Use Redis as the session store — all app server instances can share sessions, enabling horizontal scaling.
+
+Node.js with Express:
+import session from 'express-session';
+import RedisStore from 'connect-redis';
+import { createClient } from 'redis';
+
+const redis = createClient({ url: process.env.REDIS_URL });
+await redis.connect();
+
+app.use(session({
+  store: new RedisStore({ client: redis }),
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: true, httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 }
+}));
+
+Each session is stored in Redis as a hash under a key like sess:{sessionId}. The session ID is sent to the client as a cookie. On each request, Express reads the session from Redis.
+
+Session TTL: set rolling: true to extend the TTL on each request (keeps active users logged in). Set a reasonable maxAge — idle sessions expire automatically.`},
+{id:'rd36',q:'How do you implement a distributed lock with Redis?',
+a:`A distributed lock prevents multiple server instances from performing the same operation simultaneously (double payment processing, duplicate email sending, concurrent stock deduction).
+
+SET lock:resource:1 uniqueId NX EX 30
+
+NX: only set if Not eXists — atomic "try to acquire lock"
+EX 30: auto-release after 30 seconds (prevents deadlock if process crashes)
+uniqueId: UUID unique per lock holder — prevents releasing someone else\'s lock
+
+Acquire and release:
+const lockId = crypto.randomUUID();
+const acquired = await redis.set(\`lock:\${resource}\`, lockId, { NX: true, EX: 30 });
+if (!acquired) throw new Error('Resource is locked');
+
+try {
+  await doProtectedWork();
+} finally {
+  // Only release if WE hold the lock (Lua script for atomicity):
+  await redis.eval(
+    "if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end",
+    1, \`lock:\${resource}\`, lockId
+  );
+}
+
+For production: use the Redlock algorithm (official Redis distributed lock algorithm) via the redlock npm package — handles failures and multiple Redis instances.`},
+{id:'rd37',q:'What is Lua scripting in Redis and why use it?',
+a:`Lua scripts execute on the Redis server atomically — the entire script runs without interruption from other commands. Use when you need multi-step operations to be atomic and MULTI/EXEC is not expressive enough.
+
+EVAL script numkeys [key...] [arg...]: execute a Lua script.
+
+Example — atomic rate limit check-and-increment:
+local current = tonumber(redis.call("GET", KEYS[1])) or 0
+if current >= tonumber(ARGV[1]) then
+  return 0  -- rate limit exceeded
+end
+redis.call("INCR", KEYS[1])
+redis.call("EXPIRE", KEYS[1], ARGV[2])
+return 1  -- allowed
+
+This check + increment + expire runs as one atomic operation. Using three separate commands would have race conditions between them.
+
+EVALSHA: upload the script once (SCRIPT LOAD) and call by its SHA hash in production — avoids sending the script text on every call. Scripts are cached by their SHA on the server.
+
+Performance: Lua scripts run in the Redis event loop — keep them short (<1ms). Long scripts block all other Redis operations.`},
+{id:'rd38',q:'What are Redis keyspace notifications?',
+a:`Redis can publish notifications when keys are modified, expired, deleted, or accessed. Subscribe to these events with a Pub/Sub pattern to react to Redis events in real time.
+
+Enable in redis.conf: notify-keyspace-events KEA (K=keyspace, E=keyevent, A=all events). Or at runtime: CONFIG SET notify-keyspace-events KEA.
+
+Event channels:
+• __keyspace@0__:mykey — events for specific key mykey
+• __keyevent@0__:expired — all expired key events
+• __keyevent@0__:set — all SET command events
+
+Use cases:
+• Cache invalidation: listen for expired events, rebuild cache proactively
+• Session tracking: detect when session keys expire (user logged out / timed out)
+• Workflow triggers: when a job key expires, re-queue it
+• Audit: log all SET/DEL operations on sensitive keys
+
+Performance note: keyspace notifications increase Redis CPU usage. Enable only on the specific key patterns/events you need, not globally on production.`}
+],
+4:[
+{id:'rd41',imp:true,q:'What is Redis Cluster and when do you need it?',
+a:`Redis Cluster is Redis\'s built-in horizontal sharding solution. Data is split across multiple Redis nodes using hash slots (16,384 total). Each node is responsible for a subset of slots.
+
+Key distribution: Redis computes CRC16(key) % 16384 to determine which slot (and therefore which node) stores a key. All keys hash to the same slot if you use hash tags: {user:1}:profile and {user:1}:sessions both go to the same node.
+
+Setup: minimum 3 primary nodes + 3 replicas (6 nodes total). Each primary has at least one replica for failover. If a primary fails, the replica is automatically promoted.
+
+When to use: when a single Redis instance cannot handle the memory or throughput requirements. Rule of thumb: consider Cluster when: (1) dataset exceeds single instance memory, (2) write throughput exceeds single-instance limits (~1M ops/sec), (3) you need geographic distribution.
+
+Limitations: multi-key commands (MGET, MSET) only work if all keys are in the same slot. Transactions (MULTI/EXEC) only work within a single slot. Lua scripts must only access keys in the same slot.`,
+followup:[
+{q:'What is Redis Sentinel?',a:`Redis Sentinel provides high availability for a single Redis instance (not horizontal sharding). Sentinel monitors a primary + replicas, automatically promotes a replica to primary if the primary fails, and notifies clients of the new primary address. Use Sentinel for HA without sharding. Use Cluster when you need both HA and horizontal scale. Managed Redis services (AWS ElastiCache, Upstash, Redis Cloud) handle both Sentinel/Cluster setup automatically.`}
+]},
+{id:'rd42',q:'How does Redis eviction work and which policy should you use?',
+a:`When Redis hits maxmemory, it evicts keys based on the configured policy (maxmemory-policy in redis.conf).
+
+Eviction policies:
+• noeviction (default): return error on writes — cache fills up, app breaks. Never use as a cache.
+• allkeys-lru: evict least recently used key across ALL keys. Best for general caching.
+• allkeys-lfu: evict least frequently used. Better for uneven access patterns.
+• volatile-lru: evict LRU only among keys with an expiry set. Keys without expiry are never evicted.
+• volatile-ttl: evict the key with the shortest remaining TTL first.
+• allkeys-random: random eviction — rarely appropriate.
+
+For a pure cache (all data regeneratable): allkeys-lru or allkeys-lfu.
+For mixed data (some keys must not be evicted): volatile-lru — set no TTL on critical keys.
+
+Always set maxmemory: Redis does not limit memory usage by default. Without a limit, it will use all available RAM and get killed by the OS OOM killer.
+
+Monitor with: INFO memory and redis-cli --stat. Alert when used_memory > 70% of maxmemory.`},
+{id:'rd43',q:'What are Redis performance best practices in production?',
+a:`Connection pooling: never create a new Redis connection per request. Use a client with built-in pooling (ioredis) or a connection pool library. Each connection uses ~1KB of memory on the Redis server.
+
+Avoid KEYS: KEYS * scans all keys and blocks Redis for the scan duration. Use SCAN cursor MATCH pattern COUNT 100 for non-blocking iteration. Never use KEYS in production.
+
+Data serialisation: JSON.stringify/parse is fast enough for most cases. For very hot paths, consider MessagePack or other binary formats.
+
+Small values: Redis is most efficient with keys of small to medium size. Very large values (>10KB) slow down replication, AOF writes, and eviction. Consider chunking large values.
+
+Key naming: be consistent (user:1:profile), include namespace (myapp:user:1), avoid very long keys (hash them if necessary).
+
+Avoid expensive commands on large data structures: LRANGE list 0 -1 on a 100,000-element list is slow. SMEMBERS on a large Set blocks Redis. Use paging (LRANGE with offsets, SSCAN for sets) for large collections.
+
+Monitor slow log: CONFIG SET slowlog-log-slower-than 10000 (log commands taking >10ms). SLOWLOG GET to review.`},
+{id:'rd44',q:'How do you use Redis with Node.js — ioredis vs node-redis?',
+a:`Two main clients: ioredis and node-redis (official).
+
+ioredis: feature-rich, automatic reconnect, built-in cluster/sentinel support, pipelining, Lua scripting, TypeScript types. Most popular for complex use cases.
+
+node-redis (v4+): official Redis client, rebuilt from scratch for Node.js v12+, async/await native, good TypeScript support, slightly simpler API for basic use cases.
+
+Setup with ioredis:
+import Redis from 'ioredis';
+const redis = new Redis({
+  host: process.env.REDIS_HOST,
+  port: 6379,
+  password: process.env.REDIS_PASSWORD,
+  maxRetriesPerRequest: 3,
+  enableOfflineQueue: false,  // fail fast when disconnected
+  tls: { rejectUnauthorized: false }  // for TLS connections
+});
+redis.on('error', err => console.error('Redis error:', err));
+
+For Cluster: new Redis.Cluster([{ host, port }, ...])
+For Sentinel: new Redis({ sentinels: [...], name: 'mymaster' })
+
+Always handle connection errors — an unhandled Redis error crashes the Node.js process.`},
+{id:'rd45',q:'What are Redis Modules and what are the main ones?',
+a:`Redis Modules extend Redis with new data types and commands. Redis Stack bundles the main modules.
+
+RedisJSON: native JSON storage. Store, query, and update JSON documents without serialising to strings.
+JSON.SET doc . '{"name":"Alice","age":30}'
+JSON.GET doc .name  → "Alice"
+JSON.SET doc .age 31  → update nested field without overwriting
+
+RediSearch: full-text search engine on Redis. Create indexes, run FT.SEARCH with text, numeric, and geo filters. Much faster than SQL LIKE queries. Used by e-commerce for product search.
+
+RedisTimeSeries: optimised for time-series data (metrics, IoT, monitoring). Automatic downsampling and aggregation.
+
+RedisBloom: probabilistic data structures (Bloom Filter, Cuckoo Filter, Count-Min Sketch). Bloom Filter: check if an item was seen before with configurable false positive rate — O(1) lookup, tiny memory, great for email/username uniqueness checks.
+
+Availability: Redis Stack is free and open source. Available on Redis Cloud, AWS ElastiCache for Redis (some modules), and self-hosted.`},
+{id:'rd46',q:'What are common Redis mistakes in production?',
+a:`1. No TTL on cache keys: cache fills up, Redis OOM kill or eviction thrashes hot data. Always set EXPIRY on cached data.
+
+2. KEYS * in production: blocks Redis for seconds on large datasets. Use SCAN instead.
+
+3. Storing too much in one key: a 10MB value in a single string key. Redis is not designed for large blobs. Use Ranges, chunking, or store in object storage and cache the metadata.
+
+4. Using Pub/Sub for guaranteed delivery: messages are lost if no subscriber or if subscriber disconnects. Use Streams + consumer groups for reliable delivery.
+
+5. No connection pooling: creating new Redis connections per request overwhelms the Redis server and the app with connection setup overhead.
+
+6. Sharing one Redis for all purposes: mix cache (OK to lose) with session data (must not lose) in the same instance. If eviction is on, sessions can be evicted. Use separate instances or at least separate databases (SELECT 1) with no eviction on the session database.
+
+7. No maxmemory set: Redis uses all available RAM, gets OOM-killed by the OS.
+
+8. Hotspot keys: many clients all hitting the same key simultaneously. Solution: local in-process cache for ultra-hot keys (1-second TTL) + Redis for the shared layer.`},
+{id:'rd47',q:'What is Redis vs Kafka — when to use each?',
+a:`Redis Pub/Sub: simple, in-memory, real-time broadcast. No persistence, no replay, no consumer groups. Best for: low-latency notifications, cache invalidation across servers, real-time events where losing some is acceptable.
+
+Redis Streams: persistent log, consumer groups, replay from offset, acknowledgement. Redis-managed, easy to set up. Best for: microservice event bus with moderate load (<10K events/sec), job queues, audit trails.
+
+Kafka: distributed commit log built for massive throughput (millions of events/sec). Long retention (days to forever), multi-consumer, replay, compaction, partitioning. Operational complexity: requires Zookeeper/KRaft + Kafka cluster. Best for: event streaming platforms, real-time analytics pipelines, data lake ingestion, high-throughput microservice messaging at scale.
+
+Decision guide:
+• < 10K events/sec + simple use case → Redis Streams + BullMQ
+• > 10K events/sec or long retention or multiple consuming teams → Kafka
+• Pure real-time broadcast (chat, presence) → Redis Pub/Sub
+• Already have Kafka → keep using it; don\'t add Redis Streams just for Redis`},
+{id:'rd48',q:'How do you monitor Redis in production?',
+a:`INFO command: redis-cli INFO returns detailed stats — memory usage, connected clients, keyspace hits/misses, replication status, slow log. Run periodically and alert on thresholds.
+
+Key metrics to monitor:
+• used_memory vs maxmemory (alert at 80%)
+• connected_clients (unusual spikes indicate connection leaks)
+• keyspace_hits / keyspace_misses → hit rate = hits/(hits+misses). Below 85% means poor cache strategy
+• rejected_connections (maxclients reached)
+• rdb_last_bgsave_status (failed = persistence broken)
+• replication lag (master_repl_offset - slave_repl_offset)
+
+Slow log: CONFIG SET slowlog-log-slower-than 10000 (10ms). SLOWLOG GET 10 returns last 10 slow commands with execution time.
+
+Monitoring tools: Datadog Redis integration, Grafana + Prometheus with redis_exporter, Redis Insight (official GUI for Redis Stack), AWS CloudWatch for ElastiCache.
+
+Alerts to set: memory > 80%, hit rate < 85%, evicted_keys > 0 (unexpected eviction), error_rate spike, replication lag > 30 seconds.`}
+]
+};
+
+const TIPS=[
+{title:'Connect and basic ops — ioredis',tag:'Setup',desc:'Connect to Redis and perform basic CRUD operations.',
+body:`import Redis from 'ioredis';
+
+const redis = new Redis({
+  host: process.env.REDIS_HOST || 'localhost',
+  port: 6379,
+  password: process.env.REDIS_PASSWORD,
+  lazyConnect: true,
+});
+
+await redis.connect();
+
+// String operations
+await redis.set('greeting', 'hello');
+await redis.set('counter', '0');
+const val = await redis.get('greeting');  // 'hello'
+
+// With TTL (expire in 60 seconds)
+await redis.setex('temp', 60, 'value');
+// or: await redis.set('temp', 'value', 'EX', 60);
+
+// Check TTL
+const ttl = await redis.ttl('temp');  // remaining seconds
+
+// Delete
+await redis.del('greeting', 'counter');`},
+{title:'Caching with TTL — cache-aside pattern',tag:'Caching',desc:'Implement cache-aside: check cache first, fallback to DB.',
+body:`async function getUser(userId: string) {
+  const cacheKey = \`user:\${userId}\`;
+
+  // 1. Try cache first
+  const cached = await redis.get(cacheKey);
+  if (cached) return JSON.parse(cached);
+
+  // 2. Cache miss — fetch from DB
+  const user = await db.users.findById(userId);
+  if (!user) return null;
+
+  // 3. Store in cache (5 minute TTL)
+  await redis.setex(cacheKey, 300, JSON.stringify(user));
+
+  return user;
+}
+
+// Invalidate on update:
+async function updateUser(userId: string, data: Partial<User>) {
+  await db.users.update(userId, data);
+  await redis.del(\`user:\${userId}\`);  // purge cache
+}`},
+{title:'Hash for user sessions',tag:'Hash',desc:'Store and retrieve user session data as a Redis Hash.',
+body:`// Store session as hash fields (more memory-efficient than JSON string)
+async function saveSession(sessionId: string, userId: string, role: string) {
+  await redis.hset(\`sess:\${sessionId}\`,
+    'userId', userId,
+    'role', role,
+    'createdAt', Date.now().toString()
+  );
+  await redis.expire(\`sess:\${sessionId}\`, 86400); // 24 hours
+}
+
+// Get specific field:
+const userId = await redis.hget(\`sess:\${sessionId}\`, 'userId');
+
+// Get all fields:
+const session = await redis.hgetall(\`sess:\${sessionId}\`);
+// { userId: '123', role: 'admin', createdAt: '1700000000' }
+
+// Update one field without touching others:
+await redis.hset(\`sess:\${sessionId}\`, 'lastSeen', Date.now().toString());
+
+// Delete session:
+await redis.del(\`sess:\${sessionId}\`);`},
+{title:'List as FIFO queue',tag:'Queue',desc:'Use RPUSH/BLPOP for a simple job queue.',
+body:`// Producer: add jobs to queue
+async function enqueue(job: object) {
+  await redis.rpush('jobs:email', JSON.stringify(job));
+}
+
+// Consumer: blocking pop (waits 0 = forever for a job)
+async function worker() {
+  while (true) {
+    // BLPOP blocks until an item is available
+    const result = await redis.blpop('jobs:email', 0);
+    if (!result) continue;
+
+    const [_key, payload] = result;
+    const job = JSON.parse(payload);
+
+    try {
+      await sendEmail(job);
+    } catch (err) {
+      // Re-queue failed jobs:
+      await redis.rpush('jobs:email:failed', payload);
+    }
+  }
+}
+
+// Check queue length:
+const queueLength = await redis.llen('jobs:email');`},
+{title:'Sorted Set leaderboard',tag:'ZSET',desc:'Real-time leaderboard with rankings.',
+body:`const LEADERBOARD = 'game:leaderboard';
+
+// Add or update a player's score
+async function addScore(playerId: string, points: number) {
+  await redis.zincrby(LEADERBOARD, points, playerId);
+}
+
+// Get top 10 players with scores
+async function getTopPlayers(limit = 10) {
+  const results = await redis.zrevrange(LEADERBOARD, 0, limit - 1, 'WITHSCORES');
+  const players = [];
+  for (let i = 0; i < results.length; i += 2) {
+    players.push({ id: results[i], score: Number(results[i+1]) });
+  }
+  return players;
+}
+
+// Get a specific player's rank (0-indexed, lowest score = 0)
+async function getRank(playerId: string) {
+  const rank = await redis.zrevrank(LEADERBOARD, playerId);
+  return rank !== null ? rank + 1 : null;  // 1-indexed rank
+}
+
+// Get player's current score
+const score = await redis.zscore(LEADERBOARD, 'player1');`},
+{title:'Rate limiter — fixed window',tag:'Rate Limiting',desc:'Limit requests per user using INCR and EXPIRE.',
+body:`async function checkRateLimit(
+  identifier: string,
+  limit = 100,
+  windowSeconds = 60
+): Promise<{ allowed: boolean; remaining: number }> {
+  // Window key changes every windowSeconds
+  const window = Math.floor(Date.now() / 1000 / windowSeconds);
+  const key = \`rl:\${identifier}:\${window}\`;
+
+  const pipeline = redis.pipeline();
+  pipeline.incr(key);
+  pipeline.expire(key, windowSeconds);
+  const results = await pipeline.exec();
+
+  const count = results![0][1] as number;
+  const allowed = count <= limit;
+
+  return { allowed, remaining: Math.max(0, limit - count) };
+}
+
+// Express middleware:
+app.use(async (req, res, next) => {
+  const { allowed, remaining } = await checkRateLimit(req.ip);
+  res.set('X-RateLimit-Remaining', remaining.toString());
+  if (!allowed) return res.status(429).json({ error: 'Too many requests' });
+  next();
+});`},
+{title:'Pub/Sub — publisher and subscriber',tag:'Pub/Sub',desc:'Broadcast events to subscribed clients.',
+body:`import Redis from 'ioredis';
+
+// IMPORTANT: subscriber needs its own connection (cannot mix with commands)
+const publisher = new Redis(process.env.REDIS_URL!);
+const subscriber = new Redis(process.env.REDIS_URL!);
+
+// Subscribe to a channel
+await subscriber.subscribe('notifications');
+subscriber.on('message', (channel, message) => {
+  const event = JSON.parse(message);
+  console.log(\`[${channel}]\`, event);
+  // e.g., broadcast to WebSocket clients
+});
+
+// Pattern subscribe (wildcard):
+await subscriber.psubscribe('user:*');
+subscriber.on('pmessage', (pattern, channel, message) => {
+  console.log(\`Pattern: \${pattern}, Channel: \${channel}\`);
+});
+
+// Publish a message from anywhere in your app:
+await publisher.publish('notifications', JSON.stringify({
+  type: 'ORDER_SHIPPED',
+  orderId: '123',
+  userId: '456',
+}));`},
+{title:'Distributed lock — SET NX EX',tag:'Locking',desc:'Acquire and release a distributed lock safely.',
+body:`import { randomUUID } from 'crypto';
+
+async function withLock<T>(resource: string, ttlSec: number, fn: () => Promise<T>): Promise<T> {
+  const lockKey = \`lock:\${resource}\`;
+  const lockId = randomUUID();
+
+  // Acquire lock (NX = only if not exists)
+  const acquired = await redis.set(lockKey, lockId, 'NX', 'EX', ttlSec);
+  if (!acquired) throw new Error(\`Failed to acquire lock for \${resource}\`);
+
+  try {
+    return await fn();
+  } finally {
+    // Release only if WE hold the lock (Lua script for atomicity)
+    await redis.eval(
+      \`if redis.call('get',KEYS[1])==ARGV[1] then
+         return redis.call('del',KEYS[1])
+       else return 0 end\`,
+      1, lockKey, lockId
+    );
+  }
+}
+
+// Usage:
+await withLock('payment:order:123', 30, async () => {
+  await processPayment(orderId);
+});`},
+{title:'Pipeline — bulk operations',tag:'Performance',desc:'Send multiple commands in one round-trip.',
+body:`// Bulk GET (without pipeline: N round-trips)
+async function getMultipleUsers(userIds: string[]) {
+  const pipeline = redis.pipeline();
+  for (const id of userIds) {
+    pipeline.get(\`user:\${id}\`);
+  }
+  const results = await pipeline.exec();
+  // results: [[null, 'value1'], [null, 'value2'], ...]
+  return results!.map(([err, val]) => val ? JSON.parse(val as string) : null);
+}
+
+// Bulk SET:
+async function cacheUsers(users: User[]) {
+  const pipeline = redis.pipeline();
+  for (const user of users) {
+    pipeline.setex(\`user:\${user.id}\`, 300, JSON.stringify(user));
+  }
+  await pipeline.exec();
+}
+
+// 1000 user cache population: ~50ms with pipeline vs ~5000ms without`},
+{title:'Redis Streams — append and read',tag:'Streams',desc:'Append events to a stream and read with consumer groups.',
+body:`// Producer: append event to stream
+async function logEvent(event: object) {
+  await redis.xadd('events', '*',  // * = auto-generate ID
+    'type', event.type,
+    'userId', event.userId,
+    'data', JSON.stringify(event.data)
+  );
+}
+
+// Consumer group setup (run once):
+await redis.xgroup('CREATE', 'events', 'processors', '$', 'MKSTREAM');
+
+// Consumer: read new messages
+async function processEvents(workerId: string) {
+  while (true) {
+    const messages = await redis.xreadgroup(
+      'GROUP', 'processors', workerId,
+      'COUNT', 10, 'BLOCK', 2000,  // block up to 2 seconds
+      'STREAMS', 'events', '>'     // > = only undelivered messages
+    );
+    if (!messages) continue;
+
+    for (const [streamKey, entries] of messages) {
+      for (const [id, fields] of entries) {
+        await handleEvent(fields);
+        await redis.xack('events', 'processors', id);  // acknowledge
+      }
+    }
+  }
+}`},
+{title:'RedisJSON — store and query JSON',tag:'RedisJSON',desc:'Store structured JSON and update fields without full serialise/deserialise.',
+body:`// Requires Redis Stack or RedisJSON module
+// Using node-redis with @redis/json:
+import { createClient } from 'redis';
+const client = createClient({ url: process.env.REDIS_URL });
+await client.connect();
+
+// Store a JSON document
+await client.json.set('product:1', '.', {
+  id: 1, name: 'Laptop', price: 999, stock: 50,
+  specs: { ram: '16GB', storage: '512GB' }
+});
+
+// Get the whole document:
+const product = await client.json.get('product:1');
+
+// Get a nested field:
+const price = await client.json.get('product:1', { path: '.price' });  // 999
+
+// Update a single field (no full re-serialise):
+await client.json.set('product:1', '.price', 899);
+await client.json.numIncrBy('product:1', '.stock', -1);
+
+// Get nested:
+const ram = await client.json.get('product:1', { path: '.specs.ram' });`},
+{title:'Cache stampede prevention',tag:'Advanced',desc:'Prevent thundering herd when cache expires under load.',
+body:`// Problem: cache expires, 1000 req/s all miss and hit DB simultaneously
+
+// Solution 1: Add TTL jitter (simple)
+const jitter = Math.floor(Math.random() * 30);  // 0-30 seconds random
+await redis.setex(key, baseTTL + jitter, value);
+
+// Solution 2: Lock-based cache rebuild (one rebuilder, others wait)
+async function getWithLock<T>(key: string, ttl: number, build: () => Promise<T>): Promise<T> {
+  const cached = await redis.get(key);
+  if (cached) return JSON.parse(cached);
+
+  const lockKey = \`lock:\${key}\`;
+  const acquired = await redis.set(lockKey, '1', 'NX', 'EX', 10);
+
+  if (acquired) {
+    const fresh = await build();
+    await redis.setex(key, ttl, JSON.stringify(fresh));
+    await redis.del(lockKey);
+    return fresh;
+  } else {
+    // Another worker is rebuilding — wait and retry
+    await new Promise(r => setTimeout(r, 100));
+    return getWithLock(key, ttl, build);
+  }
+}`}
+];
+
+const TRICKY=[
+{q:'What happens when Redis runs out of memory and eviction is set to noeviction?',
+a:`With maxmemory set and maxmemory-policy noeviction, Redis returns an OOM (Out Of Memory) error for all write commands (SET, LPUSH, INCR, etc.) when memory is full. Read commands (GET, LRANGE) still work.
+
+Your application will start receiving "OOM command not allowed" errors from Redis — if unhandled, this crashes request handlers or silently fails writes.
+
+This is the worst production scenario: a full Redis with noeviction silently stops caching new data while the app continues thinking it is caching. The fix: always set maxmemory-policy to allkeys-lru for a pure cache, monitor memory usage, and set alerts at 80% capacity.
+
+In Node.js, always handle Redis errors: redis.on('error', err => logger.error('Redis:', err)) and wrap critical Redis calls in try/catch with graceful fallback to the primary database.`},
+{q:'What is the SCAN cursor pattern and why must you use it instead of KEYS?',
+a:`KEYS pattern is a blocking O(n) command — it scans all keys in the database and blocks all other Redis operations until complete. On a Redis instance with 10 million keys, KEYS can block for seconds. This is effectively a DoS on your own Redis.
+
+SCAN cursor MATCH pattern COUNT 100 is the non-blocking alternative. It returns a cursor and a batch of matching keys. When the cursor returns 0, iteration is complete.
+
+let cursor = 0;
+do {
+  const [newCursor, keys] = await redis.scan(cursor, 'MATCH', 'user:*', 'COUNT', 100);
+  cursor = Number(newCursor);
+  for (const key of keys) await processKey(key);
+} while (cursor !== 0);
+
+COUNT 100 is a hint — Redis may return more or fewer keys per batch. The total scan visits every key once, but other commands can run between batches. SCAN guarantees full iteration but may return duplicates — use a Set to deduplicate if needed.`},
+{q:'What is the difference between INCR and SET for counters, and why does it matter?',
+a:`SET counter X followed by GET counter is two separate commands — not atomic. Two concurrent processes can both read the same value and both SET the same incremented value, resulting in a lost update. This is the classic read-modify-write race condition.
+
+INCR counter is a single atomic command — read + increment + write in one indivisible step. No race condition possible. This is why Redis INCR is the correct tool for counters (rate limiters, view counts, inventory deductions).
+
+Similarly: DECRBY, INCRBY, INCRBYFLOAT, HINCRBY (for hash fields) are all atomic. Use them instead of GET → compute → SET.
+
+Practical rule: if the new value depends on the old value, always use an atomic Redis command (INCR, GETSET, Lua script). If the value is independent of the old value (overwrite), SET is fine.`},
+{q:'What is a Redis hot key problem and how do you fix it?',
+a:`A hot key is a single Redis key that receives an extremely disproportionate number of requests — far more than Redis can serve from that one key. Because Redis is single-threaded per key, all requests for that key queue up and saturate the CPU.
+
+Common causes: a viral product page cached under one key, a popular user\'s profile, a global configuration key read on every request.
+
+Fixes:
+1. Local in-process cache: cache the hot key\'s value in Node.js memory (node-cache, lru-cache) for 1-5 seconds. 10,000 req/s → only 1 request reaches Redis per 5 seconds.
+2. Key partitioning: replicate the value across multiple keys (key:shard:0 to key:shard:9) and distribute reads randomly. Each request picks a random shard.
+3. Read replicas: in Cluster/Sentinel, route reads to replicas (there can be many replicas). ioredis supports readMode: 'slave'.
+4. CDN/edge cache: for truly global hot data, cache at the CDN edge (Cloudflare KV, Vercel Edge Config) rather than Redis.`},
+{q:'What is the difference between SUBSCRIBE and PSUBSCRIBE?',
+a:`SUBSCRIBE channel: subscribes to an exact channel name. Only messages published to exactly that channel are received.
+
+PSUBSCRIBE pattern: subscribes to all channels matching a glob pattern. The event callback receives an extra pattern argument.
+
+PSUBSCRIBE user:* — receives messages from user:1, user:999, user:alice
+PSUBSCRIBE order:*:shipped — receives messages from order:123:shipped
+
+Performance: PSUBSCRIBE is slightly more expensive because Redis must match the pattern against all published messages. For high-volume messaging with many pattern subscribers, prefer exact channel names.
+
+Practical use: PSUBSCRIBE is useful for routing events by prefix without knowing all channel names upfront (e.g., subscribe to all events for a specific user\'s sessions: user:{userId}:*).
+
+Both SUBSCRIBE and PSUBSCRIBE put the connection in subscribe mode — no other commands can be run on that connection until UNSUBSCRIBE.`},
+{q:'When would you NOT use Redis for caching?',
+a:`1. Data that cannot be regenerated: if the cache is the only copy, Redis is not a cache — it is a database. Redis eviction or restart would cause data loss.
+
+2. Very large values (>1MB per key): Redis is optimised for small-to-medium values. Large values slow replication, AOF writes, and can fragment memory. Consider object storage (S3) for large blobs and cache only the metadata.
+
+3. Relationships and joins: Redis has no JOIN capability. Caching denormalised data for complex queries can work, but complex relationship queries are better served by a full-text search engine (Elasticsearch) or query cache at the application layer.
+
+4. When the DB is already fast enough: if your DB queries run in <5ms and your load is low, adding Redis adds infrastructure complexity without meaningful gain. Profile first.
+
+5. Very short-lived data: if data changes every few seconds, the cache hit rate will be very low. The overhead of cache population exceeds the savings.
+
+6. When consistency is critical: Redis cache can serve stale data. For financial transactions, medical records, or inventory where stale reads cause real problems, skip the cache or use very short TTLs with write-through.`}
+];
+
+const DONE_KEY='redis_prep_done';
+const BK_KEY='redis_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Level 1 — Fundamentals',2:'⚙️ Level 2 — Data Structures',3:'🔥 Level 3 — Advanced Features',4:'🏆 Level 4 — Production'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-block">${escHtml(t.body)}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Code Examples</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Redis progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>
