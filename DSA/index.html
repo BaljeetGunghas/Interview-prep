@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DSA Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--sb:#312e81;--acc:#6366f1;--txt:#312e81;--card:#fff;--brd:#c7d2fe}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:16px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:21px;font-weight:700;margin-bottom:2px}
+aside#sb .sub{font-size:11px;opacity:.45;margin-bottom:6px}
+.t-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:13px;padding:7px 10px;text-align:left;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;transition:all .2s}
+.t-btn:hover,.t-btn.act{background:var(--acc);border-color:var(--acc)}
+.t-cnt{font-size:11px;background:rgba(255,255,255,.15);padding:1px 7px;border-radius:10px;flex-shrink:0}
+.sb-srch{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px;margin-bottom:2px}
+.sb-srch::placeholder{color:rgba(255,255,255,.4)}
+.prog-wrap{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-lbl{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .3s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.sb-lbl{font-size:10px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:5px;padding-left:2px}
+main{margin-left:260px;padding:28px 36px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:28px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:6px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2.sh .sh-cnt{font-size:14px;background:var(--acc);color:#fff;padding:2px 10px;border-radius:12px;font-family:'Patrick Hand',cursive}
+.q-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.q-hd{padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none;transition:background .15s}
+.q-hd:hover{background:rgba(99,102,241,.05)}
+.q-num{font-family:'Caveat',cursive;font-size:19px;color:var(--acc);min-width:26px;flex-shrink:0}
+.q-title{flex:1;font-size:15px}
+.badge{font-size:11px;padding:2px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
+.Easy{background:#dcfce7;color:#166534}
+.Medium{background:#fef3c7;color:#92400e}
+.Hard{background:#fee2e2;color:#991b1b}
+.done-chk{cursor:pointer;width:16px;height:16px;accent-color:var(--acc);flex-shrink:0}
+.arr{font-size:11px;opacity:.4;transition:transform .2s;margin-left:4px;flex-shrink:0}
+.q-card.open .arr{transform:rotate(90deg)}
+.q-body{display:none;border-top:1px dashed var(--brd);padding:14px 16px}
+.q-card.open .q-body{display:block}
+.q-desc{font-size:14px;line-height:1.65;margin-bottom:8px}
+.q-ex{background:#f8fafc;border:1px solid var(--brd);border-radius:6px;padding:8px 12px;font-size:12.5px;font-family:'Courier New',monospace;margin-bottom:12px;color:#374151;white-space:pre-wrap}
+.tog-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.tog-btn{font-family:'Patrick Hand',cursive;font-size:13px;padding:4px 12px;border-radius:16px;border:1.5px solid var(--brd);background:transparent;cursor:pointer;transition:all .2s;color:var(--txt)}
+.hint-btn.on,.hint-btn:hover{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.brute-btn.on,.brute-btn:hover{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.better-btn.on,.better-btn:hover{background:#dcfce7;border-color:#22c55e;color:#166534}
+.sect{display:none;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.sect.vis{display:block}
+.sect-hd{padding:7px 12px;font-family:'Caveat',cursive;font-size:17px}
+.hint-s .sect-hd{background:#fef3c7;color:#92400e}
+.brute-s .sect-hd{background:#fee2e2;color:#991b1b}
+.better-s .sect-hd{background:#dcfce7;color:#166534}
+.sect-desc{padding:9px 12px;background:#f8fafc;color:#374151;font-size:13px;line-height:1.65;border:1px solid var(--brd);border-bottom:none}
+.sect-code{background:#1e293b;color:#e2e8f0;padding:12px 14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre}
+.complexity{display:flex;gap:16px;padding:7px 12px;background:#f1f5f9;border:1px solid var(--brd);border-top:none;border-radius:0 0 6px 6px;font-size:12.5px}
+.tc-val{font-weight:700;color:#6366f1}
+.sc-val{font-weight:700;color:#0d9488}
+.done-card .q-title{text-decoration:line-through;opacity:.6}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🧠 DSA Prep</h1>
+  <div class="sub">Most-asked interview questions</div>
+  <input class="sb-srch" id="srch" placeholder="🔍 Search..." oninput="onSearch(this.value)">
+  <div class="sb-lbl">Topics</div>
+  <div id="tbns"></div>
+  <div class="prog-wrap">
+    <div class="prog-lbl">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp"></div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const TOPICS=[
+{k:'arrays',n:'📦 Arrays',qs:[
+{id:'a1',t:'Two Sum',d:'Easy',
+desc:`Return indices of two numbers that add up to target. Each input has exactly one solution, and you may not use the same element twice.`,
+ex:`nums = [2, 7, 11, 15],  target = 9  →  [0, 1]   (nums[0] + nums[1] = 9)`,
+hint:`For each number, its complement is target - num. Use a hash map to store numbers you've already seen. If the complement exists in the map, you found your answer.`,
+brute:{desc:`Check every pair with two nested loops.`,
+code:`for (let i = 0; i < nums.length; i++) {
+  for (let j = i + 1; j < nums.length; j++) {
+    if (nums[i] + nums[j] === target) return [i, j];
+  }
+}`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`One-pass hash map: for each element check if complement exists, then store it.`,
+code:`const map = new Map();
+for (let i = 0; i < nums.length; i++) {
+  const comp = target - nums[i];
+  if (map.has(comp)) return [map.get(comp), i];
+  map.set(nums[i], i);
+}`,tc:'O(n)',sc:'O(n)'}},
+{id:'a2',t:'Best Time to Buy and Sell Stock',d:'Easy',
+desc:`Given prices array, find the maximum profit by buying on one day and selling on a future day.`,
+ex:`prices = [7, 1, 5, 3, 6, 4]  →  5   (buy at 1, sell at 6)`,
+hint:`Track the minimum price seen so far. At each step, the potential profit is currentPrice - minPrice. Keep updating the max profit.`,
+brute:{desc:`Try all pairs (buy day, sell day) where buy < sell.`,
+code:`let max = 0;
+for (let i = 0; i < prices.length; i++)
+  for (let j = i+1; j < prices.length; j++)
+    max = Math.max(max, prices[j] - prices[i]);
+return max;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Single pass: track min price and max profit simultaneously.`,
+code:`let minPrice = Infinity, maxProfit = 0;
+for (const price of prices) {
+  minPrice = Math.min(minPrice, price);
+  maxProfit = Math.max(maxProfit, price - minPrice);
+}
+return maxProfit;`,tc:'O(n)',sc:'O(1)'}},
+{id:'a3',t:'Maximum Subarray (Kadane\'s)',d:'Medium',
+desc:`Find the contiguous subarray with the largest sum.`,
+ex:`nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]  →  6   ([4, -1, 2, 1])`,
+hint:`Kadane's: at each position, decide whether to extend the current subarray or start fresh. If currentSum + num < num, restart from num.`,
+brute:{desc:`Try all O(n²) subarrays and track the maximum sum.`,
+code:`let max = nums[0];
+for (let i = 0; i < nums.length; i++) {
+  let sum = 0;
+  for (let j = i; j < nums.length; j++) {
+    sum += nums[j];
+    max = Math.max(max, sum);
+  }
+}
+return max;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Kadane's algorithm: extend or restart subarray at each step.`,
+code:`let maxSum = nums[0], curr = nums[0];
+for (let i = 1; i < nums.length; i++) {
+  curr = Math.max(nums[i], curr + nums[i]);
+  maxSum = Math.max(maxSum, curr);
+}
+return maxSum;`,tc:'O(n)',sc:'O(1)'}},
+{id:'a4',t:'Product of Array Except Self',d:'Medium',
+desc:`Return array where output[i] is the product of all elements except nums[i]. Do it without division in O(n).`,
+ex:`nums = [1, 2, 3, 4]  →  [24, 12, 8, 6]`,
+hint:`Build prefix products (left of i) in a first pass, then multiply by suffix products (right of i) in a second pass. No division needed.`,
+brute:{desc:`For each element, multiply all others with a nested loop.`,
+code:`const res = [];
+for (let i = 0; i < nums.length; i++) {
+  let prod = 1;
+  for (let j = 0; j < nums.length; j++)
+    if (j !== i) prod *= nums[j];
+  res[i] = prod;
+}
+return res;`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Two passes: fill left products, then multiply right products from the end.`,
+code:`const n = nums.length, res = new Array(n).fill(1);
+let left = 1;
+for (let i = 0; i < n; i++) { res[i] = left; left *= nums[i]; }
+let right = 1;
+for (let i = n-1; i >= 0; i--) { res[i] *= right; right *= nums[i]; }
+return res;`,tc:'O(n)',sc:'O(1)'}},
+{id:'a5',t:'Three Sum',d:'Medium',
+desc:`Find all unique triplets in the array that sum to zero.`,
+ex:`nums = [-1, 0, 1, 2, -1, -4]  →  [[-1,-1,2], [-1,0,1]]`,
+hint:`Sort the array first. Fix one element and use two pointers on the rest to find pairs that sum to -fixed. Skip duplicates to avoid repeated triplets.`,
+brute:{desc:`Try all O(n³) triplets, deduplicate with a Set.`,
+code:`const res = new Set();
+for (let i = 0; i < nums.length; i++)
+  for (let j = i+1; j < nums.length; j++)
+    for (let k = j+1; k < nums.length; k++)
+      if (nums[i]+nums[j]+nums[k]===0)
+        res.add([nums[i],nums[j],nums[k]].sort().join());
+// convert set to array`,tc:'O(n³)',sc:'O(n)'},
+better:{desc:`Sort + fix one element + two pointers on remainder.`,
+code:`nums.sort((a,b)=>a-b);
+const res = [];
+for (let i = 0; i < nums.length-2; i++) {
+  if (i>0 && nums[i]===nums[i-1]) continue;
+  let lo=i+1, hi=nums.length-1;
+  while (lo < hi) {
+    const s = nums[i]+nums[lo]+nums[hi];
+    if (s===0) { res.push([nums[i],nums[lo],nums[hi]]); lo++; hi--; while(lo<hi&&nums[lo]===nums[lo-1])lo++; }
+    else if (s<0) lo++; else hi--;
+  }
+}
+return res;`,tc:'O(n²)',sc:'O(1)'}},
+{id:'a6',t:'Trapping Rain Water',d:'Hard',
+desc:`Given elevation map, compute total water that can be trapped after raining.`,
+ex:`height = [0,1,0,2,1,0,1,3,2,1,2,1]  →  6`,
+hint:`Water at position i = min(maxLeft, maxRight) - height[i]. Use two pointers: when maxLeft < maxRight, the left pointer's water is determined. Process the smaller side.`,
+brute:{desc:`For each bar, find max height on left and right, then compute trapped water.`,
+code:`let water = 0;
+for (let i = 1; i < height.length-1; i++) {
+  const maxL = Math.max(...height.slice(0,i+1));
+  const maxR = Math.max(...height.slice(i));
+  water += Math.min(maxL, maxR) - height[i];
+}
+return water;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Two pointers: process from whichever side has smaller max boundary.`,
+code:`let lo=0, hi=height.length-1, maxL=0, maxR=0, water=0;
+while (lo < hi) {
+  if (height[lo] < height[hi]) {
+    maxL = Math.max(maxL, height[lo]);
+    water += maxL - height[lo++];
+  } else {
+    maxR = Math.max(maxR, height[hi]);
+    water += maxR - height[hi--];
+  }
+}
+return water;`,tc:'O(n)',sc:'O(1)'}}
+]},
+{k:'strings',n:'🔤 Strings',qs:[
+{id:'s1',t:'Valid Anagram',d:'Easy',
+desc:`Given two strings s and t, return true if t is an anagram of s (same characters, same frequency).`,
+ex:`s = "anagram",  t = "nagaram"  →  true
+s = "rat",  t = "car"  →  false`,
+hint:`Count character frequencies in s, then decrement for characters in t. If all counts are zero, they are anagrams.`,
+brute:{desc:`Sort both strings and compare.`,
+code:`return s.split('').sort().join('') === t.split('').sort().join('');`,tc:'O(n log n)',sc:'O(n)'},
+better:{desc:`Frequency array of 26 characters: increment for s, decrement for t.`,
+code:`if (s.length !== t.length) return false;
+const count = new Array(26).fill(0);
+for (let i = 0; i < s.length; i++) {
+  count[s.charCodeAt(i)-97]++;
+  count[t.charCodeAt(i)-97]--;
+}
+return count.every(c => c === 0);`,tc:'O(n)',sc:'O(1)'}},
+{id:'s2',t:'Valid Palindrome',d:'Easy',
+desc:`A phrase is a palindrome if, after keeping only alphanumeric characters and lowercasing, it reads the same forwards and backwards.`,
+ex:`s = "A man, a plan, a canal: Panama"  →  true
+s = "race a car"  →  false`,
+hint:`Use two pointers from both ends. Skip non-alphanumeric characters and compare lowercased versions. Move pointers inward on match.`,
+brute:{desc:`Clean the string, reverse it, compare.`,
+code:`const clean = s.toLowerCase().replace(/[^a-z0-9]/g,'');
+return clean === clean.split('').reverse().join('');`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Two pointers in-place, skip non-alphanumeric characters.`,
+code:`let lo = 0, hi = s.length-1;
+while (lo < hi) {
+  while (lo<hi && !/[a-z0-9]/i.test(s[lo])) lo++;
+  while (lo<hi && !/[a-z0-9]/i.test(s[hi])) hi--;
+  if (s[lo].toLowerCase() !== s[hi].toLowerCase()) return false;
+  lo++; hi--;
+}
+return true;`,tc:'O(n)',sc:'O(1)'}},
+{id:'s3',t:'Longest Substring Without Repeating Characters',d:'Medium',
+desc:`Find the length of the longest substring without repeating characters.`,
+ex:`s = "abcabcbb"  →  3  ("abc")
+s = "pwwkew"   →  3  ("wke")`,
+hint:`Use a sliding window. When a repeated character is found, shrink the window from the left past the previous occurrence. Track character positions in a map.`,
+brute:{desc:`Check all O(n²) substrings for uniqueness.`,
+code:`let max = 0;
+for (let i = 0; i < s.length; i++) {
+  const seen = new Set();
+  for (let j = i; j < s.length; j++) {
+    if (seen.has(s[j])) break;
+    seen.add(s[j]); max = Math.max(max, j-i+1);
+  }
+}
+return max;`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Sliding window with a map storing last seen index of each character.`,
+code:`const map = new Map();
+let max = 0, left = 0;
+for (let r = 0; r < s.length; r++) {
+  if (map.has(s[r])) left = Math.max(left, map.get(s[r]) + 1);
+  map.set(s[r], r);
+  max = Math.max(max, r - left + 1);
+}
+return max;`,tc:'O(n)',sc:'O(min(n,m))'}},
+{id:'s4',t:'Longest Palindromic Substring',d:'Medium',
+desc:`Find the longest palindromic substring in a string.`,
+ex:`s = "babad"  →  "bab"  (or "aba")
+s = "cbbd"  →  "bb"`,
+hint:`A palindrome expands symmetrically from its center. For each character (and each gap), try expanding outward as long as characters match. Track the longest found.`,
+brute:{desc:`Check all O(n²) substrings if they are palindromes — O(n) check each.`,
+code:`let res = '';
+for (let i=0;i<s.length;i++)
+  for (let j=i;j<s.length;j++) {
+    const sub = s.slice(i,j+1);
+    const rev = sub.split('').reverse().join('');
+    if (sub===rev && sub.length>res.length) res=sub;
+  }
+return res;`,tc:'O(n³)',sc:'O(n)'},
+better:{desc:`Expand around each center (n centers for odd, n-1 for even length palindromes).`,
+code:`function expand(s, l, r) {
+  while (l>=0 && r<s.length && s[l]===s[r]) { l--; r++; }
+  return s.slice(l+1, r);
+}
+let res = '';
+for (let i=0; i<s.length; i++) {
+  const odd = expand(s, i, i);
+  const even = expand(s, i, i+1);
+  if (odd.length > res.length) res = odd;
+  if (even.length > res.length) res = even;
+}
+return res;`,tc:'O(n²)',sc:'O(1)'}},
+{id:'s5',t:'Minimum Window Substring',d:'Hard',
+desc:`Find the minimum window in s that contains all characters of t (including duplicates).`,
+ex:`s = "ADOBECODEBANC",  t = "ABC"  →  "BANC"`,
+hint:`Sliding window: expand right until all t characters are covered, then contract from left to minimize. Track character frequencies with two maps and a "matched" counter.`,
+brute:{desc:`Check all O(n²) substrings for containing all chars of t.`,
+code:`let res = '';
+for (let i=0;i<s.length;i++)
+  for (let j=i+t.length;j<=s.length;j++) {
+    const w = s.slice(i,j);
+    if (hasAll(w,t) && (!res || w.length<res.length)) res=w;
+  }
+return res;`,tc:'O(n²)',sc:'O(t)'},
+better:{desc:`Two-pointer sliding window: expand right, then shrink left when window is valid.`,
+code:`const need = new Map(), have = new Map();
+for (const c of t) need.set(c, (need.get(c)||0)+1);
+let formed=0, l=0, res=[Infinity,0,0];
+for (let r=0; r<s.length; r++) {
+  const c=s[r]; have.set(c,(have.get(c)||0)+1);
+  if (need.has(c) && have.get(c)===need.get(c)) formed++;
+  while (formed===need.size) {
+    if (r-l+1<res[0]) res=[r-l+1,l,r];
+    const lc=s[l]; have.set(lc,have.get(lc)-1);
+    if (need.has(lc)&&have.get(lc)<need.get(lc)) formed--;
+    l++;
+  }
+}
+return res[0]===Infinity?'':s.slice(res[1],res[2]+1);`,tc:'O(n)',sc:'O(m+n)'}}
+]},
+{k:'linkedlist',n:'🔗 Linked Lists',qs:[
+{id:'ll1',t:'Reverse Linked List',d:'Easy',
+desc:`Reverse a singly linked list iteratively or recursively.`,
+ex:`1 → 2 → 3 → 4 → 5  →  5 → 4 → 3 → 2 → 1`,
+hint:`Keep three pointers: prev (null), curr, and next. At each step, point curr.next to prev, then advance all three pointers forward.`,
+brute:{desc:`Collect all values in an array, then rebuild the list in reverse.`,
+code:`const vals = [];
+let node = head;
+while (node) { vals.push(node.val); node = node.next; }
+// rebuild reversed
+let newHead = null;
+for (const v of vals) { const n={val:v,next:newHead}; newHead=n; }
+return newHead;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`In-place with three pointers: prev, curr, next.`,
+code:`let prev = null, curr = head;
+while (curr) {
+  const next = curr.next;
+  curr.next = prev;
+  prev = curr;
+  curr = next;
+}
+return prev;`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll2',t:'Linked List Cycle (Floyd\'s)',d:'Easy',
+desc:`Detect if a linked list has a cycle. Return true if there is a cycle, false otherwise.`,
+ex:`1 → 2 → 3 → 4 → 2 (cycle)  →  true`,
+hint:`Floyd's algorithm: slow pointer moves one step, fast pointer moves two steps. If they meet, there's a cycle. If fast reaches null, no cycle.`,
+brute:{desc:`Store all visited nodes in a Set; if a node is revisited, there is a cycle.`,
+code:`const seen = new Set();
+let node = head;
+while (node) {
+  if (seen.has(node)) return true;
+  seen.add(node);
+  node = node.next;
+}
+return false;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Floyd's slow/fast pointers — constant space cycle detection.`,
+code:`let slow = head, fast = head;
+while (fast && fast.next) {
+  slow = slow.next;
+  fast = fast.next.next;
+  if (slow === fast) return true;
+}
+return false;`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll3',t:'Merge Two Sorted Lists',d:'Easy',
+desc:`Merge two sorted linked lists and return it as a new sorted list.`,
+ex:`l1 = [1,2,4],  l2 = [1,3,4]  →  [1,1,2,3,4,4]`,
+hint:`Use a dummy head node. Compare the front nodes of both lists, attach the smaller one to result, advance that list's pointer. Attach remaining list when one is exhausted.`,
+brute:{desc:`Collect all values, sort, build a new list.`,
+code:`const vals = [];
+while(l1){vals.push(l1.val);l1=l1.next;}
+while(l2){vals.push(l2.val);l2=l2.next;}
+vals.sort((a,b)=>a-b);
+// build linked list from vals`,tc:'O(n log n)',sc:'O(n)'},
+better:{desc:`Iterative merge with a dummy head — compare and link smaller node each step.`,
+code:`const dummy = { next: null };
+let cur = dummy;
+while (l1 && l2) {
+  if (l1.val <= l2.val) { cur.next = l1; l1 = l1.next; }
+  else { cur.next = l2; l2 = l2.next; }
+  cur = cur.next;
+}
+cur.next = l1 || l2;
+return dummy.next;`,tc:'O(n+m)',sc:'O(1)'}},
+{id:'ll4',t:'Remove Nth Node From End',d:'Medium',
+desc:`Remove the nth node from the end of the list and return its head.`,
+ex:`head = [1,2,3,4,5],  n = 2  →  [1,2,3,5]`,
+hint:`Use two pointers n nodes apart. When the fast pointer reaches the end, the slow pointer is just before the node to remove.`,
+brute:{desc:`Count total length, then remove the (length - n)th node from start.`,
+code:`let len=0, node=head;
+while(node){len++;node=node.next;}
+const dummy={next:head}; node=dummy;
+for(let i=0;i<len-n;i++) node=node.next;
+node.next=node.next.next;
+return dummy.next;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`One pass: fast pointer leads by n+1 steps.`,
+code:`const dummy = { next: head };
+let fast = dummy, slow = dummy;
+for (let i = 0; i <= n; i++) fast = fast.next;
+while (fast) { slow = slow.next; fast = fast.next; }
+slow.next = slow.next.next;
+return dummy.next;`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll5',t:'Add Two Numbers',d:'Medium',
+desc:`Two non-empty linked lists represent non-negative integers in reverse order. Add and return the sum as a linked list.`,
+ex:`l1 = [2,4,3],  l2 = [5,6,4]  →  [7,0,8]   (342 + 465 = 807)`,
+hint:`Simulate column-by-column addition. Keep a carry variable. Create a new node for each digit sum % 10. Continue until both lists and carry are exhausted.`,
+brute:{desc:`Convert to numbers, add, convert back — fails for very large numbers.`,
+code:`// Fails for numbers > Number.MAX_SAFE_INTEGER
+// Use BigInt:
+const toNum = l => BigInt(l.map(n=>n.val).join(''));`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Simulate digit-by-digit addition with carry.`,
+code:`const dummy = { next: null }; let cur = dummy, carry = 0;
+while (l1 || l2 || carry) {
+  const sum = (l1?.val||0) + (l2?.val||0) + carry;
+  carry = Math.floor(sum/10);
+  cur.next = { val: sum%10, next: null };
+  cur = cur.next;
+  if(l1) l1=l1.next; if(l2) l2=l2.next;
+}
+return dummy.next;`,tc:'O(max(m,n))',sc:'O(max(m,n))'}}
+]},
+{k:'trees',n:'🌳 Trees',qs:[
+{id:'t1',t:'Maximum Depth of Binary Tree',d:'Easy',
+desc:`Return the maximum depth (number of nodes along the longest path from root to leaf).`,
+ex:`root = [3,9,20,null,null,15,7]  →  3`,
+hint:`Recursion: depth of a node = 1 + max(depth of left subtree, depth of right subtree). Base case: null node has depth 0.`,
+brute:{desc:`BFS level-by-level counting.`,
+code:`if (!root) return 0;
+const q = [root]; let depth = 0;
+while (q.length) {
+  depth++;
+  for (let i=q.length;i>0;i--) {
+    const n=q.shift();
+    if(n.left) q.push(n.left);
+    if(n.right) q.push(n.right);
+  }
+}
+return depth;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Recursive DFS — elegant and O(h) space on call stack.`,
+code:`function maxDepth(root) {
+  if (!root) return 0;
+  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}`,tc:'O(n)',sc:'O(h)'}},
+{id:'t2',t:'Invert Binary Tree',d:'Easy',
+desc:`Invert a binary tree (mirror it left to right).`,
+ex:`     4              4\n   /   \\    →    /   \\\n  2     7        7     2`,
+hint:`Recursively swap left and right children at every node. Post-order: invert left subtree, invert right subtree, then swap.`,
+brute:{desc:`BFS iterative swap at each node.`,
+code:`const q = [root];
+while (q.length) {
+  const n = q.shift();
+  if (!n) continue;
+  [n.left, n.right] = [n.right, n.left];
+  q.push(n.left, n.right);
+}
+return root;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Recursive DFS — swap children, then recurse into each.`,
+code:`function invertTree(root) {
+  if (!root) return null;
+  [root.left, root.right] = [root.right, root.left];
+  invertTree(root.left);
+  invertTree(root.right);
+  return root;
+}`,tc:'O(n)',sc:'O(h)'}},
+{id:'t3',t:'Binary Tree Level Order Traversal',d:'Medium',
+desc:`Return the level-order traversal of node values (left to right, level by level).`,
+ex:`root = [3,9,20,null,null,15,7]  →  [[3],[9,20],[15,7]]`,
+hint:`BFS with a queue. At the start of each level, snapshot the queue length — that's how many nodes belong to the current level. Process exactly that many before moving to the next level.`,
+brute:{desc:`DFS tracking depth, store in level-indexed array.`,
+code:`const res = [];
+function dfs(node, depth) {
+  if (!node) return;
+  if (!res[depth]) res[depth] = [];
+  res[depth].push(node.val);
+  dfs(node.left, depth+1);
+  dfs(node.right, depth+1);
+}
+dfs(root, 0); return res;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`BFS with queue — process level by level using level snapshot size.`,
+code:`const res = [], q = root ? [root] : [];
+while (q.length) {
+  const level = [], size = q.length;
+  for (let i=0; i<size; i++) {
+    const n = q.shift();
+    level.push(n.val);
+    if (n.left) q.push(n.left);
+    if (n.right) q.push(n.right);
+  }
+  res.push(level);
+}
+return res;`,tc:'O(n)',sc:'O(n)'}},
+{id:'t4',t:'Validate Binary Search Tree',d:'Medium',
+desc:`Determine if a binary tree is a valid BST (left subtree < node < right subtree, recursively).`,
+ex:`[2,1,3] → true     [5,1,4,null,null,3,6] → false`,
+hint:`Pass min and max bounds down the recursion. Each node must be strictly within (min, max). Left child gets (min, node.val), right child gets (node.val, max).`,
+brute:{desc:`In-order traversal should be strictly increasing for a valid BST.`,
+code:`const vals = [];
+function inorder(node) {
+  if (!node) return;
+  inorder(node.left);
+  vals.push(node.val);
+  inorder(node.right);
+}
+inorder(root);
+return vals.every((v,i)=>i===0||v>vals[i-1]);`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Recursive with min/max bounds — O(h) space.`,
+code:`function validate(node, min, max) {
+  if (!node) return true;
+  if (node.val <= min || node.val >= max) return false;
+  return validate(node.left, min, node.val)
+      && validate(node.right, node.val, max);
+}
+return validate(root, -Infinity, Infinity);`,tc:'O(n)',sc:'O(h)'}},
+{id:'t5',t:'Lowest Common Ancestor of BST',d:'Medium',
+desc:`Find the lowest common ancestor (LCA) of two given nodes p and q in a BST.`,
+ex:`root=[6,2,8,0,4,7,9],  p=2, q=8  →  6
+root=[6,2,8,0,4,7,9],  p=2, q=4  →  2`,
+hint:`In a BST: if both p and q are less than root, LCA is in left subtree. If both greater, LCA is in right subtree. Otherwise, root is the LCA (split point).`,
+brute:{desc:`Store path from root to p and root to q, find last common node.`,
+code:`function path(root, target) {
+  const p = [];
+  function dfs(n) {
+    if (!n) return false;
+    p.push(n);
+    if (n===target || dfs(n.left) || dfs(n.right)) return true;
+    p.pop(); return false;
+  }
+  dfs(root); return p;
+}
+// compare paths until they diverge`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Exploit BST property: navigate left/right based on value comparison.`,
+code:`function lowestCommonAncestor(root, p, q) {
+  while (root) {
+    if (p.val < root.val && q.val < root.val) root = root.left;
+    else if (p.val > root.val && q.val > root.val) root = root.right;
+    else return root;
+  }
+}`,tc:'O(h)',sc:'O(1)'}}
+]},
+{k:'dp',n:'⚡ Dynamic Programming',qs:[
+{id:'dp1',t:'Climbing Stairs',d:'Easy',
+desc:`You can climb 1 or 2 steps at a time. How many distinct ways to reach the top (n steps)?`,
+ex:`n=2 → 2  (1+1, 2)
+n=5 → 8`,
+hint:`The number of ways to reach step n = ways(n-1) + ways(n-2). It is exactly the Fibonacci sequence. Only the last two values are needed.`,
+brute:{desc:`Recursive: ways(n) = ways(n-1) + ways(n-2) with memoization.`,
+code:`function climbMemo(n, memo={}) {
+  if (n <= 1) return 1;
+  if (memo[n]) return memo[n];
+  return memo[n] = climbMemo(n-1, memo) + climbMemo(n-2, memo);
+}`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Bottom-up DP with just two variables — Fibonacci pattern.`,
+code:`let a = 1, b = 1;
+for (let i = 2; i <= n; i++) {
+  [a, b] = [b, a + b];
+}
+return b;`,tc:'O(n)',sc:'O(1)'}},
+{id:'dp2',t:'Coin Change',d:'Medium',
+desc:`Given coin denominations and an amount, find the minimum number of coins to make that amount. Return -1 if impossible.`,
+ex:`coins = [1,5,11],  amount = 15  →  3  (5+5+5)
+coins = [2],  amount = 3  →  -1`,
+hint:`Build dp[] where dp[i] = min coins for amount i. For each amount, try all coins: dp[i] = min(dp[i], dp[i-coin]+1).`,
+brute:{desc:`Recursive with memoization trying all coin combinations.`,
+code:`function coinChange(coins, amount, memo={}) {
+  if (amount===0) return 0;
+  if (amount<0||memo[amount]===-1) return -1;
+  if (memo[amount]) return memo[amount];
+  let min = Infinity;
+  for (const c of coins) {
+    const r = coinChange(coins, amount-c, memo);
+    if (r>=0) min = Math.min(min, r+1);
+  }
+  return memo[amount] = min===Infinity?-1:min;
+}`,tc:'O(S*n)',sc:'O(S)'},
+better:{desc:`Bottom-up DP: build dp array from 0 to amount.`,
+code:`const dp = new Array(amount+1).fill(Infinity);
+dp[0] = 0;
+for (let i=1; i<=amount; i++)
+  for (const c of coins)
+    if (c<=i && dp[i-c]+1 < dp[i]) dp[i] = dp[i-c]+1;
+return dp[amount]===Infinity ? -1 : dp[amount];`,tc:'O(S*n)',sc:'O(S)'}},
+{id:'dp3',t:'Longest Common Subsequence',d:'Medium',
+desc:`Find the length of the longest common subsequence between two strings (not necessarily contiguous).`,
+ex:`text1 = "abcde",  text2 = "ace"  →  3  (a,c,e)
+text1 = "abc",  text2 = "abc"  →  3`,
+hint:`dp[i][j] = LCS length of text1[0..i-1] and text2[0..j-1]. If characters match: dp[i][j] = 1 + dp[i-1][j-1]. Else: max(dp[i-1][j], dp[i][j-1]).`,
+brute:{desc:`Recursive: if chars match add 1 and recurse; else take max of skipping either.`,
+code:`function lcs(s1, s2, i, j, memo) {
+  if (i===0||j===0) return 0;
+  const k = i*201+j;
+  if (memo[k]!==undefined) return memo[k];
+  if (s1[i-1]===s2[j-1]) return memo[k]=1+lcs(s1,s2,i-1,j-1,memo);
+  return memo[k]=Math.max(lcs(s1,s2,i-1,j,memo), lcs(s1,s2,i,j-1,memo));
+}`,tc:'O(m*n)',sc:'O(m*n)'},
+better:{desc:`2D DP table, fill row by row.`,
+code:`const m=text1.length, n=text2.length;
+const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+for(let i=1;i<=m;i++)
+  for(let j=1;j<=n;j++)
+    dp[i][j]=text1[i-1]===text2[j-1]?1+dp[i-1][j-1]:Math.max(dp[i-1][j],dp[i][j-1]);
+return dp[m][n];`,tc:'O(m*n)',sc:'O(m*n)'}},
+{id:'dp4',t:'0/1 Knapsack',d:'Medium',
+desc:`Given items with weights and values, fill a bag of capacity W to maximize total value. Each item used at most once.`,
+ex:`weights=[1,3,4,5], values=[1,4,5,7], W=7  →  9  (items 1+3 or 2+3)`,
+hint:`dp[i][w] = max value using first i items with capacity w. If item i fits: max(exclude: dp[i-1][w], include: dp[i-1][w-wt[i]]+val[i]).`,
+brute:{desc:`Recursive with memoization over (item index, remaining capacity).`,
+code:`function knapMemo(wt,val,W,n,memo) {
+  if(n===0||W===0) return 0;
+  const k=n*1001+W;
+  if(memo[k]!==undefined) return memo[k];
+  if(wt[n-1]>W) return memo[k]=knapMemo(wt,val,W,n-1,memo);
+  return memo[k]=Math.max(knapMemo(wt,val,W,n-1,memo), val[n-1]+knapMemo(wt,val,W-wt[n-1],n-1,memo));
+}`,tc:'O(n*W)',sc:'O(n*W)'},
+better:{desc:`2D DP table or space-optimized 1D array (iterate weights in reverse).`,
+code:`const dp = new Array(W+1).fill(0);
+for (let i=0; i<n; i++)
+  for (let w=W; w>=wt[i]; w--)
+    dp[w] = Math.max(dp[w], dp[w-wt[i]] + val[i]);
+return dp[W];`,tc:'O(n*W)',sc:'O(W)'}},
+{id:'dp5',t:'Longest Increasing Subsequence',d:'Medium',
+desc:`Return the length of the longest strictly increasing subsequence.`,
+ex:`nums = [10,9,2,5,3,7,101,18]  →  4  ([2,3,7,101])`,
+hint:`dp[i] = LIS ending at index i = 1 + max(dp[j]) for all j < i where nums[j] < nums[i]. For O(n log n), use a patience-sorting approach with binary search.`,
+brute:{desc:`O(n²) DP: for each index find the best previous element.`,
+code:`const dp = new Array(nums.length).fill(1);
+for(let i=1;i<nums.length;i++)
+  for(let j=0;j<i;j++)
+    if(nums[j]<nums[i]) dp[i]=Math.max(dp[i],dp[j]+1);
+return Math.max(...dp);`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Binary search on a tails array — O(n log n) patience sorting.`,
+code:`const tails = [];
+for (const num of nums) {
+  let lo=0, hi=tails.length;
+  while(lo<hi){const mid=(lo+hi)>>1; if(tails[mid]<num)lo=mid+1; else hi=mid;}
+  tails[lo] = num;
+}
+return tails.length;`,tc:'O(n log n)',sc:'O(n)'}},
+{id:'dp6',t:'Edit Distance',d:'Hard',
+desc:`Find the minimum number of operations (insert, delete, replace) to convert word1 to word2.`,
+ex:`word1 = "horse",  word2 = "ros"  →  3
+word1 = "intention",  word2 = "execution"  →  5`,
+hint:`dp[i][j] = min edits to convert word1[0..i-1] to word2[0..j-1]. If chars match: dp[i-1][j-1]. Else: 1 + min(replace dp[i-1][j-1], delete dp[i-1][j], insert dp[i][j-1]).`,
+brute:{desc:`Recursive with memoization.`,
+code:`function edit(w1,w2,i,j,memo) {
+  if(i===0) return j; if(j===0) return i;
+  const k=i*500+j;
+  if(memo[k]) return memo[k];
+  if(w1[i-1]===w2[j-1]) return memo[k]=edit(w1,w2,i-1,j-1,memo);
+  return memo[k]=1+Math.min(edit(w1,w2,i-1,j-1,memo),edit(w1,w2,i-1,j,memo),edit(w1,w2,i,j-1,memo));
+}`,tc:'O(m*n)',sc:'O(m*n)'},
+better:{desc:`Bottom-up 2D DP table, then space-optimize to 1D.`,
+code:`const m=word1.length, n=word2.length;
+const dp=Array.from({length:m+1},(_,i)=>new Array(n+1).fill(0).map((_,j)=>j||i));
+for(let i=1;i<=m;i++)
+  for(let j=1;j<=n;j++)
+    dp[i][j]=word1[i-1]===word2[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1]);
+return dp[m][n];`,tc:'O(m*n)',sc:'O(m*n)'}}
+]},
+{k:'graphs',n:'🗺️ Graphs',qs:[
+{id:'g1',t:'Number of Islands',d:'Medium',
+desc:`Count the number of islands in a 2D grid of '1's (land) and '0's (water). Connected land cells (4-directionally) form one island.`,
+ex:`grid = [["1","1","0"],["0","1","0"],["0","0","1"]]  →  2`,
+hint:`For each unvisited '1', do a DFS/BFS and mark all connected land cells as visited ('0'). Each DFS call corresponds to one island.`,
+brute:{desc:`Same DFS/BFS approach — there is no simpler brute force here. This is already optimal.`,
+code:`// Union-Find (alternative approach):
+// Each '1' starts as its own component.
+// Union adjacent '1' cells.
+// Answer = number of distinct roots.`,tc:'O(m*n)',sc:'O(m*n)'},
+better:{desc:`DFS: for each unvisited '1', flood-fill marking visited cells. Count DFS calls.`,
+code:`function dfs(g, r, c) {
+  if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!=='1') return;
+  g[r][c]='0';
+  dfs(g,r+1,c); dfs(g,r-1,c); dfs(g,r,c+1); dfs(g,r,c-1);
+}
+let count=0;
+for(let r=0;r<grid.length;r++)
+  for(let c=0;c<grid[0].length;c++)
+    if(grid[r][c]==='1'){dfs(grid,r,c);count++;}
+return count;`,tc:'O(m*n)',sc:'O(m*n)'}},
+{id:'g2',t:'Course Schedule (Cycle Detection)',d:'Medium',
+desc:`Given numCourses and prerequisites pairs, determine if you can finish all courses (detect cycle in directed graph).`,
+ex:`numCourses=2, prerequisites=[[1,0]]  →  true
+numCourses=2, prerequisites=[[1,0],[0,1]]  →  false (cycle)`,
+hint:`Build adjacency list. Use DFS with 3 states: 0=unvisited, 1=visiting (in current path), 2=visited (fully processed). If you reach a node with state 1, there's a cycle.`,
+brute:{desc:`Topological sort with Kahn's BFS: if all nodes are processed, no cycle.`,
+code:`const indegree=new Array(n).fill(0), adj=Array.from({length:n},()=>[]);
+for(const [a,b] of prereqs){adj[b].push(a);indegree[a]++;}
+const q=[];
+for(let i=0;i<n;i++) if(!indegree[i]) q.push(i);
+let count=0;
+while(q.length){const c=q.shift();count++;for(const nb of adj[c]) if(--indegree[nb]===0) q.push(nb);}
+return count===n;`,tc:'O(V+E)',sc:'O(V+E)'},
+better:{desc:`DFS with 3-state coloring: detect back edge (gray→gray) indicating cycle.`,
+code:`const adj=Array.from({length:n},()=>[]), state=new Array(n).fill(0);
+for(const [a,b] of prereqs) adj[b].push(a);
+function dfs(v){
+  if(state[v]===1) return false;
+  if(state[v]===2) return true;
+  state[v]=1;
+  for(const nb of adj[v]) if(!dfs(nb)) return false;
+  state[v]=2; return true;
+}
+return [...Array(n).keys()].every(i=>dfs(i));`,tc:'O(V+E)',sc:'O(V+E)'}},
+{id:'g3',t:'Clone Graph',d:'Medium',
+desc:`Given a reference to a node in a connected undirected graph, return a deep copy of the graph.`,
+ex:`Node 1 neighbors [2,4], Node 2 neighbors [1,3], ... → deep copied graph`,
+hint:`Use a hash map (original node → cloned node) to avoid infinite loops with cycles. BFS or DFS: when encountering a neighbor, check if it was already cloned before creating it.`,
+brute:{desc:`Same BFS/DFS — hash map is essential, no simpler approach exists.`,
+code:`// Key insight: hash map prevents re-cloning visited nodes
+// Works the same for BFS or DFS`,tc:'O(V+E)',sc:'O(V+E)'},
+better:{desc:`DFS with a visited map: clone node before recursing into neighbors.`,
+code:`const map = new Map();
+function dfs(node) {
+  if (!node) return null;
+  if (map.has(node)) return map.get(node);
+  const clone = { val: node.val, neighbors: [] };
+  map.set(node, clone);
+  for (const nb of node.neighbors)
+    clone.neighbors.push(dfs(nb));
+  return clone;
+}
+return dfs(node);`,tc:'O(V+E)',sc:'O(V+E)'}},
+{id:'g4',t:'Shortest Path in Binary Matrix',d:'Medium',
+desc:`Find the shortest clear path from top-left to bottom-right in an n×n binary matrix (0=clear, 1=blocked). Move in 8 directions.`,
+ex:`grid=[[0,1],[1,0]] → 2    grid=[[0,0,0],[1,1,0],[1,1,0]] → 4`,
+hint:`BFS guarantees shortest path in unweighted graphs. Start from (0,0), explore all 8-directional neighbors, track visited cells. Each BFS level = one step.`,
+brute:{desc:`DFS explores all paths — not efficient but works for small grids.`,
+code:`let minLen = Infinity;
+function dfs(r,c,len,visited) {
+  if(r===n-1&&c===n-1){minLen=Math.min(minLen,len);return;}
+  for(const [dr,dc] of dirs) {/* recurse */}
+}`,tc:'O(2^(n²))',sc:'O(n²)'},
+better:{desc:`BFS level-by-level guarantees shortest path.`,
+code:`if(grid[0][0]||grid[n-1][n-1]) return -1;
+const q=[[0,0,1]], dirs=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+grid[0][0]=1;
+while(q.length){
+  const [r,c,len]=q.shift();
+  if(r===n-1&&c===n-1) return len;
+  for(const [dr,dc] of dirs){
+    const nr=r+dr,nc=c+dc;
+    if(nr>=0&&nc>=0&&nr<n&&nc<n&&!grid[nr][nc]){grid[nr][nc]=1;q.push([nr,nc,len+1]);}
+  }
+}
+return -1;`,tc:'O(n²)',sc:'O(n²)'}}
+]},
+{k:'binsearch',n:'🔍 Binary Search',qs:[
+{id:'bs1',t:'Binary Search',d:'Easy',
+desc:`Given a sorted array of integers and a target, return its index. Return -1 if not present.`,
+ex:`nums = [-1,0,3,5,9,12],  target = 9  →  4`,
+hint:`Compare target with the middle element. If equal, found. If target < mid, search left half. If target > mid, search right half. Use lo + (hi - lo) / 2 to avoid overflow.`,
+brute:{desc:`Linear search through each element.`,
+code:`for (let i = 0; i < nums.length; i++)
+  if (nums[i] === target) return i;
+return -1;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Classic binary search with lo/hi pointers.`,
+code:`let lo = 0, hi = nums.length - 1;
+while (lo <= hi) {
+  const mid = lo + ((hi - lo) >> 1);
+  if (nums[mid] === target) return mid;
+  else if (nums[mid] < target) lo = mid + 1;
+  else hi = mid - 1;
+}
+return -1;`,tc:'O(log n)',sc:'O(1)'}},
+{id:'bs2',t:'Search in Rotated Sorted Array',d:'Medium',
+desc:`Search for a target in a sorted array that has been rotated at an unknown pivot. Return index or -1.`,
+ex:`nums = [4,5,6,7,0,1,2],  target = 0  →  4
+nums = [4,5,6,7,0,1,2],  target = 3  →  -1`,
+hint:`At every mid, one half is always sorted. Determine which half, then check if target falls in it. Binary search the appropriate half.`,
+brute:{desc:`Linear scan.`,
+code:`for (let i = 0; i < nums.length; i++)
+  if (nums[i] === target) return i;
+return -1;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Binary search: identify the sorted half and decide which side to search.`,
+code:`let lo=0, hi=nums.length-1;
+while(lo<=hi){
+  const mid=lo+((hi-lo)>>1);
+  if(nums[mid]===target) return mid;
+  if(nums[lo]<=nums[mid]){  // left half sorted
+    if(nums[lo]<=target&&target<nums[mid]) hi=mid-1; else lo=mid+1;
+  } else {                   // right half sorted
+    if(nums[mid]<target&&target<=nums[hi]) lo=mid+1; else hi=mid-1;
+  }
+}
+return -1;`,tc:'O(log n)',sc:'O(1)'}},
+{id:'bs3',t:'Find First and Last Position',d:'Medium',
+desc:`Given a sorted array and a target value, find the starting and ending position. Return [-1,-1] if not found.`,
+ex:`nums = [5,7,7,8,8,10],  target = 8  →  [3, 4]`,
+hint:`Run binary search twice: once biased to find the leftmost occurrence (when equal, go left), once biased for rightmost (when equal, go right).`,
+brute:{desc:`Linear scan to find first and last occurrence.`,
+code:`let first=-1, last=-1;
+for(let i=0;i<nums.length;i++)
+  if(nums[i]===target){if(first===-1)first=i;last=i;}
+return [first,last];`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Two binary searches: one for lower bound, one for upper bound.`,
+code:`function bound(nums, target, left) {
+  let lo=0, hi=nums.length-1, res=-1;
+  while(lo<=hi){
+    const mid=lo+((hi-lo)>>1);
+    if(nums[mid]===target){res=mid; if(left)hi=mid-1; else lo=mid+1;}
+    else if(nums[mid]<target) lo=mid+1; else hi=mid-1;
+  }
+  return res;
+}
+return [bound(nums,target,true), bound(nums,target,false)];`,tc:'O(log n)',sc:'O(1)'}},
+{id:'bs4',t:'Koko Eating Bananas',d:'Medium',
+desc:`Koko eats piles of bananas. Find the minimum eating speed k such that she can eat all piles within h hours.`,
+ex:`piles = [3,6,7,11],  h = 8  →  4`,
+hint:`Binary search on the answer (speed). For a given speed k, check if she can finish in h hours: sum of ceil(pile/k). The answer range is [1, max(piles)].`,
+brute:{desc:`Try each speed from 1 to max(piles) until valid.`,
+code:`for(let k=1; k<=Math.max(...piles); k++){
+  let hours=0;
+  for(const p of piles) hours+=Math.ceil(p/k);
+  if(hours<=h) return k;
+}`,tc:'O(max(p)*n)',sc:'O(1)'},
+better:{desc:`Binary search on speed from 1 to max pile — check feasibility in O(n).`,
+code:`let lo=1, hi=Math.max(...piles);
+while(lo<hi){
+  const mid=lo+((hi-lo)>>1);
+  const hours=piles.reduce((s,p)=>s+Math.ceil(p/mid),0);
+  if(hours<=h) hi=mid; else lo=mid+1;
+}
+return lo;`,tc:'O(n log m)',sc:'O(1)'}}
+]},
+{k:'stack',n:'📚 Stack & Queue',qs:[
+{id:'st1',t:'Valid Parentheses',d:'Easy',
+desc:`Determine if a string of brackets is valid: open brackets must be closed in correct order and type.`,
+ex:`"()[]{}"  →  true
+"([)]"   →  false
+"{[]}"   →  true`,
+hint:`Use a stack. Push opening brackets. For each closing bracket, the stack's top must be the matching opener — if not (or stack empty), invalid.`,
+brute:{desc:`Count approach works only for one bracket type; stack is needed for mixed types.`,
+code:`// Simplified: repeatedly replace matched pairs "" until none left
+while (s.includes('()') || s.includes('[]') || s.includes('{}'))
+  s = s.replace('()','').replace('[]','').replace('{}','');
+return s === '';`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Stack: push open brackets, pop and match on close brackets.`,
+code:`const stack = [], map = {')':'(', ']':'[', '}':'{'};
+for (const c of s) {
+  if ('([{'.includes(c)) stack.push(c);
+  else if (stack.pop() !== map[c]) return false;
+}
+return stack.length === 0;`,tc:'O(n)',sc:'O(n)'}},
+{id:'st2',t:'Min Stack',d:'Medium',
+desc:`Design a stack that supports push, pop, top, and getMin — all in O(1) time.`,
+ex:`push(-2), push(0), push(-3)  →  getMin()=-3; pop(); top()=0; getMin()=-2`,
+hint:`Maintain a secondary "min stack" that tracks the minimum at each state. When you push, also push to min stack if the new value <= current min. When you pop, also pop min stack if values match.`,
+brute:{desc:`Use a regular stack, track min by scanning the entire stack on each getMin call.`,
+code:`getMin() {
+  return Math.min(...this.stack);  // O(n) each call
+}`,tc:'O(n) for getMin',sc:'O(n)'},
+better:{desc:`Two stacks: main stack + minStack. Each push records current minimum.`,
+code:`class MinStack {
+  constructor(){ this.s=[]; this.mins=[]; }
+  push(v){ this.s.push(v); this.mins.push(Math.min(v, this.mins.at(-1)??v)); }
+  pop(){ this.s.pop(); this.mins.pop(); }
+  top(){ return this.s.at(-1); }
+  getMin(){ return this.mins.at(-1); }
+}`,tc:'O(1) all ops',sc:'O(n)'}},
+{id:'st3',t:'Daily Temperatures',d:'Medium',
+desc:`For each day, find how many days you have to wait until a warmer temperature. If no future warmer day, answer is 0.`,
+ex:`temperatures = [73,74,75,71,69,72,76,73]  →  [1,1,4,2,1,1,0,0]`,
+hint:`Monotonic decreasing stack: keep indices of temperatures in a stack (decreasing). When you see a warmer temperature, pop and record the difference in indices for all colder temperatures in the stack.`,
+brute:{desc:`For each day, scan forward to find the next warmer day.`,
+code:`const res = new Array(temps.length).fill(0);
+for(let i=0;i<temps.length;i++)
+  for(let j=i+1;j<temps.length;j++)
+    if(temps[j]>temps[i]){res[i]=j-i;break;}
+return res;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Monotonic stack stores indices of decreasing temperatures.`,
+code:`const res = new Array(temps.length).fill(0), stack = [];
+for (let i = 0; i < temps.length; i++) {
+  while (stack.length && temps[i] > temps[stack.at(-1)]) {
+    const idx = stack.pop();
+    res[idx] = i - idx;
+  }
+  stack.push(i);
+}
+return res;`,tc:'O(n)',sc:'O(n)'}},
+{id:'st4',t:'Next Greater Element',d:'Medium',
+desc:`For each element in nums1, find the next greater element in nums2. Next greater = first larger element to the right in nums2. Return -1 if none.`,
+ex:`nums1=[4,1,2], nums2=[1,3,4,2]  →  [-1,3,-1]`,
+hint:`Process nums2 with a monotonic decreasing stack. When you find a greater element, map it for all smaller elements popped from the stack. Then answer queries from the map.`,
+brute:{desc:`For each element in nums1, scan nums2 to find it, then scan right for next greater.`,
+code:`return nums1.map(n1=>{
+  const idx=nums2.indexOf(n1);
+  for(let j=idx+1;j<nums2.length;j++)
+    if(nums2[j]>n1) return nums2[j];
+  return -1;
+});`,tc:'O(m*n)',sc:'O(1)'},
+better:{desc:`Precompute next-greater map for all nums2 elements using monotonic stack.`,
+code:`const map = new Map(), stack = [];
+for (const n of nums2) {
+  while (stack.length && n > stack.at(-1)) map.set(stack.pop(), n);
+  stack.push(n);
+}
+return nums1.map(n => map.get(n) ?? -1);`,tc:'O(m+n)',sc:'O(n)'}}
+]},
+{k:'twoptr',n:'👈👉 Two Pointers',qs:[
+{id:'tp1',t:'Remove Duplicates from Sorted Array',d:'Easy',
+desc:`Remove duplicates in-place from a sorted array. Return the count of unique elements.`,
+ex:`nums = [0,0,1,1,1,2,2,3,3,4]  →  5  (nums = [0,1,2,3,4,...])`,
+hint:`Two pointers: slow (k) tracks the write position for unique elements. Fast (i) scans ahead. When nums[i] != nums[k], it's a new unique element — write it at k+1.`,
+brute:{desc:`Use a Set, then write unique values back (doesn't satisfy in-place with extra space).`,
+code:`const unique = [...new Set(nums)];
+for(let i=0;i<unique.length;i++) nums[i]=unique[i];
+return unique.length;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Two pointers in-place: k is write position, i is read position.`,
+code:`if (!nums.length) return 0;
+let k = 0;
+for (let i = 1; i < nums.length; i++)
+  if (nums[i] !== nums[k]) nums[++k] = nums[i];
+return k + 1;`,tc:'O(n)',sc:'O(1)'}},
+{id:'tp2',t:'Sort Colors (Dutch National Flag)',d:'Medium',
+desc:`Sort an array containing 0s, 1s, and 2s in-place without using the library sort function.`,
+ex:`nums = [2,0,2,1,1,0]  →  [0,0,1,1,2,2]`,
+hint:`Three pointers: low (boundary of 0s), mid (current element), high (boundary of 2s). Swap 0s to low, 2s to high, 1s stay. Move mid only when not swapping with high.`,
+brute:{desc:`Count 0s, 1s, 2s, then overwrite the array.`,
+code:`const count=[0,0,0];
+for(const n of nums) count[n]++;
+let i=0;
+for(let v=0;v<3;v++)
+  while(count[v]--) nums[i++]=v;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Dutch National Flag: lo/mid/hi three-way partition in one pass.`,
+code:`let lo=0, mid=0, hi=nums.length-1;
+while(mid<=hi){
+  if(nums[mid]===0){[nums[lo],nums[mid]]=[nums[mid],nums[lo]];lo++;mid++;}
+  else if(nums[mid]===1){mid++;}
+  else{[nums[mid],nums[hi]]=[nums[hi],nums[mid]];hi--;}
+}`,tc:'O(n)',sc:'O(1)'}},
+{id:'tp3',t:'Minimum Size Subarray Sum',d:'Medium',
+desc:`Find the minimal length contiguous subarray with sum >= target. Return 0 if no such subarray exists.`,
+ex:`target=7, nums=[2,3,1,2,4,3]  →  2  (subarray [4,3])`,
+hint:`Sliding window: expand right pointer adding to sum. When sum >= target, try shrinking from left to find the minimum window size, then continue.`,
+brute:{desc:`Check all subarrays with two nested loops.`,
+code:`let min=Infinity;
+for(let i=0;i<nums.length;i++){
+  let sum=0;
+  for(let j=i;j<nums.length;j++){
+    sum+=nums[j];
+    if(sum>=target){min=Math.min(min,j-i+1);break;}
+  }
+}
+return min===Infinity?0:min;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Sliding window: shrink from left when sum >= target.`,
+code:`let left=0, sum=0, min=Infinity;
+for(let right=0;right<nums.length;right++){
+  sum+=nums[right];
+  while(sum>=target){
+    min=Math.min(min,right-left+1);
+    sum-=nums[left++];
+  }
+}
+return min===Infinity?0:min;`,tc:'O(n)',sc:'O(1)'}},
+{id:'tp4',t:'Squares of a Sorted Array',d:'Easy',
+desc:`Given an integer array sorted in non-decreasing order, return an array of the squares sorted in non-decreasing order.`,
+ex:`nums = [-4,-1,0,3,10]  →  [0,1,9,16,100]`,
+hint:`The largest squares are at the ends of the array (most negative or most positive). Use two pointers from both ends, fill the result array from the back.`,
+brute:{desc:`Square all elements, then sort.`,
+code:`return nums.map(n => n*n).sort((a,b) => a-b);`,tc:'O(n log n)',sc:'O(n)'},
+better:{desc:`Two pointers from ends, fill result array right to left.`,
+code:`const res = new Array(nums.length);
+let lo=0, hi=nums.length-1, pos=hi;
+while(lo<=hi){
+  const lsq=nums[lo]**2, rsq=nums[hi]**2;
+  if(lsq>rsq){res[pos--]=lsq;lo++;}
+  else{res[pos--]=rsq;hi--;}
+}
+return res;`,tc:'O(n)',sc:'O(n)'}}
+]},
+{k:'backtrack',n:'🔄 Backtracking',qs:[
+{id:'bt1',t:'Subsets',d:'Medium',
+desc:`Given an integer array of unique elements, return all possible subsets (the power set).`,
+ex:`nums = [1,2,3]  →  [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]`,
+hint:`For each element, you have two choices: include it or exclude it. Backtrack by trying both choices at each step. Use a start index to avoid duplicate work.`,
+brute:{desc:`Iterative: for each existing subset, create a copy with the new element added.`,
+code:`const res = [[]];
+for(const n of nums)
+  for(let i=res.length-1;i>=0;i--)
+    res.push([...res[i],n]);
+return res;`,tc:'O(n*2ⁿ)',sc:'O(n*2ⁿ)'},
+better:{desc:`Backtracking: at each step, branch on include/exclude.`,
+code:`const res = [], curr = [];
+function bt(start) {
+  res.push([...curr]);
+  for(let i=start; i<nums.length; i++){
+    curr.push(nums[i]);
+    bt(i+1);
+    curr.pop();
+  }
+}
+bt(0); return res;`,tc:'O(n*2ⁿ)',sc:'O(n)'}},
+{id:'bt2',t:'Permutations',d:'Medium',
+desc:`Given an array of distinct integers, return all possible permutations.`,
+ex:`nums = [1,2,3]  →  [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]`,
+hint:`At each position, try placing each unused number. Use a "used" set or swap-in-place technique. After recursing, backtrack by undoing the choice.`,
+brute:{desc:`Collect all permutations using an iterative method.`,
+code:`function perms(arr) {
+  if(arr.length<=1) return [arr];
+  return arr.flatMap((v,i)=>perms([...arr.slice(0,i),...arr.slice(i+1)]).map(p=>[v,...p]));
+}`,tc:'O(n*n!)',sc:'O(n*n!)'},
+better:{desc:`Backtracking with a used array: pick each unused element, recurse, then unchoose.`,
+code:`const res=[], used=new Array(nums.length).fill(false), curr=[];
+function bt(){
+  if(curr.length===nums.length){res.push([...curr]);return;}
+  for(let i=0;i<nums.length;i++){
+    if(used[i]) continue;
+    used[i]=true; curr.push(nums[i]);
+    bt();
+    used[i]=false; curr.pop();
+  }
+}
+bt(); return res;`,tc:'O(n*n!)',sc:'O(n)'}},
+{id:'bt3',t:'Combination Sum',d:'Medium',
+desc:`Find all unique combinations of candidates that sum to target. The same number may be used unlimited times.`,
+ex:`candidates = [2,3,6,7],  target = 7  →  [[2,2,3],[7]]`,
+hint:`Backtrack: at each step try including the current candidate (can reuse it), recurse with reduced target, then backtrack. Use a start index to avoid re-using earlier elements.`,
+brute:{desc:`Recursive brute force without pruning — same as better but no optimization.`,
+code:`// Without early termination (slower):
+function bt(start, target, curr) {
+  if(target===0){res.push([...curr]);return;}
+  if(target<0) return;
+  for(let i=start;i<c.length;i++){curr.push(c[i]);bt(i,target-c[i],curr);curr.pop();}
+}`,tc:'O(2^(t/m))',sc:'O(t/m)'},
+better:{desc:`Backtracking with start index to prevent duplicates; prune when target < 0.`,
+code:`const res=[], cands=candidates.sort((a,b)=>a-b);
+function bt(start,target,curr){
+  if(target===0){res.push([...curr]);return;}
+  for(let i=start;i<cands.length;i++){
+    if(cands[i]>target) break;
+    curr.push(cands[i]);
+    bt(i,target-cands[i],curr);
+    curr.pop();
+  }
+}
+bt(0,target,[]); return res;`,tc:'O(2^(t/m))',sc:'O(t/m)'}},
+{id:'bt4',t:'N-Queens',d:'Hard',
+desc:`Place N queens on an N×N chessboard such that no two queens attack each other. Return all distinct solutions.`,
+ex:`n = 4  →  [[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]`,
+hint:`Place one queen per row. For each row, try each column. Check if placement is safe (no same column, diagonal, or anti-diagonal). Use sets to track occupied columns/diagonals for O(1) checks.`,
+brute:{desc:`Try all N^N placements and validate each board.`,
+code:`// Exponential brute force:
+// Generate all possible queen placements
+// Check validity of each
+// N=4: 256 combinations to check`,tc:'O(N^N)',sc:'O(N²)'},
+better:{desc:`Backtracking row by row: track cols, diagonals, anti-diagonals in sets.`,
+code:`const res=[], cols=new Set(), diag=new Set(), anti=new Set();
+function bt(row,board){
+  if(row===n){res.push([...board]);return;}
+  for(let col=0;col<n;col++){
+    if(cols.has(col)||diag.has(row-col)||anti.has(row+col)) continue;
+    cols.add(col);diag.add(row-col);anti.add(row+col);
+    board.push('.'.repeat(col)+'Q'+'.'.repeat(n-col-1));
+    bt(row+1,board);
+    board.pop();cols.delete(col);diag.delete(row-col);anti.delete(row+col);
+  }
+}
+bt(0,[]); return res;`,tc:'O(N!)',sc:'O(N)'}}
+]},
+{k:'sliding',n:'🪟 Sliding Window',qs:[
+{id:'sw1',t:'Maximum Sum Subarray of Size K',d:'Easy',
+desc:`Find the maximum sum of any contiguous subarray of exactly size k.`,
+ex:`nums = [2,1,5,1,3,2],  k = 3  →  9  ([5,1,3])`,
+hint:`Slide a window of size k: add the new right element, subtract the outgoing left element. No need to recompute the whole sum each time.`,
+brute:{desc:`Compute sum of every k-length subarray from scratch.`,
+code:`let max=-Infinity;
+for(let i=0;i<=nums.length-k;i++){
+  let sum=0;
+  for(let j=i;j<i+k;j++) sum+=nums[j];
+  max=Math.max(max,sum);
+}
+return max;`,tc:'O(n*k)',sc:'O(1)'},
+better:{desc:`Slide the window: add new element, remove old element, O(1) per step.`,
+code:`let sum=0, max=-Infinity;
+for(let i=0;i<nums.length;i++){
+  sum+=nums[i];
+  if(i>=k) sum-=nums[i-k];
+  if(i>=k-1) max=Math.max(max,sum);
+}
+return max;`,tc:'O(n)',sc:'O(1)'}},
+{id:'sw2',t:'Longest Substring with K Distinct Characters',d:'Medium',
+desc:`Find the length of the longest substring that contains at most k distinct characters.`,
+ex:`s = "eceba",  k = 2  →  3  ("ece")`,
+hint:`Sliding window with a frequency map. When the map has more than k distinct characters, shrink from the left until you have exactly k or fewer. Update max window size.`,
+brute:{desc:`Check all substrings and count distinct characters.`,
+code:`let max=0;
+for(let i=0;i<s.length;i++){
+  const set=new Set();
+  for(let j=i;j<s.length;j++){
+    set.add(s[j]);
+    if(set.size>k) break;
+    max=Math.max(max,j-i+1);
+  }
+}
+return max;`,tc:'O(n²)',sc:'O(k)'},
+better:{desc:`Sliding window: shrink left when distinct count exceeds k.`,
+code:`const freq=new Map(); let left=0, max=0;
+for(let right=0;right<s.length;right++){
+  freq.set(s[right],(freq.get(s[right])||0)+1);
+  while(freq.size>k){
+    freq.set(s[left],freq.get(s[left])-1);
+    if(!freq.get(s[left])) freq.delete(s[left]);
+    left++;
+  }
+  max=Math.max(max,right-left+1);
+}
+return max;`,tc:'O(n)',sc:'O(k)'}},
+{id:'sw3',t:'Find All Anagrams in a String',d:'Medium',
+desc:`Given strings s and p, find all start indices of anagrams of p in s.`,
+ex:`s = "cbaebabacd",  p = "abc"  →  [0, 6]`,
+hint:`Fixed-size sliding window of size p.length. Maintain a frequency map for the current window and compare with p's frequency map. Use a "matches" counter for O(1) comparison.`,
+brute:{desc:`Check every window of size p.length if it is an anagram.`,
+code:`const res=[], n=p.length;
+const pmap=new Map();
+for(const c of p) pmap.set(c,(pmap.get(c)||0)+1);
+for(let i=0;i<=s.length-n;i++){
+  const wmap=new Map();
+  for(const c of s.slice(i,i+n)) wmap.set(c,(wmap.get(c)||0)+1);
+  if([...pmap].every(([k,v])=>wmap.get(k)===v)) res.push(i);
+}
+return res;`,tc:'O(n*(m+n))',sc:'O(m)'},
+better:{desc:`Sliding window comparing character counts with a matched-count trick.`,
+code:`const pFreq=new Array(26).fill(0), wFreq=new Array(26).fill(0), res=[];
+for(const c of p) pFreq[c.charCodeAt(0)-97]++;
+let matches=0;
+for(let i=0;i<s.length;i++){
+  const r=s.charCodeAt(i)-97; wFreq[r]++;
+  if(wFreq[r]===pFreq[r]) matches++;
+  else if(wFreq[r]===pFreq[r]+1) matches--;
+  if(i>=p.length){const l=s.charCodeAt(i-p.length)-97;if(wFreq[l]===pFreq[l])matches--;wFreq[l]--;if(wFreq[l]===pFreq[l])matches++;}
+  if(matches===26) res.push(i-p.length+1);
+}
+return res;`,tc:'O(n)',sc:'O(1)'}},
+{id:'sw4',t:'Longest Repeating Character Replacement',d:'Medium',
+desc:`Replace at most k characters in the string to make the longest substring of one repeated letter. Return that length.`,
+ex:`s = "AABABBA",  k = 1  →  4  (replace 'B' in "AABA" → "AAAA")`,
+hint:`Sliding window: a window is valid if (windowSize - maxFreqInWindow) <= k. Keep expanding right and tracking the most frequent character. If invalid, slide left by 1.`,
+brute:{desc:`Try all substrings and check if each can be made uniform with k replacements.`,
+code:`let max=0;
+for(let i=0;i<s.length;i++){
+  const freq=new Array(26).fill(0); let maxF=0;
+  for(let j=i;j<s.length;j++){
+    maxF=Math.max(maxF,++freq[s.charCodeAt(j)-65]);
+    if(j-i+1-maxF<=k) max=Math.max(max,j-i+1);
+  }
+}
+return max;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Sliding window: (windowLen - maxFreq) > k means shrink; else expand and update max.`,
+code:`const freq=new Array(26).fill(0); let left=0, maxFreq=0, max=0;
+for(let right=0;right<s.length;right++){
+  maxFreq=Math.max(maxFreq,++freq[s.charCodeAt(right)-65]);
+  while(right-left+1-maxFreq>k){freq[s.charCodeAt(left)-65]--;left++;}
+  max=Math.max(max,right-left+1);
+}
+return max;`,tc:'O(n)',sc:'O(1)'}}
+]}
+];
+
+const DONE_KEY='dsa_done';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let curKey=TOPICS[0].k;
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+
+function escH(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderBtns(){
+  document.getElementById('tbns').innerHTML=TOPICS.map(t=>
+    `<button class="t-btn${t.k===curKey?' act':''}" data-key="${t.k}" onclick="showTopic('${t.k}',this)">
+      <span>${t.n}</span><span class="t-cnt">${t.qs.length}</span>
+    </button>`
+  ).join('');
+}
+
+function showTopic(key,btn){
+  curKey=key;
+  document.querySelectorAll('.t-btn').forEach(b=>b.classList.toggle('act',b.dataset.key===key));
+  renderQs(key,'');
+  updateProg();
+}
+
+function renderQs(key,filter){
+  const topic=TOPICS.find(t=>t.k===key);
+  if(!topic) return;
+  const f=filter.toLowerCase();
+  const qs=f?topic.qs.filter(q=>q.t.toLowerCase().includes(f)||q.desc.toLowerCase().includes(f)):topic.qs;
+  document.getElementById('cont').innerHTML=
+    `<h2 class="sh">${topic.n}<span class="sh-cnt">${qs.length} questions</span></h2>`+
+    qs.map((q,i)=>makeCard(q,i+1)).join('');
+}
+
+function makeCard(q,num){
+  const isDone=done.includes(q.id);
+  return `<div class="q-card${isDone?' done-card':''}" id="card-${q.id}">
+  <div class="q-hd" onclick="toggleCard('${q.id}')">
+    <span class="q-num">${num}</span>
+    <span class="q-title">${q.t}</span>
+    <span class="badge ${q.d}">${q.d}</span>
+    <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${q.id}')">
+    <span class="arr">▶</span>
+  </div>
+  <div class="q-body">
+    <p class="q-desc">${q.desc}</p>
+    <div class="q-ex">${escH(q.ex)}</div>
+    <div class="tog-row">
+      <button class="tog-btn hint-btn" id="tbtn-${q.id}-hint" onclick="toggleSect('${q.id}','hint')">💡 Hint</button>
+      <button class="tog-btn brute-btn" id="tbtn-${q.id}-brute" onclick="toggleSect('${q.id}','brute')">🔨 Brute Force</button>
+      <button class="tog-btn better-btn" id="tbtn-${q.id}-better" onclick="toggleSect('${q.id}','better')">⚡ Better Approach</button>
+    </div>
+    <div class="sect hint-s" id="s-${q.id}-hint">
+      <div class="sect-hd">💡 Hint</div>
+      <div class="sect-desc">${q.hint}</div>
+    </div>
+    <div class="sect brute-s" id="s-${q.id}-brute">
+      <div class="sect-hd">🔨 Brute Force</div>
+      <div class="sect-desc">${q.brute.desc}</div>
+      <div class="sect-code">${escH(q.brute.code)}</div>
+      <div class="complexity"><span>⏱ Time: <strong class="tc-val">${q.brute.tc}</strong></span><span>💾 Space: <strong class="sc-val">${q.brute.sc}</strong></span></div>
+    </div>
+    <div class="sect better-s" id="s-${q.id}-better">
+      <div class="sect-hd">⚡ Better Approach</div>
+      <div class="sect-desc">${q.better.desc}</div>
+      <div class="sect-code">${escH(q.better.code)}</div>
+      <div class="complexity"><span>⏱ Time: <strong class="tc-val">${q.better.tc}</strong></span><span>💾 Space: <strong class="sc-val">${q.better.sc}</strong></span></div>
+    </div>
+  </div>
+</div>`;
+}
+
+function toggleCard(id){
+  document.getElementById('card-'+id)?.classList.toggle('open');
+}
+
+function toggleSect(id,sect){
+  const el=document.getElementById('s-'+id+'-'+sect);
+  const btn=document.getElementById('tbtn-'+id+'-'+sect);
+  el?.classList.toggle('vis');
+  btn?.classList.toggle('on');
+}
+
+function toggleDone(id){
+  const idx=done.indexOf(id);
+  if(idx>-1) done.splice(idx,1); else done.push(id);
+  saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));
+  updateProg();
+}
+
+function updateProg(){
+  const topic=TOPICS.find(t=>t.k===curKey);
+  if(!topic) return;
+  const topicDone=topic.qs.filter(q=>done.includes(q.id)).length;
+  const total=topic.qs.length;
+  const pct=total?Math.round(topicDone/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=topicDone+' / '+total;
+}
+
+function onSearch(val){renderQs(curKey,val);}
+
+(function init(){
+  renderBtns();
+  renderQs(TOPICS[0].k,'');
+  updateProg();
+})();
+</script>
+</body>
+</html>
