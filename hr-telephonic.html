@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HR Telephonic Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7ed;--sb:#7c2d12;--acc:#f97316;--txt:#7c2d12;--card:#fff;--brd:#fed7aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#fff7ed;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.tip-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-family:'Patrick Hand',cursive;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre-wrap}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>📞 HR Telephonic</h1>
+  <div class="sub">Opening · Background · Comp & Logistics · Fit</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn act" onclick="go(1,this)">📞 Opening Questions</button>
+  <button class="lv-btn" onclick="go(2,this)">💼 Background & Exp.</button>
+  <button class="lv-btn" onclick="go(3,this)">💰 Comp & Logistics</button>
+  <button class="lv-btn" onclick="go(4,this)">🏢 Company & Role Fit</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">💡 Scripts & Tips</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tough Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'hr11',imp:true,q:'Tell me a little about yourself.',a:'Keep it under 90 seconds. Focus on your professional identity — not personal history.\n\n"I\'m a Full Stack Developer with [X] years of experience building web applications, primarily with React and Node.js. I\'ve worked at [Company A] and currently at [Company B], where I focus on [core responsibility].\n\nMost recently I [one specific achievement — led a project, improved performance, built a key feature].\n\nI\'m looking for a role where I can [what you want next — take more ownership / work on larger scale / deepen expertise in X], which is what drew me to this opportunity at [Company]."\n\nTips for a phone screen specifically:\n- Speak clearly and at a moderate pace — no visual cues on a call\n- Keep background noise minimal\n- Have your resume in front of you\n- End by asking: "Would you like me to go into more detail on any part?"',followup:[{q:'What if the HR asks for more detail after your answer?',a:'"Sure — which part would be most useful? My current role, or my earlier experience?" Let them steer. They have a checklist to get through — matching their priority, not yours, makes the call efficient and signals good communication skills.'},{q:'Should you memorize this answer word for word?',a:'No — memorized answers sound robotic on a phone call where the interviewer can\'t see you. Instead, memorize the structure: Present → Past → Future, with one achievement and one forward-looking statement. The specific words should flow naturally each time. Practice out loud 3-4 times, not by reading — until the structure is automatic but the phrasing stays fresh.'}]},
+{id:'hr12',imp:true,q:'How did you hear about this position?',a:'Be honest and show genuine interest — this is an easy rapport-building question.\n\nOptions:\n\nIf via job portal: "I found it on LinkedIn / Naukri / Indeed while actively looking. The role stood out because [specific reason from the JD — the tech stack, the product, the company stage]."\n\nIf referral: "A colleague / friend [Name] who works at [Company] recommended I apply. They spoke very positively about [the team / the engineering culture / the work], which made me want to learn more."\n\nIf recruiter reached out: "Your recruiter [Name] reached out to me on LinkedIn. I wasn\'t actively looking, but after reading about the role and researching the company, I found it genuinely interesting because [specific reason]."\n\nAvoid: "I apply to everything" or "I saw it somewhere" — it signals low interest.',followup:[{q:'Does the source of the referral affect your chances?',a:'Internal referrals statistically get reviewed first and pass screening at higher rates. If you have a referral, mention the person\'s name early — it creates a warm association. If you don\'t, being specific about why the role stood out ("the mention of real-time collaboration caught my attention because that\'s what I\'ve been building") compensates for no referral by showing you read the JD carefully.'},{q:'What if you applied impulsively and don\'t remember why?',a:'Take 5 minutes to re-read the JD before the call and pick one genuine reason. Even "the tech stack matches exactly what I\'ve been working in" is an honest, specific answer. Never say "I don\'t really remember" — it signals disorganization and low enthusiasm.'}]},
+{id:'hr13',imp:true,q:'What do you know about our company?',a:'Never say "I don\'t know much." This is a preparation test.\n\nResearch before the call (15-20 min):\n- Company website: product, mission, team\n- LinkedIn: company size, recent posts, employee count growth\n- Google News: funding rounds, product launches, any recent news\n- Glassdoor: culture ratings, review themes (optional but useful)\n- Job description: clues about tech stack and team structure\n\nSample answer:\n"[Company] is a [B2B SaaS / consumer app / marketplace] that [core value proposition]. I read that you recently [specific news: raised a Series B / launched a new product / expanded to a new market], which tells me the company is in an exciting growth phase.\n\nWhat specifically drew me in was your engineering blog post about [X] — the problem you\'re solving resonates with work I\'ve done at [Company].\n\nI\'d love to hear more about where the product is headed."',followup:[{q:'How much time should you spend researching before an HR call?',a:'15-20 minutes is enough for an initial phone screen. Focus on: (1) what the company does in one sentence, (2) one recent news item, (3) one specific thing that genuinely interests you. Save the deep research for the technical interview. The HR call is about fit and logistics — showing you spent 20 focused minutes is plenty. Spending 3 hours for a screening call is poor ROI.'},{q:'What if the company is in stealth or has very little public information?',a:'"I found limited public information about [Company], which I understand at your stage. From the job description and your LinkedIn page, it seems like you\'re building [inference about product]. I\'m especially curious about [specific aspect]. Can you tell me more about what you\'re working on?" Showing you tried and are genuinely curious scores better than giving vague praise about a company you couldn\'t research.'}]},
+{id:'hr14',imp:true,q:'Why are you interested in this role / why are you looking for a change?',a:'Two parts: why this role + why you\'re leaving. Keep both positive.\n\nWhy this role:\n"This role stood out for three reasons:\n1. [Technology/problem] — it aligns closely with what I\'ve been building at [Company].\n2. [Company stage/growth] — I want to work in an environment where my work has visible impact.\n3. [Specific JD element] — the mention of [ownership / architecture decisions / mentorship] is exactly the kind of scope I\'m looking for."\n\nWhy leaving (keep positive):\n"I\'ve genuinely learned a lot at [Company] and I\'m proud of what we\'ve built. I\'m looking for the next level of growth — specifically [more ownership / larger scale / different domain / leadership opportunities]. I feel I\'ve reached the ceiling of what I can grow into in my current role."\n\nAvoid:\n- "My manager is bad"\n- "The company is a mess"\n- "I need more money" (even if true — discuss comp separately)',followup:[{q:'What if you were laid off — how do you frame it?',a:'"I was part of a company-wide layoff — [X]% of the team was let go due to [restructuring / market conditions]. It was a business decision, not performance-related, and I have strong references from my manager. It\'s given me the opportunity to be intentional about my next move, which is why I\'m taking the time to find the right fit rather than taking the first offer."'},{q:'How do you answer if you are currently unemployed and have been for a while?',a:'"I left [Company] [X months] ago. Since then I\'ve been [freelancing / building a side project / upskilling in [specific area] / taking care of a personal matter]. I\'m now focused on finding the right long-term opportunity — not in a rush to take any role, but specifically looking for a place like [Company] where [specific reason]." Confidence and honesty beat vague deflection.'}]},
+{id:'hr15',q:'Are you currently employed? Are you actively looking?',a:'Be honest — it comes up in background checks and reference calls.\n\nCurrently employed + actively looking:\n"Yes, I\'m currently employed at [Company]. I\'m selectively exploring opportunities — I\'m not applying everywhere, but this role stood out specifically because [reason]. I haven\'t told my current employer I\'m looking, so I\'d appreciate discretion at this stage."\n\nCurrently employed + passively open:\n"I\'m employed and not actively searching, but when [recruiter name / LinkedIn] reached out about this opportunity, the [specific thing] made me want to learn more. I\'m open to the right conversation."\n\nCurrently unemployed:\n"I\'m currently between roles — I left [Company] [X time ago] because [brief honest reason]. I\'ve been [specific activity since], and I\'m now focused on finding the right next step."\n\nTip: If you request confidentiality, most professional recruiters will honour it.',followup:[{q:'What if the HR asks to contact your current employer before an offer?',a:'"I\'d prefer to keep this confidential from my current employer until we\'re further along in the process and have a concrete offer. I\'m happy to provide references from previous employers immediately, and from my current manager once we\'re at the offer stage. Is that workable?" Most companies accept this — requiring a reference from a current employer before an offer is unusual and unprofessional.'},{q:'Does being actively job searching affect how employers view you?',a:'No — it\'s normal. What matters is that you appear selective and intentional, not desperate. Saying "I\'m speaking with a few companies" signals you\'re in demand, not that you\'re job-hopping. Avoid conveying urgency ("I need a job by next month") — it weakens your negotiating position and raises questions about why you\'re in a rush.'}]},
+{id:'hr16',q:'Are you interviewing with other companies?',a:'"Yes, I\'m in conversations with a couple of companies at a similar stage."\n\nYou don\'t need to name them or give numbers. Keep it vague but honest.\n\nIf you have a competing offer:\n"I do have another offer — I want to be transparent about that. The timeline I\'m working with is [X date]. This role is genuinely my first choice because [specific reason], but I need to make a decision by then. Is [timeline] workable for the process?"\n\nIf you have no other interviews:\n"I\'m being selective about where I apply — this role is one of a small number I\'m actively pursuing."\n\nNever bluff about competing offers — it creates unnecessary pressure and can backfire if called. Never reveal exact companies by name unless you want to.',followup:[{q:'Should you tell HR you have another offer to speed up their process?',a:'"Yes — if it\'s true. It\'s one of the most effective ways to accelerate a hiring process. Frame it as information, not an ultimatum: \'I want to be transparent — I have another offer with a decision deadline of [date]. This role is my preference and I want to give it full consideration. Can you let me know if the timeline is feasible?\' Most companies will accelerate for a motivated candidate with an offer. Don\'t fabricate one — experienced recruiters ask for details."'},{q:'What if you don\'t have any other offers and HR asks why?',a:'"I\'m being intentional about my search — I\'d rather apply to 5 roles I\'m genuinely excited about than 50 roles to see what sticks. This role is one of a small number I\'m actively pursuing." You can be selective without having competing offers. What matters is showing you have standards and genuine interest in this specific opportunity.'}]},
+{id:'hr17',q:'Can you briefly walk me through your experience?',a:'Give a concise chronological summary — 60 to 90 seconds max. This is different from "tell me about yourself" — they want the resume in spoken form.\n\n"I started my career [X years ago] at [First Company] as a [role]. I worked there for [duration] and focused on [key area]. My biggest contribution there was [one achievement].\n\nAfter that, I moved to [Second Company] where I worked as a [role] for [duration]. There I [key responsibility and achievement].\n\nCurrently at [Current Company], I\'m a [role] on a [team size] team building [product]. My focus is [responsibility] and the work I\'m most proud of is [specific project/achievement].\n\nIn total I have [X] years of experience across [domains], with the deepest expertise in [core skill]."\n\nTip: Have your resume open in front of you during the call — dates and company names are easy to confuse when nervous.',followup:[{q:'What if your work history has overlapping roles or freelance gaps?',a:'"Between [Company A] and [Company B] I did freelance work for [timeframe] — I worked with [type of clients] on [type of projects]. It was a valuable experience that exposed me to [skill/industry], and I transitioned back to full-time employment at [Company B] when I found the right opportunity." Keep it factual and brief. Treat freelance as legitimate experience, not a gap.'},{q:'How do you handle roles where you were there less than a year?',a:'"I was at [Company] for [X months] — the [company was acquired / product was discontinued / role changed significantly / it was a contract role]. It was a shorter tenure than I\'d have liked, but I accomplished [specific thing] during that time." Brief, honest, with a clear reason. Don\'t dwell on it. If you have a pattern of short tenures, acknowledge it once and explain the trajectory: "Earlier in my career I moved around to build breadth — the last 3 years I\'ve been in longer tenures as my focus has narrowed."'}]},
+{id:'hr18',q:'What type of work are you looking for?',a:'Be specific — vague answers signal low self-awareness.\n\n"I\'m looking for a Senior Full Stack / Frontend / Backend role [pick your target] where I can:\n1. Have genuine ownership of technical decisions — not just implementing tickets written by someone else\n2. Work on products that [users at scale / real-time systems / data-intensive problems — pick what excites you]\n3. Be part of a team where I can both contribute and continue growing — ideally with engineers I can learn from\n\nIn terms of company stage: I do well in [growth-stage companies where things move fast / established companies with complex systems — pick one that\'s true for you].\n\nIn terms of stack: I\'m strongest in [React / Node.js / etc.] but I\'m not tied to it — the problem matters more than the technology.\n\nWhat I\'m NOT looking for: [pure maintenance work / roles with no growth path / very siloed environments]."\n\nBeing clear about what you don\'t want is as valuable as what you do — it shows self-awareness and prevents bad fits.',followup:[{q:'What if you are open to anything and genuinely don\'t have strong preferences?',a:'Even if you\'re flexible, you need to pick a direction for the conversation — otherwise you sound like you\'ll take any job, which makes you seem less selective and harder to place. Find one genuine preference: "I\'m pretty flexible, but if I had to pick, I prefer backend work because [reason]." A soft preference is fine; complete openness reads as lack of direction.'},{q:'How much should you reveal about what you don\'t want?',a:'One specific "not looking for" is powerful — it makes you sound thoughtful and self-aware. More than two starts to sound difficult. Keep it professional and framed positively: not "I hate legacy codebases" but "I\'m looking for an environment where there\'s some technical investment in the product — I thrive when there\'s space to build things well, not just fast." Same meaning, very different impression.'}]}
+],
+2:[
+{id:'hr21',imp:true,q:'What is your current role and what do you do day-to-day?',a:'"I\'m currently a [title] at [Company]. [Company] is a [brief description — B2B SaaS / fintech / edtech] with [team size / user scale if public].\n\nDay-to-day, my responsibilities include:\n- [Core responsibility 1 — building features / leading architecture / managing deployments]\n- [Core responsibility 2 — code reviews / collaborating with product & design / mentoring]\n- [Core responsibility 3 — anything that shows seniority]\n\nIn terms of tech, I work primarily with [2-3 main technologies].\n\nThe project I\'m currently focused on is [brief description — 1 sentence]."\n\nKeep it to 60 seconds. HR doesn\'t need technical depth — they need to know you can articulate your work clearly and that your experience matches what\'s in the JD.',followup:[{q:'What if your title doesn\'t match your actual seniority?',a:'"My title is [X] but the scope of my work is closer to a Senior / Lead level — I [specific evidence: lead architecture decisions, mentor 3 junior developers, own the CI/CD pipeline]. The company has a flat titling structure so the title doesn\'t fully reflect my responsibilities." Use the evidence to establish your actual level, not just the label.'},{q:'How much should you say about your company?',a:'One sentence is enough — enough to give context without taking over the answer. "We\'re a 50-person B2B SaaS startup in the HR tech space" is perfect. The HR interviewer wants to understand your role, not your company\'s business model. If the company is well-known (Google, Stripe, Razorpay), just the name is sufficient context.'}]},
+{id:'hr22',imp:true,q:'What are your key technical skills and strengths?',a:'"My core technical strengths are:\n\n1. Frontend: React with TypeScript — I\'ve built production UIs at scale, including [specific thing: component libraries, complex state management, real-time dashboards].\n\n2. Backend: Node.js — RESTful APIs, database design (PostgreSQL, MongoDB), and integration with third-party services.\n\n3. Full-stack ownership: I\'m comfortable working across the stack — I\'ve built features from database schema to deployed UI.\n\nBeyond technical skills, I\'d highlight:\n- Problem decomposition: I\'m good at taking a vague requirement and breaking it into a clear technical plan\n- Communication: I work effectively with product and design — I can explain technical constraints clearly without jargon\n- Ownership: I see features through from design to deployment and monitoring, not just coding and handing off\n\nThe skill I\'m most proud of is [specific one] — [one-sentence example of it in action]."',followup:[{q:'What if the job requires a skill you\'re weak in?',a:'"I have limited experience with [specific skill], but I have strong adjacent experience in [related area]. I learn new technologies quickly — when I joined [Company] I picked up [different technology] and was contributing in production within [timeframe]. I\'d want to be honest about the gap rather than overstate it, and I\'m confident I can close it fast with [specific approach]."'},{q:'How do you handle a skills matrix during an HR call?',a:'HR interviewers sometimes go through a list from the JD: "Have you used Kubernetes?" "What about AWS Lambda?" Answer honestly with a scale: "I\'ve used it in production" / "I\'ve used it in side projects, not production" / "I\'m familiar with the concept but haven\'t implemented it." Never claim production experience you don\'t have — it will surface in the technical interview and damage your credibility entirely.'}]},
+{id:'hr23',q:'How many years of experience do you have?',a:'Answer directly, then add context if the number needs it.\n\n"I have [X] years of professional experience as a software developer. [If the number is low or needs context:]\n\nIn those [X] years I\'ve worked on [specific scope: production systems / high-traffic platforms / full-stack development] which I think is more relevant than the number itself.\n\n[If you have additional relevant experience:]\nBefore that, I built projects during my [degree / internships / open source work] which gave me a solid foundation — so while my professional experience is [X] years, I\'ve been coding and building for [X+2] years."\n\nNote: be exact. "About 4 years" sounds less confident than "4 years, 3 months." Look at your actual dates before the call.',followup:[{q:'What if you have fewer years than the JD requires?',a:'"The JD mentions [X] years — I have [fewer]. However, the kind of experience matters as much as the duration. In my [Y] years I\'ve [specific scope: led architecture, shipped to production, worked across the full stack]. I\'d be happy to discuss specific examples so you can assess whether my depth matches what you need." The interviewer has seen many candidates — a compelling case for quality over quantity often works.'},{q:'What if you have significantly more years than the role requires?',a:'"I have more years than the JD mentions, but I want to be clear: I\'m not looking for a role above this one right now — I\'m genuinely interested in this specific problem and team. I\'m not going to find the role under-stimulating; I find the [specific challenge] here genuinely interesting." Address the overqualification concern directly before they raise it.'}]},
+{id:'hr24',q:'What is your educational background?',a:'Keep it brief unless the company specifically values academic credentials.\n\n"I have a [degree name] in [subject] from [University], which I completed in [year].\n\n[If your degree is unrelated to tech:]\nMy degree is in [subject], but I transitioned into software development through [self-learning / bootcamp / internships]. I\'ve been working professionally as a developer for [X] years and my practical experience has been the primary source of my growth.\n\n[If you have certifications:]\nI also have [certification name] which I completed in [year]. It\'s helped me [specific skill]."\n\nFor most engineering roles, work experience outweighs educational background after the first 1-2 years of a career. If your academics are strong, mention GPA or distinction only if asked — don\'t front-load it.',followup:[{q:'What if you are a self-taught developer with no degree?',a:'"I\'m self-taught — I didn\'t complete a formal degree in computer science. I learned through [online courses / bootcamp / building projects / open source] and have been working professionally for [X] years. At this point, my portfolio and professional experience is the primary evidence of my skills. Many companies I\'ve worked with have found that self-taught developers bring strong problem-solving orientation because they\'ve had to actively seek out knowledge rather than have it delivered."'},{q:'Does the university name matter?',a:'In some companies (large tech companies with structured recruiting) the university brand still carries weight in early screening. For most hiring: not significantly, especially after 2+ years of professional experience. Focus the conversation on your work and projects — that\'s what interviewers actually use to make decisions. If they specifically ask about your college, answer directly and move quickly to your work experience.'}]},
+{id:'hr25',q:'How would your current/previous manager describe you?',a:'Pick 2-3 genuine positives and one honest growth area.\n\n"I think my manager would describe me as someone who is reliable and takes ownership. When I say I\'ll do something, I do it — and I communicate early if something is going to slip rather than waiting until the deadline to surface it.\n\nThey\'d also probably mention that I\'m technically strong and that I often go beyond the ticket — I think about the broader context of what I\'m building, not just the narrow requirement.\n\nIf they were being fully honest, they might say I can go very deep into technical problems and sometimes need to come up for air earlier and communicate progress more frequently. It\'s something I\'ve been actively working on.\n\nIf you\'d like, I can connect you with [manager\'s name] as a reference — they\'d be able to give you a direct perspective."',followup:[{q:'What if you had a difficult relationship with your manager?',a:'"My relationship with my manager had friction at times — we had different working styles [or specific issue]. I\'d rather acknowledge that honestly than pretend it was perfect. What I think they\'d accurately say is [genuine positive], and [the thing we disagreed on]. I\'ve learned from that experience how to [specific growth]. If I were to guess at a reference, they would still speak positively about my [specific work quality / technical contribution / reliability]."'},{q:'Can an HR ask your manager without your permission?',a:'Standard practice: references are only contacted after you give explicit consent, typically at the offer stage. If a company wants to call your current manager without your consent, that\'s a red flag. You can and should say: "I\'d ask that you don\'t contact my current employer until we\'re at the offer stage — I haven\'t informed them I\'m looking." Any professional recruiter will respect this.'}]},
+{id:'hr26',q:'What type of work environment do you prefer?',a:'"I do my best work in an environment that balances collaboration with focused time. Specifically:\n\nTeam structure: I prefer small, cross-functional teams where I can work closely with product and design — not siloed engineering. The best work I\'ve done has been when everyone understands the user problem, not just their slice of the solution.\n\nProcess: I like structure, but not bureaucracy. Agile with lightweight ceremonies — standups that are actually useful, retros that drive real improvement. I\'m not productive in environments where most of the time goes to meetings.\n\nAutonomy: I work well with clear goals and the freedom to figure out the best path to them. I don\'t need to be told how — I do need to know why and what success looks like.\n\nFeedback: I want honest, direct feedback — I\'d rather know what I need to improve than be managed gently.\n\nIs the team at [Company] more async or synchronous in how they work?"\n\nEnd with a question — it turns a monologue into a conversation.',followup:[{q:'What if the company culture doesn\'t match what you described?',a:'"I appreciate you being direct about that — it\'s helpful to understand early. [The specific difference] is [something I can adapt to / a genuine concern for me]. Can you tell me more about how that works in practice? For example, [specific question about how they handle the specific issue]." Decide during the call whether it\'s a dealbreaker or adaptable. Don\'t pretend to love a culture you\'d hate — you\'ll find out on the job and everyone wastes time.'},{q:'Remote vs hybrid vs on-site — how do you handle this question?',a:'Be honest about your preference, then be clear about what you\'ll accept. "I prefer hybrid — I do focused work better at home but I value in-person collaboration for complex problems and team building. What is the current setup for this team?" If the job requires full on-site and you need remote: better to surface it now than after an offer. Culture-work-style misalignment is one of the top reasons people leave new jobs within 6 months.'}]},
+{id:'hr27',q:'What are your greatest strengths relevant to this role?',a:'Mirror the JD. Pick 3 strengths that directly match what they\'re asking for.\n\nRead the JD before the call. Find the top 3 requirements. Map your strengths to them.\n\nExample for a senior full-stack role:\n\n"Three strengths I\'d highlight for this role:\n\n1. Full-stack ownership: I\'m comfortable from database design to production deployment and monitoring. I don\'t hand things off at the API boundary — I see features through end to end.\n\n2. Communication with non-technical stakeholders: I can translate technical constraints into product trade-offs, which speeds up decision-making and reduces rework. The JD mentioned working closely with product — that\'s been a core part of my current role.\n\n3. Learning speed: when I join a new team, I\'m productive quickly — I read code well, ask targeted questions, and find the fastest path to contributing rather than waiting for perfect onboarding."\n\nAlways back each strength with a one-sentence example.',followup:[{q:'How do you answer if your strengths don\'t match the JD well?',a:'"If I\'m honest, [X from the JD] is an area where I\'m building rather than deep expertise. Where I\'m strongest is [adjacent skill], and I believe the overlap is [specific connection]. I want to be transparent about that — is the [specific requirement] central to the role, or more of a nice-to-have?" Better to surface misalignment in the HR call than waste everyone\'s time through 5 more interview rounds.'},{q:'How specific should the examples be in an HR call?',a:'One sentence per example is enough for an HR screen. "For example, I redesigned the onboarding flow which cut time-to-first-action by 40%" — specific enough to be credible, brief enough to not lose an HR interviewer who doesn\'t need technical depth. Save the full story for the technical interview.'}]},
+{id:'hr28',q:'What do you consider your areas of improvement?',a:'"I want to give you an honest answer, not a cliché one.\n\nOne area I\'m actively working on is [genuine weakness — public speaking / delegating / going deep before communicating progress / prioritizing between competing tasks].\n\nFor example, [one sentence concrete illustration].\n\nWhat I\'ve done about it: [specific action — joined a speaking club / started doing written updates / asked my manager for feedback on delegation / started using a prioritization framework].\n\nI\'d also say [second smaller area] — [brief description and what you\'re doing to improve].\n\nI don\'t think I\'ll ever be a finished product, but I try to be self-aware about the specific gaps and address them deliberately."\n\nAvoid:\n- "I work too hard" or "I\'m a perfectionist" — HR interviewers have heard these 1,000 times and they signal lack of self-awareness\n- A weakness that\'s a core requirement of the role\n- More than 2 weaknesses unprompted',followup:[{q:'What if the HR probes deeper on a weakness you mentioned?',a:'"I\'m glad you asked — the full story is [genuine example]. What I learned from that was [insight]. Since then, [specific behavior you changed and evidence it\'s working]." Deeper probing is an opportunity to show depth of self-awareness. The story should end with growth, not still being stuck in the problem.'},{q:'How do you answer if you genuinely can\'t think of a weakness on the spot?',a:'"One thing I\'ve noticed is [real but minor thing — I sometimes underestimate how long documentation takes / I can get absorbed in a problem and forget to surface progress / I find it hard to push back on scope in the moment but address it after]. I\'ve been working on it by [specific thing]." Even a small genuine observation beats a cliché or a blank.'}]}
+],
+3:[
+{id:'hr31',imp:true,q:'What is your current CTC / salary?',a:'In many places (UK, California, parts of India) employers cannot legally require this. Know your local law.\n\nIf you choose to answer:\n"My current total compensation is approximately [X] — that includes a base of [Y], a performance bonus of [Z], and [any equity / allowances]."\n\nIf you prefer not to disclose:\n"I\'d prefer to focus on my expectations rather than my current salary — could you share the budgeted range for this role? That would help me understand if we\'re aligned."\n\nIf pressed:\n"I\'m not comfortable sharing the exact number, but I can tell you I\'m targeting [your expected range] based on market research for this role and location."\n\nTip: Your current salary anchors the negotiation. If it\'s below market, disclosing it costs you money. If it\'s above, it may screen you out. Redirecting to your expected range is always a valid move.',followup:[{q:'Is it ever smart to disclose your current salary?',a:'"If your current salary is at or above market for the new role — it can be a useful anchor: \'I\'m currently at X, and I\'d need a step up to Y to make a move.\' If your current salary is below market — redirect to your expectations: \'I\'d rather discuss where I want to be rather than where I am, since I believe I\'m currently underpaid for my skill set.\' You\'re never obligated to disclose unless it\'s a legal requirement in your jurisdiction."'},{q:'What if the HR insists they need your current salary before proceeding?',a:'"I understand it\'s part of your process. Can I ask — is there a minimum compensation floor for this role? If we\'re not aligned on expectations, it makes sense to know that before going further for both of us." If they give a range, respond to that range. If they won\'t share and insist on your salary first: consider whether this is a company culture you want to join. Ethical recruiters share the range; exploitative ones use your current salary to lowball you.'}]},
+{id:'hr32',imp:true,q:'What are your salary expectations?',a:'Research the market rate before the call. Never say "whatever you offer" — it signals you don\'t know your worth.\n\nFormula: give a range, anchor the bottom to your acceptable minimum.\n\n"Based on my research and experience level, I\'m targeting [₹X to ₹Y] / [$X to $Y] in total compensation. I arrived at that based on [market research / similar roles in this location / my current level].\n\nThat said, I\'m open to discussing the full package — base, bonus structure, equity, and benefits all factor into the total picture for me."\n\nIf they ask "what\'s the bottom of your range?":\n"I\'d want to be at [X] minimum to make the move. Below that, it would be a step backward financially and I want to be transparent about that."\n\nTip: State a range, not a single number. The range signals flexibility; the bottom of it protects you.',followup:[{q:'What if the company\'s budget is below your expectation?',a:'"I appreciate you being upfront about the budget. [X] is below what I\'m targeting. Is there flexibility, or is [X] a firm ceiling? [If firm:] I want to think carefully about whether this works for me — the role is genuinely interesting, and I\'d like to understand the full package (bonus, equity, growth path) before making a decision. Can we schedule some time to discuss that?"'},{q:'How do you research market salary before the call?',a:'Sources: LinkedIn Salary, Glassdoor, Levels.fyi (for tech), AmbitionBox (India), Indeed Salary, and asking people in your network who do the same role. Cross-reference at least 3 sources. Adjust for: location (metro vs tier-2 city), company size (startup vs large tech), and industry. Build your range around the median for your level in that specific market.'}]},
+{id:'hr33',imp:true,q:'What is your notice period?',a:'Answer directly and accurately. Don\'t inflate or deflate it.\n\n"My notice period is [X days / weeks / months].\n\n[If it\'s long:]\nThat said, there is sometimes flexibility — if I discuss it with my current employer and they agree to an early release, I could potentially start sooner. I\'d give you a more accurate timeline once I know I\'m moving forward with an offer.\n\n[If you\'re on garden leave or immediately available:]\nI\'m available immediately — I\'m currently [serving out notice / between roles].\n\n[If you need time regardless of notice period:]\nMy notice period is [X], but I\'d also want to allow myself [2 weeks] after leaving to decompress and start fresh — so realistically I\'m looking at joining [X + 2 weeks] from an offer date."\n\nMost companies in India have 60-90 day notice periods. This is a common friction point — address it honestly.',followup:[{q:'Can you negotiate early release from your notice period?',a:'"Sometimes — it depends on how critical you are and whether you have a pending handover. The best approach: once you have an offer in hand, have an honest conversation with your manager: \'I\'ve received an opportunity I\'d like to pursue. Is there flexibility to discuss an earlier release date?\' Some companies will agree if you help hire/train your replacement. Some won\'t. Never ghost your current employer — it burns bridges and damages professional reputation."'},{q:'What if the new company needs you to start before your notice period ends?',a:'"I\'m in a [X]-month notice period which I need to honor — I can\'t leave before that without risking [a buyout liability / professional reputation / legal issues]. If there\'s specific work I could start in parallel (learning, meetings, prep), I\'m open to that. But my formal start date has to be after my notice period ends." A company that won\'t wait for your notice period is showing you something about how they operate.'}]},
+{id:'hr34',imp:true,q:'When can you start?',a:'"I\'m currently serving a [X]-day/week notice period, so my earliest realistic start date would be [specific date].\n\nI\'d also want a few days between my last day and my first day with you — to decompress and show up energized and focused.\n\nSo realistically, [specific date] is when I could start fully. Is that workable for the team?"\n\nIf you\'re available immediately:\n"I\'m available immediately. Ideally I\'d like to take [1-2 weeks] to properly close out any personal commitments, but if the timing is critical, I could start as early as [date]."\n\nAlways give a specific date, not a range. "In about a month" is vague and hard to plan around.',followup:[{q:'What if the company wants you to start ASAP?',a:'"I understand the urgency — can you help me understand what\'s driving the timeline? If it\'s a critical project, let\'s see what we can do. I can speak to my current employer about early release, though I can\'t guarantee it. I want to be realistic rather than promise something and then not deliver."'},{q:'Should you ever negotiate the start date as part of the offer?',a:'"Yes — especially if you need time to: travel, relocate, complete a project at your current company, or take a planned vacation. Address it at the offer stage, not after: \'I\'d like to request a start date of [X] — I have a planned trip / need to complete a critical handover. Is that acceptable?\' Most companies will accommodate 1-2 weeks of flexibility without issue. It\'s easier to negotiate before you sign than after."}']},
+{id:'hr35',q:'Are you open to relocation?',a:'Be honest — this is a practical question that affects both sides.\n\n"Yes, I\'m open to relocating to [City]." (If genuinely true.)\n\n"I\'m currently based in [City] and would prefer to stay here. Is the role available remotely, or would it require relocation? I want to understand the expectation before we go further."\n\n"I\'m open to discussing relocation for the right opportunity. What does the work-from policy look like for this role?"\n\nTip: Don\'t say yes to relocation if you won\'t actually do it. It wastes everyone\'s time and creates a messy situation after an offer.',followup:[{q:'What if the job is remote but requires occasional travel?',a:'"I\'m comfortable with occasional travel — can you give me a rough sense of the frequency? Once a quarter is very manageable; every other week would change things for me personally. I want to make sure expectations are aligned on both sides."'},{q:'How do you handle relocation expenses in the offer negotiation?',a:'"If relocation is required, it\'s reasonable to ask the company to cover moving expenses as part of the offer. Standard relocation packages cover: moving costs, one-time temporary housing, flight costs. Ask at the offer stage: \'If I\'m relocating for this role, does the company provide a relocation allowance?\' Many companies have a standard policy — ask before assuming.\""}]},
+{id:'hr36',q:'What is your preference for remote, hybrid, or on-site work?',a:'State your genuine preference, then ask about their policy.\n\n"My preference is [remote / hybrid — X days in office / on-site] because [brief genuine reason].\n\nWhat is the current work arrangement for this team? Is there flexibility, or is it a fixed policy?"\n\nCommon answer frameworks:\n- Full remote: "I\'m fully set up to work remotely — I have a proper home office, stable internet, and I\'m productive in that environment. I value the focus and flexibility it provides."\n- Hybrid: "I prefer hybrid — I find I\'m most productive for deep work at home, but I value in-person time for collaboration and complex problem-solving."\n- On-site: "I prefer being in the office — I find the energy and spontaneous conversations valuable for my work style."',followup:[{q:'What if the company requires full on-site but you need remote?',a:'"I want to be transparent — full on-site 5 days a week would be difficult for me because [genuine reason: family / commute / existing home office setup]. Is there any flexibility for occasional remote work, or is 5-day on-site a hard requirement? If it\'s non-negotiable, I want to understand that early rather than discover it after an offer."'},{q:'How has the remote work conversation changed post-pandemic?',a:'"Most companies now have clearer policies than in 2021-2022. The key is to ask specifically: not \'do you support remote?\' but \'what is the specific expectation for this role — days in office, flexibility, core hours?\' Vague answers like \'we\'re flexible\' can mean very different things to different companies. Get it in writing (or at least in a clear verbal statement from HR) before you accept an offer.\""}]},
+{id:'hr37',q:'Do you have any existing commitments or planned leaves we should know about?',a:'Be upfront — surprises after joining are worse than transparency now.\n\n"Yes — I have [a planned vacation / a family event / a medical appointment] in [month]. It\'s [X days]. I want to be transparent about it now rather than surprise you after joining.\n\nI\'d want to discuss it as part of the onboarding plan — I\'m not asking for paid leave on day 1, but I did want to flag it."\n\nIf you have no commitments: "Nothing significant on my radar for the next [3 months / 6 months]."\n\nTip: Pre-planned leaves are legitimate and normal. Companies that penalize you for disclosing them honestly are showing you something about their culture.',followup:[{q:'What if you have a long pre-booked vacation right after the start date?',a:'"I have a trip planned in [month] that I booked [X months ago]. It\'s [X days]. I want to be upfront about it — I\'m happy to work around the start date to maximize the time before the trip, and I\'ll make sure the onboarding is complete before I go. Is this something we can plan for?" Most companies will accommodate pre-booked trips; some will ask you to adjust the start date. Have the conversation early — springing it after you join is never the right move.'},{q:'Should you mention a possible pregnancy or personal medical situation?',a:'"No — you are not legally required to disclose health, pregnancy, or family plans in a job interview, and doing so can expose you to discrimination. Only disclose things that directly affect your start date or working arrangement. If you need a medical accommodation, that conversation happens after you have an offer, not during the HR screen.\""}]},
+{id:'hr38',q:'Are you open to a background verification check?',a:'"Yes, absolutely. I have no concerns about a background check — my employment history, education, and credentials are all accurate on my resume. I\'m happy to cooperate fully with the process."\n\nWhat background checks typically cover:\n- Previous employment verification (companies, dates, titles)\n- Education verification (degree, institution)\n- Criminal record check (varies by jurisdiction)\n- Reference calls\n- Credit check (financial roles only)\n\nIf you have something to address proactively:\n"I do want to flag one thing in advance: [brief honest description — a short tenure / an employment gap / a discrepancy between title and function]. The context is [brief explanation]. I wanted to tell you directly rather than have it surface as a surprise in verification."\n\nProactive transparency almost always plays better than a surprise discovery.',followup:[{q:'What if you exaggerated something on your resume?',a:'"If you inflated experience, a title, or education: correct it before the background check, not after. \'I realized I described my role as [X] but the official title was [Y] — I wanted to clarify that before verification.\' Catching it yourself and correcting it is forgivable. Getting caught lying in a background check typically results in immediate withdrawal of the offer, termination if post-joining, and a reputational mark in the industry."'},{q:'Can a company contact your current employer during background verification without telling you?',a:'"Ethical companies will only contact references you provide and will only contact your current employer with your explicit consent. At the reference-request stage, you can say: \'I\'d ask that you not contact my current employer until after I\'ve had the chance to inform them — I can provide a reference from my previous employer in the meantime.\' If a company goes around you and calls your current employer without consent, that\'s a serious red flag about their culture.\""}]}
+],
+4:[
+{id:'hr41',imp:true,q:'Where do you see yourself in 3 to 5 years?',a:'"In 3 to 5 years, I want to be in a senior technical leadership role — either as a Staff / Principal Engineer or an Engineering Manager, depending on where I find I create the most impact.\n\nI want to be the person who is shaping architecture decisions, mentoring developers, and bridging technical and product strategy.\n\nI believe the natural path to get there is exactly what this role offers — taking on greater ownership, working on more complex systems, and contributing to decisions beyond my immediate ticket.\n\nI\'m not looking to job-hop to get there quickly. I\'m looking for a place I can invest 3+ years into and grow with."\n\nTip: Always end with a signal of intent to stay. HR interviewers care about retention — they want to know you\'re a long-term investment, not a 1-year candidate.',followup:[{q:'What if the company is small and doesn\'t have a clear growth path?',a:'"I\'m interested in growing with the company — not necessarily growing into a pre-defined role. At a [company stage], I know that career paths are built, not inherited. What I\'m looking for is the opportunity to [take ownership / build from scratch / work on a problem I genuinely care about]. If the company grows, there will be leadership opportunities — and if it doesn\'t, I\'ll have built something meaningful regardless."'},{q:'How do you answer if you\'re not sure about the management vs IC path?',a:'"I\'m honestly still figuring out that direction. I enjoy the technical depth of IC work, but I\'ve also had experience mentoring junior developers and I enjoy the people side. I\'m open to either path and I think this role will give me the experience to make that call more clearly. I\'m not forcing a direction before I have enough data.\""}]},
+{id:'hr42',imp:true,q:'What motivates you?',a:'"Three things genuinely motivate me:\n\n1. Solving real problems: I get the most energy from work where I can see the user impact directly — when something I built makes someone\'s day easier or faster. The closer I am to the problem, the more motivated I am.\n\n2. Learning: I\'m motivated by work that pushes me technically. If I\'m doing the same thing I could do 2 years ago, I get restless. The best environments I\'ve worked in had a constant stream of interesting problems I hadn\'t encountered before.\n\n3. Ownership: I\'m motivated by having real skin in the game — being the person accountable for the outcome, not just a contributor to a spec. When I own something end to end, I bring my best work.\n\nWhat demotivates me: being a ticket-taker in a process where I have no context on the outcome and no ability to influence the approach. That environment makes me feel like I\'m spending, not investing.",followup:[{q:'What if the HR asks for an example of motivation?',a:'"The clearest example I can give: at [Company], I took on rebuilding the [feature/system] that nobody wanted to touch because it was a mess. It wasn\'t assigned to me — I volunteered for it. I was motivated by the challenge and by the fact that it was blocking the whole team. I stayed late to understand the existing code, spent two weekends designing the new approach, and shipped it in [timeframe]. That kind of problem — hard, meaningful, owned — is what I\'m looking for more of."'},{q:'What is the wrong way to answer "what motivates you?"',a:'"Compensation and benefits" (true for everyone, not differentiating), "job security" (sounds risk-averse), "recognition and praise" (needy), "my team" (vague). These are not wrong in life — they\'re wrong in an interview because they don\'t tell the interviewer anything about whether you\'ll be effective in this role. Connect motivation to actual work patterns that are relevant to the job.\""}]},
+{id:'hr43',q:'How do you handle work pressure and tight deadlines?',a:'"Pressure and deadlines are part of the job — the question is how I handle them, not whether I can.\n\nMy approach:\n1. Prioritize and scope: under time pressure, I first confirm with the stakeholder what the minimum viable outcome is. What must ship vs what can follow? Getting alignment on that immediately reduces the actual pressure.\n\n2. Communicate early: if I see a deadline is at risk, I say so the moment I see it — not the day before the deadline. Early bad news gives people options; late bad news gives them none.\n\n3. Work the problem, not the stress: I focus on what I can control. Making a list of remaining work and estimating it honestly is more useful than general anxiety.\n\n4. Sustainable sprint: I can go into crunch mode for short periods — a week, maybe two — but I don\'t believe extended crunch produces good work. I try to flag when the team is in unsustainable territory.\n\nThe last time I was under real deadline pressure was [brief example: incident / launch / sprint crunch] — here\'s how I handled it: [brief specific story].",followup:[{q:'What if the company has a culture of frequent crunch?',a:'"I want to understand what \'pressure\' looks like at this company specifically — is this occasional launch pressure, or is it a consistent operating mode? I can handle the former sustainably; the latter tends to produce burnout and poor quality over time. I\'m asking because I want to be effective long-term, not just sprint hard for 6 months and then flame out."'},{q:'What is the difference between being resilient under pressure vs being a pushover on scope?',a:'"Resilience means I stay calm, focus, and find solutions when things are hard. Being a pushover on scope means silently accepting more work than is feasible. They\'re opposite traits. I try to be resilient about the execution and firm about the scope — \'I can deliver this feature under the pressure we\'re in, but I need us to agree on what\'s in and what\'s out before I start.\' Both matter.\""}]},
+{id:'hr44',q:'Do you have any questions for me?',a:'Always have 3-4 questions ready. Never say "no, I think I\'m good." It signals low interest.\n\nGreat questions for an HR screen:\n\n1. About the role:\n"What does success look like for the person in this role at the end of 6 months?"\n\n2. About the team:\n"How is the engineering team structured and who would I work most closely with?"\n\n3. About the process:\n"What does the interview process look like from here? What are the next steps and what should I prepare for?"\n\n4. About culture:\n"How would you describe the culture of the company? What do most people say they love about working here?"\n\n5. About the role opening:\n"Is this a new position or are you backfilling — if backfill, can you share why the previous person moved on?"\n\nThe last question is gold. If the previous person was promoted: great culture. If the last 3 people quit: important signal.',followup:[{q:'Are there questions you should NOT ask in an HR call?',a:'"Compensation questions in the very first question (leads with money before showing interest), questions answered on the company website (shows you didn\'t research), questions about vacation/leave/sick days as the first topic (makes you seem like you\'re already planning not to work), questions that are really complaints: \'I heard your team has bad work-life balance — is that true?\' — rephrase as: \'What does work-life balance look like in practice here?\'"'},{q:'What if the HR can\'t answer a technical question you have?',a:'"That\'s completely fine — I realize some of my questions might be better suited for the technical interview. Could we make sure [question] gets on the agenda for the next round? I\'d love to get [the tech lead\'s / engineering manager\'s] perspective on it." This shows you\'re thinking about the right audience for each question, which is a sign of good communication.\""}]},
+{id:'hr45',q:'What are your non-negotiables in a new role?',a:'"I want to be honest rather than list things that sound good.\n\nNon-negotiable 1: Ownership. I need to be in a role where I can make technical decisions within my scope, not just execute pre-made decisions. If I\'m a ticket-taker, I won\'t do my best work and I\'ll eventually leave.\n\nNon-negotiable 2: [Remote / hybrid / on-site — your preference]. I\'ve built my life around [reason], and changing that would significantly affect my quality of life.\n\nNon-negotiable 3: Compensation at or above market. I know my worth and I\'m looking for a role that reflects it. I\'m not trying to maximize — I\'m trying to be appropriately valued.\n\nThose are the real ones. Everything else — tech stack, company size, domain — is flexible for the right situation."\n\nNote: naming 2-3 real non-negotiables is powerful. Naming 7 makes you sound impossible. Having none makes you seem desperate.',followup:[{q:'What if one of your non-negotiables is a dealbreaker for this company?',a:'"I appreciate you being clear about that. [Non-negotiable] is important enough to me that I need to be honest: if that\'s not possible, this may not be the right fit — and I\'d rather both of us know that now than after we\'ve both invested more time. Is there any flexibility on [specific point], or is it a firm constraint?"'},{q:'How do you handle negotiating non-negotiables after an offer?',a:'"The best time to negotiate non-negotiables is before accepting — not after. Once you accept, leverage disappears. At the offer stage: \'I\'m very excited about this offer. Before I sign, I want to confirm [specific non-negotiable]: [the expectation / the arrangement / the flexibility]. With that confirmed, I\'m ready to move forward.\' Get it in writing — not just a verbal confirmation.\""}]},
+{id:'hr46',q:'What is your availability for the next round of interviews?',a:'"I\'m flexible within reason — here are the times that work best for me in the next week:\n\n[Give 3-4 specific time windows: \'Mornings before 11am on weekdays,\' \'Any time on Tuesday or Thursday,\' \'Evenings after 6:30pm work for me if needed\']\n\nIf you need to schedule something outside those windows, let me know — I can often make it work with a bit of notice.\n\nIs there anything specific I should prepare for the next round? I want to make the most of the time."',followup:[{q:'What if the next round requires taking time off work?',a:'"I\'ll need to arrange some time away from my current role — I\'d request that we schedule as far in advance as possible (at least 48-72 hours). I can typically manage a half-day without issue. If it\'s a full-day interview, I\'d need a few days\' notice to arrange leave. I\'m fully committed to making this work — just want to plan it well."'},{q:'Should you ask how many rounds there are before agreeing?',a:'"Yes — absolutely. \'Before we schedule: can you walk me through the full interview process? How many rounds, what format is each, and roughly what\'s the timeline?\' This is a standard, professional question. It helps you plan your availability and shows you\'re organized. If the process is 7 rounds over 3 months — you should know that now.\""}]},
+{id:'hr47',q:'Is there anything else you\'d like us to know about you?',a:'This is your closing statement. Use it.\n\n"Yes — I want to reiterate that I\'m genuinely excited about this opportunity specifically. After this conversation and the research I\'ve done, [Company] is at the top of my list because [specific reason tied to something discussed: the product / the team / the technical challenge].\n\nOne thing I didn\'t get to mention: [one additional strength or relevant context that wasn\'t covered naturally — a side project, a certification, a specific achievement that fits this role].\n\nI\'m confident that my background in [core skill] makes me a strong fit for what you\'re building. I\'m looking forward to the next step."',followup:[{q:'What if you felt the call didn\'t go well and you want to recover?',a:'"Before we wrap up — I want to circle back on [question you answered poorly]. I think I could have been clearer. What I meant to say was [better answer]. I wanted to leave you with a more accurate picture." This takes confidence but works well — it shows self-awareness and initiative. Only do it for one thing; redoing the whole call looks panicked.'},{q:'Should you follow up after an HR call?',a:'"Yes — always. Send a brief email within 24 hours: \'Thank you for taking the time to speak with me today about the [Role] position. I enjoyed learning more about [specific thing discussed] and I\'m excited about the opportunity. I look forward to the next steps.\' Keep it to 3-4 sentences. It demonstrates follow-through, professionalism, and continued interest — all things that differentiate you from candidates who don\'t bother.\""}]},
+{id:'hr48',q:'Can you describe your ideal company culture?',a:'"My ideal culture has a few specific characteristics:\n\n1. Psychological safety: people say what they think, including when they disagree with the manager or think an approach is wrong. I do my best work when I\'m not worried about how honest feedback will land.\n\n2. Outcomes over hours: the measure of good work is what you delivered, not how long you were online. I work efficiently and I want credit for results, not seat time.\n\n3. Invest in engineers: regular 1:1s, honest feedback, a path to growth, resources for learning. I invest in companies that invest in me.\n\n4. Reasonable pace: I can sprint when needed but I thrive in environments where the default mode isn\'t crunch. Good systems, not hero culture.\n\nWhat I try to avoid: politics over merit, micromanagement, and \'always-on\' expectations.\n\nWhat does the culture at [Company] look like from your perspective? And how do engineers typically describe what\'s great about working here?"',followup:[{q:'What if the HR describes a culture that doesn\'t match yours?',a:'"Thank you for being candid — I appreciate it. [The specific thing] gives me pause. Can you tell me more about how that plays out day-to-day? For example, [specific scenario related to the concern]. I want to understand it properly before forming an opinion." Gather information rather than immediately walking away or pretending it\'s fine.'},{q:'How do you verify culture claims during the interview process?',a:'"Ask the same culture question to multiple people: the HR, the engineering manager, a peer engineer. Compare answers — consistent answers are a good sign; wildly inconsistent answers reveal a disconnect between how the company presents itself and how employees experience it. Also: check Glassdoor/Blind reviews (look for patterns, not outliers), ask what the last person in the role moved on to, and notice how interviewers talk about their colleagues — do they speak well of each other?\""}]}
+],
+};
+const TIPS=[
+{title:'Phone Screen Preparation Checklist',tag:'Checklist',desc:'Do these 30 minutes before every HR call.',body:`30-MINUTE PRE-CALL CHECKLIST
+
+ENVIRONMENT:
+□ Quiet room, no background noise
+□ Phone charged / stable internet if video
+□ Earphones/headset for clear audio
+□ Glass of water nearby
+
+RESEARCH (15 min):
+□ Re-read the full job description
+□ Note 3 things that specifically interest you in this role
+□ Read company "About Us" page — one sentence on what they do
+□ One recent news item (Google: "[company] news 2024")
+□ Glassdoor: 2-3 key review themes (don't obsess)
+
+MATERIALS IN FRONT OF YOU:
+□ Your resume (open on screen or printed)
+□ Your expected salary range (researched, not guessed)
+□ Your exact notice period
+□ 3 questions to ask the HR interviewer
+□ Pen and notepad
+
+MENTAL PREP:
+□ Practice your 90-second "tell me about yourself" out loud
+□ Know your one specific achievement to mention
+□ Know your one honest weakness
+□ Know your salary number and bottom line
+
+ON THE CALL:
+□ Let them finish before speaking
+□ Speak clearly — no visual cues on phone
+□ Take brief notes (key names, next steps, timeline)
+□ Ask about next steps before hanging up
+□ Thank them by name at the end
+
+AFTER THE CALL (within 24h):
+□ Send a brief thank-you email
+□ Note key information: interviewer name, next steps, timeline`},
+{title:'Salary Negotiation Script for HR Call',tag:'Script',desc:'Word-for-word scripts for the compensation conversation.',body:`SALARY SCRIPTS FOR HR CALL
+
+WHEN ASKED "WHAT IS YOUR CURRENT SALARY?":
+Option A — Redirect:
+"I'd prefer to focus on expectations rather than my current
+compensation. Could you share the budgeted range for this role?"
+
+Option B — If you must answer:
+"My total current CTC is approximately [X], including base salary,
+performance bonus, and [any other components]."
+
+WHEN ASKED "WHAT ARE YOUR EXPECTATIONS?":
+"Based on my experience level and market research for this role
+in [city], I'm targeting [₹X – ₹Y / $X – $Y] in total compensation.
+I'm open to discussing the full package — base, variable, and equity
+all factor into the picture for me."
+
+IF THEY SAY "THAT'S ABOVE OUR BUDGET":
+"I appreciate you being direct. Is there flexibility, or is [X]
+a firm ceiling? I'd also like to understand the complete package —
+bonus structure, equity, benefits — before making a final assessment."
+
+IF THEY GIVE A RANGE BELOW YOURS:
+"[X] is below what I'm currently targeting. I want to be transparent
+about that. Is there room to get closer to [your number]? I'm genuinely
+interested in the role and would like to find a way to make it work."
+
+IF THEY PRESS FOR YOUR BOTTOM LINE:
+"My minimum to make this move work financially would be [X].
+Below that, I'd be taking a step backwards and I want to be
+honest about that rather than accept and then reconsider."
+
+NEVER:
+❌ Accept immediately: "That works, great!"
+❌ Make it emotional: "I really need this job"
+❌ Bluff a competing offer you don't have
+✅ Always ask for 24-48 hours before accepting`},
+{title:'Questions to Ask the HR Interviewer',tag:'Toolkit',desc:'Smart, specific questions that make a great impression.',body:`BEST QUESTIONS FOR AN HR PHONE SCREEN
+
+ABOUT THE ROLE:
+"What does success look like for this role at 3 months? At 6 months?"
+"Why is this position open — new headcount or backfilling?"
+"If backfilling — can you share what the previous person moved on to?"
+
+ABOUT THE TEAM:
+"How large is the engineering team and who would I work with day-to-day?"
+"How does the engineering team collaborate with product and design?"
+"What is the team's biggest challenge right now?"
+
+ABOUT THE PROCESS:
+"What does the full interview process look like from here?"
+"How many rounds, what format, and what's the typical timeline?"
+"Is there anything specific I should prepare for the next round?"
+
+ABOUT THE COMPANY/CULTURE:
+"How would you describe the culture in one or two sentences?"
+"What do most engineers say they love about working here?"
+"What would they say is the biggest thing to improve?"
+
+ABOUT GROWTH:
+"How have engineers in similar roles grown within the company?"
+"What does the career path look like for a senior engineer here?"
+
+AVOID ASKING (in HR call):
+❌ Detailed technical questions (ask the tech interviewer)
+❌ Vacation/sick leave as your first question
+❌ "What do you do?" (shows no research)
+❌ Questions where the answer is on the website`},
+{title:'How to End an HR Call Professionally',tag:'Script',desc:'Close the call with confidence and clear next steps.',body:`PROFESSIONAL CALL CLOSING SCRIPT
+
+BEFORE THEY WRAP UP — ASK ABOUT NEXT STEPS:
+"Before we finish, could you walk me through what the next steps
+look like? I want to make sure I'm prepared."
+
+UNDERSTAND THE TIMELINE:
+"What is the typical timeline from here to an offer decision?
+I want to manage my other conversations accordingly."
+
+REITERATE INTEREST (brief, genuine):
+"I really enjoyed this conversation. After speaking with you,
+I'm even more interested in this role — specifically [one specific
+thing from the call that reinforced your interest]."
+
+CONFIRM CONTACT:
+"What's the best way to reach you if I have any follow-up questions?"
+
+CLOSE:
+"Thank you so much for your time today, [Name]. I look forward
+to [next step discussed]. Have a great [day/week]."
+
+WITHIN 24 HOURS — SEND A THANK-YOU EMAIL:
+Subject: Thank you — [Your Name] | [Role Name]
+
+"Hi [HR Name],
+
+Thank you for taking the time to speak with me today about
+the [Role] position at [Company]. I enjoyed learning about
+[one specific thing from the conversation].
+
+I'm excited about the opportunity and look forward to the
+next steps in the process.
+
+Best,
+[Your Name]
+[Phone Number]"
+
+Keep it to 4-6 sentences. No fluff. Sending it = you, not sending = most candidates.`},
+{title:'Common HR Call Mistakes to Avoid',tag:'Watchout',desc:'What costs candidates the HR round — and how to avoid each.',body:`MISTAKES THAT FAIL THE HR SCREEN
+
+❌ UNPREPARED FOR "TELL ME ABOUT YOURSELF"
+Every interview starts here. If you stumble, it sets a bad tone.
+Fix: practice out loud 3 times before every call.
+
+❌ SPEAKING NEGATIVELY ABOUT CURRENT/PAST EMPLOYER
+Interviewers always wonder: "Will they say this about us?"
+Fix: frame every departure as moving toward something, not away.
+
+❌ UNCLEAR ON YOUR OWN NOTICE PERIOD
+Candidates sometimes say "I think it's 2 months" — it shows sloppiness.
+Fix: check your offer letter before the call. Know the exact number.
+
+❌ NO QUESTIONS AT THE END
+"No, I'm good" = low interest / unprepared.
+Fix: prepare 3 questions minimum. Use them.
+
+❌ SALARY DISCUSSION TOO EARLY
+Leading with salary before showing enthusiasm looks mercenary.
+Fix: let them ask first. If they don't, raise it toward the end.
+
+❌ VAGUE ANSWERS ("I'm a hard worker / team player")
+These are filler words every candidate uses.
+Fix: be specific — name a project, give a number, tell a brief story.
+
+❌ NOT RESEARCHING THE COMPANY
+"Can you tell me more about what your company does?" = red flag.
+Fix: spend 15 minutes before every call on basic research.
+
+❌ BACKGROUND NOISE / POOR AUDIO
+The HR can't assess what they can't hear clearly.
+Fix: quiet room, earphones, test your audio before the call.
+
+❌ AGREEING TO EVERYTHING ASKED
+Over-accommodation reads as desperate.
+Fix: be clear about your preferences and non-negotiables.
+
+❌ FORGETTING TO FOLLOW UP
+Most candidates don't send a thank-you.
+Fix: send within 24 hours — it takes 5 minutes and differentiates you.`}
+];
+const TRICKY=[
+{q:'You were fired from a previous job. How do you handle this?',a:'"I want to be upfront about it. I was let go from [Company] in [year]. The reason was [honest, brief description — performance not meeting expectations after a role change / a cultural mismatch / a disciplinary issue / a disagreement about direction].\n\nWhat I learned from that experience: [genuine insight — what you would do differently, what it taught you about working environments, how it led to self-improvement].\n\nSince then, [specific evidence of growth: stayed in next role for X years, received strong performance reviews, built [achievement]].\n\nI\'d rather tell you directly than have it surface in a reference check as a surprise. If you\'d like, I can connect you with [a reference who can speak to my work before or after that period]." Interviewers rarely walk away from candidates who address sensitive history with honesty and self-awareness.'},
+{q:'You\'ve had multiple short tenures. Why should we trust you\'ll stay?',a:'"That\'s a fair question and I want to address it directly. Looking at my resume, the short tenures were: [Company A — reason: acquired/pivoted/contract], [Company B — reason: moved city/family situation]. The pattern isn\'t job-hopping by choice — each one had a specific, concrete reason.\n\nWhat I\'m looking for now is exactly the opposite of short-term — a company where I can build something over 3+ years. The [specific thing about this company: stage, product, team] is what makes me confident this is that place.\n\nMy most recent tenure at [Company C] has been [X years], which I think reflects my actual preference for stability when I find the right environment."'},
+{q:'You\'re asking for a salary above our stated range. What do you say?',a:'"I appreciate you sharing the range. I want to be honest: [X] is below where I need to be for this to make financial sense as a move. I\'m not trying to be difficult — my expectation is based on [market research / my current compensation / the specific scope of this role].\n\nBefore we conclude, can I ask a few things: Is the stated range the ceiling, or is there flexibility for the right candidate? And is there room in the equity/bonus/total compensation structure to close the gap, even if the base can\'t move?\n\nIf the range is truly firm and there\'s no flexibility in the total package, I\'d rather know that now — I respect your constraints and I don\'t want to waste either of our time."'},
+{q:'You have an employment gap of several months. How do you explain it?',a:'"Yes — there\'s a gap of [X months] between [Company A] and [Company B]. During that time I [honest explanation: took time for personal health / cared for a family member / traveled / pursued freelance work / upskilled in a specific area / took time to make a deliberate career choice rather than taking the first available job].\n\nDuring that period I also [anything productive: completed a certification / built a side project / contributed to open source / consulted for small clients].\n\nI\'m fully re-energized and ready to commit to the right long-term role, which is exactly what I\'m looking for now." Brief, honest, no over-apologizing.'},
+{q:'We were expecting more years of experience for this role. How do you respond?',a:'"I understand — the JD mentioned [X] years and I have [fewer]. I\'d ask you to consider the depth of experience rather than just the duration.\n\nIn my [Y] years I have: [specific scope: led architecture decisions, shipped [product type] to [scale], worked across the full stack, mentored junior developers]. The kind of work I\'ve done in [Y] years is what many developers build toward over [X] years.\n\nI\'m not asking you to take my word for it — the technical interview will give you a much better signal. If I don\'t demonstrate the depth you\'re looking for there, that\'s the right place to surface it.\n\nIs it possible to continue the process and let the technical assessment inform the decision?"'},
+{q:'You\'re overqualified for this role. How do you handle this concern?',a:'"I appreciate you raising it — it\'s a fair concern. Let me address it directly.\n\nI\'m not looking for a title or a compensation step up at all costs. I\'m looking for [specific genuine reason: the problem this company is solving / this tech stack / this product stage / this team].\n\nI\'ve been in roles with bigger titles that were less interesting. I\'d rather do work I\'m genuinely engaged by in a team I want to work with than take a seniority bump to do work I find unchallenging.\n\nWhat I\'d ask is: will I be bored here? Based on what you\'ve described — [specific challenge from the JD or conversation] — I don\'t think I will be. And if that changes, that\'s on me to have been wrong about what I wanted, not on you."'},
+{q:'Your current company offers you a counter-offer. What do you do?',a:'"I\'ve thought about this scenario. If I receive a counter-offer, my decision will be based on why I\'m leaving, not just the number.\n\nIf I\'m leaving because of compensation alone — I should have asked for the raise before looking. If the counter-offer closes that gap: it deserves serious consideration.\n\nIf I\'m leaving because of [growth / culture / work / leadership] — a counter-offer usually doesn\'t fix those things. The same environment, the same team, the same constraints — just with more money. The reasons I\'m exploring other opportunities would still exist.\n\nI make it a personal rule not to use another offer as leverage to get a raise at my current company without genuine interest in the new opportunity. That would be dishonest to both sides. So if I\'m in this process, it\'s because I genuinely want to be here — not because I\'m fishing for a counter-offer."'}
+];
+const DONE_KEY='hr_prep_done';
+const BK_KEY='hr_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){
+  curLv=lv;mode='qa';
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  renderQA(lv,'');renderStats();
+}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];
+  const f=(filter||'').toLowerCase();
+  const labels={1:'📞 Opening Questions',2:'💼 Background & Experience',3:'💰 Compensation & Logistics',4:'🏢 Company & Role Fit'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong><br>${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-block">${escHtml(t.body)}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💡 Scripts & Tips</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tough Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong><br>${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all HR Telephonic progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

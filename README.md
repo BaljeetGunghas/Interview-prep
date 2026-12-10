@@ -40,6 +40,9 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | ⚡ Performance | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/performance.html) |
 | 💳 Payment Gateway | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/payment.html) |
 | 🔍 SEO Optimization | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/seo.html) |
+| 🤝 Professional Experience | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/professional-experience.html) |
+| 🗂️ Selected Projects | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/selected-projects.html) |
+| 📞 HR Telephonic | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/hr-telephonic.html) |
 
 ---
 
