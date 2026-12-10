@@ -1503,6 +1503,343 @@ for(let right=0;right<s.length;right++){
   max=Math.max(max,right-left+1);
 }
 return max;`,tc:'O(n)',sc:'O(1)'}}
+]},
+{k:'heap',n:'🔺 Heap / Priority Queue',qs:[
+{id:'h1',t:'Kth Largest Element in Array',d:'Medium',
+desc:`Find the kth largest element in an unsorted array (not the kth distinct).`,
+ex:`Input: [3,2,1,5,6,4], k=2 → Output: 5`,
+hint:`Use a min-heap of size k. Stream elements through it; when size > k, pop the minimum. After all elements, the heap's minimum = kth largest.`,
+brute:{desc:`Sort the array descending, return index k-1.`,
+code:`function kthLargest(nums,k){
+  nums.sort((a,b)=>b-a);
+  return nums[k-1];
+}`,tc:'O(n log n)',sc:'O(1)'},
+better:{desc:`Min-heap of size k: push each element, pop if size > k. Heap minimum = answer.`,
+code:`function kthLargest(nums,k){
+  const heap=new MinHeap();
+  for(const n of nums){
+    heap.push(n);
+    if(heap.size()>k) heap.pop();
+  }
+  return heap.peek();
+}`,tc:'O(n log k)',sc:'O(k)'}},
+{id:'h2',t:'Top K Frequent Elements',d:'Medium',
+desc:`Return the k most frequent elements in an integer array.`,
+ex:`Input: [1,1,1,2,2,3], k=2 → Output: [1,2]`,
+hint:`Count frequencies first, then use a min-heap of size k keyed by frequency. Final heap contents = answer.`,
+brute:{desc:`Build frequency map, sort entries by count descending, take first k.`,
+code:`function topKFrequent(nums,k){
+  const freq=new Map();
+  for(const n of nums) freq.set(n,(freq.get(n)||0)+1);
+  return [...freq.entries()]
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,k).map(e=>e[0]);
+}`,tc:'O(n log n)',sc:'O(n)'},
+better:{desc:`Frequency map + min-heap of size k. Bucket sort also works in O(n).`,
+code:`// Bucket sort (O(n)):
+function topKFrequent(nums,k){
+  const freq=new Map();
+  for(const n of nums) freq.set(n,(freq.get(n)||0)+1);
+  const buckets=Array.from({length:nums.length+1},()=>[]);
+  for(const [n,f] of freq) buckets[f].push(n);
+  const res=[];
+  for(let i=buckets.length-1;i>=0&&res.length<k;i--)
+    res.push(...buckets[i]);
+  return res.slice(0,k);
+}`,tc:'O(n)',sc:'O(n)'}},
+{id:'h3',t:'Merge K Sorted Lists',d:'Hard',
+desc:`Merge k sorted linked lists and return as one sorted list.`,
+ex:`Input: [[1,4,5],[1,3,4],[2,6]] → Output: [1,1,2,3,4,4,5,6]`,
+hint:`Push the head of each list into a min-heap. Pop the minimum, append to result, push its next node. Repeat.`,
+brute:{desc:`Collect all values into an array, sort, then build a new list.`,
+code:`function mergeKLists(lists){
+  const vals=[];
+  for(const head of lists){
+    let cur=head;
+    while(cur){vals.push(cur.val);cur=cur.next;}
+  }
+  vals.sort((a,b)=>a-b);
+  const dummy={next:null};let cur=dummy;
+  for(const v of vals){cur.next={val:v,next:null};cur=cur.next;}
+  return dummy.next;
+}`,tc:'O(N log N)',sc:'O(N)'},
+better:{desc:`Min-heap keyed by node value. Pop min, push its next. O(N log k) where k = list count.`,
+code:`// Using sorted array as priority queue:
+function mergeKLists(lists){
+  const heap=[...lists.filter(Boolean)];
+  heap.sort((a,b)=>a.val-b.val);
+  const dummy={next:null};let tail=dummy;
+  while(heap.length){
+    const node=heap.shift();
+    tail.next=node;tail=node;
+    if(node.next){
+      let i=0;
+      while(i<heap.length&&heap[i].val<=node.next.val)i++;
+      heap.splice(i,0,node.next);
+    }
+  }
+  return dummy.next;
+}`,tc:'O(N log k)',sc:'O(k)'}},
+{id:'h4',t:'Find Median from Data Stream',d:'Hard',
+desc:`Design MedianFinder: addNum(n) adds an integer; findMedian() returns the median of all numbers so far.`,
+ex:`addNum(1), addNum(2), findMedian()→1.5, addNum(3), findMedian()→2`,
+hint:`Two heaps: maxHeap for lower half, minHeap for upper half. After each addNum, rebalance so sizes differ by ≤ 1 and maxHeap.peek() ≤ minHeap.peek().`,
+brute:{desc:`Maintain a sorted array; insert each number in sorted position. Median = middle element.`,
+code:`class MedianFinder{
+  constructor(){this.sorted=[];}
+  addNum(n){
+    let i=this.sorted.findIndex(x=>x>n);
+    if(i<0)i=this.sorted.length;
+    this.sorted.splice(i,0,n);
+  }
+  findMedian(){
+    const m=this.sorted.length;
+    return m%2?this.sorted[m>>1]:(this.sorted[m/2-1]+this.sorted[m/2])/2;
+  }
+}`,tc:'O(n) addNum, O(1) findMedian',sc:'O(n)'},
+better:{desc:`maxHeap (lower half) + minHeap (upper half). Rebalance on each insert.`,
+code:`// Conceptual (JS lacks built-in heap):
+// maxHeap top ≤ minHeap top at all times
+// if odd total: maxHeap has one more element
+findMedian(){
+  if(maxHeap.size===minHeap.size)
+    return (maxHeap.peek()+minHeap.peek())/2;
+  return maxHeap.peek(); // maxHeap has extra
+}`,tc:'O(log n) addNum, O(1) findMedian',sc:'O(n)'}},
+{id:'h5',t:'Task Scheduler',d:'Medium',
+desc:`Given tasks (CPU tasks, each labeled A-Z) and a cooldown n, return minimum time to finish all tasks. Same task needs ≥ n intervals between executions.`,
+ex:`tasks=['A','A','A','B','B','B'], n=2 → 8 (A→B→idle→A→B→idle→A→B)`,
+hint:`Always process the most frequent available task. Formula: intervals = (maxFreq-1)*(n+1) + countOfMaxFreq. Answer = max(formula, tasks.length).`,
+brute:{desc:`Simulate: use a max-heap and a cooldown queue. Process greedily at each time tick.`,
+code:`function taskScheduler(tasks,n){
+  const freq=new Array(26).fill(0);
+  for(const t of tasks) freq[t.charCodeAt(0)-65]++;
+  freq.sort((a,b)=>b-a);
+  const maxFreq=freq[0];
+  const countMax=freq.filter(f=>f===maxFreq).length;
+  return Math.max(tasks.length,(maxFreq-1)*(n+1)+countMax);
+}`,tc:'O(T)',sc:'O(1)'},
+better:{desc:`Mathematical formula: gaps between maxFreq occurrences, fill with others or idle.`,
+code:`function taskScheduler(tasks,n){
+  const freq=new Array(26).fill(0);
+  for(const t of tasks) freq[t.charCodeAt(0)-65]++;
+  const maxFreq=Math.max(...freq);
+  const countMax=freq.filter(f=>f===maxFreq).length;
+  // (maxFreq-1) full blocks of (n+1) + last partial block
+  return Math.max(tasks.length,(maxFreq-1)*(n+1)+countMax);
+}`,tc:'O(T)',sc:'O(1)'}}
+]},
+{k:'trie',n:'🌲 Trie',qs:[
+{id:'tr1',t:'Implement Trie',d:'Medium',
+desc:`Implement a Trie with insert(word), search(word), and startsWith(prefix) methods.`,
+ex:`insert("apple"); search("apple")→true; search("app")→false; startsWith("app")→true`,
+hint:`Each node has: children (array of 26 or a Map) and an isEnd flag. Walk characters, create nodes as needed.`,
+brute:{desc:`Use a plain Set for search. No efficient prefix support.`,
+code:`class Trie{
+  constructor(){this.words=new Set();}
+  insert(w){this.words.add(w);}
+  search(w){return this.words.has(w);}
+  startsWith(p){return[...this.words].some(w=>w.startsWith(p));}
+}`,tc:'O(n*m) for startsWith',sc:'O(total chars)'},
+better:{desc:`TrieNode with children map + isEnd. All ops in O(m) where m = word/prefix length.`,
+code:`class TrieNode{constructor(){this.c={};this.end=false;}}
+class Trie{
+  constructor(){this.root=new TrieNode();}
+  _walk(str){
+    let node=this.root;
+    for(const ch of str){
+      if(!node.c[ch])return null;
+      node=node.c[ch];
+    }
+    return node;
+  }
+  insert(w){
+    let node=this.root;
+    for(const ch of w){if(!node.c[ch])node.c[ch]=new TrieNode();node=node.c[ch];}
+    node.end=true;
+  }
+  search(w){const n=this._walk(w);return!!n&&n.end;}
+  startsWith(p){return this._walk(p)!==null;}
+}`,tc:'O(m) all ops',sc:'O(total chars)'}},
+{id:'tr2',t:'Word Search II',d:'Hard',
+desc:`Given an m×n board of characters and a list of words, return all words that exist in the board. Each word must be formed from letters of sequentially adjacent cells (horizontally or vertically). Same cell cannot be used more than once per word.`,
+ex:`board=[['o','a'],['e','t']], words=['oath','eat'] → ['oath','eat']`,
+hint:`Build a Trie of all words. DFS from every cell. At each step, traverse the Trie simultaneously — prune branches not in Trie. Mark visited cells to avoid reuse.`,
+brute:{desc:`For each word, run a separate DFS on the board. Redundant traversal for shared prefixes.`,
+code:`function exist(board,word){
+  const rows=board.length,cols=board[0].length;
+  function dfs(r,c,i){
+    if(i===word.length)return true;
+    if(r<0||r>=rows||c<0||c>=cols||board[r][c]!==word[i])return false;
+    const tmp=board[r][c];board[r][c]='#';
+    const found=dfs(r+1,c,i+1)||dfs(r-1,c,i+1)||dfs(r,c+1,i+1)||dfs(r,c-1,i+1);
+    board[r][c]=tmp;return found;
+  }
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(dfs(r,c,0))return true;
+  return false;
+}
+// Run for each word`,tc:'O(W * M*N * 4^L)',sc:'O(L)'},
+better:{desc:`Build Trie of all words, single DFS pass. Mark found words to avoid duplicates. Prune Trie nodes after finding.`,
+code:`// Build Trie, then DFS tracking Trie node:
+function dfs(board,r,c,node,res){
+  const ch=board[r][c];
+  if(!node.c[ch]||ch==='#')return;
+  node=node.c[ch];
+  if(node.word){res.push(node.word);node.word=null;}
+  board[r][c]='#';
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{
+    const nr=r+dr,nc=c+dc;
+    if(nr>=0&&nr<board.length&&nc>=0&&nc<board[0].length)
+      dfs(board,nr,nc,node,res);
+  });
+  board[r][c]=ch;
+}`,tc:'O(M*N * 4^L)',sc:'O(total word chars)'}},
+{id:'tr3',t:'Design Add and Search Words',d:'Medium',
+desc:`Implement WordDictionary with addWord(word) and search(word). The search may contain '.' as a wildcard matching any single letter.`,
+ex:`addWord("bad"); search("b.d")→true; search(".ad")→true; search("b..")→true`,
+hint:`Trie where encountering '.' triggers DFS on all 26 children at that level. For regular chars, follow normally.`,
+brute:{desc:`Store words in an array. Search using regex or character-by-character match.`,
+code:`class WordDictionary{
+  constructor(){this.words=[];}
+  addWord(w){this.words.push(w);}
+  search(w){
+    const re=new RegExp('^'+w+'$');
+    return this.words.some(word=>re.test(word));
+  }
+}`,tc:'O(n*m) per search',sc:'O(total chars)'},
+better:{desc:`Trie + recursive DFS for '.' wildcard — branches on all 26 children at that position.`,
+code:`class WordDictionary{
+  constructor(){this.root={c:{},end:false};}
+  addWord(w){
+    let n=this.root;
+    for(const ch of w){if(!n.c[ch])n.c[ch]={c:{},end:false};n=n.c[ch];}
+    n.end=true;
+  }
+  search(w){return this._dfs(this.root,w,0);}
+  _dfs(node,w,i){
+    if(i===w.length)return node.end;
+    const ch=w[i];
+    if(ch==='.'){
+      return Object.values(node.c).some(child=>this._dfs(child,w,i+1));
+    }
+    return node.c[ch]?this._dfs(node.c[ch],w,i+1):false;
+  }
+}`,tc:'O(m) avg, O(26^m) worst',sc:'O(total chars)'}},
+{id:'tr4',t:'Longest Common Prefix',d:'Easy',
+desc:`Find the longest common prefix string among an array of strings. Return "" if there is none.`,
+ex:`["flower","flow","flight"] → "fl" | ["dog","racecar"] → ""`,
+hint:`Vertical scan: compare the same index across all words. Stop when characters differ or any word ends. Alternatively, sort and compare only first and last words.`,
+brute:{desc:`Sort array; longest common prefix can only exist between the first and last strings alphabetically.`,
+code:`function longestCommonPrefix(strs){
+  if(!strs.length)return'';
+  strs.sort();
+  const first=strs[0],last=strs[strs.length-1];
+  let i=0;
+  while(i<first.length&&first[i]===last[i])i++;
+  return first.slice(0,i);
+}`,tc:'O(S log n)',sc:'O(1)'},
+better:{desc:`Vertical scan without sorting: compare character at index i across all strings simultaneously.`,
+code:`function longestCommonPrefix(strs){
+  if(!strs.length)return'';
+  for(let i=0;i<strs[0].length;i++){
+    for(let j=1;j<strs.length;j++){
+      if(strs[j][i]!==strs[0][i])return strs[0].slice(0,i);
+    }
+  }
+  return strs[0];
+}`,tc:'O(S) where S=total chars',sc:'O(1)'}}
+]},
+{k:'bits',n:'🔢 Bit Manipulation',qs:[
+{id:'b1',t:'Single Number',d:'Easy',
+desc:`Every element in the array appears twice except for one. Find that single element. Must run in O(n) time and O(1) space.`,
+ex:`[4,1,2,1,2] → 4 | [2,2,1] → 1`,
+hint:`XOR is the key: a XOR a = 0, and a XOR 0 = a. XOR all elements — duplicates cancel out, the unique number remains.`,
+brute:{desc:`Use a HashMap to count occurrences. Return the key with count 1.`,
+code:`function singleNumber(nums){
+  const freq=new Map();
+  for(const n of nums) freq.set(n,(freq.get(n)||0)+1);
+  for(const [k,v] of freq) if(v===1)return k;
+}`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`XOR all numbers. All pairs XOR to 0, the single number remains.`,
+code:`function singleNumber(nums){
+  return nums.reduce((acc,n)=>acc^n,0);
+}
+// 4^1^2^1^2 = 4^(1^1)^(2^2) = 4^0^0 = 4`,tc:'O(n)',sc:'O(1)'}},
+{id:'b2',t:'Number of 1 Bits',d:'Easy',
+desc:`Return the number of set bits (1-bits) in the binary representation of a 32-bit unsigned integer (Hamming weight).`,
+ex:`n=11 (binary: 1011) → 3 | n=128 (10000000) → 1`,
+hint:`Trick: n & (n-1) clears the lowest set bit. Count how many times you can do this before n = 0.`,
+brute:{desc:`Check each of the 32 bits using right-shift and AND with 1.`,
+code:`function hammingWeight(n){
+  let count=0;
+  for(let i=0;i<32;i++){
+    count+=(n>>>i)&1;
+  }
+  return count;
+}`,tc:'O(32)=O(1)',sc:'O(1)'},
+better:{desc:`n & (n-1) clears the rightmost set bit. Count iterations until n=0.`,
+code:`function hammingWeight(n){
+  let count=0;
+  while(n!==0){
+    n=n&(n-1); // clears lowest set bit
+    count++;
+  }
+  return count;
+}
+// Runs exactly (number of set bits) times — faster when sparse`,tc:'O(k) k=set bits',sc:'O(1)'}},
+{id:'b3',t:'Power of Two',d:'Easy',
+desc:`Given an integer n, return true if it is a power of two.`,
+ex:`n=1→true, n=16→true, n=18→false, n=0→false`,
+hint:`A power of two has exactly one set bit. n & (n-1) removes the lowest set bit — for a power of two the result is 0.`,
+brute:{desc:`Divide by 2 until n=1 or n becomes odd.`,
+code:`function isPowerOfTwo(n){
+  if(n<=0)return false;
+  while(n%2===0) n/=2;
+  return n===1;
+}`,tc:'O(log n)',sc:'O(1)'},
+better:{desc:`Bit trick: n > 0 and (n & (n-1)) === 0.`,
+code:`function isPowerOfTwo(n){
+  return n>0&&(n&(n-1))===0;
+}
+// 16 = 10000, n-1 = 01111, AND = 00000 ✓
+// 18 = 10010, n-1 = 10001, AND = 10000 ✗`,tc:'O(1)',sc:'O(1)'}},
+{id:'b4',t:'Missing Number',d:'Easy',
+desc:`Given an array of n distinct numbers in range [0, n], return the one number missing from the range.`,
+ex:`[3,0,1] → 2 | [9,6,4,2,3,5,7,0,1] → 8`,
+hint:`XOR all indices 0..n and all array values. Each number that appears in both cancels out; the missing number has no pair.`,
+brute:{desc:`Expected sum = n*(n+1)/2. Missing = expected sum − actual sum.`,
+code:`function missingNumber(nums){
+  const n=nums.length;
+  const expected=n*(n+1)/2;
+  return expected-nums.reduce((a,b)=>a+b,0);
+}`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`XOR all indices 0..n and all values. No integer overflow risk unlike sum formula for very large n.`,
+code:`function missingNumber(nums){
+  let xor=nums.length;
+  for(let i=0;i<nums.length;i++) xor^=i^nums[i];
+  return xor;
+}
+// Each present number XORs with its index → 0
+// Missing number XORs only with n (its expected index)`,tc:'O(n)',sc:'O(1)'}},
+{id:'b5',t:'Reverse Bits',d:'Easy',
+desc:`Reverse bits of a given 32-bit unsigned integer.`,
+ex:`n=00000010100101000001111010011100 → 00111001011110000010100101000000 = 964176192`,
+hint:`Iterate 32 times. Each time: right-shift n to get its LSB, left-shift result by 1, OR in the LSB.`,
+brute:{desc:`Convert to binary string, pad to 32 chars, reverse, parse back.`,
+code:`function reverseBits(n){
+  return parseInt(
+    (n>>>0).toString(2).padStart(32,'0').split('').reverse().join(''),2
+  )>>>0;
+}`,tc:'O(32)',sc:'O(32)'},
+better:{desc:`Pure bit manipulation: shift result left and n right 32 times, OR each bit.`,
+code:`function reverseBits(n){
+  let result=0;
+  for(let i=0;i<32;i++){
+    result=(result<<1)|(n&1); // shift result left, add n's LSB
+    n>>>=1;                    // shift n right (unsigned)
+  }
+  return result>>>0;           // force unsigned 32-bit
+}`,tc:'O(32)=O(1)',sc:'O(1)'}}
 ]}
 ];
 
