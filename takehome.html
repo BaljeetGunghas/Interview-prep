@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Take-Home Assignment Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0fdfa;--sb:#134e4a;--acc:#14b8a6;--txt:#134e4a;--card:#fff;--brd:#99f6e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#f0fdfa;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:8px;opacity:.7}
+.tip-body{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-size:13px;line-height:1.75;white-space:pre-wrap}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>📦 Take-Home</h1>
+  <div class="sub">Assignment Guide · 32 Questions · 4 Sections</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn act" onclick="go(1,this)">📋 Before You Start</button>
+  <button class="lv-btn" onclick="go(2,this)">🏗️ Architecture & Code</button>
+  <button class="lv-btn" onclick="go(3,this)">🧪 Testing & Docs</button>
+  <button class="lv-btn" onclick="go(4,this)">🚀 Submission & Walkthrough</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">📐 Code Quality Checklists</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Reviewer Traps</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'th11',imp:true,q:'What is the first thing to do when you receive a take-home assignment?',
+a:`Read it twice before writing a single line of code. Then do three things:
+
+1. Identify what is explicitly required vs what is implied.
+   Required: "build a task management API" — Implied: pagination, auth, error handling, tests.
+
+2. Write down your assumptions.
+   "I am assuming token-based auth over sessions, Postgres over SQLite, REST over GraphQL."
+   Submit these assumptions with your work. It shows maturity and prevents silent misalignment.
+
+3. Identify the core evaluation criteria.
+   Most take-homes are evaluating: code quality, architecture, problem decomposition, and communication.
+   They are rarely evaluating if you used the latest framework features.
+
+What you should NOT do first: open your editor and start scaffolding.`,
+followup:[
+{q:'Should you email the company with questions?',a:`Yes — once. Send one concise email listing specific, well-thought-out questions. This demonstrates clarity of thought. Example: "Should the API support pagination? Should authentication be in scope?" Asking nothing looks like you are afraid to engage. Asking everything looks unfocused. One email, 2-4 specific questions, no later than 24 hours after receiving the prompt.`}
+]},
+{id:'th12',imp:true,q:'How do you decide scope and how much time to invest?',
+a:`Most take-homes specify hours (e.g. "spend no more than 4-6 hours"). Treat this as a hard cap, not a suggestion. Spending 20 hours signals a lack of professional judgment — reviewers know what 6 hours of work looks like.
+
+Scope rules:
+• Core requirements: fully completed and polished
+• Nice-to-have features: skip unless core is done and you have time left
+• Production hardening (CI/CD, monitoring, clustering): skip unless explicitly asked
+• Tests: include at minimum for core logic (see testing section)
+
+Time budget for a 6-hour assignment:
+  30 min — Read, plan, write assumptions, set up project
+  3 hr — Core implementation
+  1 hr — Error handling and edge cases
+  45 min — Tests
+  45 min — README, clean-up, final review
+
+Prioritise depth over breadth. One feature done thoroughly beats three features done partially.`,
+followup:[
+{q:'What if you go over the time limit?',a:`Stop at the time limit and document what you would add with more time in your README. This is better than submitting late or over-engineering. Reviewers respect candidates who can deliver iteratively and communicate trade-offs — that is exactly what production engineering looks like.`}
+]},
+{id:'th13',q:'What technologies and stack should you choose?',
+a:`Default rule: use what you know best, not what is newest or most impressive.
+
+A take-home in React with clean, well-tested code will beat one in a framework you are not fluent in. Reviewers can tell the difference between code written confidently and code written by someone googling the syntax.
+
+If the job listing mentions a specific stack:
+• Use that stack if you know it reasonably well
+• If you do not know it, say so in your README and use your best stack instead
+
+What signals positively:
+✓ TypeScript (use it even if not required — adds clarity with minimal overhead)
+✓ Familiar, well-maintained libraries (no need for cutting-edge)
+✓ Clear package.json with accurate dependencies
+
+What signals negatively:
+✗ Huge dependency list for a small task (lodash, moment, 50 UI libs for a simple form)
+✗ An unfamiliar framework with half-finished features
+✗ Dependencies with known security vulnerabilities`},
+{id:'th14',q:'How do you structure a take-home project before writing any code?',
+a:`Spend 20-30 minutes on project structure before writing any code.
+
+For a backend API:
+  src/
+    routes/        — HTTP layer only, no logic
+    controllers/   — Request/response orchestration
+    services/      — Business logic
+    repositories/  — Data access only
+    models/        — TypeScript interfaces/types
+    middleware/     — Auth, error handling, validation
+    utils/          — Pure helper functions
+  tests/
+    unit/
+    integration/
+  .env.example
+  README.md
+
+For a frontend:
+  src/
+    components/    — UI only, no business logic
+    hooks/         — Reusable logic
+    services/      — API calls
+    store/         — State (if needed)
+    types/         — TypeScript types
+    utils/          — Pure helpers
+  tests/
+
+The structure communicates your mental model of the problem. Reviewers can often predict code quality from the directory structure alone.`},
+{id:'th15',q:'What is the most common reason take-home assignments get rejected immediately?',
+a:`The most common instant-rejection reasons, ranked:
+
+1. The code does not run
+   The reviewer clones it, runs the README instructions, and it fails. They stop reading.
+   Fix: test your own setup instructions on a clean environment before submitting.
+
+2. No README or a README that says "run npm start"
+   A one-line README signals you do not think about the people who use your work.
+
+3. No error handling at all
+   A production API that returns a 500 with a stack trace for every error is not production-ready.
+
+4. The core requirement is not implemented
+   Fancy extras do not compensate for missing the main ask.
+
+5. Committed .env files or secrets
+   This is a hard red flag for security awareness.
+
+6. No tests whatsoever
+   Even 2-3 unit tests for the core logic is better than nothing.
+
+The pattern: these are not about algorithmic sophistication — they are about basic professionalism.`},
+{id:'th16',q:'Should you use a boilerplate, starter kit, or CLI generator?',
+a:`Yes, use them — this is what professionals do in real projects.
+
+Create React App / Vite (frontend), Express generator, NestJS CLI, or similar starters are acceptable. Reviewers are evaluating your code, not your scaffolding skills.
+
+Rules when using a starter:
+• Remove everything the starter includes that you are not using
+• Do not leave dead example files (pages/index.tsx with Lorem ipsum)
+• Your README should note the starter used: "Bootstrapped with Vite + TypeScript template"
+
+What you should NOT do:
+✗ Use a fully-featured boilerplate so heavy that your code is 10% of the total
+✗ Leave auto-generated comments ("// TODO: implement this") in the codebase
+✗ Submit a starter without understanding what every dependency does
+
+A clean, stripped-down Vite project is better than a cluttered create-next-app with 40 files you did not write.`},
+{id:'th17',q:'How do you approach environment variables and configuration?',
+a:`Environment variables and configuration are often where security-awareness is evaluated.
+
+Non-negotiables:
+✓ Never commit a .env file with real values
+✓ Always include a .env.example with every required variable documented
+✓ Add .env to .gitignore (verify it is not already committed)
+
+Best practice pattern:
+  # .env.example
+  DATABASE_URL=postgres://user:password@localhost:5432/dbname
+  JWT_SECRET=your-secret-here-min-32-chars
+  PORT=3000
+  NODE_ENV=development
+
+Your README should include an "Environment Setup" section that explains which variables are required and how to get them (e.g. "generate a JWT_SECRET with: openssl rand -base64 32").
+
+If your app works with a default config for local testing, provide that default in the code — do not force reviewers to configure things just to run it.`},
+{id:'th18',q:'How much should you over-engineer vs keep it simple?',
+a:`The golden rule: match the complexity of the solution to the complexity of the problem.
+
+A take-home for a task management API should NOT have:
+✗ Event sourcing and CQRS
+✗ Kubernetes deployment configs
+✗ A full observability stack
+✗ 15 design patterns applied "for demonstration"
+
+A take-home for a task management API SHOULD have:
+✓ Clean separation of concerns (routes, services, data layer)
+✓ Proper error handling
+✓ Input validation
+✓ At least happy-path tests for core logic
+✓ Meaningful TypeScript types
+
+Over-engineering is a red flag for different reasons than under-engineering: it suggests poor judgment about what problems actually need, and can make simple code hard to maintain.
+
+If you want to show you know something advanced: mention it in your README's "What I would add with more time" section — not in the code.`}
+],
+2:[
+{id:'th21',imp:true,q:'What do reviewers look for most in code quality?',
+a:`Based on what most engineering teams report, the top signals in this order:
+
+1. Readability — can another engineer understand your code without asking you?
+   Functions do one thing. Names explain intent. No magic numbers.
+
+2. Separation of concerns — is each module responsible for one layer?
+   Routes should not contain SQL. Business logic should not know about HTTP status codes.
+
+3. Error handling — does the code handle failure gracefully?
+   Every external call (database, API) should handle errors. No unhandled promise rejections.
+
+4. Consistency — does the code follow the same patterns throughout?
+   Same naming convention everywhere. Same error handling approach everywhere.
+
+5. No obvious security issues — no SQL injection via string interpolation, no exposed secrets.
+
+What reviewers rarely check: performance optimisation, clever algorithms, cutting-edge syntax.
+They are evaluating: would I want to maintain this code at 2am during an incident?`},
+{id:'th22',imp:true,q:'How should you structure your functions and modules?',
+a:`Each function should:
+• Do one thing and have a name that describes exactly what that one thing is
+• Be short enough to read without scrolling (aim for < 30 lines)
+• Take no more than 3 parameters (use an options object for more)
+• Return a clear value or throw a clear error
+
+Naming rules that communicate quality:
+  // Bad: unclear what it does, what it returns
+  function process(data) { ... }
+
+  // Good: name tells you everything
+  async function createUserAndSendWelcomeEmail(userDto: CreateUserDto): Promise<User> { ... }
+
+  // Bad: mutates silently
+  function updateList(list) { list.push(item); }
+
+  // Good: returns new value, no surprise mutations
+  function appendItem(list: Item[], item: Item): Item[] { return [...list, item]; }
+
+For modules: a module that imports from every other module is a God Module — split it.
+A module that nothing imports may be dead code — remove it.`},
+{id:'th23',q:'How do you handle edge cases effectively in a time-constrained assignment?',
+a:`Prioritise by likelihood and impact:
+
+High priority (always handle):
+• Empty/null inputs where your code assumes a value
+• Failed external calls (database errors, API timeouts)
+• Invalid or unexpected data types on API inputs
+• Authentication failures (401, 403)
+• Not-found cases (404)
+
+Medium priority (handle if time allows):
+• Concurrent modification of the same resource
+• Very large input payloads
+• Rate limiting edge cases
+
+Low priority (document as known limitations):
+• Complex race conditions
+• Very unusual browser/client combinations
+
+Pattern for defensive input handling:
+  function getUser(id: string): Promise<User> {
+    if (!id || typeof id !== 'string') {
+      throw new ValidationError('User ID must be a non-empty string');
+    }
+    // ... rest of logic
+  }
+
+Document edge cases you explicitly chose not to handle in your README's trade-offs section.`},
+{id:'th24',q:'How important is TypeScript in a take-home assignment?',
+a:`Use TypeScript even if the job posting does not mention it, unless:
+• The take-home explicitly says JavaScript
+• The company is a pure JavaScript shop (verify from the job posting)
+
+Why TypeScript signals positively:
+✓ It documents your intent in code (types as specs)
+✓ It prevents entire classes of bugs at no runtime cost
+✓ It shows you care about maintainability
+✓ Reviewers reading your code understand it faster
+
+Practical rules for take-home TypeScript:
+• Use strict mode in tsconfig.json
+• Type every function parameter and return value
+• Avoid "any" — if you need an escape hatch, use "unknown" with a type guard
+• Use interfaces for data shapes, type aliases for unions and utilities
+• Do not over-type simple local variables where inference is clear
+
+Bad TypeScript (noise with no value):
+  const count: number = 0;  // redundant type annotation
+
+Good TypeScript (adds real value):
+  interface CreateTaskDto { title: string; dueDate?: Date; priority: 'low' | 'medium' | 'high'; }`},
+{id:'th25',q:'How should you handle validation and input sanitisation?',
+a:`Every external input (HTTP request body, query params, URL params) should be validated before use.
+
+Recommended approach: use a schema validation library (Zod, Joi, Yup) rather than manual validation.
+
+  // With Zod (recommended for TypeScript projects)
+  import { z } from 'zod';
+
+  const CreateTaskSchema = z.object({
+    title: z.string().min(1).max(200),
+    priority: z.enum(['low', 'medium', 'high']).default('medium'),
+    dueDate: z.string().datetime().optional(),
+  });
+
+  type CreateTaskDto = z.infer<typeof CreateTaskSchema>;
+
+  router.post('/tasks', async (req, res) => {
+    const result = CreateTaskSchema.safeParse(req.body);
+    if (!result.success) {
+      return res.status(400).json({ errors: result.error.errors });
+    }
+    const task = await taskService.create(result.data);
+    res.status(201).json(task);
+  });
+
+Validation signals:
+• Validates all required fields exist
+• Returns clear error messages (not just "400 Bad Request")
+• Uses 400 for client errors, 500 for server errors, 404 for not-found
+• Never leaks internal error details to the response`},
+{id:'th26',q:'What do reviewers look for in API design?',
+a:`REST API design signals:
+
+✓ RESTful resource naming:
+  GET    /tasks          — list all
+  POST   /tasks          — create one
+  GET    /tasks/:id      — get one
+  PUT    /tasks/:id      — replace one
+  PATCH  /tasks/:id      — partial update
+  DELETE /tasks/:id      — delete one
+
+✓ Consistent response envelopes:
+  // Success
+  { "data": { ... }, "meta": { "total": 100, "page": 1 } }
+  // Error
+  { "error": { "message": "...", "code": "TASK_NOT_FOUND" } }
+
+✓ Meaningful HTTP status codes:
+  200 OK, 201 Created, 204 No Content, 400 Bad Request,
+  401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 500 Internal Error
+
+✓ Pagination for list endpoints (even if stubbed):
+  GET /tasks?page=1&limit=20
+
+✗ Avoid: verbs in URLs (/getTasks, /createTask)
+✗ Avoid: inconsistent response shapes
+✗ Avoid: 200 status for errors with error body`},
+{id:'th27',q:'How do you demonstrate knowledge of security best practices?',
+a:`For a take-home, you do not need to build a fully hardened system. You need to demonstrate awareness.
+
+Minimum security signals to include:
+
+Authentication:
+• JWT tokens, not plain user IDs in cookies
+• Tokens expire (set an expiry: expiresIn: '7d')
+• Passwords hashed with bcrypt (cost factor 10-12) — never stored plain
+
+API protection:
+• Input validation on all endpoints (see previous question)
+• SQL queries via parameterised queries or an ORM (never string interpolation)
+• Rate limiting (mention it even if you use a simple in-memory store for the demo)
+• Auth middleware applied to protected routes
+
+Configuration:
+• .env for all secrets, .env.example committed, .env gitignored
+• No secrets hardcoded in source
+
+What to put in README "What I would add":
+• HTTPS enforcement
+• CSRF protection
+• Security headers (helmet.js)
+• Refresh token rotation`},
+{id:'th28',q:'How do you approach error handling across a whole application?',
+a:`Good error handling follows a consistent pattern throughout the codebase.
+
+Backend pattern:
+
+1. Define custom error classes:
+  class AppError extends Error {
+    constructor(public message: string, public statusCode: number, public code: string) {
+      super(message);
+    }
+  }
+  class NotFoundError extends AppError {
+    constructor(resource: string) {
+      super(\`\${resource} not found\`, 404, 'NOT_FOUND');
+    }
+  }
+
+2. Services throw typed errors:
+  async function getTask(id: string): Promise<Task> {
+    const task = await taskRepo.findById(id);
+    if (!task) throw new NotFoundError('Task');
+    return task;
+  }
+
+3. Single error handler middleware catches everything:
+  app.use((err, req, res, next) => {
+    if (err instanceof AppError) {
+      return res.status(err.statusCode).json({ error: { message: err.message, code: err.code } });
+    }
+    console.error(err);
+    res.status(500).json({ error: { message: 'Internal server error', code: 'INTERNAL_ERROR' } });
+  });
+
+This pattern means: routes never contain error handling logic, consistency is guaranteed.`}
+],
+3:[
+{id:'th31',imp:true,q:'How much testing should a take-home assignment have?',
+a:`You will not have time for complete test coverage in 6 hours. That is expected. Reviewers know this.
+
+What they evaluate: do you know WHAT to test and HOW to test it?
+
+The minimum bar (never skip):
+• Unit tests for core business logic (the heart of your service layer)
+• At least one integration test for the primary happy path
+
+What "enough tests" looks like for a task management API:
+  ✓ taskService.create() — creates a task with valid input
+  ✓ taskService.create() — throws validation error for missing required field
+  ✓ taskService.getById() — returns task when it exists
+  ✓ taskService.getById() — throws NotFoundError when task does not exist
+  ✓ taskService.update() — updates only the provided fields (PATCH semantics)
+  ✓ Integration: POST /tasks — full round trip with database
+  ✓ Integration: GET /tasks/:id — returns 404 for unknown ID
+
+This is 7 tests. It is not complete coverage, but it shows you understand the test pyramid and can write meaningful tests.
+
+Document: "With more time I would add X, Y, Z tests" in your README.`,
+followup:[
+{q:'Unit tests or integration tests — which matters more?',a:`Both signal different things. Unit tests show you can isolate and reason about logic. Integration tests show you can verify real system behavior. For a backend API, one integration test per core endpoint (3-5 tests) plus unit tests for complex service logic is the ideal balance for a take-home.`}
+]},
+{id:'th32',q:'What type of tests add the most signal in a take-home review?',
+a:`Ranked by reviewer signal value:
+
+1. Unit tests for business logic with real assertions
+   Not: expect(result).toBeDefined()
+   Yes: expect(result.status).toBe('pending'); expect(result.createdAt).toBeInstanceOf(Date);
+
+2. Error case tests (shows you think about failure)
+   it('throws NotFoundError when task does not exist', async () => {
+     await expect(taskService.getById('nonexistent')).rejects.toThrow(NotFoundError);
+   });
+
+3. Integration tests for the primary flow
+   POST create → GET retrieve → PATCH update → DELETE
+
+4. Tests with descriptive names (documentation via tests)
+   Bad: it('should work')
+   Good: it('returns 400 with validation errors when title is missing')
+
+What adds NO signal:
+• Tests that only verify the happy path
+• Tests with no assertions (or only toBeDefined)
+• Snapshot tests for utility functions
+• 100% coverage via trivial tests`},
+{id:'th33',imp:true,q:'What must your README include?',
+a:`A strong README is as important as the code. It is the first thing reviewers read.
+
+Required sections:
+
+## Project Overview
+1-2 sentences: what does this do, what problem does it solve?
+
+## Tech Stack
+List the main technologies and why you chose them (1 sentence each).
+
+## Getting Started
+  Prerequisites: Node 18+, PostgreSQL 14+, Docker (optional)
+
+  # Clone and install
+  git clone <repo>
+  cd <project>
+  cp .env.example .env     # fill in your values
+  npm install
+  npm run db:migrate
+  npm run dev              # starts at http://localhost:3000
+
+Every command should work. Test these instructions on a clean setup.
+
+## API Documentation
+Brief endpoint list with method, path, auth requirement, example request/response.
+Or link to Postman collection / OpenAPI spec if you generated one.
+
+## Running Tests
+  npm test
+  npm run test:coverage
+
+## Assumptions
+Explicit list of decisions you made where the spec was unclear.
+
+## Trade-offs & What I Would Add
+Honest list of what you skipped and why. This demonstrates judgment.
+
+## Known Issues (optional)
+Anything that does not work perfectly. Honesty is better than silent bugs.`},
+{id:'th34',q:'How do you document your trade-offs and architectural decisions?',
+a:`The "Trade-offs & What I Would Add" section of your README is one of the highest-signal parts of a take-home submission.
+
+What to include:
+
+Trade-offs you made:
+• "I used in-memory rate limiting rather than Redis to keep the setup simple. In production this would not work across multiple instances."
+• "I did not add pagination to the GET /tasks endpoint due to time constraints. The service layer is designed to support it."
+• "I used SQLite for simplicity. The repository pattern means switching to PostgreSQL requires only changing the connection config."
+
+What you would add with more time:
+• "Refresh token rotation (currently JWTs have no revocation mechanism)"
+• "Email verification flow"
+• "Full test suite — currently only core service logic and primary API routes are covered"
+• "OpenAPI / Swagger documentation"
+• "Docker Compose file for easy local setup"
+
+Why this matters: reviewers are hiring engineers who will make production decisions under constraints daily. Demonstrating you know what you built, what you skipped, and why — is showing production engineering judgment.`},
+{id:'th35',q:'Should you add TypeScript strict mode to a take-home?',
+a:`Yes. Always enable strict mode in tsconfig.json for a take-home.
+
+  // tsconfig.json
+  {
+    "compilerOptions": {
+      "strict": true,         // enables all strict checks
+      "noUncheckedIndexedAccess": true,
+      "noImplicitReturns": true,
+      "noFallthroughCasesInSwitch": true
+    }
+  }
+
+Strict mode catches: null/undefined access, implicit any, missing return statements, unreachable code.
+
+Having strict mode enabled and no TypeScript errors signals:
+✓ You write code that handles null/undefined correctly
+✓ You take types seriously
+✓ The codebase will not accumulate any debt silently
+
+If you do not have time to fix all strict mode errors, it is better to have strict mode off with clean code than strict mode on with 20 "as any" suppressions. But the former should be your goal.`},
+{id:'th36',q:'Should you generate API documentation?',
+a:`For a take-home with a backend API: yes, at minimum a simple endpoint reference in your README.
+
+Effort levels (choose based on time remaining):
+
+Level 1 (always do): README endpoint table
+  | Method | Path          | Auth | Description        |
+  |--------|---------------|------|--------------------|
+  | POST   | /auth/register| No   | Register new user  |
+  | POST   | /auth/login   | No   | Login, get JWT     |
+  | GET    | /tasks        | Yes  | List user's tasks  |
+  | POST   | /tasks        | Yes  | Create a task      |
+
+Level 2 (do if time allows): Postman collection
+  Export as JSON and commit to repo. Include import instructions in README.
+
+Level 3 (impressive but not required): OpenAPI/Swagger
+  Using swagger-jsdoc or similar. Only add this if the core code is polished first.
+
+A Postman collection is often the most practical choice — reviewers can import it and test your API immediately.`},
+{id:'th37',q:'How do you handle database migrations in a take-home?',
+a:`Use a migration tool, not raw SQL scripts or "run this in psql."
+
+Recommended approach:
+• Use your ORM's migration tool (Prisma: prisma migrate, TypeORM: migrations, Knex: knex migrate)
+• Commit all migrations to the repository
+• Include the migration run command in your README's "Getting Started" section
+
+What your README should include:
+  # Database setup
+  cp .env.example .env    # set DATABASE_URL
+  npm run db:migrate      # runs all pending migrations
+  npm run db:seed         # optional: seeds sample data
+
+What NOT to do:
+✗ "Run this SQL against your database" (requires manual steps, error-prone)
+✗ No migration at all (reviewer must figure out the schema from your models)
+✗ Prisma db push in production contexts (not repeatable, destroys history)
+
+Include a seed script if your app needs initial data to function. Make it idempotent (safe to run multiple times).`},
+{id:'th38',q:'What comments should your code have — and what should it not?',
+a:`Rule: comments should explain WHY, not WHAT. The WHAT should be obvious from the code.
+
+Don\'t comment:
+  // Increment counter by 1   ← obvious
+  counter++;
+
+  // Check if user exists and throw error if not   ← the code says this
+  if (!user) throw new NotFoundError('User');
+
+Do comment:
+  // Using SELECT FOR UPDATE here to prevent race conditions when
+  // two concurrent requests try to claim the same task
+  const task = await db.query('SELECT * FROM tasks WHERE id = $1 FOR UPDATE', [id]);
+
+  // Bcrypt cost factor 12 — intentionally higher than default (10) because
+  // this endpoint is not called frequently and auth should be slow to brute-force
+  const hash = await bcrypt.hash(password, 12);
+
+  // The 'as any' cast here is intentional: the external API returns inconsistent
+  // types depending on the endpoint, and we validate the shape below
+  const response = await externalApi.get() as any;
+
+For take-homes: 5-10 meaningful comments in the codebase signals quality thinking.
+Zero comments and 50 comments both look bad.`}
+],
+4:[
+{id:'th41',imp:true,q:'How do you prepare for the walkthrough session after submission?',
+a:`The walkthrough is where most take-homes are won or lost. It is not a re-review of the code — it is a conversation about your thinking.
+
+Prepare for these standard questions:
+1. "Walk me through your architecture decision." — Have a 2-minute explanation ready.
+2. "Why did you choose X technology over Y?" — Know your reasoning for every significant choice.
+3. "What would you do differently with more time?" — This is a gift question. Have a real answer.
+4. "How would this scale to 1 million users?" — Think through your bottlenecks in advance.
+5. "How would you add [feature X] to this?" — They will usually ask you to extend something.
+
+Before the walkthrough:
+• Re-read your own README
+• Run your code fresh and make sure it still works
+• Identify the 2-3 things you are most proud of (lead with these)
+• Identify the 2-3 known weaknesses (address them proactively, don\'t wait to be caught)
+
+The candidates who do best in walkthroughs are those who know their code deeply enough to defend every decision — not those who have the most features.`},
+{id:'th42',imp:true,q:'What is the best way to submit a take-home assignment?',
+a:`Standard submission checklist before you send anything:
+
+Code quality:
+  □ No console.log() left in production code paths
+  □ No commented-out dead code
+  □ No TODO comments that were not in the original
+  □ All TypeScript errors resolved (tsc --noEmit returns 0 errors)
+  □ ESLint passes (or at minimum, no errors)
+  □ .env file is NOT committed
+
+Functionality:
+  □ The app starts from a clean clone using only README instructions
+  □ The core requirements are working
+  □ Tests pass (npm test returns green)
+
+Submission format:
+  □ GitHub (or GitLab) link, not a zip file
+  □ Repo is public (or shared with the reviewer's email)
+  □ README is in the root of the repo
+  □ Commit history is meaningful (see git section)
+
+Final checks:
+  □ Clone your own repo to a temp folder and follow your README from scratch
+  □ Verify tests run from scratch
+  □ Read README as if you are the reviewer seeing it for the first time
+
+This final step catches 90% of "it does not run on my machine" failures.`},
+{id:'th43',q:'How do you handle something that is not working perfectly at submission time?',
+a:`Do not submit broken features silently. Reviewers will find them.
+
+Option 1: Fix it
+  If you have time, fix the issue properly. This is always best.
+
+Option 2: Document and stub
+  If you do not have time:
+  • Add a comment in the code: "// TODO: This handles the happy path only. Edge case X is not handled — see README"
+  • Add to your README's Known Issues section: "The import feature fails when the CSV contains Unicode characters. I would fix this by using a proper CSV parsing library instead of split()',)."
+
+Option 3: Remove it
+  If a feature is broken and you cannot fix or document it clearly — remove it. A clean, working subset is better than a broken full feature set. Update your README to note it was cut.
+
+What NOT to do:
+✗ Submit knowing something is broken and hope they don't test it
+✗ Apologise excessively in the README (one honest note is enough)
+✗ Leave broken code uncommented — reviewers will wonder if you tested your own code`},
+{id:'th44',q:'How do you structure git commits in a take-home project?',
+a:`Your git history is part of your submission. It shows your thinking process.
+
+Good commit history:
+  feat: initialise project with TypeScript, Express, Prisma
+  feat: add User model and auth endpoints (register, login)
+  feat: add Task model with CRUD endpoints
+  feat: add JWT authentication middleware
+  feat: add input validation with Zod
+  test: add unit tests for task service
+  test: add integration tests for task endpoints
+  docs: add README with setup instructions and API reference
+  fix: handle edge case where dueDate is in the past
+
+What this history signals:
+✓ Incremental development (not one giant commit)
+✓ Conventional commit format (shows professionalism)
+✓ Tests and docs are separate commits (not an afterthought)
+
+What NOT to do:
+✗ One commit: "finished take home assignment"
+✗ 50 commits: "fix", "fix again", "oops", "actually fix"
+✗ Commits with no message: "."
+
+Aim for 8-15 meaningful commits. Each should represent a coherent unit of work.`},
+{id:'th45',q:'What if you run out of time before finishing?',
+a:`Running out of time is normal. How you handle it is what matters.
+
+What to do:
+1. Stop coding at the time limit. Submit what you have.
+2. Write clear README notes on what is complete vs incomplete.
+3. For incomplete features: leave the code even if it does not fully work. Add a comment: "// In progress — see README for status"
+4. Add to your README "What I Would Add With More Time" section.
+
+What to include in that section:
+• Specifically what you would implement next and why (shows priority judgment)
+• Any refactoring you would do (shows code quality awareness)
+• Infrastructure you would add for production (monitoring, CI/CD, rate limiting)
+
+Example note:
+  "The file upload feature (POST /tasks/:id/attachments) is scaffolded but the
+   actual S3 upload is not implemented due to time. The endpoint returns a 501
+   Not Implemented status. I would implement it using the AWS SDK with presigned
+   URLs to avoid storing files on the server."
+
+This shows: you thought about the solution, you know what is missing, you know why it matters.`},
+{id:'th46',q:'What is the purpose of the "What I Would Add With More Time" section?',
+a:`This section is one of the most valuable parts of your README. It is a window into your engineering judgment.
+
+What reviewers use it for:
+• Understanding your priorities (what did you choose to build vs skip?)
+• Evaluating production awareness (do you know what real production systems need?)
+• Starting the walkthrough conversation ("you mentioned X — tell me more about how you would approach that")
+
+What to include:
+• Features you explicitly scoped out (with the reason)
+• Technical improvements you know the code needs
+• Infrastructure/operational concerns (monitoring, alerting, rate limiting, caching)
+• Performance improvements you would make at scale
+• Security hardening you would add
+
+Format: short, specific, prioritised. 5-8 bullet points.
+
+What NOT to include:
+✗ Vague aspirations ("I would make it more scalable")
+✗ Things that are basic requirements you should have done ("I would add error handling")
+✗ An exhaustive list of everything you know about software engineering
+
+The best version of this section reads like a brief engineering design doc — specific, reasoned, and actionable.`},
+{id:'th47',q:'How do you handle the walkthrough when reviewers ask you to extend your design?',
+a:`"How would you add X to this?" is one of the most common walkthrough questions. Treat it as a collaborative design session, not a pop quiz.
+
+Good approach:
+1. Think out loud — say "Let me think through this..." and reason step by step
+2. Start from the domain: what data would I need to store?
+3. Then API design: what endpoints would change or be added?
+4. Then implementation concerns: what existing code would need to change?
+5. Then edge cases: what could go wrong with this approach?
+
+Example: "How would you add task comments?"
+  "I would add a Comment model — it has a foreign key to tasks, a foreign key to users, body text and a timestamp. I would add a nested route: POST /tasks/:id/comments and GET /tasks/:id/comments. The task detail endpoint would optionally include recent comments if you pass ?include=comments. I would add a database index on comments.task_id since we always query by task. At scale, I would consider pagination on comments early because tasks can get very active. One concern: comment notifications — that is a separate concern I would put in a job queue, not inline with the comment creation request."
+
+This shows: domain thinking, API design, database awareness, scalability thinking — all from one good answer.`},
+{id:'th48',q:'What follow-up questions will reviewers typically ask in a walkthrough?',
+a:`The most common walkthrough questions, with what they are really evaluating:
+
+"Walk me through your architecture." → Clarity of thinking, can you communicate technical decisions?
+
+"Why did you choose [library/database/approach]?" → Do you make deliberate choices or just grab the first result?
+
+"How would this perform at 10× current load?" → Do you think about scalability early?
+
+"Where would this break first?" → Self-awareness about trade-offs you made
+
+"How would you add authentication/X feature?" → Can you extend your own design? (see previous Q)
+
+"What would you change if you did this again?" → Intellectual honesty and learning mindset
+
+"How would you debug a production issue in this system?" → Do you think about observability?
+
+"What is not covered by your tests?" → Do you know the limits of your own test suite?
+
+Preparation tip: for each major technical decision in your code, write one sentence explaining the alternative you did not choose and why. That preparation gives you confident answers to 80% of walkthrough questions.`}
+]
+};
+
+const TIPS=[
+{title:'Code Quality Checklist — Before Submission',tag:'Checklist',desc:'Run through this before every take-home submission.',
+body:`STRUCTURE
+  □ Each function does one thing (< 30 lines target)
+  □ Function names describe what they do completely
+  □ No magic numbers (use named constants)
+  □ No deep nesting (> 3 levels → extract to function)
+  □ Related code is close together; unrelated code is far apart
+
+TYPESCRIPT
+  □ strict: true in tsconfig.json
+  □ Every function parameter typed
+  □ No 'any' (use 'unknown' + type guard if needed)
+  □ Interfaces for data shapes
+  □ No type assertions (as X) except where documented
+
+ERRORS
+  □ Every external call (DB, HTTP) is wrapped in try/catch
+  □ All errors return consistent response shape
+  □ No unhandled promise rejections
+  □ No silent failures (errors are logged or thrown)
+
+SECURITY
+  □ .env not committed
+  □ .env.example committed and complete
+  □ No hardcoded credentials anywhere
+  □ SQL queries use parameterised values, not string concat
+  □ Passwords hashed (bcrypt cost ≥ 10)
+
+CLEANLINESS
+  □ No console.log() in production paths
+  □ No commented-out code
+  □ No dead imports
+  □ No TODO comments (or document them in README)
+  □ Consistent formatting (run prettier)`},
+{title:'README Template',tag:'Template',desc:'Copy and fill this in for every take-home project.',
+body:`# Project Name
+
+## Overview
+[1-2 sentences: what does this do, what problem does it solve?]
+
+## Tech Stack
+- **Runtime:** Node.js 20 / TypeScript 5
+- **Framework:** Express 4 (chose Express over NestJS for simplicity given scope)
+- **Database:** PostgreSQL 15 with Prisma ORM
+- **Auth:** JWT (jsonwebtoken)
+- **Testing:** Vitest + Supertest
+- **Validation:** Zod
+
+## Getting Started
+
+Prerequisites: Node 20+, PostgreSQL 15+
+
+  git clone <repo-url>
+  cd <project>
+  cp .env.example .env     # fill in DATABASE_URL and JWT_SECRET
+  npm install
+  npm run db:migrate
+  npm run dev              # http://localhost:3000
+
+## API Endpoints
+
+| Method | Path               | Auth | Description              |
+|--------|--------------------|------|--------------------------|
+| POST   | /auth/register     | No   | Register, returns JWT    |
+| POST   | /auth/login        | No   | Login, returns JWT       |
+| GET    | /tasks             | Yes  | List authenticated tasks |
+| POST   | /tasks             | Yes  | Create a task            |
+| GET    | /tasks/:id         | Yes  | Get task by ID           |
+| PATCH  | /tasks/:id         | Yes  | Update task fields       |
+| DELETE | /tasks/:id         | Yes  | Delete task              |
+
+## Running Tests
+  npm test               # runs all tests
+  npm run test:coverage  # with coverage report
+
+## Assumptions
+- Users can only see/edit their own tasks (no sharing)
+- Tokens expire after 7 days (no refresh token in this scope)
+- Task priority: low / medium / high (default: medium)
+- Pagination is not implemented (documented in trade-offs)
+
+## Trade-offs & What I Would Add
+- [ ] Pagination on GET /tasks (service is ready, endpoint is not wired)
+- [ ] Refresh token rotation
+- [ ] Rate limiting (would use Redis in production)
+- [ ] Email verification on register
+- [ ] Full test coverage (currently core service + primary routes only)
+- [ ] Docker Compose file for one-command local setup
+- [ ] Proper audit logging for task changes`},
+{title:'Folder Structure Patterns',tag:'Architecture',desc:'Reference folder structures for backend APIs and frontend apps.',
+body:`BACKEND (REST API — Node/TypeScript/Express)
+  src/
+    config/           — environment config, constants
+      env.ts          — validates env vars at startup, throws if missing
+    db/
+      client.ts       — database connection (Prisma/pg pool)
+      migrations/     — migration files
+    middleware/
+      auth.ts         — JWT verification, attaches req.user
+      errorHandler.ts — global error catcher
+      validate.ts     — Zod schema validation factory
+    modules/
+      tasks/
+        task.router.ts     — route definitions only
+        task.controller.ts — req/res, calls service, formats response
+        task.service.ts    — business logic, calls repository
+        task.repository.ts — database queries only
+        task.types.ts      — interfaces/types for this module
+        task.test.ts       — unit tests for service
+    utils/
+      errors.ts       — AppError, NotFoundError, ValidationError classes
+      logger.ts       — structured logging helper
+    app.ts            — Express app setup (middleware registration)
+    server.ts         — HTTP server start (import app.ts here, not in app.ts)
+
+FRONTEND (React/Next.js)
+  src/
+    app/ (or pages/)  — routing layer only, no logic
+    components/
+      ui/             — primitive, stateless UI pieces (Button, Input)
+      features/       — feature-specific composed components
+    hooks/            — custom hooks (business logic extraction)
+    services/         — API call functions (fetch wrappers)
+    store/            — global state (Zustand / Redux / Context)
+    types/            — shared TypeScript interfaces
+    utils/            — pure helper functions
+    lib/              — third-party client setup (axios instance, etc.)
+  tests/
+    unit/
+    integration/`},
+{title:'Test Patterns That Signal Quality',tag:'Testing',desc:'Write tests that show you understand what to test, not just how to run tests.',
+body:`UNIT TEST PATTERN (service with repository mock)
+  describe('TaskService.create', () => {
+    it('creates a task with valid input', async () => {
+      const mockRepo = { create: vi.fn().mockResolvedValue({ id: '1', title: 'Test', ...dto }) };
+      const service = new TaskService(mockRepo);
+      const result = await service.create(validDto, userId);
+      expect(result.title).toBe(validDto.title);
+      expect(mockRepo.create).toHaveBeenCalledWith({ ...validDto, userId });
+    });
+
+    it('throws ValidationError when title is empty', async () => {
+      const service = new TaskService(mockRepo);
+      await expect(service.create({ title: '' }, userId))
+        .rejects.toThrow(ValidationError);
+    });
+  });
+
+INTEGRATION TEST PATTERN (full HTTP round-trip)
+  describe('POST /tasks', () => {
+    it('creates a task and returns 201 with the task', async () => {
+      const { token, userId } = await createTestUser();
+      const res = await request(app)
+        .post('/tasks')
+        .set('Authorization', \`Bearer \${token}\`)
+        .send({ title: 'Write tests', priority: 'high' });
+      expect(res.status).toBe(201);
+      expect(res.body.data.title).toBe('Write tests');
+      expect(res.body.data.userId).toBe(userId);
+    });
+
+    it('returns 401 when no token is provided', async () => {
+      const res = await request(app).post('/tasks').send({ title: 'Test' });
+      expect(res.status).toBe(401);
+    });
+  });
+
+TEST NAMING: describe('ModuleName.methodName') + it('verb + expected outcome')`},
+{title:'Walkthrough Prep — Architecture Explanation Template',tag:'Prep',desc:'Prepare this answer before every walkthrough session.',
+body:`Use this template to structure your "walk me through your architecture" answer.
+Aim for 2-3 minutes. Practice it out loud at least once.
+
+TEMPLATE:
+"I structured this as [describe the main layers: REST API / 3-tier / modular monolith].
+
+The [routes/controllers] handle HTTP concerns only — they do not contain any business logic.
+Business logic lives in [services], which are tested independently of Express.
+Data access is in [repositories], which means [switching the database / testing without a real DB] is straightforward.
+
+For authentication, I used [JWT / sessions] because [reason]. Tokens [expire in X / are stored in Y].
+
+For the data model, the core entities are [X, Y, Z], with these relationships: [describe].
+
+The main trade-off I made was [specific thing] — I chose [approach A] over [approach B] because [reason],
+with the trade-off that [limitation].
+
+If I were scaling this to production, the first thing I would address is [bottleneck/gap]."
+
+CUSTOMISE THIS for your actual architecture before the walkthrough.
+Interviewers ask this question to every candidate — a prepared, structured answer stands out.`}
+];
+
+const TRICKY=[
+{q:'The reviewer says "your code has no tests" — but you submitted tests. What happened?',
+a:`This is usually a setup or discoverability issue, not a disagreement about whether tests exist.
+
+Steps to handle in the walkthrough:
+1. Stay calm — do not get defensive
+2. Clarify: "The tests are in [path] — would you like me to run them now?"
+3. Run them live if possible
+4. If the tests are failing due to their environment: offer to debug together
+
+Prevention: add an explicit "Running Tests" section to your README with the exact command.
+Test that the command works from a clean clone.
+
+What this question is really testing: how do you handle unexpected feedback under pressure?
+Stay composed, offer to demonstrate, do not argue.`},
+{q:'They ask why you chose a specific library when there is a simpler built-in alternative.',
+a:`This happens when you use, for example, axios over fetch, lodash utilities over native Array methods, or moment over Intl.DateTimeFormat.
+
+Strong response structure:
+1. Acknowledge the alternative: "You are right that native fetch/Array.X/Intl would work here."
+2. Explain your reasoning: "I chose [library] because [specific reason — familiarity, feature X, TypeScript types]."
+3. Offer the trade-off: "The cost is a slightly larger bundle. For this use case I believed [reason it was acceptable]."
+4. Show openness: "If the team prefers fewer dependencies, I would be happy to refactor this."
+
+What NOT to say: "I always use X" with no reasoning. That signals habit, not judgment.
+The question is a test of whether you can articulate your decisions — not whether you chose the "right" one.`},
+{q:'They ask how you would handle 100× more traffic than your implementation can handle.',
+a:`This is a scalability judgment question. They are not expecting you to have over-engineered the take-home — they want to see your thinking.
+
+Strong structure:
+1. Identify your current bottlenecks honestly
+   "The first bottleneck would be the database — every request does at least one query, and I have no caching."
+2. Address them in order of impact
+   "I would add Redis caching for read-heavy endpoints with TTL-based invalidation."
+   "The second bottleneck would be horizontal scaling — my in-memory rate limiting does not work across instances. I would move that to Redis."
+   "At very high scale, I would look at read replicas for the database and potentially a CDN for static assets."
+3. Connect to what you would have built differently
+   "With more time, I would have added the Redis layer from the start — it is a standard pattern for this type of API."
+
+This answer shows: you understand your trade-offs, you think in production terms, you have a mental model for scaling.`},
+{q:'They ask why you did not use their tech stack (the one listed in the job posting).',
+a:`If you used a different stack than what they listed:
+
+Option A: You were not proficient enough in their stack
+  "I wanted to deliver something high quality in the time given, and I am more confident in [your stack]. I am actively learning [their stack] and would be comfortable transitioning — I think the architectural patterns I demonstrated translate directly."
+
+Option B: The spec did not specify a required stack
+  "The spec said [language] was acceptable, so I went with what I work best in. I am familiar with [their preferred stack] and happy to discuss how I would have approached this differently using it."
+
+What NOT to do: apologise excessively or volunteer that you just did not want to learn their stack.
+
+Prevention: if the job posting is very clear about their stack, do your best to use it. Even imperfect code in the right stack is usually better than perfect code in the wrong stack for a team looking for someone who can be productive immediately.`},
+{q:'They say "this would not scale" but you explicitly mentioned the limitation in your README.',
+a:`Acknowledge it, explain your reasoning, and show awareness.
+
+"Yes — I noted in the README trade-offs that [limitation]. I made that trade-off deliberately because [reason: time constraint, appropriate for the demo scope, wanted to show the core logic cleanly]. In a production system I would address this with [specific approach]. Would it be useful to walk through how I would implement that?"
+
+Turning a critique into an extended conversation about production design is one of the strongest moves in a walkthrough.
+
+What this demonstrates:
+• You think about production concerns
+• You made explicit trade-offs (not accidental omissions)
+• You can discuss the solution — not just defend the submission
+
+Reviewers who raise something you already documented are often testing whether you can discuss it, not whether you missed it.`},
+{q:'They give you an ambiguous extension question ("add multi-tenancy") with no detail.',
+a:`When extension questions are ambiguous, ask a clarifying question first.
+
+"Before I answer — are you thinking multi-tenancy as row-level isolation (all tenants share tables with a tenant_id column), or schema-level isolation (separate PostgreSQL schema per tenant), or database-level isolation (separate database instance per tenant)?"
+
+This one clarifying question signals:
+• You know the design space
+• You ask before you assume (a production engineering trait)
+• You can discuss trade-offs
+
+Then answer for the approach they confirm:
+"For row-level isolation: I would add a tenant_id to every table. The key concern is that every query must include WHERE tenant_id = $currentTenant — a missing filter exposes all tenants' data. I would implement this as a database-level abstraction (middleware or repository base class) so the filter is never optional."
+
+Do not monologue through all three approaches unprompted — answer the specific question.`}
+];
+
+const DONE_KEY='takehome_prep_done';
+const BK_KEY='takehome_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'📋 Before You Start',2:'🏗️ Architecture & Code',3:'🧪 Testing & Documentation',4:'🚀 Submission & Walkthrough'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-body">${t.body}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">📐 Code Quality Checklists</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75;white-space:pre-wrap">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Reviewer Traps</h2>${html}`;
+}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Take-Home progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

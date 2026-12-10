@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Behavioral Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf4ff;--sb:#701a75;--acc:#d946ef;--txt:#701a75;--card:#fff;--brd:#f0abfc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:22px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:11px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#fdf4ff;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.fu li{font-size:13px;line-height:1.6}
+.tip-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.tip-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tip-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.tip-desc{font-size:13px;margin-bottom:8px;opacity:.7}
+.tip-body{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:14px;font-size:13px;line-height:1.75;white-space:pre-wrap}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+.star-label{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:4px;vertical-align:middle}
+.sl-s{background:#dbeafe;color:#1e3a8a}
+.sl-t{background:#dcfce7;color:#14532d}
+.sl-a{background:#fef3c7;color:#78350f}
+.sl-r{background:#fce7f3;color:#831843}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🎭 Behavioral</h1>
+  <div class="sub">STAR Method · 32 Questions · 4 Sections</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn act" onclick="go(1,this)">🏆 Leadership & Ownership</button>
+  <button class="lv-btn" onclick="go(2,this)">🤝 Collaboration & Conflict</button>
+  <button class="lv-btn" onclick="go(3,this)">⚡ Problem Solving & Delivery</button>
+  <button class="lv-btn" onclick="go(4,this)">🌱 Growth & Career Story</button>
+  <div class="lv-label">More</div>
+  <button class="lv-btn" onclick="goTips(this)">📋 STAR Method Guide</button>
+  <button class="lv-btn" onclick="goTricky(this)">⚠️ Tough Questions</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const S='<span class="star-label sl-s">S</span>';
+const T='<span class="star-label sl-t">T</span>';
+const A='<span class="star-label sl-a">A</span>';
+const R='<span class="star-label sl-r">R</span>';
+
+const QA={
+1:[
+{id:'bh11',imp:true,q:'Tell me about a time you took ownership of a problem beyond your defined role.',
+a:`${S} At my previous company, our payment integration was causing random checkout failures affecting ~8% of transactions. The issue had been open for two weeks — it was technically owned by the backend team but the frontend was also involved.
+${T} No one was taking full ownership. I decided to own it end-to-end even though it spanned two teams.
+${A} I set up a Slack channel with both teams, ran a joint debugging session, identified the root cause as a race condition in our order confirmation webhook, wrote the fix on the backend side (outside my normal frontend scope), added monitoring, and deployed with both teams reviewing.
+${R} Checkout failures dropped to 0.3%. My manager recognised this in the next all-hands. It established a pattern where I became the person who bridges frontend/backend boundary issues.`,
+followup:[
+{q:'How did others react to you taking ownership outside your role?',a:`The backend lead was initially surprised but appreciated the help — the issue had been deprioritised on their backlog. I framed it as "I want to help unblock this together" rather than "I am taking over." Making the work collaborative, not territorial, was the key to avoiding friction.`}
+]},
+{id:'bh12',imp:true,q:'Describe a time you led a team through a significant technical challenge.',
+a:`${S} We had a deadline to migrate a monolithic Node.js API to microservices for a major client go-live. Two weeks out, we discovered the message queue (RabbitMQ) design had a fundamental flaw — events could arrive out of order and corrupt user data.
+${T} As tech lead, I had to redesign the event handling architecture and keep the team on schedule.
+${A} I called an emergency design session, proposed switching to a saga pattern with compensating transactions, split the work into three parallel streams, unblocked teammates daily, and personally tackled the hardest piece (the distributed transaction coordinator). I also communicated daily to the product manager so there were no surprises.
+${R} We delivered on time. The new architecture handled out-of-order events correctly and reduced API error rates by 40% at launch. The saga pattern became our standard for all future microservices.`,
+followup:[
+{q:'What would you do differently?',a:`I would have done a more thorough architecture review earlier — we caught the flaw too late. I now advocate for a "pre-mortem" at the start of complex projects: ask "what could go wrong?" before writing code, not two weeks before launch.`}
+]},
+{id:'bh13',q:'Tell me about a time you influenced a technical decision without having direct authority.',
+a:`${S} My team was about to adopt a new state management library that I believed would add unnecessary complexity for our use case — the product manager and senior dev were aligned on it.
+${T} I needed to change the decision without having authority to block it.
+${A} Instead of objecting in a meeting, I built a proof-of-concept with both approaches side-by-side — same feature, same data, different libraries. I measured bundle size, boilerplate lines, and time to implement. I shared it as a "just an experiment" in our Slack channel with objective numbers.
+${R} The numbers clearly favoured the simpler approach. The team changed course. The key was showing, not telling — removing opinion and presenting evidence. The decision was made by the data, not by me overriding anyone.`},
+{id:'bh14',q:'Tell me about a time you delivered with unclear or constantly changing requirements.',
+a:`${S} A client project had requirements that changed every sprint — new features mid-implementation, shifted priorities, unclear acceptance criteria. The original spec was outdated within two weeks.
+${T} I needed to deliver value consistently while managing the uncertainty without letting scope creep block progress.
+${A} I introduced a "confirmed this sprint" rule: I would only code features that were written and signed off at sprint start. I built the UI in configurable, composable pieces so changes required adding/swapping modules rather than rewriting. I also set up weekly 30-minute alignment calls with the stakeholder to get ahead of changes rather than react to them.
+${R} Delivery velocity stayed steady despite the churn. The client commented in a retrospective that they had never seen a team handle their fast-changing requirements so well.`},
+{id:'bh15',q:'Tell me about a time you mentored or upskilled a team member.',
+a:`${S} A junior developer on our team was consistently shipping code with no error handling and writing tests that only covered the happy path. Code review comments were not sticking.
+${T} My goal was to change their approach to quality, not just fix individual PRs.
+${A} I scheduled a weekly 30-minute "code walk" where we reviewed production incidents together — not to blame, but to understand the gap between what they wrote and what production required. I shared resources on defensive programming. For the next two months, I gave detailed, encouraging PR comments explaining the "why" behind each change. I also paired with them live on a complex feature.
+${R} Within 3 months, their PR quality improved dramatically — fewer review cycles, better test coverage. They later became the team member who caught edge cases others missed.`},
+{id:'bh16',q:'Tell me about a time you proactively identified and fixed a problem before it became critical.',
+a:`${S} While reviewing our CI metrics out of curiosity, I noticed our test suite had been getting progressively slower — from 4 minutes to 18 minutes over six months. No one had filed a ticket.
+${T} A slow test suite was not yet a crisis but was eroding developer productivity silently.
+${A} I profiled the test run, found three test suites doing real database reads without mocking, and three more running sequential async operations that could be parallelised. I fixed both issues over a weekend, also added a test-time CI alert for future regressions.
+${R} Test time dropped from 18 minutes to 6 minutes. The team noticed immediately — PR review cycles sped up significantly. My manager asked me to present this as a case study in a team all-hands on "invisible technical debt."`,
+followup:[
+{q:'How did you get buy-in to spend time on this?',a:`I did not ask for permission for the initial investigation — it took two hours. I framed the fix as "I found something worth improving and already prototyped a solution, here are the numbers." Presenting the done work (with data) is far more effective than asking "can I spend two days on test infrastructure?" Showing is faster than proposing.`}
+]},
+{id:'bh17',q:'Describe a time you had to prioritise between competing high-priority demands.',
+a:`${S} At a critical moment before launch, I had two simultaneous urgent requests: a production bug in a feature going live in 24 hours, and a client-escalated UI crash affecting paying users now.
+${T} Both were genuine P1s. I had to decide which to tackle personally and how to handle the other.
+${A} I triaged the client crash first — it was actively losing revenue and took 45 minutes to fix and deploy. For the upcoming launch bug, I quickly reproduced it, documented the root cause and an estimated fix time, and asked our most experienced developer to pair on it while I finished the production fix. I communicated the plan to both stakeholders within 15 minutes of the conflict arising.
+${R} Both were resolved: client crash fixed in an hour, launch bug fixed with 10 hours to spare. The key was fast triage, transparent communication, and parallelisation — not trying to context-switch on both alone.`},
+{id:'bh18',q:'Tell me about the project you are most proud of and why.',
+a:`${S} The project I am most proud of is building an AI-powered interview platform from scratch — a live video call system where an AI avatar conducts technical interviews in real time.
+${T} The challenge was integrating WebRTC, speech-to-text, an LLM for question generation, and avatar rendering into a seamless, low-latency user experience.
+${A} I owned the full-stack architecture: Next.js frontend, Node.js signalling server, Redis for session state, and integration with multiple AI APIs. I built a streaming architecture so AI responses started appearing while still generating — cutting perceived latency in half. I also established testing patterns for async AI responses that the team used for the rest of the project.
+${R} We shipped an MVP in 3 months that onboarded 50+ enterprise clients. The latency was low enough that users regularly described it as feeling "natural." This project combined my deepest technical interests — real-time systems, AI, and product craft — and pushed me beyond my comfort zone in every dimension.`}
+],
+2:[
+{id:'bh21',imp:true,q:'Tell me about a time you disagreed with a technical decision by your manager or the team.',
+a:`${S} My engineering manager proposed storing user activity logs in our primary PostgreSQL database, citing simplicity. I believed at our scale (100K daily active users) this would create serious performance problems within months.
+${T} I needed to change the approach without undermining my manager or creating team tension.
+${A} I did not challenge in the meeting. Afterwards, I ran a load test with projected data volumes and showed the query times degrading from 50ms to 4 seconds at 6-month projected scale. I scheduled a 30-minute sync with my manager, presented the data, and proposed two alternatives (ClickHouse, TimescaleDB). I framed it as "I want to flag a potential risk before we commit."
+${R} My manager agreed to change the approach after seeing the numbers. We implemented TimescaleDB. Activity log queries are still fast at 3× our original user volume. The key was data, not opinion, and a private conversation rather than a public challenge.`,
+followup:[
+{q:'What if your manager had disagreed with your data?',a:`I would have respected the decision. I would have asked to document my concern in the ticket so it was on record, and proposed a checkpoint ("let us review performance at 50K logs and revisit if needed"). Disagreeing, raising it clearly with evidence, then committing to the team decision — that is the right sequence. Endless advocacy after a decision is made creates friction; one clear escalation is appropriate.`}
+]},
+{id:'bh22',q:'Describe a situation where you had to work effectively with a difficult colleague.',
+a:`${S} A senior engineer on a shared service was consistently late on API contracts we depended on and would not join alignment calls. It was blocking our team\'s sprints repeatedly.
+${T} I needed to unblock my team without damaging the relationship or escalating unnecessarily.
+${A} I stopped relying on async messages (which were being ignored) and booked a 20-minute direct call. I approached it with curiosity: "I wanted to understand what is making the API timeline difficult — I want to see if I can help." It turned out they were juggling an undisclosed emergency project. We negotiated a minimal API contract they could deliver in two days vs the full spec in two weeks. I unblocked my team by temporarily working around the unfinished endpoints with mocks.
+${R} The API was delivered within the agreed timeline. The relationship improved significantly once I understood their constraints. My learning: difficult behaviour usually has an underlying cause — asking before escalating is almost always the right first step.`},
+{id:'bh23',q:'Tell me about a time you had to give difficult feedback to a peer.',
+a:`${S} A colleague was writing code that was technically functional but very difficult to maintain — deeply nested conditionals, no abstraction, 500-line functions. Code reviews were becoming tense because I kept flagging the same issues.
+${T} I needed to have a direct conversation about their coding approach without damaging our working relationship.
+${A} I asked for a 1:1, framed it as a career conversation: "I want to share some observations because I think they would genuinely help your impact on the team." I gave specific examples (not vague criticism), explained the downstream impact (time other engineers spend understanding the code), and offered to pair-program on refactoring one module together as a learning exercise rather than just critiquing.
+${R} They were initially defensive but came around. The pair session was the turning point — they saw concretely how the same logic could be written more clearly. Code quality improved over the following months. They later thanked me privately for being direct rather than just leaving PR comments.`},
+{id:'bh24',q:'Describe a time you had to collaborate across teams with conflicting priorities.',
+a:`${S} Building a notifications feature required coordinating between our frontend team, the backend team (who owned the notifications service), and the mobile team. Each team had different sprint cycles and priorities.
+${T} I was leading the frontend side and needed to deliver the feature on a fixed date without being able to control the other teams\' timelines.
+${A} I created a shared spec document and a cross-team Slack channel on day one. I ran a weekly 20-minute "unblocking sync" with one representative from each team. I identified the critical path early: the backend events API was the dependency everything else waited on. I prioritised that alignment first, unblocked it by offering to help write the API contract spec, and built UI mocks against stubs while waiting.
+${R} The feature shipped on the planned date. The process we established became a template for future cross-team features.`},
+{id:'bh25',q:'Tell me about a time a team decision turned out to be wrong. How did you handle it?',
+a:`${S} Our team collectively chose a third-party charting library for a data dashboard product. Three months into development, we discovered it had serious performance issues with datasets over 10,000 points and limited customisation for our edge cases.
+${T} We had already built components on top of this library. The question was whether to refactor or work around the issues.
+${A} I ran an honest retrospective on the decision: what information did we have, what did we miss? The root issue was we had not tested with production-scale data. I prototyped a migration to a different library over a weekend to understand the cost. The migration was painful but feasible. I presented the options with estimated effort and risk to the team.
+${R} We decided to migrate. It took two weeks of refactoring. The new library was 10× faster at scale. My lesson: always test technical decisions with production-scale data or representative real data before committing deeply.`},
+{id:'bh26',q:'Tell me about a time you had to compromise on a technical approach you believed in.',
+a:`${S} I strongly advocated for TypeScript on a new project. The team voted to stay with plain JavaScript because two developers were unfamiliar with TypeScript and the timeline was tight.
+${T} I disagreed but the team had spoken. My job was to commit and make the best of the decision.
+${A} I dropped the TypeScript argument completely after the decision was made. Instead, I invested in JSDoc types and PropTypes to bring some type safety to JavaScript. I also wrote a brief internal guide on "typed JavaScript" patterns. I did not revisit the decision passive-aggressively in code reviews.
+${R} The project shipped on time. TypeScript was adopted on the next project once the timeline pressure was lower. The team appreciated that I committed fully once the decision was made — it built trust for future technical debates.`},
+{id:'bh27',q:'Describe a time you had to build trust with a new team quickly.',
+a:`${S} I joined a team mid-project where there had been turnover, the codebase was under stress, and the team was skeptical of new people making big changes.
+${T} I needed to build trust fast without overstepping.
+${A} For the first two weeks I only fixed bugs and addressed tech debt — no new features, no "this should be rewritten" comments. I asked questions rather than asserting opinions. I made myself available for pair programming whenever anyone was stuck. I delivered on every commitment I made, even small ones. I took time to understand the history of decisions before suggesting changes.
+${R} After about six weeks, the team started proactively asking my opinion on architectural decisions. The trust was earned by being reliable and respectful of the existing work, not by being the loudest voice.`},
+{id:'bh28',q:'Tell me about a time you helped resolve a conflict within your team.',
+a:`${S} Two engineers on our team had a recurring conflict over code review standards — one was very strict (many comments per PR), the other felt it was blocking velocity and creating a hostile dynamic.
+${T} The conflict was affecting team morale and PR cycle times. As a senior member (not manager), I wanted to help mediate.
+${A} I had separate 1:1 conversations with both to understand each perspective without judgment. I found genuine merit in both: thoroughness was important, but so was velocity. I proposed a team "code review norms" session — a 45-minute meeting where we agreed on principles together: what we always comment on, what we suggest vs block on, what we let through. Having explicit shared norms removed the personal tension.
+${R} The PR conflict significantly reduced after the norms were written down. Neither person felt personally attacked anymore — they were following team-agreed principles. Conflict about process is best resolved by making the process explicit.`}
+],
+3:[
+{id:'bh31',imp:true,q:'Tell me about the most technically challenging problem you have solved.',
+a:`${S} At a previous role, we had a real-time collaborative document editor where concurrent edits by multiple users were causing data corruption — users\'s changes would overwrite each other\'s.
+${T} I needed to implement conflict-free concurrent edits without a full rewrite of the data model.
+${A} I researched CRDT (Conflict-free Replicated Data Types) and Operational Transformation algorithms for three days. I chose a simplified OT approach suited to our data structure, implemented it incrementally behind a feature flag, wrote a property-based test suite to verify correctness under any edit sequence, and ran it in shadow mode (not changing actual data) for two weeks before enabling.
+${R} Concurrent edit conflicts dropped from ~15 per day to zero over the following month. The solution became foundational for our collaborative features roadmap. This is the problem I am most proud of technically — it required deep research, careful testing, and disciplined rollout.`},
+{id:'bh32',imp:true,q:'Describe a time you delivered under tight deadlines.',
+a:`${S} A product demo for a major client was scheduled in 72 hours. The feature being demoed — a data export with custom field mapping — was not built yet. My team was two developers.
+${T} Deliver a demo-ready version in 72 hours.
+${A} I cut scope aggressively: hardcoded a subset of field mappings, skipped error edge cases, used a simplified UI. I created a list of "demo-safe paths" we would walk through and "do not click here" paths we would avoid. We worked in 6-hour shifts, I took the core backend logic, my colleague handled the UI. We deployed to a demo environment 4 hours before the meeting.
+${R} The demo went perfectly. The client signed the contract. We spent the next sprint building the production version properly. The lesson: for demos, ruthless scope reduction and controlled paths beat unfinished completeness.`},
+{id:'bh33',q:'Tell me about a time you debugged a complex production issue under pressure.',
+a:`${S} We had a production incident at 2am: users could not complete checkout. Revenue was stopping. The error logs showed intermittent database timeouts with no clear pattern.
+${T} Identify and fix the root cause as quickly as possible.
+${A} I joined the incident call, took command of the investigation. I ruled out the most likely causes first (network, DB load, recent deployments). I noticed the timeouts correlated exactly with our email notification job running every 15 minutes — it was doing a full table scan on the orders table without an index. I added the index on a read replica, tested, then applied to production.
+${R} Checkout restored within 90 minutes of the incident starting. We added a monitoring alert for query times over 500ms and scheduled a database index audit the following week. Post-mortem: the missing index had been introduced accidentally during a migration three weeks earlier.`},
+{id:'bh34',q:'Tell me about a time your initial technical approach failed and you had to pivot.',
+a:`${S} I chose WebSockets to power real-time feed updates in a dashboard product. After implementing it, I found that our load balancer did not support sticky sessions and long-lived WebSocket connections were being dropped unpredictably behind it.
+${T} The feature needed to work reliably or it shipped as broken — a few days before the target date.
+${A} Rather than fighting the infrastructure, I pivoted to Server-Sent Events (SSE), which work over standard HTTP (no sticky session needed). The API contract was similar — I rewrote the client and server in about a day. I also added reconnection logic with exponential backoff on the client side.
+${R} The feature shipped on time and was more stable than the WebSocket version would have been with our infrastructure. My lesson: validate infrastructure constraints early in the spike phase, not after the implementation is done.`},
+{id:'bh35',q:'Tell me about a time you significantly improved performance or reduced costs.',
+a:`${S} Our API response times were averaging 800ms for the main product feed — well over our 200ms target. Users were visibly experiencing slow loads, and our AWS bill was climbing.
+${T} Identify the bottleneck and reduce response times measurably.
+${A} I profiled every query in the endpoint. Found three issues: (1) an N+1 query fetching user data per feed item, (2) no caching for data that rarely changed, (3) a synchronous external API call that could be async. Fixed N+1 with a JOIN, added Redis caching with a 60-second TTL, moved the external call to a background job.
+${R} Response times dropped from 800ms to 95ms. AWS costs dropped by ~$2,000/month because of reduced database compute. The team adopted this performance profiling approach as a standard step before shipping high-traffic endpoints.`},
+{id:'bh36',q:'Tell me about a time you learned a new technology quickly to deliver a project.',
+a:`${S} A client specifically requested their integration use GraphQL. Our team had only ever built REST APIs. I had two weeks to deliver a working GraphQL API.
+${T} Learn GraphQL well enough to build a production-ready API in 14 days.
+${A} I dedicated the first two days entirely to learning — documentation, tutorials, one complete small project. Days 3-5 I built the basic schema and resolvers. I leaned heavily on existing GraphQL tooling (Apollo Server, TypeGraphQL) rather than building from scratch. I asked the team to review my schema design before writing resolvers, to catch fundamental mistakes early. I also set a simple internal rule: any resolver over 20 lines gets extracted to a service function.
+${R} Delivered a working GraphQL API in 12 days. The client was satisfied. I documented our internal GraphQL patterns so future projects could skip the learning curve.`},
+{id:'bh37',q:'Tell me about a time you prevented a production outage or major bug.',
+a:`${S} During a code review, I noticed a database migration script that would add a NOT NULL column to a 50-million-row table in a single transaction — a classic approach that would lock the table for 10-15 minutes.
+${T} Flag this before it hit production during business hours and caused an outage.
+${A} I commented on the PR explaining the risk, linked to our DB migration guidelines, and proposed an alternative: add column nullable, backfill in batches of 10,000 rows, then add NOT NULL constraint. I pair-programmed with the author to rewrite the migration safely. We also added the pattern to our migration checklist.
+${R} Zero downtime. The batched migration ran over 20 minutes but with no locks. We estimated the original approach would have locked checkout for ~12 minutes during a peak traffic window. This experience motivated us to add migration dry-run checks to our CI pipeline.`},
+{id:'bh38',q:'Tell me about a time you had to cut scope to deliver on time.',
+a:`${S} Three weeks before a major release, the team identified that two features could not both be completed at current velocity — the notification system and the custom dashboard. Both were on the release notes.
+${T} Make a scope decision and get alignment from stakeholders.
+${A} I ran a quick impact analysis: the custom dashboard affected 100% of users at login; the notification system was an enhancement. I prepared a one-page comparison (impact, effort, risk) and took it to the product manager and CTO. I recommended cutting the notification system from this release and proposed shipping it in the next sprint — just 3 weeks later.
+${R} The scope cut was approved. The dashboard shipped with full quality and zero regressions. The notification system shipped 3 weeks later as promised. The lesson: cutting scope early and transparently is better than rushing both features and shipping both poorly.`}
+],
+4:[
+{id:'bh41',imp:true,q:'Why are you looking for a new opportunity?',
+a:`I have learned an enormous amount in my current role — full ownership of a production system, leading technical decisions, shipping under real constraints. I am proud of what the team built together.
+
+The reason I am looking now is that I want the next chapter to push me in areas where I am not growing as fast: larger-scale distributed systems, a stronger engineering culture around testing and code quality, and ideally exposure to problems at a scale I have not seen yet.
+
+This role specifically caught my attention because of [specific reason about their tech stack/problem domain/company mission]. I am not leaving because of a problem — I am leaving because of an opportunity.
+
+Note: be honest, positive about your current/past employer, and connect to the specific opportunity you are interviewing for.`},
+{id:'bh42',imp:true,q:'Tell me about your biggest professional failure and what you learned.',
+a:`${S} The failure I think about most was a launch we botched about two years ago. We built a new onboarding flow over three months, launched it to all users at once, and saw a 40% drop in activation the first week. We had to roll back.
+${T} The business impact was real — we set back activation metrics by a month.
+${A} In the retrospective, I identified the root cause: we had not done any user testing or gradual rollout. We had been so focused on building that we skipped the validation steps. I owned the retrospective action items, introduced A/B testing for feature launches, and established a "1% rollout" standard for user-facing changes.
+${R} The reworked onboarding, launched with proper testing, outperformed the original by 25%. More importantly, the gradual rollout process has since prevented two other potential regressions.
+
+The honest answer to this question always includes: what you would do differently, and evidence that you actually did it differently after.`},
+{id:'bh43',q:'Where do you see yourself in 3-5 years?',
+a:`In 3-5 years, I want to be operating as a Staff Engineer or similar senior individual contributor — the person who solves the hardest technical problems in an organisation, defines architectural standards, and raises the technical bar for the whole team.
+
+Specifically, I want to deepen expertise in distributed systems and large-scale web architecture. I am drawn to problems where the engineering craft really matters — where the right technical approach is not obvious and the cost of getting it wrong is high.
+
+I am not primarily focused on management, though I have mentored junior engineers and find that fulfilling. For now, I want to continue growing technically while having broader impact through influence and architecture rather than headcount.
+
+Tailor this answer to what is genuinely true for you. Interviewers can tell when this is rehearsed vs authentic.`},
+{id:'bh44',q:'Tell me about a time you received difficult feedback and how you responded.',
+a:`${S} My manager gave me feedback during a performance review that I was "too autonomous" — I was making technical decisions without adequately communicating the rationale to the team, which was creating frustration and a feeling of being left out.
+${T} This was hard to hear because I believed I was moving fast and helping the team. The feedback was delivered clearly and with specific examples.
+${A} I did not defend myself in the moment. I asked clarifying questions: "Can you give me an example where this caused a problem?" I took a day to reflect on whether the feedback was accurate. I concluded it was. I started doing short "decision log" posts in our team Slack — 3-5 sentences explaining why I made a technical call, before the code was merged, so anyone could weigh in.
+${R} My manager flagged my improved communication specifically in the next performance review. The decision logs became something other engineers adopted. The feedback made me a better technical lead, not just a faster one.`},
+{id:'bh45',q:'Tell me about a time you went above and beyond for a user or customer.',
+a:`${S} A power user of our platform submitted a bug report with an unusual edge case in our data export feature. It was a low-priority ticket — not crashing, just exporting one field incorrectly.
+${T} The ticket had been open for three weeks and was deprioritised on our backlog.
+${A} I picked it up between sprints. While fixing the bug, I noticed the user\'s export configuration suggested they were doing complex financial reporting — a use case that would really benefit from column sorting in the export, which we did not support. I added both the bug fix and basic column sorting. I also added a note to the ticket explaining what I had added and why.
+${R} The user replied within an hour — it turned out they had been manually re-sorting exports in Excel weekly for months. They shared our product in their company Slack and three colleagues signed up. Small fixes can have outsized impact when you pay attention to context beyond the ticket.`},
+{id:'bh46',q:'What do you do to stay current with technology trends?',
+a:`My learning is a mix of breadth and depth.
+
+For breadth: I read the Pragmatic Engineer newsletter, follow specific engineers on Twitter/X whose judgment I trust, and skim Hacker News to notice patterns in what the industry is talking about.
+
+For depth: I pick one technology per quarter to go deep on — build something real with it, not just read about it. This year I built a small project with each of: Next.js App Router, Playwright, and Turborepo.
+
+For fundamentals: I re-read technical books when I encounter a topic I am shallower on than I would like. Currently re-reading "Designing Data-Intensive Applications" because I am working more with distributed systems.
+
+I find that spending more time building and less time watching tutorials gives me better intuition. The goal is not to know every tool — it is to have enough breadth to make good technology choices and enough depth to execute.`},
+{id:'bh47',q:'How do you handle ambiguity and uncertainty in your work?',
+a:`My first instinct when facing ambiguity is to identify the cheapest way to reduce it. That usually means: writing down my assumptions explicitly, asking one clarifying question that eliminates the most uncertainty, or building a small spike to validate a key unknown rather than designing in the abstract.
+
+I try to distinguish between "ambiguity I can resolve" and "ambiguity I have to operate in." For the first type: ask, test, prototype — reduce it. For the second type: make the safest reversible decision and move forward, then adjust as you learn more.
+
+The thing I work hardest on with ambiguity is not getting paralysed waiting for perfect clarity. Perfect clarity rarely arrives. The teams I admire make good decisions with incomplete information, document their reasoning, and correct course quickly when they learn they were wrong.
+
+I am actually more energised by problems that are not fully defined — they require more judgment and creativity than problems with clear specs.`},
+{id:'bh48',q:'What is your proudest technical achievement?',
+a:`The achievement I am most proud of is not the most technically impressive thing I have built — it is a system that I built simply, that has run reliably for two years without any significant incidents.
+
+We needed a job processing system for async tasks (email sending, PDF generation, webhook delivery). I built it on BullMQ + Redis with proper retry logic, dead letter queues, monitoring, and alerting. I deliberately chose well-understood tools over building something custom. I wrote thorough documentation. I set up dashboards to make failures visible.
+
+Two years later, it has processed over 15 million jobs. We have never had a data loss incident. When new engineers join, they can understand the system in an afternoon.
+
+I value this more than a clever piece of engineering that required deep knowledge to maintain. Reliability and simplicity in a production system is harder to achieve than technical cleverness, and more valuable to the users who depend on it.`}
+]
+};
+
+const TIPS=[
+{title:'The STAR Formula',tag:'Core Method',desc:'Structure every behavioral answer with Situation, Task, Action, Result.',
+body:`S — Situation (15% of answer time, ~20 seconds)
+  Set the scene: company, project, team size, timeframe.
+  Keep it brief — context, not story.
+  "At my previous company, we were building X..."
+
+T — Task (5%, ~10 seconds)
+  Your specific responsibility or challenge.
+  "My job was to..."
+  Distinguish YOUR role from the team role.
+
+A — Action (60%, ~90 seconds)  ← most important
+  What YOU specifically did. Use "I", not "we".
+  Walk through your reasoning and key decisions.
+  Mention tools, techniques, communication — the how matters.
+  Show judgment, not just effort.
+
+R — Result (20%, ~30 seconds)
+  Quantify whenever possible: %, $, time, users affected.
+  Include what you learned, not just what happened.
+  "As a result, X improved by Y. This taught me Z."
+
+Total target time per answer: 2–3 minutes.
+If you go over 3 minutes, you have too much Situation and not enough Result.`},
+{title:'Measuring Results — Make It Concrete',tag:'Results',desc:'Every STAR answer is stronger with specific, quantified outcomes.',
+body:`Weak result: "The performance improved significantly."
+Strong result: "Response time dropped from 800ms to 95ms — a 4× improvement."
+
+Weak result: "The team was happier with the process."
+Strong result: "PR review cycles went from 3 days to 1 day on average."
+
+Weak result: "We launched on time."
+Strong result: "We launched on time, achieving a 25% activation improvement vs the control."
+
+If you do not have exact numbers:
+• Estimate confidently: "roughly 40% reduction"
+• Relative comparison: "2× faster than before"
+• Business impact: "this unblocked the enterprise client contract"
+• User impact: "affected ~500 daily active users"
+
+Phrases to practise: "reduced by X%", "saved roughly $X/month",
+"improved from X to Y", "affected N users", "shipped in X weeks".`},
+{title:'The I vs We Problem',tag:'Attribution',desc:'Interviewers want to hear YOUR contribution, not the team\'s.',
+body:`Most engineers default to "we" because it feels more honest and collaborative.
+Interviewers hear "we" and cannot evaluate YOU.
+
+Rule: in a STAR answer, the Action section must be entirely "I" statements.
+You can establish team context in Situation, but Action is yours alone.
+
+Before: "We identified the bottleneck, we added caching, and we deployed."
+After:  "I profiled the queries and found the N+1 issue. I proposed the caching
+        approach to the team. I wrote the implementation and owned the rollout."
+
+You are not taking undue credit — you are describing your contribution accurately.
+Everything has a team involved; interviewers know this. They need to know what
+specifically you did within that team.
+
+If you genuinely did not have an individual contribution beyond team effort —
+choose a different story. You need 15-20 stories before an interview season.`},
+{title:'Build Your Answer Bank (Before the Interview)',tag:'Preparation',desc:'Prepare 15-20 stories that map to common behavioral themes.',
+body:`Prepare at least one story per theme:
+• Ownership beyond your role
+• Influencing without authority
+• Technical leadership / leading a team
+• Conflict with manager / disagreeing professionally
+• Dealing with a difficult colleague
+• Failure and what you learned
+• Tight deadline / cutting scope
+• Proactive improvement (before anyone asked)
+• Giving difficult feedback
+• Cross-team collaboration
+• Learning something new quickly
+• Your biggest achievement
+
+Format each story in writing (STAR format, ~300 words).
+Practice speaking each one aloud 2-3 times.
+
+Reuse the same story for multiple questions if it fits — just highlight different
+aspects. Interviewers are not comparing your answers across each other.
+
+One strong story told well beats three vague stories.`},
+{title:'What Interviewers Are Actually Evaluating',tag:'Mindset',desc:'Understand the signal behind behavioral questions.',
+body:`Behavioral questions assess: judgment, self-awareness, impact, collaboration, and growth.
+
+They are NOT checking whether something happened to you.
+They ARE checking how you think about your work.
+
+What signals STRONG:
+✓ Specific details (not vague generalisations)
+✓ You initiated, did not just react
+✓ You quantified the outcome
+✓ You acknowledged a mistake or limitation honestly
+✓ You show you learned from the experience
+✓ You focused on "I" not "we" in the Action
+
+What signals WEAK:
+✗ "We did X, Y, Z" with no individual contribution
+✗ No result, or "it went well"
+✗ Blaming others or the company for failures
+✗ Stories where things just happened to you, not through you
+✗ Lack of specificity ("a project", "some time last year")
+
+The best answer to "tell me about a failure" is one where
+you own it fully, show clear lessons, and show evidence of change.`}
+];
+
+const TRICKY=[
+{q:'Tell me about a time you failed at something that really mattered.',
+a:`This is designed to see if you will give a real failure (not a thinly disguised strength). "My biggest failure is I work too hard" is an answer that destroys your credibility.
+
+A strong answer structure:
+• Choose a genuine failure with real consequences
+• Own it completely — no "but the requirements changed" hedging
+• Show you have reflected on it seriously
+• Show specific, concrete changes you made as a result
+
+What they are evaluating: self-awareness, humility, learning agility. An engineer who cannot discuss real failures will not catch their own mistakes in production.
+
+Avoid: failures that are really external circumstances ("the client changed scope"), failures with no lessons ("I just had bad luck"), and failures that are actually successes in disguise.`},
+{q:'What would your previous manager say is your biggest weakness or area for improvement?',
+a:`This is a variation on "what is your weakness" — but framed as your manager\'s perspective, which forces you to give a credible answer (you cannot just claim a fake strength).
+
+Strong structure: name a real weakness, show you are aware of it, describe what you are doing about it.
+
+Example: "My manager would say I sometimes dive too deep into technical problems and lose sight of the broader product context. I have been working on this by forcing myself to write a one-line user impact summary before starting any technical spike."
+
+Avoid:
+• Generic non-answers ("I am a perfectionist")
+• Weaknesses that are actually strengths ("I care too much about quality")
+• Weaknesses you have made no progress on
+• Weaknesses that are disqualifying for the role`},
+{q:'Tell me about a time you had a conflict with your manager. How was it resolved?',
+a:`Interviewers want to see: you can handle professional disagreement like an adult, you advocate for your views, and you ultimately respect decisions you disagree with.
+
+Red flags: "I never disagreed with my manager" (not credible), blaming your manager, or describing a situation where you went around them.
+
+Strong structure:
+• Disagreement on a technical or process decision (not a personal issue)
+• You raised it privately and professionally
+• You presented evidence or reasoning, not just opinion
+• The outcome: either you changed their mind (with data) or you committed to their decision
+• What you learned about communicating disagreement
+
+The story should end with the relationship intact and both sides respected.`},
+{q:'Tell me about a time you were not able to meet a deadline.',
+a:`This tests honesty and accountability. Almost every experienced engineer has missed a deadline — claiming otherwise is a red flag.
+
+Strong answer structure:
+• A real missed deadline (not a delayed internal date that no one noticed)
+• What specifically caused the miss (be honest — over-scoping, underestimating, tech debt, external factors)
+• How you communicated it: early, transparent, with a revised plan
+• What you would do differently (and evidence you actually do it differently now)
+
+The key signal: did you communicate the miss early (as soon as you knew it was likely) or late (the day before the deadline)? Communicating early is a sign of maturity. Surprising stakeholders at the last moment is a serious pattern flag.`},
+{q:'Tell me about a time you pushed back on a stakeholder\'s requirements.',
+a:`This tests whether you advocate for engineering quality and feasibility, or just say yes to everything.
+
+Strong answer: a situation where a stakeholder requested something technically unrealistic, unsustainable, or that would create serious technical debt. You raised the concern, proposed an alternative, and reached alignment.
+
+The key is HOW you pushed back: with data, alternatives, and respect for the business context. Not "that is impossible" but "here is what we can do in the timeline and here is the trade-off for going faster."
+
+What they are looking for: confidence to advocate for the right technical approach, skill at making the business case for good engineering, collaborative problem-solving rather than passive compliance or hard confrontation.`},
+{q:'How do you handle feedback that you think is wrong?',
+a:`This tests intellectual humility and professional maturity.
+
+The wrong answer: "I explain why they are wrong." This signals you are defensive and do not genuinely consider feedback.
+
+Strong structure:
+• You genuinely sit with the feedback before responding
+• You ask clarifying questions to understand the full picture
+• You look for the grain of truth — even feedback that is "wrong" usually contains something valid
+• If you still disagree: you say so once, clearly, with reasoning — then you decide whether to implement it anyway based on the authority of the feedback-giver
+• You distinguish between feedback on work product (you have more standing to push back) vs feedback on behaviour or interpersonal impact (you should trust the other person\'s experience)
+
+Rule of thumb: respond to feedback with curiosity first, then evaluation. Almost all defensiveness in engineers comes from skipping the curiosity step.`},
+{q:'Tell me about a time you had to make an important decision with limited information.',
+a:`This tests decision-making under uncertainty — a core skill for senior engineers and tech leads.
+
+Strong structure:
+• What the decision was and why it was time-sensitive
+• What information you had and what you were missing
+• How you reasoned through it: what assumptions you made, what risks you identified, what made the decision reversible vs irreversible
+• The outcome, and what you would do the same or differently
+
+Key principles to demonstrate:
+• Reversible decisions should be made quickly with available information
+• Irreversible decisions warrant more time and research
+• Making the safest reversible choice and gathering information is usually better than waiting for perfect information
+• Document the decision rationale so you can learn from it later regardless of outcome`}
+];
+
+const DONE_KEY='behavioral_prep_done';
+const BK_KEY='behavioral_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){curLv=lv;mode='qa';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderQA(lv,'');renderStats();}
+function goTips(btn){mode='tips';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTips();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];const f=(filter||'').toLowerCase();
+  const labels={1:'🏆 Leadership & Ownership',2:'🤝 Collaboration & Conflict',3:'⚡ Problem Solving & Delivery',4:'🌱 Growth & Career Story'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderTips(){
+  const html=TIPS.map(t=>`<div class="tip-card">
+    <div class="tip-title">${t.title}<span class="tip-tag">${t.tag}</span></div>
+    <div class="tip-desc">${t.desc}</div>
+    <div class="tip-body">${t.body}</div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">📋 STAR Method Guide</h2>${html}`;
+}
+function renderTricky(){
+  const html=TRICKY.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75;white-space:pre-wrap">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">⚠️ Tough Questions</h2>${html}`;
+}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Behavioral progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

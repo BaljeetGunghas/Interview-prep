@@ -44,6 +44,8 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🧪 Testing (Jest/RTL) | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/testing.html) |
 | 🔴 Redis | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/redis.html) |
 | 🏗️ Design Patterns | L1 → L4 | 32 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/design-patterns.html) |
+| 🎭 Behavioral / STAR | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/behavioral.html) |
+| 📦 Take-Home Guide | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/takehome.html) |
 | 🤝 Professional Experience | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/professional-experience.html) |
 | 🗂️ Selected Projects | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/selected-projects.html) |
 | 📞 HR Telephonic | 4 Sections | 32 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/hr-telephonic.html) |
