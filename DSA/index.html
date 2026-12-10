@@ -201,7 +201,95 @@ while (lo < hi) {
     water += maxR - height[hi--];
   }
 }
-return water;`,tc:'O(n)',sc:'O(1)'}}
+return water;`,tc:'O(n)',sc:'O(1)'}},
+{id:'a7',t:'Contains Duplicate',d:'Easy',
+desc:`Given an integer array, return true if any value appears at least twice, false if all elements are distinct.`,
+ex:`nums = [1,2,3,1]  →  true
+nums = [1,2,3,4]  →  false`,
+hint:`Store each number in a hash set as you iterate. Before adding, check if it already exists. First duplicate found → return true immediately.`,
+brute:{desc:`Sort the array and check adjacent elements for equality.`,
+code:`nums.sort((a,b)=>a-b);
+for(let i=1;i<nums.length;i++)
+  if(nums[i]===nums[i-1]) return true;
+return false;`,tc:'O(n log n)',sc:'O(1)'},
+better:{desc:`Hash set: add each number and return true if already seen.`,
+code:`const seen = new Set();
+for(const n of nums){
+  if(seen.has(n)) return true;
+  seen.add(n);
+}
+return false;`,tc:'O(n)',sc:'O(n)'}},
+{id:'a8',t:'Find Minimum in Rotated Sorted Array',d:'Medium',
+desc:`Find the minimum element in a sorted array rotated at an unknown pivot. Elements are unique.`,
+ex:`nums = [3,4,5,1,2]  →  1
+nums = [4,5,6,7,0,1,2]  →  0`,
+hint:`Binary search: if nums[mid] > nums[hi], the minimum is in the right half (after mid). Otherwise it is in the left half including mid. Narrow down until lo === hi.`,
+brute:{desc:`Linear scan to find the minimum element.`,
+code:`return Math.min(...nums);`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Binary search: compare mid with hi to identify which half has the minimum.`,
+code:`let lo=0, hi=nums.length-1;
+while(lo<hi){
+  const mid=lo+((hi-lo)>>1);
+  if(nums[mid]>nums[hi]) lo=mid+1;
+  else hi=mid;
+}
+return nums[lo];`,tc:'O(log n)',sc:'O(1)'}},
+{id:'a9',t:'Merge Intervals',d:'Medium',
+desc:`Given an array of intervals, merge all overlapping intervals and return the merged result.`,
+ex:`intervals = [[1,3],[2,6],[8,10],[15,18]]  →  [[1,6],[8,10],[15,18]]`,
+hint:`Sort intervals by start time. Walk through: if the current interval's start is <= the last merged interval's end, merge them (extend end). Otherwise push a new interval.`,
+brute:{desc:`Repeatedly scan for overlapping pairs and merge until none remain.`,
+code:`// Keep merging until no overlaps exist
+let merged=true;
+while(merged){ merged=false; /* O(n²) scan */ }`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Sort by start time, then one-pass merge of consecutive overlapping intervals.`,
+code:`intervals.sort((a,b)=>a[0]-b[0]);
+const res=[intervals[0]];
+for(let i=1;i<intervals.length;i++){
+  const last=res[res.length-1], cur=intervals[i];
+  if(cur[0]<=last[1]) last[1]=Math.max(last[1],cur[1]);
+  else res.push(cur);
+}
+return res;`,tc:'O(n log n)',sc:'O(n)'}},
+{id:'a10',t:'Maximum Product Subarray',d:'Medium',
+desc:`Find the contiguous subarray within an array that has the largest product.`,
+ex:`nums = [2,3,-2,4]  →  6  ([2,3])
+nums = [-2,0,-1]   →  0`,
+hint:`Track both max and min product ending at each position — a negative number can flip max to min and vice versa. At each step: maxProd = max(num, num*prevMax, num*prevMin).`,
+brute:{desc:`Check all O(n²) subarrays and track the maximum product.`,
+code:`let maxP=nums[0];
+for(let i=0;i<nums.length;i++){
+  let prod=1;
+  for(let j=i;j<nums.length;j++){
+    prod*=nums[j]; maxP=Math.max(maxP,prod);
+  }
+}
+return maxP;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Track both running max and min products (swap them when a negative is encountered).`,
+code:`let maxP=nums[0], minP=nums[0], res=nums[0];
+for(let i=1;i<nums.length;i++){
+  if(nums[i]<0)[maxP,minP]=[minP,maxP];
+  maxP=Math.max(nums[i],maxP*nums[i]);
+  minP=Math.min(nums[i],minP*nums[i]);
+  res=Math.max(res,maxP);
+}
+return res;`,tc:'O(n)',sc:'O(1)'}},
+{id:'a11',t:'Rotate Array',d:'Medium',
+desc:`Rotate an integer array to the right by k steps in-place using O(1) extra space.`,
+ex:`nums=[1,2,3,4,5,6,7], k=3  →  [5,6,7,1,2,3,4]`,
+hint:`Three-reversal trick: reverse the entire array, then reverse the first k elements, then reverse the remaining n-k elements. Use k = k % n to handle k > n.`,
+brute:{desc:`Rotate one position at a time, repeat k times.`,
+code:`k=k%nums.length;
+for(let i=0;i<k;i++){
+  const last=nums.pop();
+  nums.unshift(last);
+}`,tc:'O(n*k)',sc:'O(1)'},
+better:{desc:`Three reverses: full array → first k elements → last n-k elements.`,
+code:`k=k%nums.length; if(!k) return;
+function rev(l,r){while(l<r)[nums[l],nums[r]]=[nums[r],nums[l]],l++,r--;}
+rev(0,nums.length-1);
+rev(0,k-1);
+rev(k,nums.length-1);`,tc:'O(n)',sc:'O(1)'}}
 ]},
 {k:'strings',n:'🔤 Strings',qs:[
 {id:'s1',t:'Valid Anagram',d:'Easy',
@@ -313,7 +401,87 @@ for (let r=0; r<s.length; r++) {
     l++;
   }
 }
-return res[0]===Infinity?'':s.slice(res[1],res[2]+1);`,tc:'O(n)',sc:'O(m+n)'}}
+return res[0]===Infinity?'':s.slice(res[1],res[2]+1);`,tc:'O(n)',sc:'O(m+n)'}},
+{id:'s6',t:'Group Anagrams',d:'Medium',
+desc:`Group an array of strings such that all anagrams appear together in the same group.`,
+ex:`strs = ["eat","tea","tan","ate","nat","bat"]  →  [["bat"],["nat","tan"],["ate","eat","tea"]]`,
+hint:`Sort each string to get a canonical key — anagrams produce the same sorted key. Build a hash map from sorted-key → list of original strings.`,
+brute:{desc:`Compare each pair for anagram equality and group — O(n²) comparisons.`,
+code:`function isAnagram(a,b){return a.length===b.length&&a.split('').sort().join('')===b.split('').sort().join('');}
+// then O(n²) grouping`,tc:'O(n² * k log k)',sc:'O(n*k)'},
+better:{desc:`Hash map keyed by sorted string: O(n * k log k) total.`,
+code:`const map=new Map();
+for(const s of strs){
+  const key=s.split('').sort().join('');
+  if(!map.has(key)) map.set(key,[]);
+  map.get(key).push(s);
+}
+return [...map.values()];`,tc:'O(n*k log k)',sc:'O(n*k)'}},
+{id:'s7',t:'Reverse Words in a String',d:'Medium',
+desc:`Reverse the order of words in a string. Remove leading/trailing spaces; reduce multiple spaces to one.`,
+ex:`s = "  the sky   is blue  "  →  "blue is sky the"`,
+hint:`Split on whitespace (using regex to handle multiple spaces), filter empty strings, reverse the word array, join with a single space.`,
+brute:{desc:`Build word list manually with a pointer scan from start to end.`,
+code:`const words=[]; let word='';
+for(const c of s+' '){if(c===' '){if(word){words.push(word);word='';}}else word+=c;}
+return words.reverse().join(' ');`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Split on /\\s+/, filter, reverse, join — concise one-liner.`,
+code:`return s.trim().split(/\s+/).reverse().join(' ');`,tc:'O(n)',sc:'O(n)'}},
+{id:'s8',t:'Decode String',d:'Medium',
+desc:`Decode an encoded string where k[encoded_string] means repeat encoded_string exactly k times. Encoding can be nested.`,
+ex:`s = "3[a]2[bc]"   →  "aaabcbc"
+s = "3[a2[c]]"   →  "accaccacc"`,
+hint:`Use a stack. When you see a digit, build the number. On '[', push (currentString, currentCount) onto stack and reset both. On ']', pop and multiply the current string by the popped count then prepend the popped string.`,
+brute:{desc:`Use regex to repeatedly expand innermost brackets until none remain.`,
+code:`function decode(s){
+  while(s.includes('['))
+    s=s.replace(/(\d+)\[([a-z]*)\]/g,(_,k,v)=>v.repeat(Number(k)));
+  return s;
+}`,tc:'O(n*max_k)',sc:'O(n)'},
+better:{desc:`Stack-based: push on '[', pop and multiply on ']'.`,
+code:`const stack=[], cntStack=[];
+let curr='', k=0;
+for(const c of s){
+  if(/\d/.test(c)) k=k*10+Number(c);
+  else if(c==='['){stack.push(curr);cntStack.push(k);curr='';k=0;}
+  else if(c===']'){curr=stack.pop()+curr.repeat(cntStack.pop());}
+  else curr+=c;
+}
+return curr;`,tc:'O(n*max_k)',sc:'O(n)'}},
+{id:'s9',t:'Longest Common Prefix',d:'Easy',
+desc:`Find the longest common prefix string among an array of strings. Return empty string if none exists.`,
+ex:`strs = ["flower","flow","flight"]  →  "fl"
+strs = ["dog","racecar","car"]   →  ""`,
+hint:`Use the first string as a candidate prefix. For each subsequent string, shorten the prefix from the end until it matches that string\'s beginning. If prefix becomes empty, return "".`,
+brute:{desc:`Column-by-column character comparison across all strings.`,
+code:`if(!strs.length) return '';
+for(let i=0;i<strs[0].length;i++)
+  for(let j=1;j<strs.length;j++)
+    if(strs[j][i]!==strs[0][i]) return strs[0].slice(0,i);
+return strs[0];`,tc:'O(n*m)',sc:'O(1)'},
+better:{desc:`Sort and compare only first and last strings — common prefix of extremes is the answer.`,
+code:`strs.sort();
+const a=strs[0], b=strs[strs.length-1];
+let i=0;
+while(i<a.length && a[i]===b[i]) i++;
+return a.slice(0,i);`,tc:'O(n log n)',sc:'O(1)'}},
+{id:'s10',t:'Roman to Integer',d:'Easy',
+desc:`Convert a Roman numeral string (I,V,X,L,C,D,M) to its integer value.`,
+ex:`s = "III"  →  3     s = "LVIII"  →  58     s = "MCMXCIV"  →  1994`,
+hint:`Iterate left to right. If the current symbol\'s value is less than the next symbol\'s value, subtract it (e.g., IV = 5-4). Otherwise, add it. This handles all subtractive cases.`,
+brute:{desc:`Map all 13 symbols (including 2-char subtractive combos) and greedily match.`,
+code:`const m={'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000,'IV':4,'IX':9,'XL':40,'XC':90,'CD':400,'CM':900};
+let res=0,i=0;
+while(i<s.length){if(m[s.slice(i,i+2)]){res+=m[s.slice(i,i+2)];i+=2;}else{res+=m[s[i]];i++;}}
+return res;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Compare current and next value: subtract if current < next, else add.`,
+code:`const v={'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000};
+let res=0;
+for(let i=0;i<s.length;i++){
+  const c=v[s[i]], n=v[s[i+1]];
+  res += (n && c<n) ? -c : c;
+}
+return res;`,tc:'O(n)',sc:'O(1)'}}
 ]},
 {k:'linkedlist',n:'🔗 Linked Lists',qs:[
 {id:'ll1',t:'Reverse Linked List',d:'Easy',
@@ -413,7 +581,101 @@ while (l1 || l2 || carry) {
   cur = cur.next;
   if(l1) l1=l1.next; if(l2) l2=l2.next;
 }
-return dummy.next;`,tc:'O(max(m,n))',sc:'O(max(m,n))'}}
+return dummy.next;`,tc:'O(max(m,n))',sc:'O(max(m,n))'}},
+{id:'ll6',t:'Find Middle of Linked List',d:'Easy',
+desc:`Find the middle node of a linked list. If the list has two middle nodes, return the second one.`,
+ex:`1→2→3→4→5  →  node(3)
+1→2→3→4      →  node(3)   (second middle)`,
+hint:`Slow and fast pointers: slow moves 1 step, fast moves 2 steps. When fast reaches the end (null or last node), slow is at the middle.`,
+brute:{desc:`Count total length, then traverse to index length/2.`,
+code:`let len=0, node=head;
+while(node){len++;node=node.next;}
+node=head;
+for(let i=0;i<Math.floor(len/2);i++) node=node.next;
+return node;`,tc:'O(n)',sc:'O(1)'},
+better:{desc:`Slow/fast pointer: fast reaches end when slow is at middle.`,
+code:`let slow=head, fast=head;
+while(fast && fast.next){
+  slow=slow.next;
+  fast=fast.next.next;
+}
+return slow;`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll7',t:'Palindrome Linked List',d:'Easy',
+desc:`Determine if a linked list is a palindrome in O(n) time and O(1) space.`,
+ex:`1→2→2→1  →  true
+1→2        →  false`,
+hint:`Three steps: (1) find the middle with slow/fast pointers, (2) reverse the second half in-place, (3) compare first half and reversed second half node by node.`,
+brute:{desc:`Copy all values to an array and check if the array is a palindrome.`,
+code:`const vals=[];
+let node=head;
+while(node){vals.push(node.val);node=node.next;}
+let lo=0,hi=vals.length-1;
+while(lo<hi) if(vals[lo++]!==vals[hi--]) return false;
+return true;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Find middle → reverse second half in-place → compare both halves.`,
+code:`let slow=head, fast=head;
+while(fast?.next){slow=slow.next;fast=fast.next.next;}
+let prev=null, curr=slow;
+while(curr){const nxt=curr.next;curr.next=prev;prev=curr;curr=nxt;}
+let l=head, r=prev;
+while(r){if(l.val!==r.val) return false;l=l.next;r=r.next;}
+return true;`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll8',t:'Copy List with Random Pointer',d:'Medium',
+desc:`Deep copy a linked list where each node has a next pointer and a random pointer pointing to any node or null.`,
+ex:`[[7,null],[13,0],[11,4],[10,2],[1,0]]  →  exact deep copy with same structure`,
+hint:`Hash map: original node → cloned node. First pass creates all clone nodes. Second pass assigns next and random pointers using the map to translate original references to clones.`,
+brute:{desc:`Three-pass: create all nodes, assign next pointers, then assign random by index lookup.`,
+code:`const nodes=[], map=new Map(); let node=head;
+while(node){nodes.push(node);map.set(node,{val:node.val,next:null,random:null});node=node.next;}
+// then assign by index`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Hash map (original→clone): one pass to create, one pass to link next and random.`,
+code:`const map=new Map();
+let node=head;
+while(node){map.set(node,{val:node.val,next:null,random:null});node=node.next;}
+node=head;
+while(node){
+  map.get(node).next=map.get(node.next)||null;
+  map.get(node).random=map.get(node.random)||null;
+  node=node.next;
+}
+return map.get(head)||null;`,tc:'O(n)',sc:'O(n)'}},
+{id:'ll9',t:'Reorder List',d:'Medium',
+desc:`Reorder L0→L1→…→Ln in-place to L0→Ln→L1→Ln-1→L2→Ln-2→… without altering node values.`,
+ex:`1→2→3→4    →  1→4→2→3
+1→2→3→4→5  →  1→5→2→4→3`,
+hint:`Three-step: (1) find the middle with slow/fast, (2) reverse the second half, (3) merge the two halves by alternating nodes from each.`,
+brute:{desc:`Collect all nodes in an array, then relink with two pointers from both ends.`,
+code:`const nodes=[]; let n=head;
+while(n){nodes.push(n);n=n.next;}
+let lo=0,hi=nodes.length-1;
+while(lo<hi){nodes[lo].next=nodes[hi];lo++;if(lo===hi)break;nodes[hi].next=nodes[lo];hi--;}
+nodes[lo].next=null;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Find middle → reverse second half → interleave two halves.`,
+code:`let slow=head,fast=head;
+while(fast?.next?.next){slow=slow.next;fast=fast.next.next;}
+let prev=null,curr=slow.next; slow.next=null;
+while(curr){const nxt=curr.next;curr.next=prev;prev=curr;curr=nxt;}
+let l=head,r=prev;
+while(r){const ln=l.next,rn=r.next;l.next=r;r.next=ln;l=ln;r=rn;}`,tc:'O(n)',sc:'O(1)'}},
+{id:'ll10',t:'Merge K Sorted Lists',d:'Hard',
+desc:`Merge k sorted linked lists into one sorted linked list and return it.`,
+ex:`lists=[[1,4,5],[1,3,4],[2,6]]  →  [1,1,2,3,4,4,5,6]`,
+hint:`Divide and conquer: recursively split the k lists into two halves and merge each half. This is the same as merge sort — merge two sorted lists at each level. Total O(n log k).`,
+brute:{desc:`Merge lists one by one using pairwise two-list merge.`,
+code:`function merge2(l1,l2){
+  const d={next:null};let c=d;
+  while(l1&&l2){if(l1.val<=l2.val){c.next=l1;l1=l1.next;}else{c.next=l2;l2=l2.next;}c=c.next;}
+  c.next=l1||l2; return d.next;
+}
+return lists.reduce((acc,l)=>merge2(acc,l),null);`,tc:'O(k*n)',sc:'O(1)'},
+better:{desc:`Divide and conquer: split k lists in half recursively, merge pairs bottom-up.`,
+code:`function merge2(l1,l2){const d={next:null};let c=d;while(l1&&l2){if(l1.val<=l2.val){c.next=l1;l1=l1.next;}else{c.next=l2;l2=l2.next;}c=c.next;}c.next=l1||l2;return d.next;}
+function mergeK(ls,l,r){
+  if(l===r) return ls[l];
+  const mid=(l+r)>>1;
+  return merge2(mergeK(ls,l,mid),mergeK(ls,mid+1,r));
+}
+return lists.length?mergeK(lists,0,lists.length-1):null;`,tc:'O(n log k)',sc:'O(log k)'}}
 ]},
 {k:'trees',n:'🌳 Trees',qs:[
 {id:'t1',t:'Maximum Depth of Binary Tree',d:'Easy',
@@ -962,7 +1224,99 @@ while(lo<=hi){
   if(lsq>rsq){res[pos--]=lsq;lo++;}
   else{res[pos--]=rsq;hi--;}
 }
-return res;`,tc:'O(n)',sc:'O(n)'}}
+return res;`,tc:'O(n)',sc:'O(n)'}},
+{id:'tp5',t:'3Sum Closest',d:'Medium',
+desc:`Find three integers in nums whose sum is closest to target. Return the sum (guaranteed exactly one answer).`,
+ex:`nums=[-1,2,1,-4], target=1  →  2  (-1+2+1=2)`,
+hint:`Sort first, then fix one element and use two pointers for the other two. At each step compare |sum - target| with the current best. Move pointers based on whether sum is too small or too large.`,
+brute:{desc:`Try all O(n³) triplets and track the closest sum to target.`,
+code:`let closest=nums[0]+nums[1]+nums[2];
+for(let i=0;i<nums.length-2;i++)
+  for(let j=i+1;j<nums.length-1;j++)
+    for(let k=j+1;k<nums.length;k++){
+      const s=nums[i]+nums[j]+nums[k];
+      if(Math.abs(s-target)<Math.abs(closest-target)) closest=s;
+    }
+return closest;`,tc:'O(n³)',sc:'O(1)'},
+better:{desc:`Sort + fix one element + two pointers on remainder.`,
+code:`nums.sort((a,b)=>a-b);
+let closest=nums[0]+nums[1]+nums[2];
+for(let i=0;i<nums.length-2;i++){
+  let lo=i+1,hi=nums.length-1;
+  while(lo<hi){
+    const s=nums[i]+nums[lo]+nums[hi];
+    if(Math.abs(s-target)<Math.abs(closest-target)) closest=s;
+    if(s<target) lo++; else if(s>target) hi--; else return s;
+  }
+}
+return closest;`,tc:'O(n²)',sc:'O(1)'}},
+{id:'tp6',t:'Valid Palindrome II',d:'Easy',
+desc:`Given a string, return true if it can become a palindrome by deleting at most one character.`,
+ex:`s = "abca"  →  true  (remove b or c)
+s = "abc"   →  false`,
+hint:`Two pointers from both ends. When a mismatch is found, try skipping either the left character or the right character. If either resulting substring is a palindrome, return true.`,
+brute:{desc:`Try removing each character and check if result is a palindrome.`,
+code:`function isPalin(s){return s===s.split('').reverse().join('');}
+for(let i=0;i<s.length;i++)
+  if(isPalin(s.slice(0,i)+s.slice(i+1))) return true;
+return false;`,tc:'O(n²)',sc:'O(n)'},
+better:{desc:`Two pointers: on mismatch, check skip-left OR skip-right for palindrome.`,
+code:`function isPalin(s,l,r){while(l<r) if(s[l++]!==s[r--]) return false; return true;}
+let lo=0, hi=s.length-1;
+while(lo<hi){
+  if(s[lo]!==s[hi]) return isPalin(s,lo+1,hi)||isPalin(s,lo,hi-1);
+  lo++; hi--;
+}
+return true;`,tc:'O(n)',sc:'O(1)'}},
+{id:'tp7',t:'Merge Sorted Array',d:'Easy',
+desc:`Merge nums2 into nums1 in-place (sorted). nums1 has m valid elements followed by n zeros for nums2 (n elements).`,
+ex:`nums1=[1,2,3,0,0,0] m=3, nums2=[2,5,6] n=3  →  [1,2,2,3,5,6]`,
+hint:`Fill from the back: compare the last valid elements of both arrays, place the larger at the end of nums1. This avoids overwriting elements that haven\'t been placed yet.`,
+brute:{desc:`Copy nums2 into nums1\'s tail, then sort the entire array.`,
+code:`for(let i=0;i<n;i++) nums1[m+i]=nums2[i];
+nums1.sort((a,b)=>a-b);`,tc:'O((m+n) log(m+n))',sc:'O(1)'},
+better:{desc:`Three pointers from the back: fill nums1 from position m+n-1 downward.`,
+code:`let i=m-1, j=n-1, k=m+n-1;
+while(j>=0){
+  if(i>=0 && nums1[i]>nums2[j]) nums1[k--]=nums1[i--];
+  else nums1[k--]=nums2[j--];
+}`,tc:'O(m+n)',sc:'O(1)'}},
+{id:'tp8',t:'Linked List Cycle II (Entry Point)',d:'Medium',
+desc:`Given a linked list with a cycle, find the exact node where the cycle begins. Return null if no cycle.`,
+ex:`3→2→0→-4→(back to 2)  →  node(2)`,
+hint:`Phase 1: Floyd\'s algorithm finds where slow and fast meet (inside the cycle). Phase 2: reset one pointer to head and move both at speed 1 — they meet at the cycle entry point.`,
+brute:{desc:`Use a Set to store visited nodes; return the first node seen twice.`,
+code:`const seen=new Set();
+let node=head;
+while(node){
+  if(seen.has(node)) return node;
+  seen.add(node); node=node.next;
+}
+return null;`,tc:'O(n)',sc:'O(n)'},
+better:{desc:`Floyd\'s two-phase: detect with fast/slow, then find entry with two slow pointers.`,
+code:`let slow=head, fast=head;
+while(fast?.next){slow=slow.next;fast=fast.next.next;if(slow===fast) break;}
+if(!fast?.next) return null;
+slow=head;
+while(slow!==fast){slow=slow.next;fast=fast.next;}
+return slow;`,tc:'O(n)',sc:'O(1)'}},
+{id:'tp9',t:'Container With Most Water',d:'Medium',
+desc:`Given heights of n vertical lines, find two lines that form a container holding the most water.`,
+ex:`height = [1,8,6,2,5,4,8,3,7]  →  49  (index 1 and 8: min(8,7)*7)`,
+hint:`Two pointers from both ends. Area = min(left, right) * width. The only way to potentially increase area when moving inward is to move the shorter line\'s pointer, since width always decreases.`,
+brute:{desc:`Try all pairs and calculate the water area for each.`,
+code:`let max=0;
+for(let i=0;i<height.length;i++)
+  for(let j=i+1;j<height.length;j++)
+    max=Math.max(max,Math.min(height[i],height[j])*(j-i));
+return max;`,tc:'O(n²)',sc:'O(1)'},
+better:{desc:`Two pointers: always advance the pointer with the smaller height.`,
+code:`let lo=0, hi=height.length-1, max=0;
+while(lo<hi){
+  max=Math.max(max,Math.min(height[lo],height[hi])*(hi-lo));
+  if(height[lo]<height[hi]) lo++; else hi--;
+}
+return max;`,tc:'O(n)',sc:'O(1)'}}
 ]},
 {k:'backtrack',n:'🔄 Backtracking',qs:[
 {id:'bt1',t:'Subsets',d:'Medium',
