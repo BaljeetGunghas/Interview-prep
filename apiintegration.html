@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>API Integration Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f9ff;--sb:#0c4a6e;--acc:#0ea5e9;--txt:#0c4a6e;--card:#fff;--brd:#bae6fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:24px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:12px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#f0f9ff;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.fu li{font-size:13px;line-height:1.5}
+.code-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.code-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.code-diff{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.code-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:12px;font-family:monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🔗 API Integration</h1>
+  <div class="sub">REST · GraphQL · Auth · Error Handling</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Beginner</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Intermediate</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Advanced</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Expert</button>
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn" onclick="goCode(this)">💻 Coding</button>
+  <button class="lv-btn" onclick="goTricky(this)">🎯 Tricky</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 30</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'api11',imp:true,q:'What is an API?',a:'API (Application Programming Interface) is a contract that lets software components communicate. A web API exposes endpoints — URLs that accept HTTP requests and return responses (usually JSON). The client sends a request; the server processes it and sends back data.\n\nTypes: REST, GraphQL, gRPC, WebSocket, SOAP. REST is the most common for web services — it uses HTTP methods and stateless requests.',followup:[{q:'What is the difference between an API and a SDK?',a:'An API is a set of endpoints/contracts. An SDK (Software Development Kit) is a pre-built library that wraps those API calls — it handles authentication, serialization, and error handling for you. For example, the Stripe API is the raw HTTP endpoints; the Stripe Node.js SDK is the npm package that simplifies calling them.'},{q:'What is a public vs private API?',a:'Public APIs are exposed to external developers (Twitter API, Google Maps). Private APIs are internal — only used within the company\'s own services. Partner APIs are shared with specific business partners under agreement. Most enterprise systems have all three types.'}]},
+{id:'api12',imp:true,q:'What are HTTP methods and when do you use each?',a:'GET — read data, no body, idempotent and safe. Use for fetching resources.\nPOST — create a resource, has a request body, not idempotent.\nPUT — replace an entire resource with the request body.\nPATCH — partially update a resource (only the fields provided).\nDELETE — remove a resource.\n\nIdempotent: calling the same request multiple times has the same result as calling it once (GET, PUT, DELETE are idempotent; POST is not).',followup:[{q:'What is the difference between PUT and PATCH?',a:'PUT replaces the entire resource — if you PUT a user object without the email field, the email is removed. PATCH sends only the fields to change — if you PATCH {name:"Alice"}, only the name is updated. Use PATCH for partial updates to avoid accidental data loss.'},{q:'Can a GET request have a body?',a:'Technically yes, but it is against the HTTP spec and many servers/CDNs/proxies ignore GET bodies. If you need to filter with complex criteria, use POST with a body, or encode parameters in the query string. GraphQL uses POST for all queries, including reads.'}]},
+{id:'api13',imp:true,q:'What are HTTP status codes?',a:'2xx Success:\n- 200 OK — request succeeded\n- 201 Created — resource created (after POST)\n- 204 No Content — success but no body (DELETE)\n\n3xx Redirect:\n- 301 Moved Permanently, 302 Found (temporary)\n\n4xx Client Errors:\n- 400 Bad Request — invalid input\n- 401 Unauthorized — not authenticated\n- 403 Forbidden — authenticated but not authorized\n- 404 Not Found\n- 409 Conflict — duplicate resource\n- 429 Too Many Requests — rate limited\n\n5xx Server Errors:\n- 500 Internal Server Error\n- 502 Bad Gateway\n- 503 Service Unavailable',followup:[{q:'What is the difference between 401 and 403?',a:'401 Unauthorized means the request lacks valid authentication credentials — you are not logged in or your token is expired. 403 Forbidden means you are authenticated but lack permission for this resource — you are logged in as a user but trying to access admin routes. 401 should prompt a login; 403 should show an "access denied" message.'},{q:'When should you use 422 vs 400?',a:'400 Bad Request is for malformed syntax (invalid JSON, missing required header). 422 Unprocessable Entity is for semantic validation errors — the request is syntactically correct but the data fails business rules (e.g., age is -1, email is already taken). Many APIs use 400 for both; 422 is more precise.'}]},
+{id:'api14',q:'What is REST?',a:'REST (Representational State Transfer) is an architectural style for web APIs using standard HTTP. Six constraints define REST:\n1. Stateless — each request contains all needed info; server stores no session\n2. Client-Server separation\n3. Cacheable — responses should indicate if they can be cached\n4. Uniform interface — consistent resource naming (nouns not verbs)\n5. Layered system — client doesn\'t know if it talks to the actual server or a proxy\n6. Code on demand (optional)\n\nRESTful URLs: /users (collection), /users/42 (single resource), /users/42/posts (sub-resource).',followup:[{q:'What is the difference between REST and SOAP?',a:'SOAP is an older XML-based protocol with strict contracts (WSDL), WS-* security standards, and built-in error handling. REST uses HTTP verbs and JSON, is lighter and simpler, and is preferred for public APIs. SOAP is still used in enterprise/banking systems requiring strong contracts and transaction support.'},{q:'What is HATEOAS?',a:'HATEOAS (Hypermedia as the Engine of Application State) is a REST constraint where the API response includes links to related actions. Example: a GET /orders/1 response includes links: { "cancel": "/orders/1/cancel", "pay": "/orders/1/pay" }. Clients discover actions from the response rather than hard-coding URLs. Few APIs implement it in practice.'}]},
+{id:'api15',q:'What is JSON and how is it used in APIs?',a:'JSON (JavaScript Object Notation) is a text-based data format for exchanging data between client and server. It is language-agnostic and human-readable.\n\nSending: set Content-Type: application/json header; pass JSON.stringify(data) as the request body.\nReceiving: parse with response.json() (fetch) or JSON.parse(text).\n\nCommon types: string, number, boolean, null, array, object. No date type — dates are strings (ISO 8601: "2024-12-10T10:00:00Z").',followup:[{q:'What is the Content-Type header?',a:'Content-Type tells the server what format the request body is in. Use application/json for JSON, multipart/form-data for file uploads, application/x-www-form-urlencoded for HTML form data. The server\'s Accept header tells the client what format it can return. Setting the wrong Content-Type causes parsing errors.'},{q:'What are the JSON.stringify and JSON.parse gotchas?',a:'JSON.stringify drops functions, undefined values, and symbols. Circular references throw an error. Dates are converted to strings (not Date objects) — you must re-parse them after JSON.parse. Numbers lose precision beyond 2^53 — use strings for large IDs. JSON.parse throws on invalid JSON — always wrap it in try/catch.'}]},
+{id:'api16',imp:true,q:'How do you use the Fetch API?',a:'fetch() makes HTTP requests and returns a Promise:\n\nGET:\n```\nconst res = await fetch(\'/api/users\');\nif (!res.ok) throw new Error(res.status);\nconst data = await res.json();\n```\n\nPOST with body:\n```\nconst res = await fetch(\'/api/users\', {\n  method: \'POST\',\n  headers: { \'Content-Type\': \'application/json\' },\n  body: JSON.stringify({ name: \'Alice\' })\n});\n```\n\nKey gotcha: fetch only rejects on network failure — a 404 or 500 is still a "resolved" promise. Always check res.ok.',followup:[{q:'What is the difference between fetch and XMLHttpRequest?',a:'fetch is Promise-based, cleaner to use with async/await, supports streaming, and is the modern standard. XMLHttpRequest is callback-based, older, and more verbose. fetch doesn\'t support upload progress natively (use XHR for that). fetch doesn\'t send cookies by default — add credentials: "include" to send them.'},{q:'How do you cancel a fetch request?',a:'Use AbortController: const controller = new AbortController(); fetch(url, { signal: controller.signal }); then call controller.abort() to cancel. The fetch promise rejects with an AbortError. Essential for cancelling requests when a React component unmounts or when a user navigates away (clean up in useEffect return function).'}]},
+{id:'api17',q:'What is an API key?',a:'An API key is a simple authentication token passed in a request to identify the calling application.\n\nUsually sent as:\n- Header: X-API-Key: abc123 or Authorization: ApiKey abc123\n- Query param: ?api_key=abc123 (avoid — keys end up in server logs)\n\nAPI keys identify the application, not the user. They are suitable for server-to-server calls or public data APIs. For user authentication, use OAuth2/JWT instead.\n\nBest practices: rotate keys regularly, use different keys per environment, never commit to source code (use environment variables), restrict by IP or domain if the provider supports it.',followup:[{q:'What is the difference between an API key and a JWT?',a:'An API key is an opaque string — the server must look it up in a database to validate. A JWT (JSON Web Token) is self-contained — the server validates it by verifying the signature without a database lookup. JWTs carry claims (user ID, roles, expiry) in the token itself. API keys don\'t expire by default; JWTs have a built-in exp claim.'},{q:'Where should you store API keys in a frontend app?',a:'Never hardcode API keys in frontend JS (they are visible to anyone who inspects the source). Store them on the backend and proxy requests through your server. If you must expose a key in the frontend (some SDKs require it), use API key restrictions (domain/IP allow-list at the provider) and use a publishable/restricted key — not a secret key.'}]},
+{id:'api18',q:'What are HTTP request and response headers?',a:'Headers are key-value metadata attached to HTTP requests and responses.\n\nCommon request headers:\n- Authorization: Bearer <token>\n- Content-Type: application/json\n- Accept: application/json\n- X-Request-ID: uuid (for tracing)\n- Cookie: session data\n\nCommon response headers:\n- Content-Type: application/json\n- Cache-Control: max-age=3600\n- X-RateLimit-Remaining: 95\n- Set-Cookie: session=abc\n- Access-Control-Allow-Origin: * (CORS)',followup:[{q:'What is the Authorization header format?',a:'The two most common schemes: Bearer <token> (JWT or OAuth access token) and Basic <base64(user:pass)>. Basic auth should only be used over HTTPS. Bearer tokens are the standard for API authentication. Custom schemes exist: ApiKey <key>, HMAC <signature>. The server checks the Authorization header on each request since REST is stateless.'},{q:'What is the X-Request-ID header?',a:'X-Request-ID (or Trace-ID, Correlation-ID) is a unique ID generated per request, included in both the request and response. It allows you to trace a specific request across multiple services and log entries. When a user reports an error, you share the request ID and engineers can grep all logs for that ID to reconstruct exactly what happened.'}]}
+],
+2:[
+{id:'api21',imp:true,q:'What is Axios and how does it differ from fetch?',a:'Axios is an HTTP client library with built-in features:\n- Automatic JSON parsing (no .json() call needed)\n- Automatic JSON serialization (no JSON.stringify needed)\n- Interceptors (transform requests/responses globally)\n- Request cancellation (CancelToken / AbortController)\n- Request timeout support\n- Automatic XSRF protection\n- Works in both browser and Node.js\n\nFetch is a browser built-in — no install, but requires manual JSON handling and no interceptors by default. For large projects with shared auth logic, Axios is more convenient. For simple scripts or small apps, fetch is fine.',followup:[{q:'How do you set a base URL in Axios?',a:'Create an instance: const api = axios.create({ baseURL: "https://api.example.com", timeout: 10000, headers: { "X-API-Key": process.env.API_KEY } }). Use api.get("/users") instead of the full URL. Instances let you configure different settings for different APIs (one instance for your backend, another for a third-party API).'},{q:'How do you set a default Authorization header in Axios?',a:'axios.defaults.headers.common["Authorization"] = "Bearer " + token for the global default, or on an instance: api.defaults.headers.common["Authorization"] = "Bearer " + token. Better: use a request interceptor to attach the latest token dynamically (useful when tokens expire and get refreshed).'}]},
+{id:'api22',imp:true,q:'What are Axios interceptors?',a:'Interceptors run code before every request is sent (request interceptor) or after every response is received (response interceptor).\n\nRequest interceptor — attach auth token:\n```\napi.interceptors.request.use(config => {\n  config.headers.Authorization = "Bearer " + getToken();\n  return config;\n});\n```\n\nResponse interceptor — global error handling:\n```\napi.interceptors.response.use(\n  res => res,\n  err => {\n    if (err.response?.status === 401) logout();\n    return Promise.reject(err);\n  }\n);\n```\n\nUse cases: inject auth tokens, log requests, transform responses, handle 401 to trigger token refresh.',followup:[{q:'How do you remove an interceptor?',a:'interceptors.request.use() returns an ID. Store it: const id = api.interceptors.request.use(...). Remove it: api.interceptors.request.eject(id). Useful for adding a temporary interceptor during a specific flow (e.g., add a loading spinner interceptor for one part of the app, then eject it).'},{q:'Can you have multiple interceptors?',a:'Yes — multiple interceptors are chained. For requests, they run in LIFO order (last added runs first). For responses, they run in FIFO order (first added runs first). Each interceptor receives the config/response from the previous one. If an interceptor throws or rejects, subsequent interceptors are skipped and the error propagates.'}]},
+{id:'api23',imp:true,q:'How do you handle API errors properly?',a:'Three levels of error handling:\n\n1. Network errors (no response): fetch rejects, Axios throws with no err.response.\n2. HTTP error status (4xx/5xx): fetch resolves but res.ok is false; Axios throws with err.response.\n3. App-level errors (200 with error body): check the response payload.\n\nPattern:\n```\ntry {\n  const { data } = await api.get("/users");\n} catch (err) {\n  if (err.response) {\n    // 4xx/5xx — err.response.status, err.response.data\n  } else if (err.request) {\n    // No response — network error\n  } else {\n    // Setup error\n  }\n}\n```',followup:[{q:'How do you show user-friendly error messages?',a:'Map status codes to messages: 400 → "Invalid input", 401 → "Please log in", 403 → "Access denied", 404 → "Not found", 500 → "Server error, please try again". For validation errors (422), show the specific field errors from err.response.data.errors. Never show raw error messages to users — they may expose system internals.'},{q:'What is error boundary in React for API errors?',a:'React Error Boundaries catch render-phase errors, not async fetch errors. For API errors, use state: const [error, setError] = useState(null) in your component, catch in the fetch and call setError(err). Render an error UI when error is set. For global API errors (401 redirects), use an Axios response interceptor at the app root level.'}]},
+{id:'api24',imp:true,q:'What is CORS and how do you handle it?',a:'CORS (Cross-Origin Resource Sharing) is a browser security policy that blocks frontend JS from calling an API on a different origin (domain/port/protocol) unless the server explicitly allows it.\n\nBrowser adds: Origin: https://app.example.com\nServer must respond: Access-Control-Allow-Origin: https://app.example.com\n\nFor non-simple requests (PUT, DELETE, custom headers), browser sends a preflight OPTIONS request first. Server must respond to OPTIONS with CORS headers.\n\nFix on the server (Express):\n```\napp.use(cors({ origin: "https://app.example.com", credentials: true }));\n```\n\nCORS is a browser restriction — Postman, curl, and server-to-server calls are not affected.',followup:[{q:'What is a CORS preflight request?',a:'A preflight is an OPTIONS request the browser sends automatically before a "non-simple" request (uses PUT/DELETE/PATCH, has a custom header like Authorization, or uses application/json Content-Type). The server must respond with Access-Control-Allow-Methods and Access-Control-Allow-Headers. Only then does the browser send the actual request. If the preflight fails, the actual request is never sent.'},{q:'How do you handle CORS in development?',a:'For local development, use a proxy in your dev server: in Vite (vite.config.js): server: { proxy: { "/api": "http://localhost:3000" } }. This routes /api calls through the dev server (same origin), avoiding CORS. For CRA: add "proxy": "http://localhost:3000" in package.json. In production, the real server must set CORS headers.'}]},
+{id:'api25',q:'How do you handle API pagination?',a:'Three common pagination patterns:\n\n1. Offset/limit: ?page=2&limit=20 — simple but slow on large datasets (OFFSET SQL scan)\n2. Cursor-based: ?cursor=eyJpZCI6MTAwfQ== — fast, consistent, good for infinite scroll\n3. Page number: ?page=2 — UI friendly for page buttons\n\nHandling responses:\n```\nconst { data, meta } = await api.get("/posts", { params: { page, limit: 20 } });\n// meta: { total, page, lastPage, hasNext }\nconst hasMore = meta.page < meta.lastPage;\n```\n\nFor infinite scroll: accumulate data across pages. For table pagination: replace data on page change.',followup:[{q:'What is cursor-based pagination?',a:'The server returns a cursor (opaque token, usually a base64-encoded timestamp+ID) in the response. The next request passes ?after=<cursor>. The server uses the cursor to know exactly where to start the next page. Benefits: handles inserts/deletes between pages (no items skipped/repeated), consistent performance regardless of page number. Twitter, GitHub, and Slack all use cursor-based pagination.'},{q:'How do you implement infinite scroll?',a:'Use an IntersectionObserver to detect when the user reaches the bottom sentinel element. When it enters the viewport, fetch the next page and append results to state. Use a loading spinner and disable fetching when isLoading is true or hasNextPage is false. Libraries: react-query\'s useInfiniteQuery handles cursor/page state; react-virtual handles rendering large lists efficiently.'}]},
+{id:'api26',q:'What is Bearer token authentication?',a:'Bearer tokens are access tokens sent in the Authorization header:\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9...\n\nWorkflow: user logs in → server returns access_token + refresh_token → frontend stores them → every API request includes the access token.\n\nStorage options:\n- localStorage: easy but vulnerable to XSS\n- httpOnly Cookie: immune to XSS but needs CSRF protection\n- In-memory (variable): lost on page refresh, most secure\n\nBest practice: short-lived access tokens (15 min) + long-lived refresh tokens (7 days) in httpOnly cookies.',followup:[{q:'What is a JWT and what does it contain?',a:'JWT (JSON Web Token) has three base64url-encoded parts: header (algorithm), payload (claims: sub, exp, iat, roles), and signature. The server verifies the signature using its secret key — no database lookup needed. Never store sensitive data in the payload — it is decodable by anyone (not encrypted, only signed). Always verify exp (expiry) on the server.'},{q:'How do you handle token expiry?',a:'On a 401 response, check if the access token is expired. If so, call the refresh endpoint with the refresh token to get a new access token. Retry the original failed request with the new token. This is "silent refresh." Use an Axios interceptor to handle this automatically — queue requests that arrive during the refresh and replay them once the new token is obtained.'}]},
+{id:'api27',q:'What is rate limiting and how do you handle 429 errors?',a:'Rate limiting caps how many API requests a client can make in a time window (e.g., 100 requests/minute). Exceeding the limit returns 429 Too Many Requests.\n\nResponse headers tell you the state:\n- X-RateLimit-Limit: 100\n- X-RateLimit-Remaining: 0\n- X-RateLimit-Reset: 1735000000 (Unix timestamp)\n- Retry-After: 60 (seconds)\n\nHandling 429:\n1. Exponential backoff + jitter: wait 2^n seconds (+ random jitter) before retrying\n2. Check Retry-After header\n3. Queue requests and throttle at the client\n4. Cache responses to reduce request volume',followup:[{q:'What is exponential backoff with jitter?',a:'Exponential backoff retries after 1s, 2s, 4s, 8s... (doubling each attempt). Jitter adds randomness: delay = Math.random() * 2^attempt * 1000ms. Without jitter, all clients that hit a rate limit simultaneously retry at the same time — causing a "thundering herd" that re-triggers the rate limit. Jitter spreads them out.'},{q:'What is client-side request throttling?',a:'You can throttle outgoing requests at the client using a queue. Libraries like axios-rate-limit or bottleneck let you set max requests/second. Queue excess requests and drain them at the allowed rate. Useful when calling third-party APIs with strict rate limits (e.g., sending 1000 emails through SendGrid — batch them at 10/second instead of firing all at once).'}]},
+{id:'api28',q:'What is the difference between query parameters and request body?',a:'Query parameters are part of the URL (?key=value&key2=value2). They are visible in browser history, server logs, and URLs. Use for GET filters, search, pagination. Max URL length ~2000 chars.\n\nRequest body is data sent in the HTTP body, not visible in the URL. Used with POST, PUT, PATCH. No size limit (practical limits from server config). Send as JSON (Content-Type: application/json) or form-data.\n\nRule of thumb: use query params for filtering/sorting/pagination on GET; use the body for creating/updating resources with structured data.',followup:[{q:'How do you send query parameters with Axios?',a:'Use the params option: api.get("/users", { params: { page: 2, role: "admin", q: "alice" } }). Axios URL-encodes the values and appends them. Equivalent to /users?page=2&role=admin&q=alice. For arrays: params: { ids: [1,2,3] } — Axios serializes as ids[]=1&ids[]=2&ids[]=3 by default (customize with paramsSerializer).'},{q:'What is the maximum size for a request body?',a:'No hard HTTP spec limit, but servers impose their own. Express default body size limit is 100KB. Nginx default is 1MB. Increase for file uploads (but handle with multipart/form-data, not JSON). Never send large binary files as base64 in JSON — use pre-signed upload URLs instead (upload directly to S3/GCS from the browser, then save only the URL in your DB).'}]}
+],
+3:[
+{id:'api31',imp:true,q:'What is GraphQL and how does it differ from REST?',a:'GraphQL is a query language for APIs where the client specifies exactly what data it needs. The server has a strongly-typed schema; clients query it with a single endpoint (usually POST /graphql).\n\nREST vs GraphQL:\n- REST: multiple endpoints (/users, /users/1/posts); GraphQL: single endpoint\n- REST: over-fetching (get all user fields when you only need name) or under-fetching (need multiple calls); GraphQL: get exactly what you request\n- REST: versioning needed; GraphQL: evolve schema without versioning\n- REST: simple caching (HTTP cache); GraphQL: caching is harder\n\nBasic query:\n```\n{ user(id: 1) { name posts { title } } }\n```',followup:[{q:'What is a GraphQL mutation?',a:'Mutations are write operations in GraphQL (create, update, delete). Syntax: mutation CreatePost($title: String!) { createPost(title: $title) { id title } }. Unlike queries, mutations are executed sequentially by convention to avoid race conditions. The return value is the updated data — clients can re-fetch only what changed.'},{q:'What is the N+1 problem in GraphQL?',a:'When fetching a list of posts and each post fetches its author separately, 1 query for posts triggers N queries for authors. Solution: DataLoader (batch and cache all author lookups in a single query per request). DataLoader collects all IDs in one tick, fires one batched DB query, and returns results to all callers. This is essential for GraphQL performance.'}]},
+{id:'api32',imp:true,q:'What is OAuth 2.0?',a:'OAuth 2.0 is an authorization framework that allows a third-party app to access a user\'s resources without knowing their password. Users authorize the app; the app receives an access token.\n\nFlows:\n1. Authorization Code (with PKCE for SPAs): user redirected to provider, authorizes, code returned, exchanged for token — most secure\n2. Client Credentials: server-to-server, no user involved\n3. Device Code: smart TVs, CLIs\n4. Implicit (deprecated): token returned in URL — insecure\n\nKey roles:\n- Resource Owner: the user\n- Client: your app\n- Authorization Server: Google, GitHub (issues tokens)\n- Resource Server: the API (validates tokens)',followup:[{q:'What is PKCE?',a:'PKCE (Proof Key for Code Exchange, pronounced "pixie") prevents authorization code interception attacks in public clients (SPAs, mobile apps). The app generates a code_verifier (random string) and a code_challenge (SHA-256 hash of verifier). The challenge is sent with the auth request; the verifier is sent when exchanging the code for a token. The server verifies they match — an intercepted code is useless without the verifier.'},{q:'What is the difference between OAuth and OpenID Connect?',a:'OAuth 2.0 is for authorization — granting access to APIs. OpenID Connect (OIDC) is an identity layer on top of OAuth 2.0 — it adds an ID token (JWT containing user identity: email, name, picture). OAuth says "can the app access your Google Drive?" OIDC says "who are you?" Most OAuth2 providers (Google, GitHub) also support OIDC, returning both an access token and an ID token.'}]},
+{id:'api33',q:'How do you implement token refresh (silent refresh)?',a:'When the access token expires (401 response), automatically fetch a new one using the refresh token:\n\n```\napi.interceptors.response.use(null, async err => {\n  const original = err.config;\n  if (err.response?.status === 401 && !original._retry) {\n    original._retry = true;\n    const { data } = await axios.post(\'/auth/refresh\',\n      {}, { withCredentials: true });\n    setAccessToken(data.access_token);\n    original.headers.Authorization = \'Bearer \' + data.access_token;\n    return api(original); // retry original request\n  }\n  return Promise.reject(err);\n});\n```\n\n_retry flag prevents infinite loops. Requests arriving during the refresh should be queued and replayed.',followup:[{q:'How do you handle concurrent requests during token refresh?',a:'Store a promise for the refresh in progress. If another 401 arrives while refreshing, attach to the same promise rather than triggering another refresh: let refreshPromise = null; in the interceptor: if (!refreshPromise) refreshPromise = api.post("/refresh").finally(() => refreshPromise = null); await refreshPromise; then retry. This prevents multiple parallel refresh calls.'},{q:'Where should refresh tokens be stored?',a:'Refresh tokens should be in httpOnly Secure SameSite=Strict cookies — inaccessible to JavaScript, preventing XSS theft. The access token (short-lived) can be in memory. On page load, call a silent /refresh endpoint that uses the cookie to issue a new access token. This is the most secure pattern for browser-based apps.'}]},
+{id:'api34',q:'What is a webhook?',a:'A webhook is a "reverse API" — instead of your app polling a third-party service for updates, the service POSTs events to your endpoint when something happens.\n\nExample: Stripe sends a POST to https://yourapp.com/webhooks/stripe when a payment succeeds.\n\nWebhook handler requirements:\n1. Verify the signature (HMAC-SHA256 of the payload with your webhook secret)\n2. Return 200 immediately — do not process synchronously (risk timeout)\n3. Process the event asynchronously (queue it)\n4. Handle duplicates — webhook providers retry on failure (use idempotency keys)\n5. Log all incoming events for debugging',followup:[{q:'How do you verify a Stripe webhook signature?',a:'Stripe includes a Stripe-Signature header with a timestamp and HMAC signature. Use stripe.webhooks.constructEvent(rawBody, sigHeader, webhookSecret). The raw body (Buffer, not parsed JSON) must be used — parsing before verification breaks the signature. If verification fails, return 400. Never trust webhook events without signature verification — anyone can POST fake events to your endpoint.'},{q:'How do you test webhooks locally?',a:'Use the Stripe CLI: stripe listen --forward-to localhost:3000/webhooks/stripe. It tunnels webhook events to your local server. For generic webhooks, use ngrok (ngrok http 3000 gives you a public URL), or Webhook.site for inspecting incoming requests. Some services have a "send test event" button in their dashboard.'}]},
+{id:'api35',q:'How do you cache API responses?',a:'Caching strategies:\n\n1. HTTP cache headers: set Cache-Control: max-age=300 on the response — browser/CDN caches for 5 min.\n2. SWR (Stale-While-Revalidate): return cached data immediately, then fetch fresh data in background and update.\n3. React Query / TanStack Query: library-level cache — deduplicate requests, refetch on window focus, stale time, GC.\n4. Redis: server-side cache for expensive DB queries.\n\nReact Query example:\n```\nconst { data } = useQuery({\n  queryKey: [\'users\'],\n  queryFn: () => api.get(\'/users\').then(r => r.data),\n  staleTime: 5 * 60 * 1000 // 5 min\n});\n```',followup:[{q:'What is stale time vs cache time in React Query?',a:'staleTime: how long cached data is considered fresh — no background refetch while fresh (default: 0, always stale). gcTime (cacheTime in v4): how long inactive cache entries are kept in memory before garbage collected (default: 5 min). Set staleTime for data that doesn\'t change often (user profile: 5 min). Keep gcTime longer so going back to a page shows cached data instantly.'},{q:'What is the ETag header?',a:'ETag is a cache validation header. The server returns ETag: "abc123" with a response. On the next request, the client sends If-None-Match: "abc123". If the resource hasn\'t changed, the server returns 304 Not Modified (no body — saves bandwidth). If changed, returns 200 with the new ETag. Used for conditional GETs — efficient for large but infrequently changing resources.'}]},
+{id:'api36',q:'What is API versioning?',a:'API versioning lets you evolve an API without breaking existing clients.\n\nStrategies:\n1. URL path: /api/v1/users → /api/v2/users (most common, easy to route)\n2. Query param: /api/users?version=2\n3. Header: Accept: application/vnd.myapi.v2+json (clean but hidden)\n4. Subdomain: api-v2.example.com\n\nURL path is most common because it is explicit, easy to test, and cache-friendly.\n\nSemantic versioning rules: breaking changes (rename field, change type) require a new major version. Adding optional fields is non-breaking. Provide migration guides and deprecation notices before retiring old versions.',followup:[{q:'What is a breaking vs non-breaking API change?',a:'Breaking: removing a field, renaming a field, changing a field type (string to number), changing HTTP method, requiring a new field, changing URL structure. Non-breaking: adding an optional field, adding a new endpoint, adding a new optional query param, adding new enum values (if clients don\'t validate enums). Follow the "Postel\'s Law" principle: be liberal in what you accept, conservative in what you send.'},{q:'How do you deprecate an API version?',a:'Announce the sunset date in advance (6-12 months). Add a Deprecation header and Sunset header to responses. Send emails to API key holders. Provide a migration guide. After the sunset date, start returning 410 Gone. Monitor which clients still use the old version. Consider keeping it longer if enterprise clients need more time — lost trust is costly.'}]},
+{id:'api37',imp:true,q:'How do you implement retry logic with exponential backoff?',a:'Retry on transient failures (network errors, 5xx, 429) but not on 4xx (client errors that won\'t fix themselves).\n\n```\nasync function fetchWithRetry(url, opts={}, maxRetries=3) {\n  for (let attempt = 0; attempt <= maxRetries; attempt++) {\n    try {\n      const res = await fetch(url, opts);\n      if (res.status === 429 || res.status >= 500) {\n        if (attempt === maxRetries) throw new Error(res.status);\n        const delay = (2 ** attempt) * 1000 + Math.random() * 1000;\n        await new Promise(r => setTimeout(r, delay));\n        continue;\n      }\n      return res;\n    } catch (err) {\n      if (attempt === maxRetries) throw err;\n      await new Promise(r => setTimeout(r, (2**attempt)*1000));\n    }\n  }\n}\n```',followup:[{q:'What is jitter and why is it important?',a:'Jitter is random noise added to retry delay: delay = 2^attempt * 1000 + Math.random() * 1000. Without jitter, all clients that failed at the same time retry at exactly the same intervals — causing synchronized bursts that overload the server repeatedly. Jitter desynchronizes retries across clients, spreading load. Full jitter: delay = Math.random() * 2^attempt * max_delay.'},{q:'What is the difference between retry and circuit breaker?',a:'Retry: try again after a failure — good for transient errors (momentary hiccup). Circuit breaker: after too many failures, stop trying for a time period (open circuit) — good for sustained outages (dependency is down). They are complementary: retry with exponential backoff for transient errors; circuit breaker to avoid hammering a service that is persistently down.'}]},
+{id:'api38',q:'What is idempotency?',a:'An operation is idempotent if performing it multiple times has the same effect as doing it once. Critical for reliability — if a request fails (timeout, network error), you don\'t know if the server processed it. With idempotent operations, retrying is safe.\n\nHTTP methods: GET, PUT, DELETE, HEAD are idempotent. POST is not (creates a new resource each time).\n\nIdempotency keys: for non-idempotent POST operations, the client sends a unique key (Idempotency-Key: uuid). The server stores the key with the result. If the same key is received again (retry), the server returns the cached result without reprocessing.\n\nStripe, Square, and most payment APIs use idempotency keys to prevent duplicate charges.',followup:[{q:'How do you generate an idempotency key?',a:'Generate a UUID (crypto.randomUUID() in modern browsers/Node 15+) per operation attempt. Store it in the UI state. If the request fails and needs retrying, use the same key. Generate a fresh key only when the user intentionally initiates a new operation. Keys should be unique per operation (not per request), and expire server-side after 24-48 hours.'},{q:'What operations especially need idempotency keys?',a:'Any operation with a "real world" side effect that is hard to reverse: payment processing, sending emails/SMS, creating orders, transferring funds. If a user\'s payment request times out, they might click "Pay" again — without idempotency, they get charged twice. With idempotency keys, the second charge attempt returns the original charge result.'}]}
+],
+4:[
+{id:'api41',imp:true,q:'What is OpenAPI/Swagger?',a:'OpenAPI Specification (OAS) is a standard YAML/JSON format for describing REST APIs — endpoints, request/response schemas, auth methods, and example values.\n\nBenefits:\n- Auto-generate API documentation (Swagger UI, Redoc)\n- Generate client SDKs (openapi-generator)\n- Validate requests/responses against the schema\n- Contract-first development\n\nExample snippet:\n```yaml\npaths:\n  /users/{id}:\n    get:\n      summary: Get user by ID\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema:\n            type: integer\n      responses:\n        \'200\':\n          content:\n            application/json:\n              schema:\n                $ref: \'#/components/schemas/User\'\n```',followup:[{q:'What is the difference between code-first and design-first API development?',a:'Design-first: write the OpenAPI spec first, review and agree on contracts with consumers, then implement the server. Catches misunderstandings early. Code-first: write the server code and auto-generate the spec from annotations (Fastify, NestJS, FastAPI). Faster to start but spec may lag behind implementation or be incomplete. For public APIs and team collaboration, design-first produces better contracts.'},{q:'What tools validate OpenAPI specs?',a:'Spectral (Stoplight) — lints OpenAPI specs for style and correctness. openapi-validator (IBM). Redocly CLI. Prism — creates a mock server from your spec and validates requests/responses. For testing: dredd runs your test suite against the spec and reports violations. These tools ensure your implementation matches your documented contract.'}]},
+{id:'api42',q:'What is an API gateway?',a:'An API gateway is a server that sits between clients and backend services, handling cross-cutting concerns centrally:\n- Authentication/authorization\n- Rate limiting and throttling\n- Request routing (by path, header, host)\n- Load balancing\n- SSL termination\n- Request/response transformation\n- Logging and observability\n- Caching\n\nExamples: AWS API Gateway, Kong, Nginx, Traefik, Apigee.\n\nIn a microservices architecture, the gateway is the single entry point. Without it, every service needs to implement auth, rate limiting, and logging separately — the gateway centralizes them.',followup:[{q:'What is the difference between an API gateway and a reverse proxy?',a:'A reverse proxy (Nginx, Traefik) handles basic routing, SSL termination, and load balancing. An API gateway does all that plus API-specific features: authentication (JWT validation, API keys), rate limiting per customer, request transformation, API versioning, developer portal, and analytics. The distinction is blurring — Nginx Plus and Kong extend proxies into full gateways.'},{q:'What is the BFF pattern?',a:'Backend for Frontend (BFF) is an API gateway variant — a dedicated backend per client type (web BFF, mobile BFF). Each BFF is tailored to its client\'s needs: mobile BFF returns compact payloads; web BFF returns richer data. Benefits: clients get exactly what they need, mobile doesn\'t over-fetch, teams can evolve independently. Popularized by SoundCloud, common in GraphQL federation.'}]},
+{id:'api43',q:'What is the circuit breaker pattern?',a:'The circuit breaker prevents cascading failures when a dependency is slow or down. It monitors failure rates and "opens" the circuit after too many failures — subsequent calls fail immediately (fast fail) instead of waiting for a timeout.\n\nStates:\n- Closed (normal): requests flow through, failures counted\n- Open (failing): requests immediately rejected; no calls to the dependency\n- Half-Open (testing): a few requests allowed; if they succeed, circuit closes; if they fail, reopens\n\nBenefits: fail fast (better UX than hanging), protect the failing service from additional load, isolate the failure.\n\nLibraries: opossum (Node.js), Resilience4j (Java), Polly (.NET).',followup:[{q:'What is the difference between retry and circuit breaker?',a:'Retry is optimistic — the dependency had a momentary hiccup and might recover on the next attempt. Circuit breaker is pessimistic — the dependency is persistently failing, and hammering it makes things worse. Use both: retry a few times first, then open the circuit breaker if failures persist. The circuit breaker acts as a safety valve after retries are exhausted.'},{q:'What is a bulkhead pattern?',a:'Bulkhead isolates resources per consumer or service, preventing one slow dependency from exhausting all resources. Example: separate connection pools for each downstream service. If service A is slow and exhausts its pool of 10 connections, services B and C still have their own pools and continue operating. Named after ship compartments that prevent flooding from spreading.'}]},
+{id:'api44',q:'What is gRPC and when would you use it over REST?',a:'gRPC is a high-performance RPC framework using Protocol Buffers (binary serialization) and HTTP/2. Services are defined in .proto files.\n\nAdvantages over REST:\n- Faster: binary Protobuf is smaller and faster to serialize than JSON\n- Strongly typed: contracts are defined in .proto, client code auto-generated\n- Bi-directional streaming via HTTP/2\n- Native code generation for many languages\n\nDisadvantages:\n- Not human-readable (binary)\n- Poor browser support (requires grpc-web proxy)\n- More complex tooling\n\nUse gRPC for: internal microservice-to-microservice calls, high-throughput data streaming, real-time bidirectional data, language-agnostic service meshes.',followup:[{q:'What is Protocol Buffers (Protobuf)?',a:'Protobuf is a binary serialization format and IDL (interface definition language). You define messages and services in a .proto file, then run protoc to generate type-safe client/server code in your language. Binary serialization is 3-10x smaller and faster than JSON. The tradeoff: not human-readable, requires a schema, schema changes must be backward-compatible.'},{q:'What is gRPC streaming?',a:'gRPC supports four communication modes: Unary (one request, one response — like REST), Server streaming (one request, many responses — like SSE), Client streaming (many requests, one response — batch upload), and Bidirectional streaming (both sides stream simultaneously — chat, collaborative editing). Built on HTTP/2 multiplexing, all streams share one TCP connection.'}]},
+{id:'api45',q:'What are the OWASP API Security Top 10?',a:'1. Broken Object Level Authorization (BOLA/IDOR): accessing other users\' data by changing IDs\n2. Broken Authentication: weak tokens, no brute force protection\n3. Broken Object Property Level Authorization: returning/accepting fields the user shouldn\'t access\n4. Unrestricted Resource Consumption: no rate limiting, large file uploads\n5. Broken Function Level Authorization: low-privilege user calling admin endpoints\n6. Unrestricted Access to Sensitive Business Flows: bulk account creation, mass checkout\n7. SSRF: server fetching attacker-controlled URLs\n8. Security Misconfiguration: verbose error messages, unnecessary HTTP methods\n9. Improper Inventory Management: exposed debug/old API versions\n10. Unsafe Consumption of APIs: trusting third-party API data without validation',followup:[{q:'What is BOLA and how do you prevent it?',a:'Broken Object Level Authorization (IDOR — Insecure Direct Object Reference): a user changes /api/orders/123 to /api/orders/456 and sees another user\'s order. Prevention: always filter queries by the authenticated user\'s ID (WHERE order_id = ? AND user_id = ?), never just by the resource ID alone. Use UUIDs instead of sequential integers to make guessing harder, but authorization checks are still essential.'},{q:'What is SSRF?',a:'Server-Side Request Forgery: the attacker makes the server fetch a URL they control — e.g., submit {"imageUrl": "http://169.254.169.254/latest/meta-data/"} to read AWS instance metadata. Prevention: validate and allowlist URLs, block private IP ranges (10.x, 172.16.x, 192.168.x, 169.254.x), use a URL parsing library to check the host, run requests in a sandboxed environment.'}]},
+{id:'api46',q:'How do you design a versioned public API?',a:'Design principles for a durable public API:\n\n1. Use nouns for resources, not verbs: /invoices not /getInvoices\n2. Version from day one: /api/v1/ — retrofit is painful\n3. Consistent error format: { error: { code, message, details } }\n4. Use ISO 8601 dates, UTC, pagination on all collections\n5. Meaningful HTTP status codes\n6. Support filtering, sorting, field selection (?fields=id,name)\n7. Hypermedia links in responses (HATEOAS optional but helpful)\n8. Document with OpenAPI, provide Postman collection\n9. Changelog and deprecation notices\n10. Semantic versioning + 12-month deprecation policy\n\nTreat your API as a product — consumers depend on stability.',followup:[{q:'What is the difference between idempotency and safety?',a:'Safe HTTP methods have no side effects (GET, HEAD, OPTIONS) — they can be called freely without concern. Idempotent methods can be called multiple times without additional effect (GET, PUT, DELETE). All safe methods are idempotent. POST is neither safe nor idempotent. PATCH is ideally idempotent but not guaranteed (depends on whether it uses absolute or relative values).'},{q:'How do you handle backward compatibility?',a:'Adding new optional fields is backward-compatible. Never remove or rename fields in a major version without a deprecation period. Use default values for new required fields. Expand allowed enum values carefully (old clients might not handle new values). Follow the Tolerant Reader pattern — consumers should ignore unknown fields (don\'t fail on extra properties). Validate strictly outbound; validate loosely inbound.'}]}
+]
+};
+const CODE={
+1:[
+{id:'c1_1',title:'Fetch with async/await',diff:'Easy',desc:'Fetch a list of users from a public API and log their names.',code:`async function getUsers() {
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+    const users = await res.json();
+    users.forEach(u => console.log(u.name));
+  } catch (err) {
+    console.error('Failed:', err.message);
+  }
+}
+getUsers();`,complexity:'O(n) — iterating users'},
+{id:'c1_2',title:'POST with JSON body',diff:'Easy',desc:'Create a new post using a POST request with a JSON body.',code:`async function createPost(title, body, userId) {
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, body, userId })
+  });
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  const post = await res.json();
+  console.log('Created:', post.id, post.title);
+  return post;
+}`,complexity:'O(1)'},
+{id:'c1_3',title:'Parallel API calls',diff:'Easy',desc:'Fetch user and their posts simultaneously using Promise.all.',code:`async function getUserWithPosts(userId) {
+  const [user, posts] = await Promise.all([
+    fetch(\`/api/users/\${userId}\`).then(r => r.json()),
+    fetch(\`/api/users/\${userId}/posts\`).then(r => r.json())
+  ]);
+  return { ...user, posts };
+}
+// Promise.all runs both fetches in parallel — faster than sequential awaits`,complexity:'O(1) — concurrent requests'}
+],
+2:[
+{id:'c2_1',title:'Axios instance with interceptors',diff:'Medium',desc:'Create an Axios instance with auth token injection and 401 handling.',code:`import axios from 'axios';
+
+const api = axios.create({ baseURL: '/api' });
+
+// Inject token on every request
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = \`Bearer \${token}\`;
+  return config;
+});
+
+// Handle 401 globally
+api.interceptors.response.use(
+  res => res,
+  err => {
+    if (err.response?.status === 401) {
+      window.location.href = '/login';
+    }
+    return Promise.reject(err);
+  }
+);
+
+export default api;`,complexity:'O(1) per request'},
+{id:'c2_2',title:'Retry with exponential backoff',diff:'Medium',desc:'Retry failed requests (5xx/429) up to 3 times with exponential delay.',code:`async function fetchWithRetry(url, opts = {}, maxRetries = 3) {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const res = await fetch(url, opts);
+    if (res.ok) return res;
+
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || attempt === maxRetries) return res;
+
+    const retryAfter = res.headers.get('Retry-After');
+    const delay = retryAfter
+      ? parseInt(retryAfter) * 1000
+      : (2 ** attempt) * 1000 + Math.random() * 500;
+
+    await new Promise(r => setTimeout(r, delay));
+  }
+}`,complexity:'O(maxRetries) attempts'},
+{id:'c2_3',title:'Paginated fetch — collect all pages',diff:'Medium',desc:'Fetch all pages of a paginated API and return the combined results.',code:`async function fetchAllPages(baseUrl) {
+  const results = [];
+  let page = 1;
+  let hasMore = true;
+
+  while (hasMore) {
+    const res = await fetch(\`\${baseUrl}?page=\${page}&limit=50\`);
+    const { data, meta } = await res.json();
+    results.push(...data);
+    hasMore = meta.page < meta.lastPage;
+    page++;
+  }
+  return results;
+}`,complexity:'O(n/pageSize) requests'}
+],
+3:[
+{id:'c3_1',title:'GraphQL query with fetch',diff:'Hard',desc:'Execute a GraphQL query and mutation using the fetch API.',code:`const GQL_URL = 'https://api.example.com/graphql';
+const TOKEN = 'Bearer xxx';
+
+async function gql(query, variables = {}) {
+  const res = await fetch(GQL_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: TOKEN
+    },
+    body: JSON.stringify({ query, variables })
+  });
+  const { data, errors } = await res.json();
+  if (errors?.length) throw new Error(errors[0].message);
+  return data;
+}
+
+// Usage
+const data = await gql(
+  \`query GetUser($id: ID!) { user(id: $id) { name email } }\`,
+  { id: '42' }
+);`,complexity:'O(1) per query'},
+{id:'c3_2',title:'Webhook handler with signature verification',diff:'Hard',desc:'Express endpoint that verifies a Stripe webhook signature before processing.',code:`import express from 'express';
+import Stripe from 'stripe';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET);
+const router = express.Router();
+
+// Use raw body — must be before express.json()
+router.post('/webhooks/stripe',
+  express.raw({ type: 'application/json' }),
+  (req, res) => {
+    const sig = req.headers['stripe-signature'];
+    let event;
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body, sig, process.env.STRIPE_WEBHOOK_SECRET
+      );
+    } catch (err) {
+      return res.status(400).send(\`Webhook error: \${err.message}\`);
+    }
+    // Process asynchronously — respond 200 immediately
+    res.json({ received: true });
+    processEvent(event).catch(console.error);
+  }
+);
+
+async function processEvent(event) {
+  if (event.type === 'payment_intent.succeeded') {
+    const pi = event.data.object;
+    await db.orders.update({ where: { paymentIntentId: pi.id },
+      data: { status: 'paid' } });
+  }
+}`,complexity:'O(1) per webhook'},
+{id:'c3_3',title:'In-memory API response cache',diff:'Hard',desc:'Cache API responses with TTL to reduce redundant requests.',code:`class ApiCache {
+  constructor(ttlMs = 60_000) {
+    this.cache = new Map();
+    this.ttl = ttlMs;
+  }
+
+  async get(key, fetchFn) {
+    const cached = this.cache.get(key);
+    if (cached && Date.now() < cached.expiresAt) {
+      return cached.data;
+    }
+    const data = await fetchFn();
+    this.cache.set(key, { data, expiresAt: Date.now() + this.ttl });
+    return data;
+  }
+
+  invalidate(key) { this.cache.delete(key); }
+  clear() { this.cache.clear(); }
+}
+
+const cache = new ApiCache(5 * 60 * 1000); // 5 min TTL
+const user = await cache.get(\`user:\${id}\`, () => api.get(\`/users/\${id}\`));`,complexity:'O(1) lookup with Map'}
+],
+4:[
+{id:'c4_1',title:'Circuit breaker implementation',diff:'Expert',desc:'A reusable circuit breaker class for wrapping unreliable API calls.',code:`class CircuitBreaker {
+  constructor({ threshold=5, timeout=30_000, halfOpenMax=2 }={}) {
+    this.state = 'CLOSED'; // CLOSED | OPEN | HALF_OPEN
+    this.failures = 0;
+    this.threshold = threshold;
+    this.timeout = timeout;
+    this.halfOpenMax = halfOpenMax;
+    this.halfOpenAttempts = 0;
+    this.nextAttempt = 0;
+  }
+
+  async call(fn) {
+    if (this.state === 'OPEN') {
+      if (Date.now() < this.nextAttempt)
+        throw new Error('Circuit OPEN — fast fail');
+      this.state = 'HALF_OPEN';
+      this.halfOpenAttempts = 0;
+    }
+    if (this.state === 'HALF_OPEN' &&
+        this.halfOpenAttempts >= this.halfOpenMax)
+      throw new Error('Circuit HALF_OPEN — limit reached');
+    try {
+      const result = await fn();
+      this.onSuccess();
+      return result;
+    } catch (err) {
+      this.onFailure();
+      throw err;
+    }
+  }
+
+  onSuccess() {
+    this.failures = 0;
+    this.state = 'CLOSED';
+  }
+
+  onFailure() {
+    this.failures++;
+    this.halfOpenAttempts++;
+    if (this.failures >= this.threshold || this.state === 'HALF_OPEN') {
+      this.state = 'OPEN';
+      this.nextAttempt = Date.now() + this.timeout;
+    }
+  }
+}`,complexity:'O(1) per call'},
+{id:'c4_2',title:'API rate limiter middleware',diff:'Expert',desc:'Express middleware that limits requests per IP using a sliding window.',code:`import { LRUCache } from 'lru-cache';
+
+function rateLimiter({ max = 100, windowMs = 60_000 } = {}) {
+  const cache = new LRUCache({ max: 10_000, ttl: windowMs });
+
+  return (req, res, next) => {
+    const key = req.ip;
+    const record = cache.get(key) || { count: 0, start: Date.now() };
+
+    if (Date.now() - record.start > windowMs) {
+      record.count = 0;
+      record.start = Date.now();
+    }
+
+    record.count++;
+    cache.set(key, record);
+
+    res.set('X-RateLimit-Limit', max);
+    res.set('X-RateLimit-Remaining', Math.max(0, max - record.count));
+    res.set('X-RateLimit-Reset',
+      Math.ceil((record.start + windowMs) / 1000));
+
+    if (record.count > max) {
+      return res.status(429).json({ error: 'Too many requests' });
+    }
+    next();
+  };
+}`,complexity:'O(1) with LRU cache'},
+{id:'c4_3',title:'API versioning router',diff:'Expert',desc:'Express router factory that serves multiple API versions from one codebase.',code:`import express from 'express';
+
+// version-specific handlers
+const v1Users = {
+  list: (req, res) => res.json({ version: 1, users: [] }),
+  get:  (req, res) => res.json({ version: 1, id: req.params.id })
+};
+const v2Users = {
+  list: (req, res) => res.json({ version: 2, data: [], meta: {} }),
+  get:  (req, res) => res.json({ version: 2, data: { id: req.params.id } })
+};
+
+function createVersionRouter(handlers) {
+  const r = express.Router();
+  r.get('/', handlers.list);
+  r.get('/:id', handlers.get);
+  return r;
+}
+
+const app = express();
+app.use('/api/v1/users', createVersionRouter(v1Users));
+app.use('/api/v2/users', createVersionRouter(v2Users));
+
+// Add Deprecation header for v1
+app.use('/api/v1', (req, res, next) => {
+  res.set('Deprecation', 'true');
+  res.set('Sunset', 'Sat, 31 Dec 2025 00:00:00 GMT');
+  next();
+});`,complexity:'O(1) routing'}
+]
+};
+const TRICKY={
+3:[
+{q:'You send a CORS preflight (OPTIONS) but the backend returns 404. What\'s wrong?',a:'The OPTIONS route is not registered on the server. Many frameworks don\'t automatically handle OPTIONS requests — you must add a route: app.options("*", cors()) in Express, or configure the web framework to respond to OPTIONS with the CORS headers. Without this, the preflight fails and the actual request is never sent, even if CORS headers are set on other routes.'},
+{q:'Your API returns 200 OK but the response body is empty. What could cause this?',a:'The request hit a 204 No Content cached response. Or the server called res.end() without res.json(). Or the wrong Content-Type was set so the client couldn\'t parse the body. Or the server sent a streaming response and the client read it too early. Or a middleware intercepted the response and cleared the body. Check the actual response body in the Network tab, not just the status.'},
+{q:'Why should GET requests never have side effects?',a:'GET is specified as a "safe" method — proxies, browsers, and CDNs may replay GET requests (prefetching, retry on network failure). If a GET deletes data or charges a card, those replays cause unintended side effects. This is why browser pre-fetch, CDN caching, and HTTP middleware are built assuming GETs are safe and idempotent. Use POST/DELETE for operations that change state.'}
+],
+4:[
+{q:'A client retries a failed POST and creates duplicate records. How do you prevent this?',a:'Use idempotency keys: the client generates a UUID per operation and sends it as an Idempotency-Key header. The server stores (key, result) in Redis or DB on first execution and returns the cached result for duplicates. Keys expire after 24-48h. This prevents double charges, duplicate orders, and duplicate emails. Never use timestamps or sequential IDs as idempotency keys — they must be unique per operation attempt.'},
+{q:'What happens if you use Promise.all and one of 10 API calls fails?',a:'Promise.all rejects immediately when the first promise rejects, discarding all other results — even those that already succeeded. Use Promise.allSettled to get results for all calls regardless of failures: const results = await Promise.allSettled(requests); results.forEach(r => r.status === "fulfilled" ? process(r.value) : log(r.reason)). Use Promise.all only when you need all results to succeed.'},
+{q:'An API endpoint is slow (3 seconds) for some requests. How do you diagnose it?',a:'Add timing logs: measure DB query time, external API call time, and processing time separately. Check the slow query log in your DB. Use distributed tracing (Datadog, Jaeger) to see the waterfall of time spent per step. Common culprits: N+1 queries (add eager loading), missing DB index (run EXPLAIN), no connection pooling (connections being created per request), synchronous file I/O blocking the event loop, or a cold-start serverless function.'}
+]
+};
+const DONE_KEY='api_prep_done';
+const BK_KEY='api_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){
+  curLv=lv;mode='qa';
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  renderQA(lv,'');renderStats();
+}
+function goCode(btn){mode='code';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderCode();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];
+  const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Beginner — REST & HTTP Basics',2:'⚙️ Intermediate — Axios, Auth & CORS',3:'🔥 Advanced — GraphQL, OAuth & Webhooks',4:'🏆 Expert — Architecture & Security'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderCode(){
+  const html=Object.entries(CODE).flatMap(([lv,items])=>items.map(it=>`<div class="code-card">
+    <div class="code-title">${it.title}<span class="code-diff">${it.diff}</span></div>
+    <div class="code-desc">${it.desc}</div>
+    <div class="code-block">${escHtml(it.code)}</div>
+    <div class="complexity">⏱ ${it.complexity}</div>
+  </div>`)).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Coding Challenges</h2>${html}`;
+}
+function renderTricky(){
+  const all=Object.entries(TRICKY).flatMap(([,items])=>items);
+  const html=all.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🎯 Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all API Integration progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

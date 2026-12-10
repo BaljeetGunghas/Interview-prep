@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Payment Gateway Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecfdf5;--sb:#064e3b;--acc:#10b981;--txt:#064e3b;--card:#fff;--brd:#a7f3d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:24px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:12px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#ecfdf5;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.fu li{font-size:13px;line-height:1.5}
+.code-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.code-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.code-diff{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.code-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:12px;font-family:monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>💳 Payment Gateway</h1>
+  <div class="sub">Stripe · Webhooks · 3DS · PCI · Subscriptions</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Beginner</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Intermediate</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Advanced</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Expert</button>
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn" onclick="goCode(this)">💻 Coding</button>
+  <button class="lv-btn" onclick="goTricky(this)">🎯 Tricky</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 30</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'pay11',imp:true,q:'What is a payment gateway and how does a card payment work?',a:'A payment gateway is a service that processes card payments between your app and the acquiring bank. The flow for a card payment:\n\n1. Customer enters card details → Stripe.js tokenizes them (never sent to your server)\n2. Frontend sends the payment token/intent ID to your backend\n3. Backend calls Stripe API to confirm the payment\n4. Stripe routes to card networks (Visa/Mastercard) → issuing bank\n5. Bank approves/declines → Stripe notifies your backend via webhook\n6. You fulfill the order\n\nYou never handle raw card numbers — Stripe handles PCI compliance for you.',followup:[{q:'What is the difference between a payment gateway and a payment processor?',a:'A payment processor moves the money (connects to card networks). A payment gateway is the entry point (tokenizes card data, communicates with the processor). Stripe is both — it handles the full stack. PayPal is similar. Some use a gateway (Braintree) with a separate processor (First Data). For most web apps, an all-in-one solution like Stripe is simplest.'},{q:'What is an acquiring bank vs issuing bank?',a:'The issuing bank issued the customer\'s card (Chase, Barclays). The acquiring bank is the merchant\'s bank that receives the funds. The card network (Visa, Mastercard) is the network connecting them. When you charge a card: acquiring bank→card network→issuing bank approves/declines→funds settle to acquiring bank→your Stripe balance. Settlement typically takes 2 business days.'}]},
+{id:'pay12',imp:true,q:'What is the Stripe publishable key vs secret key?',a:'Publishable key (pk_test_... / pk_live_...): safe to expose in frontend JavaScript. Used to initialize Stripe.js, create payment elements, and tokenize card data. It identifies your Stripe account but cannot trigger charges.\n\nSecret key (sk_test_... / sk_live_...): server-side only. Used to confirm payments, create customers, manage subscriptions, process refunds. Must NEVER be in frontend code or committed to source control.\n\nRestricted keys: scoped versions of the secret key with limited permissions (e.g., read-only access to customers). Use for integrations that don\'t need full access.\n\nStore secret key in environment variables: STRIPE_SECRET_KEY=sk_live_...',followup:[{q:'How do you rotate a compromised Stripe API key?',a:'In Stripe Dashboard → Developers → API Keys → Reveal live secret key → Roll key. This immediately revokes the old key and generates a new one. Update the new key in your server\'s environment variables and redeploy. The old key stops working instantly — any in-flight requests using it fail. Monitor Stripe Dashboard for any unauthorized API calls made with the compromised key.'},{q:'What is the Stripe webhook signing secret and how does it differ from the API key?',a:'The webhook signing secret (whsec_...) is used to verify that webhook events actually come from Stripe. It is separate from your API keys. Each webhook endpoint has its own signing secret. Use stripe.webhooks.constructEvent(rawBody, sigHeader, signingSecret) to validate. Never use your API secret key for webhook validation — they are different secrets for different purposes.'}]},
+{id:'pay13',imp:true,q:'What is the Stripe Payment Intents API?',a:'Payment Intents is Stripe\'s modern API for one-time payments. It supports 3DS (SCA), multiple payment methods, and handles the full payment lifecycle.\n\nServer: create a PaymentIntent:\n```\nconst paymentIntent = await stripe.paymentIntents.create({\n  amount: 2000, // in cents\n  currency: \'usd\',\n  automatic_payment_methods: { enabled: true }\n});\nreturn { clientSecret: paymentIntent.client_secret };\n```\n\nClient: confirm payment:\n```\nconst stripe = Stripe(\'pk_test_...\');\nconst { error } = await stripe.confirmPayment({\n  elements, // Stripe Payment Element\n  confirmParams: { return_url: \'https://yoursite.com/success\' }\n});\n```',followup:[{q:'What is the client_secret and how should it be used?',a:'The client_secret is a unique key tied to a PaymentIntent. It allows the frontend to confirm and track that specific payment only. Pass it from your backend to your frontend over HTTPS — never log it, store it in localStorage, or expose it beyond the current checkout session. It expires when the PaymentIntent is canceled or expires. It cannot be used to refund or cancel from the frontend.'},{q:'What is the difference between PaymentIntents and Charges API?',a:'The Charges API (legacy) doesn\'t support SCA/3DS2, some payment methods, or subscriptions gracefully. Payment Intents is the modern API — required for SCA compliance in Europe, supports all payment methods (cards, Apple Pay, SEPA, etc.), handles 3DS automatically, and works with the Payment Element (Stripe\'s all-in-one payment UI). New integrations should always use Payment Intents.'}]},
+{id:'pay14',q:'What is the Stripe Payment Element?',a:'The Payment Element is Stripe\'s pre-built UI component that dynamically shows the best payment methods for each customer\'s country and device.\n\n```\n// Initialize\nconst elements = stripe.elements({ clientSecret });\nconst paymentElement = elements.create(\'payment\');\npaymentElement.mount(\'#payment-element\');\n\n// On form submit\nconst { error } = await stripe.confirmPayment({\n  elements,\n  confirmParams: { return_url: \'https://yoursite.com/complete\' }\n});\nif (error) showError(error.message);\n```\n\nHandles automatically: credit/debit cards, Apple Pay, Google Pay, SEPA Debit, iDEAL, and 20+ payment methods. Responsive design, card brand detection, error messages, 3DS modal.\n\nAlternative: Stripe Checkout — a hosted, Stripe-managed checkout page (zero frontend code).',followup:[{q:'What is Stripe Checkout?',a:'Stripe Checkout is a hosted payment page managed entirely by Stripe. You create a Checkout Session and redirect the user to stripe.com/pay/xxx. Stripe handles the UI, payment methods, 3DS, and returns the customer to your success URL. Benefits: fastest integration, PCI compliant out of the box, Stripe manages UI updates and payment method additions. Downside: less control over look/feel — a redirect away from your site.'},{q:'What is the Link payment method?',a:'Stripe Link is a one-click checkout for returning Stripe users. After their first purchase on any Link-enabled site, Stripe saves their card. On your site, returning Link users see their saved cards without re-entering details. The Payment Element shows the Link option automatically. Good for conversion rates — reduces checkout friction for repeat customers across the Stripe network.'}]},
+{id:'pay15',q:'What are Stripe test mode vs live mode?',a:'Test mode uses pk_test_ and sk_test_ keys — no real money moves. Live mode uses pk_live_ and sk_live_ — real charges.\n\nTest card numbers:\n- 4242 4242 4242 4242 — Visa, succeeds\n- 4000 0025 0000 3155 — requires 3DS\n- 4000 0000 0000 9995 — card declined\n- 5555 5555 5555 4444 — Mastercard\n\nAny future expiry, any CVC, any ZIP.\n\nStripe CLI for webhooks in test:\n```\nstripe listen --forward-to localhost:3000/webhooks/stripe\n```\n\nTrigger test events:\n```\nstripe trigger payment_intent.succeeded\n```\n\nAlways test both success and failure paths before going live.',followup:[{q:'How do you switch from test to live mode?',a:'Replace pk_test_/sk_test_ env vars with pk_live_/sk_live_. Update webhook endpoints in Stripe Dashboard (create a live mode endpoint). Set up live webhook signing secret. Test with a small real charge. Check all payment methods work in live mode (some test behaviors differ). Enable Stripe Radar fraud protection. Set up email notifications for failed payments.'},{q:'What is a Stripe Dashboard and what can you do there?',a:'Stripe Dashboard is the web UI for managing your Stripe account: view payments, refund charges, search customers, manage subscriptions, configure webhooks, view developer logs, download reports, set up dispute evidence. The Events tab is invaluable for debugging — shows every API call and webhook event with request/response details. The API key rotation, team member management, and payout schedule are also configured here.'}]},
+{id:'pay16',q:'What is a Stripe Customer object?',a:'A Stripe Customer stores payment methods and purchase history for a user, enabling saved cards and subscriptions.\n\nCreate on first purchase (server):\n```\nconst customer = await stripe.customers.create({\n  email: user.email,\n  name: user.name,\n  metadata: { userId: user.id }\n});\nawait db.users.update({ where: { id: user.id },\n  data: { stripeCustomerId: customer.id } });\n```\n\nAttach to PaymentIntent:\n```\nawait stripe.paymentIntents.create({\n  amount: 2000,\n  currency: \'usd\',\n  customer: user.stripeCustomerId,\n  setup_future_usage: \'off_session\' // save card for future use\n});\n```\n\nList saved payment methods:\n```\nawait stripe.paymentMethods.list({ customer: id, type: \'card\' });\n```',followup:[{q:'What is setup_future_usage?',a:'setup_future_usage tells Stripe to save the payment method for future use: "on_session" = save for next time the customer is present (checkout), "off_session" = save for recurring/off-session charges (subscriptions, invoice payments). Using "off_session" triggers higher authentication requirements and 3DS in Europe to comply with SCA regulations.'},{q:'What is the difference between a Customer and a PaymentMethod?',a:'A Customer is a Stripe user object (holds metadata, default payment method, subscription info). A PaymentMethod is the actual card/bank account details stored in Stripe\'s vault. A customer can have multiple payment methods. Attach a payment method: stripe.paymentMethods.attach(pmId, { customer: custId }). Set default: stripe.customers.update(custId, { invoice_settings: { default_payment_method: pmId } }).'}]},
+{id:'pay17',q:'How do you issue a refund with Stripe?',a:'Full refund (server):\n```\nconst refund = await stripe.refunds.create({\n  payment_intent: \'pi_xxx\',\n  reason: \'requested_by_customer\' // or fraudulent, duplicate\n});\n// refund.status: pending | succeeded | failed | canceled\n```\n\nPartial refund:\n```\nawait stripe.refunds.create({\n  payment_intent: \'pi_xxx\',\n  amount: 500 // $5.00 (in cents)\n});\n```\n\nTimeline:\n- Card refunds: 5-10 business days to appear on customer\'s statement\n- Stripe returns funds from your Stripe balance immediately if sufficient\n- If balance is insufficient, Stripe waits for funds to arrive\n\nRefunds do NOT return Stripe processing fees. The fee is kept by Stripe even on a full refund.',followup:[{q:'What is the difference between a refund and a dispute?',a:'Refund: you proactively return money to the customer — no fee (beyond the original processing fee). Dispute (chargeback): the customer contacts their bank claiming unauthorized or undelivered charge. The bank reverses the charge plus an additional dispute fee ($15 with Stripe). If you lose the dispute, you lose the money and the fee. Win disputes with: delivery proof, communication records, signed agreement, IP/device data.'},{q:'How do you handle refunds for subscriptions?',a:'For subscriptions, use stripe.subscriptions.cancel({ prorate: true }) to cancel and credit unused time, or stripe.creditNotes.create() to issue a credit note. For immediate partial refunds on subscription invoices: refund the specific PaymentIntent for that invoice. Stripe\'s billing portal (stripe.billingPortal.sessions.create) lets customers manage their own subscriptions including cancellation.'}]},
+{id:'pay18',q:'What are Stripe webhooks and which events are most important?',a:'Webhooks notify your server when payment events occur asynchronously. Essential events:\n\nPayment events:\n- payment_intent.succeeded — payment confirmed\n- payment_intent.payment_failed — payment failed\n- charge.refunded — refund processed\n- charge.dispute.created — customer filed a chargeback\n\nSubscription events:\n- customer.subscription.created — new subscription\n- customer.subscription.updated — plan changed, canceled\n- customer.subscription.deleted — subscription ended\n- invoice.payment_failed — subscription renewal failed\n- invoice.payment_succeeded — subscription renewed\n\nAlways handle payment.failed — notify user, offer retry.',followup:[{q:'Why is it important to handle webhooks instead of just the API response?',a:'API response tells you the immediate state. But async events happen later: a payment that shows "processing" may succeed or fail minutes later. Some payment methods (SEPA Debit, ACH) take days to confirm. 3DS might require customer action. Only webhooks give you the final authoritative state. Build critical order fulfillment logic on webhooks, not on the initial API response.'},{q:'How do you ensure webhook idempotency?',a:'Stripe retries webhooks on failure (HTTP non-2xx response). Your handler may receive the same event multiple times. Use the event ID as an idempotency key: store processed event IDs in DB; check before processing. if (await db.processedEvents.findUnique({ where: { eventId: event.id } })) return; await db.processedEvents.create({ data: { eventId: event.id } }). This prevents double-fulfillment or double-email sends.'}]}
+],
+2:[
+{id:'pay21',imp:true,q:'What is 3DS (3D Secure) and SCA?',a:'3D Secure is an authentication protocol that adds an extra verification step — a one-time code from the customer\'s bank or biometric auth. Version 2 (3DS2) is used by Stripe automatically.\n\nSCA (Strong Customer Authentication) is the EU regulation (PSD2) requiring two-factor authentication for most online card payments. Required in Europe since 2021.\n\nStripe handles 3DS automatically with Payment Intents:\n- If the bank requires 3DS, Stripe shows the authentication modal\n- After authentication, the payment either succeeds or fails\n- Your webhook receives payment_intent.succeeded\n\nTest 3DS: card 4000 0025 0000 3155 always requires authentication.',followup:[{q:'What is the difference between 3DS1 and 3DS2?',a:'3DS1 (old): redirects to a bank-branded page, often with a static password. Poor UX, high abandonment. 3DS2 (current): frictionless flow for low-risk transactions (bank approves silently using device data), challenge flow (OTP/biometric) only for higher-risk transactions. Much better conversion rates. Stripe uses 3DS2 by default and falls back to 3DS1 for older cards.'},{q:'What is off-session payment and why does it matter for 3DS?',a:'Off-session means you charge a customer without them being present (subscription renewal, automatic retry). These charges can\'t do 3DS interactively. Banks in Europe may decline off-session charges without prior 3DS authentication. Best practice: when saving a card for future use, complete 3DS at the time of initial setup (use setup_future_usage: "off_session" and confirm the SetupIntent). The exemption from 3DS for subsequent charges is then more likely.'}]},
+{id:'pay22',imp:true,q:'What are idempotency keys in Stripe?',a:'Idempotency keys prevent duplicate charges when you retry a request (network timeout, server crash).\n\n```\nconst paymentIntent = await stripe.paymentIntents.create(\n  {\n    amount: 2000,\n    currency: \'usd\',\n    customer: customerId\n  },\n  {\n    idempotencyKey: `order-${orderId}` // unique per operation\n  }\n);\n```\n\nIf the same idempotency key is used again (retry), Stripe returns the original result without creating a new PaymentIntent. Keys are unique per API endpoint, expire after 24 hours.\n\nUse when: creating PaymentIntents, creating subscriptions, any state-changing operation. Never reuse a key for a different operation.',followup:[{q:'What should I use as an idempotency key?',a:'Use a value unique to the specific business operation: order ID, invoice ID, UUID generated once at checkout start. NOT: request ID (changes per retry), timestamp (not unique enough), user ID alone (a user can have multiple orders). Store the idempotency key in your DB with the order so if the user refreshes and resubmits, you use the same key. Generate with crypto.randomUUID() or uuid npm package.'},{q:'What happens if Stripe receives a request with the same idempotency key but different parameters?',a:'Stripe returns a 400 error: "idempotency key already used for a different request." This prevents accidentally sending a different amount or currency with an existing key. If you get this error, generate a new idempotency key. This is a safety mechanism — if your retry has different parameters (bug), Stripe rejects it rather than processing an unintended duplicate.'}]},
+{id:'pay23',imp:true,q:'How do webhooks work in a production Stripe integration?',a:'Webhook handler best practices:\n\n```\n// 1. Use raw body — MUST come before express.json()\napp.post(\'/webhooks/stripe\',\n  express.raw({ type: \'application/json\' }),\n  async (req, res) => {\n    // 2. Verify signature immediately\n    let event;\n    try {\n      event = stripe.webhooks.constructEvent(\n        req.body,\n        req.headers[\'stripe-signature\'],\n        process.env.STRIPE_WEBHOOK_SECRET\n      );\n    } catch (err) {\n      return res.status(400).send(err.message);\n    }\n\n    // 3. Respond 200 BEFORE processing (Stripe retries on timeout)\n    res.json({ received: true });\n\n    // 4. Process asynchronously\n    try {\n      await handleStripeEvent(event);\n    } catch (err) {\n      console.error(\'Webhook processing error:\', err);\n      // Log but don\'t return error to Stripe — event was received\n    }\n  }\n);\n```',followup:[{q:'How long does Stripe retry webhooks?',a:'Stripe retries webhook deliveries over 3 days with exponential backoff: immediately, 5s, 10s, 100s, 10 min, 1h, 2h, 4h, 8h, 24h... If all retries fail (Stripe received no 2xx response within 30s each time), the event is marked as failed and you must manually re-fetch it from the Dashboard or Events API. Set up email notifications for webhook failures in Stripe Dashboard → Developers → Webhooks.'},{q:'How do you receive Stripe webhooks in local development?',a:'Use the Stripe CLI: stripe login, then stripe listen --forward-to localhost:3000/webhooks/stripe. It opens a tunnel from Stripe\'s servers to your local server and prints a webhook signing secret to use locally. Trigger test events: stripe trigger payment_intent.succeeded. Alternatively, use ngrok for a persistent public URL you can enter in Stripe Dashboard → Webhooks → Add endpoint.'}]},
+{id:'pay24',q:'How do you implement Stripe subscriptions?',a:'Subscription workflow:\n\n1. Create a Product and Price in Stripe Dashboard (or API):\n```\nconst price = await stripe.prices.create({\n  unit_amount: 999,  // $9.99/month\n  currency: \'usd\',\n  recurring: { interval: \'month\' },\n  product_data: { name: \'Pro Plan\' }\n});\n```\n\n2. Create a subscription after the customer has a saved payment method:\n```\nconst subscription = await stripe.subscriptions.create({\n  customer: customerId,\n  items: [{ price: priceId }],\n  default_payment_method: paymentMethodId\n});\n```\n\n3. Listen for invoices via webhooks:\n- invoice.payment_succeeded → grant access\n- invoice.payment_failed → notify user, retry\n- customer.subscription.deleted → revoke access',followup:[{q:'What is a Stripe Billing Portal?',a:'The Stripe Customer Portal is a hosted page where customers self-manage their subscriptions: upgrade/downgrade plan, cancel, update payment method, download invoices. Create a portal session and redirect: const session = await stripe.billingPortal.sessions.create({ customer: custId, return_url: "https://yoursite.com/account" }); res.redirect(session.url). No code needed for cancellation flows.'},{q:'How do you handle a failed subscription renewal?',a:'Subscribe to invoice.payment_failed webhook. Options: (1) Smart Retries — Stripe automatically retries with ML-based timing (best days based on issuer patterns). (2) Dunning emails — Stripe or you send emails to update payment method. (3) Grace period — allow continued access for N days while retrying. (4) customer.subscription.updated with status="past_due" — show upgrade-or-cancel prompt. Subscribe to invoice.payment_succeeded to restore access when payment succeeds.'}]},
+{id:'pay25',q:'What is Stripe Connect and when do you need it?',a:'Stripe Connect allows your platform to process payments for third-party sellers/service providers — marketplaces, SaaS platforms with multiple vendors.\n\nAccount types:\n- Standard: sellers sign up for their own Stripe account, link to your platform. They manage their own payouts.\n- Express: lighter onboarding, Stripe-hosted dashboard for sellers.\n- Custom: white-label, you handle all UI and compliance. Most flexible but most work.\n\nPayment flow (Express/Custom):\n```\nconst paymentIntent = await stripe.paymentIntents.create({\n  amount: 10000,\n  currency: \'usd\',\n  application_fee_amount: 500, // your platform fee\n  transfer_data: { destination: \'acct_sellerStripeId\' }\n});\n```',followup:[{q:'What is a destination charge vs separate charges and transfers?',a:'Destination charge (above): one charge on the connected account, platform fee taken automatically. Simple, good for marketplaces. Separate charges and transfers: charge on the platform account, then transfer funds to the connected account separately. More flexible — good for splitting payments across multiple sellers. Direct charge: charge goes directly on the connected account\'s card statement, platform charges the connected account for platform fees.'},{q:'What is Stripe\'s platform fee?',a:'In a Connect integration, the application_fee_amount is the amount your platform keeps from each transaction. Example: seller sells for $100, you take $5 platform fee, seller receives $95 (minus Stripe processing fee). The platform fee appears in your Stripe balance; the seller\'s balance shows their net amount. You can also charge platform fees on subscriptions with application_fee_percent on a subscription.'}]},
+{id:'pay26',q:'What is PCI DSS compliance?',a:'PCI DSS (Payment Card Industry Data Security Standard) is a security framework that any entity handling cardholder data must comply with.\n\nLevels based on volume:\n- Level 4: < 20,000 transactions/year → Self-Assessment Questionnaire (SAQ)\n- Level 1: > 6 million/year → annual audit by QSA\n\nWith Stripe.js / Payment Element: card data never touches your servers → SAQ A (simplest, ~24 controls). No network scans, no penetration tests required.\n\nIf you process raw card numbers on your server: SAQ D (hundreds of controls, very costly).\n\nNever: store CVV, store unencrypted card numbers, log full PANs.',followup:[{q:'What is tokenization and how does Stripe use it?',a:'Tokenization replaces sensitive card data with a non-sensitive token. When a customer enters their card in Stripe.js, the data goes directly to Stripe\'s servers (via iframe), which return a token. Your server uses the token (like a PaymentMethod ID: pm_xxx) to initiate charges. The actual card number never touches your infrastructure. This is the core of PCI compliance with Stripe — your servers handle tokens, not card numbers.'},{q:'What is a SAQ A and what does it require?',a:'SAQ A is the simplest PCI self-assessment, applicable when all cardholder data functions are outsourced to PCI-compliant third parties (like Stripe) and you never see card data on your servers or systems. Requirements: HTTPS for your checkout page, do not store card data, annual self-assessment questionnaire (~22 questions). Approximately 90% of web businesses using Stripe qualify for SAQ A.'}]},
+{id:'pay27',q:'How do you handle payment errors gracefully?',a:'Payment errors fall into several categories:\n\n1. Card declined:\n- card_declined: insufficient funds, card blocked\n- expired_card: card expired\n- incorrect_cvc: wrong CVV\n\n2. Authentication required (3DS):\n- payment_intent.action_required: show the 3DS modal\n\n3. Network/processing errors:\n- rate_limit: retry with backoff\n- api_connection_error: temporary\n\nHandling:\n```\ntry {\n  const { error } = await stripe.confirmPayment({ elements, confirmParams });\n  if (error) {\n    if (error.type === \'card_error\' || error.type === \'validation_error\') {\n      showError(error.message); // Show user-friendly message\n    } else {\n      showError(\'An unexpected error occurred. Please try again.\');\n    }\n  }\n} catch (err) {\n  showError(\'Network error. Please check your connection.\');\n}\n```',followup:[{q:'What is the decline_code vs error code?',a:'error.code is the high-level error type (card_declined, insufficient_funds). error.decline_code is the more specific reason from the card issuer (insufficient_funds, lost_card, stolen_card, do_not_honor). Some decline codes should not be shown to users verbatim (stolen_card — could alert a fraudster). Stripe provides recommended user-facing messages via error.message. Always use error.message for display, check error.code/decline_code for handling logic.'},{q:'How do you implement smart payment retries?',a:'For server-side retries (webhook-triggered): save the PaymentIntent ID with the order. On invoice.payment_failed, check if the customer has a valid payment method. If yes, stripe.paymentIntents.confirm(piId) to retry. If the card is permanently declined, send an email prompting the user to update their payment method (link to billing portal). Stripe\'s smart retries use ML to pick the optimal retry time based on issuer patterns.'}]},
+{id:'pay28',q:'How do you implement a checkout flow end-to-end?',a:'Complete checkout flow:\n\n1. Frontend: user adds items to cart, proceeds to checkout.\n\n2. Frontend → Backend: POST /checkout { items, userId }\n\n3. Backend:\n```\n// Create or retrieve Stripe customer\nconst customer = await getOrCreateCustomer(user);\n// Create PaymentIntent\nconst pi = await stripe.paymentIntents.create({\n  amount: calculateTotal(items),\n  currency: \'usd\',\n  customer: customer.id,\n  idempotencyKey: `checkout-${orderId}`,\n  metadata: { orderId, userId }\n});\n// Create order in DB with status "pending"\nawait db.orders.create({ id: orderId, status: \'pending\', total });\nreturn { clientSecret: pi.client_secret, orderId };\n```\n\n4. Frontend: Payment Element → stripe.confirmPayment()\n5. Webhook payment_intent.succeeded → update order to "paid" → send confirmation email\n6. Frontend: redirect to success page',followup:[{q:'Why create the order before the payment is confirmed?',a:'Create the order record (status: "pending") when you create the PaymentIntent so you have a stable reference (orderId) to store in the PaymentIntent metadata. This prevents data loss if the user closes the browser after payment but before your success page loads. The webhook updates the order to "paid" reliably. Never create the order only on the success page redirect — the user might miss it.'},{q:'How do you handle the success page on the return URL?',a:'After stripe.confirmPayment() with a return_url, Stripe appends ?payment_intent=pi_xxx&payment_intent_client_secret=xxx&redirect_status=succeeded to your URL. On the success page: retrieve the payment_intent parameter, optionally confirm status with the backend (GET /orders/{id}/status), show confirmation. For redirect-based payments (bank redirect, some regions), always verify the final status server-side rather than trusting the URL parameters.'}]}
+],
+3:[
+{id:'pay31',imp:true,q:'How do you prevent fraud in Stripe?',a:'Fraud prevention layers:\n\n1. Stripe Radar: ML-based fraud detection built in. Rules engine lets you customize:\n- Block if card is from a high-risk country\n- Require 3DS if order > $500\n- Review orders if device fingerprint is new\n\n2. 3DS/SCA: shifts liability to the issuing bank for authenticated transactions.\n\n3. CVC + postal code verification: Stripe returns avs_check, cvc_check on the charge. If CVC fails, consider declining.\n\n4. Rate limiting on your checkout endpoint: prevent card testing attacks.\n\n5. Email/IP velocity: flag multiple charges from same IP in short time.\n\n6. Machine Learning Radar: trained on Stripe\'s network — sees patterns across millions of businesses.',followup:[{q:'What is a card testing attack?',a:'Attackers use stolen card lists to make small test transactions ($1) to verify which cards are still valid, then use verified cards for larger fraud elsewhere. Signs: many low-value transactions, all with different card numbers, same IP or device. Prevention: CAPTCHA on checkout, rate limit by IP, require a minimum order amount, monitor for unusually high decline rates (>10% is a red flag). Stripe Radar has built-in rules for card testing detection.'},{q:'What is liability shift in 3DS?',a:'Without 3DS: if a customer disputes a charge as unauthorized, the merchant loses (you pay back the charge + dispute fee). With 3DS: if the customer authenticated with 3DS and then disputes, the liability shifts to the issuing bank — you win the dispute automatically. This is why requiring 3DS for high-value or high-risk transactions is worth the slight friction: it eliminates your fraud liability for those transactions.'}]},
+{id:'pay32',q:'How do you handle subscription metered billing?',a:'Metered billing charges customers based on usage reported during the billing period (API calls, GB stored, messages sent).\n\n```\n// Create a metered price\nconst price = await stripe.prices.create({\n  unit_amount: 1, // $0.01 per unit\n  currency: \'usd\',\n  recurring: { interval: \'month\', usage_type: \'metered\' },\n  product: productId\n});\n\n// Report usage during the period\nawait stripe.subscriptionItems.createUsageRecord(\n  subscriptionItemId,\n  {\n    quantity: 500, // units used\n    timestamp: Math.floor(Date.now() / 1000),\n    action: \'increment\' // or \'set\'\n  }\n);\n\n// At period end, Stripe creates the invoice automatically\n```\n\nStrategies: increment (add to running total), set (set absolute value). Report usage promptly — Stripe aggregates per billing period.',followup:[{q:'What is the difference between increment and set for usage records?',a:'"increment" adds to the existing usage count for the period. "set" replaces the total (use for idempotent reporting). If you report usage multiple times per hour (every API call), use "increment". If you batch report at end of day, use "set" with the total to avoid double-counting on retry. When in doubt, use "set" to be safe — retrying a "set" is idempotent, retrying an "increment" double-counts.'},{q:'What is a subscription trial period?',a:'Trial periods delay billing: stripe.subscriptions.create({ trial_period_days: 14 }). The subscription starts immediately but the first invoice is generated after the trial ends. Card is not charged during the trial. trial_end webhook fires when the trial ends. If no payment method is on file or the charge fails at trial end, the subscription moves to "past_due". Collect payment method upfront even for trials (using SetupIntent) to reduce churn at trial end.'}]},
+{id:'pay33',q:'How do you implement ACH and bank transfers with Stripe?',a:'ACH (US bank transfer) is slower but cheaper than cards (~0.8% vs 2.9% + 30¢).\n\nPlaid integration for instant bank verification:\n```\n// 1. Create a SetupIntent for ACH\nconst si = await stripe.setupIntents.create({\n  payment_method_types: [\'us_bank_account\'],\n  customer: customerId\n});\n\n// 2. Frontend: use Stripe.js to collect bank account details\n// or redirect through Plaid Link for instant verification\n\n// 3. Charge (off-session, no 3DS):\nconst pi = await stripe.paymentIntents.create({\n  amount: 50000,\n  currency: \'usd\',\n  customer: customerId,\n  payment_method: pmId,\n  payment_method_types: [\'us_bank_account\'],\n  confirm: true,\n  off_session: true\n});\n```\n\nACH settlement: 3-5 business days. High reversal rate — no chargeback protection. Use for: large B2B invoices, recurring subscriptions with low churn.',followup:[{q:'What is the risk with ACH payments?',a:'ACH reversals (similar to chargebacks) can happen up to 60 days after payment. No liability shift with 3DS. Best practice: use ACH only for trusted customers (B2B, long relationships), verify bank account via micro-deposits or Plaid instant verification, ship goods only after settlement (3-5 days), and have reserves to cover potential reversals.'},{q:'What is SEPA Debit?',a:'SEPA Debit is the European equivalent of ACH — bank debit in euros within the SEPA zone. 0.8% + €0.30 per transaction (capped). Requires a SEPA mandate (customer authorizes future debits). Setup via SetupIntent with payment_method_types: ["sepa_debit"]. Settlement: 2-3 business days. Used for recurring European subscriptions where bank debits are preferred over credit cards.'}]},
+{id:'pay34',q:'How do you handle international payments and currency conversion?',a:'Stripe supports 135+ currencies. Strategies:\n\n1. Presentment currency: charge in the customer\'s local currency:\n```\nawait stripe.paymentIntents.create({\n  amount: 2000,\n  currency: \'eur\', // or \'gbp\', \'jpy\', etc.\n  ...\n});\n```\n\n2. Currency conversion: Stripe converts to your payout currency at Stripe\'s exchange rate (+1.5% conversion fee).\n\n3. Multiple payout currencies: open Stripe accounts in different countries or use Stripe\'s multi-currency payout.\n\n4. Localization: show price in user\'s currency (using their IP/browser locale), pass that currency to Stripe.\n\n5. Tax handling: Stripe Tax automatically calculates and collects sales tax/VAT for 50+ countries.',followup:[{q:'What is dynamic currency conversion (DCC) and should you use it?',a:'DCC lets international customers see the charge in their home currency at checkout, with the conversion done by their card issuer (at a poor exchange rate + fee). It is consumer-unfriendly and controversial. Generally avoid DCC — instead, charge in the merchant\'s local currency and let the card issuer convert at their standard rate, or charge in the customer\'s local currency directly (Stripe handles this cleanly).'},{q:'What is Stripe Tax?',a:'Stripe Tax is a managed tax calculation and collection service. It automatically determines and applies the correct tax rate based on where the buyer is located and what you\'re selling. Set up: add product tax codes (txcd_xxx), enable automatic tax on prices, collect tax in your PaymentIntent (automatic_tax: { enabled: true }). Stripe files tax returns in some jurisdictions. Covers US sales tax, EU VAT, UK VAT, Australian GST, and more.'}]},
+{id:'pay35',q:'How do you test payment flows thoroughly?',a:'Testing checklist:\n\nCards to test:\n- 4242 4242 4242 4242 — success\n- 4000 0025 0000 3155 — 3DS required\n- 4000 0000 0000 9995 — card declined\n- 4100 0000 0000 0019 — card blocked (Radar)\n- 4000 0000 0000 0069 — expired card\n\nWebhook testing:\n```\nstripe trigger payment_intent.succeeded\nstripe trigger customer.subscription.deleted\nstripe trigger invoice.payment_failed\n```\n\nScenarios:\n- Happy path: successful payment → order created → email sent\n- 3DS: authentication flow completes correctly\n- Declined card: proper error message, no order created\n- Webhook failure: event still processed on retry\n- Duplicate request (same idempotency key): no duplicate order\n- Partial refund: inventory correctly restored',followup:[{q:'How do you test subscription renewals?',a:'In test mode, use clock acceleration: const clock = await stripe.testHelpers.testClocks.create({ frozen_time: Math.floor(Date.now() / 1000) }); Create a subscription attached to the test clock. Advance time: await stripe.testHelpers.testClocks.advance(clock.id, { frozen_time: future_timestamp }). Stripe triggers all events (renewals, trial ends, payment failures) as if that time had passed. Essential for testing subscription lifecycle without waiting 30 days.'},{q:'What is the Stripe CLI and what can it do?',a:'Stripe CLI is a developer tool for: listening to webhooks locally (stripe listen --forward-to), triggering test events (stripe trigger event_name), making API calls (stripe customers list --limit 5), switching between accounts (stripe login --interactive), and creating test resources. Install: brew install stripe/stripe-cli/stripe. Indispensable for local development — replaces manual Dashboard testing.'}]},
+{id:'pay36',q:'How do you handle disputes (chargebacks)?',a:'A dispute is when a cardholder asks their bank to reverse a charge. Stripe charges a $15 dispute fee. If you don\'t respond, you lose automatically.\n\nResponding to a dispute:\n1. Gather evidence: shipping confirmation, delivery proof, customer communication, IP address, signed agreement, screenshots\n2. Submit via Stripe Dashboard → Disputes or API:\n```\nawait stripe.disputes.update(disputeId, {\n  evidence: {\n    shipping_documentation: fileId,\n    customer_communication: fileId,\n    uncategorized_text: "Customer accepted our terms of service...",\n    customer_name: "Alice Smith",\n    customer_email_address: "alice@example.com"\n  },\n  submit: true\n});\n```\n\nResult takes 60-120 days. Win rates vary by dispute type.',followup:[{q:'What is the best way to prevent chargebacks?',a:'Clear product descriptions (reduces "not as described" disputes), confirmation emails with policy links, easy refunds (customers escalate to chargebacks when they can\'t reach you), clear billing descriptor (use Stripe Dashboard to set a recognizable business name so customers recognize the charge), delivery confirmation for physical goods, 3DS for high-value transactions (shifts liability), fraud prevention rules (Radar).'},{q:'What is an early fraud warning?',a:'Visa and Mastercard send Early Fraud Warnings (EFW) before a formal dispute is filed — a signal that the cardholder reported potential fraud. Subscribe to radar.early_fraud_warning.created webhook. If you receive an EFW for a physical goods order, cancel and refund before the dispute is filed (saves the $15 dispute fee and counts in your dispute rate). For digital goods, assess the risk and decide whether to refund proactively.'}]},
+{id:'pay37',q:'What is Stripe\'s payment processing fee structure?',a:'Standard Stripe pricing (US, 2024):\n- Card transactions: 2.9% + 30¢\n- International cards: +1.5%\n- Currency conversion: +1.5%\n- ACH/SEPA: 0.8% (capped at $5)\n- Dispute fee: $15 (returned if you win)\n- Radar fraud tools: included (Radar for Fraud Teams: +5¢)\n\nVolume discounts: available at $80k+/month volume (contact Stripe).\n\nStripe Payments vs Stripe Billing vs Connect: core processing is the same rate; Billing adds 0.5-0.8% for subscription management; Connect adds per-active-account fees.\n\nNet revenue: if you charge $100 and use a US card, Stripe takes ~$3.20, you receive ~$96.80.',followup:[{q:'How do you pass Stripe fees to customers?',a:'In many jurisdictions, surcharging (adding a fee for card payments) is restricted or requires disclosure. ACH surcharging is prohibited in the US. Card surcharging is legal in most US states and some countries (always check local laws). Technically: add the fee amount to your price calculation. Alternatively, use Stripe\'s fee pass-through feature for certain products. Consult a lawyer for compliance in your jurisdiction.'},{q:'What is a chargeback rate and why does it matter?',a:'Chargeback rate = disputes / total transactions. Card networks monitor this: Visa\'s threshold is 1% (Early Warning), 1.8% (Excessive). Exceeding thresholds triggers fines, account review, or termination from the card network. Stripe monitors your rate and may add reserves or close accounts if the rate is too high. Maintaining a chargeback rate below 0.5% is good practice.'}]},
+{id:'pay38',q:'What is Stripe Checkout vs Payment Links?',a:'Three Stripe-hosted payment options:\n\n1. Stripe Checkout (Session): server-side API creates a session, redirect user to Stripe-hosted checkout:\n```\nconst session = await stripe.checkout.sessions.create({\n  mode: \'payment\', // or \'subscription\'\n  line_items: [{ price: priceId, quantity: 1 }],\n  success_url: \'https://yoursite.com/success?session={CHECKOUT_SESSION_ID}\',\n  cancel_url: \'https://yoursite.com/cancel\'\n});\nres.redirect(session.url);\n```\n\n2. Payment Links: create in Stripe Dashboard, shareable URL, no code required. Good for invoicing, social media selling.\n\n3. Payment Element (embedded): full control, embedded in your page, requires backend + frontend code.\n\nChoose: Checkout for fast integration, Payment Element for custom UX.',followup:[{q:'How do you retrieve checkout session details after payment?',a:'On the success URL, extract the session ID from the query param (CHECKOUT_SESSION_ID). Call: const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["payment_intent", "customer"] }). Check session.payment_status === "paid". The session includes customer email, line items, and metadata. Use this for order fulfillment if webhooks haven\'t fired yet, but always reconcile with webhooks as the source of truth.'},{q:'Can Stripe Checkout collect custom fields?',a:'Stripe Checkout supports custom_fields (up to 3 text/dropdown fields), shipping address collection (shipping_address_collection: { allowed_countries: ["US", "GB"] }), phone number collection, and consent for marketing. For more complex requirements (discount codes, complex validation, multi-step checkout), use the Payment Element embedded in your own UI.'}]}
+],
+4:[
+{id:'pay41',imp:true,q:'How do you architect a payment system to avoid double charges?',a:'Three layers of protection:\n\n1. Idempotency keys on every Stripe call (Stripe handles deduplication)\n\n2. Database-level uniqueness:\n```\n// Order has a unique constraint on idempotency_key\nCREATE UNIQUE INDEX idx_orders_idem ON orders(idempotency_key);\n\n// Before creating a PaymentIntent, create the order record\nawait db.orders.create({\n  id: orderId,\n  status: \'pending\',\n  idempotencyKey: uuid(),\n  userId, total\n});\n// Now any retry will fail at DB level, not create duplicate\n```\n\n3. Atomic state transitions:\n```\n// Update order only if status is currently \'pending\'\nconst updated = await db.orders.updateMany({\n  where: { id: orderId, status: \'pending\' },\n  data: { status: \'paid\' }\n});\nif (updated.count === 0) throw new Error(\'Already processed\');\n```',followup:[{q:'What is an optimistic lock in payment systems?',a:'Optimistic locking adds a version/timestamp field to records and checks it on update: UPDATE orders SET status=\'paid\', version=version+1 WHERE id=? AND version=?. If the version doesn\'t match (someone else updated it), no rows are affected — you detect the conflict and handle it. This prevents two concurrent webhook handlers from both processing the same payment event. Prisma supports this with @@map and manual version fields.'},{q:'How do you handle the race condition between the redirect success URL and the webhook?',a:'Both the redirect (user returns from Stripe) and the webhook (payment.intent.succeeded) may arrive at similar times. Only one should fulfill the order. Use atomic state transition (update order status from "pending" to "paid" in one conditional UPDATE). The first one to execute the UPDATE wins; the second finds 0 rows updated and skips. This is the "optimistic lock" pattern — no distributed locks needed.'}]},
+{id:'pay42',q:'How do you implement a marketplace with Stripe Connect?',a:'Marketplace flow (Express accounts):\n\n```\n// 1. Onboard a seller\nconst account = await stripe.accounts.create({ type: \'express\', country: \'US\' });\nconst link = await stripe.accountLinks.create({\n  account: account.id,\n  refresh_url: \'https://yoursite.com/reauth\',\n  return_url: \'https://yoursite.com/onboarding-complete\',\n  type: \'account_onboarding\'\n});\nres.redirect(link.url); // Stripe-hosted KYC form\n\n// 2. Charge buyer, split to seller\nconst pi = await stripe.paymentIntents.create({\n  amount: 10000,\n  currency: \'usd\',\n  application_fee_amount: 1000, // $10 platform fee\n  transfer_data: { destination: sellerStripeAccountId }\n}, { stripeAccount: sellerStripeAccountId }); // or use platform account\n\n// 3. Handle payouts: Stripe pays sellers on their payout schedule\n```',followup:[{q:'What is KYC in the context of Stripe Connect?',a:'KYC (Know Your Customer) is regulatory identity verification required for sellers receiving money. Stripe handles KYC for Express and Standard accounts via their hosted onboarding flow. For Custom accounts, you collect identity information and submit it via API (stripe.accounts.update with individual.id_number, documents). Sellers that don\'t complete KYC have payouts restricted. This is a legal requirement for money transmitter licensing.'},{q:'What is the payout schedule for connected accounts?',a:'By default, Stripe automatically pays out connected account balances on a rolling 2-7 day schedule (depending on the account\'s country). You can adjust: stripe.accounts.update(accountId, { settings: { payouts: { schedule: { interval: "weekly" } } } }). Manual payouts give you full control: disable automatic payouts and call stripe.payouts.create(). Used when you want to hold funds (escrow for dispute windows).'}]},
+{id:'pay43',q:'What are reserved funds, rolling reserves, and account holds?',a:'Payment processors protect against fraud/chargebacks by holding portions of your funds:\n\nRolling reserve: Stripe holds X% of daily payouts for Y days (e.g., 25% for 90 days). Common for high-risk businesses. After the period, held funds are released.\n\nAccount hold: Stripe freezes an account under investigation for unusual activity. Payouts pause. Contact Stripe support with documentation.\n\nStripe Risk review: triggered by high dispute rates, sudden volume spikes, or unusual patterns. May require additional documentation.\n\nProactive measures:\n- Maintain low dispute rate (<0.5%)\n- Low refund rate\n- Provide business verification documents upfront\n- Consistent transaction patterns (sudden 10x volume spike triggers review)',followup:[{q:'What is a Stripe reserve and how do you release it?',a:'You cannot release reserves unilaterally — Stripe controls them based on risk assessment. Maintain your account in good standing (low disputes, low refunds, accurate business description), provide documentation proactively, respond promptly to Stripe\'s requests. Reserves typically release on a rolling basis after the hold period. If you have a persistent reserve, contact Stripe Risk team with evidence of your legitimate business operations.'},{q:'How do you handle a Stripe account suspension?',a:'Stripe may suspend accounts for: high dispute rates, policy violations (prohibited businesses), fraud signals, or inconsistency between stated and actual business. Steps: (1) Read the suspension email carefully — the reason is there. (2) Contact Stripe support immediately with documentation. (3) If your business is legitimate, provide all requested evidence. (4) Consider having a backup processor (PayPal, Braintree) for continuity. (5) Address the root cause before appealing.'}]},
+{id:'pay44',q:'What is a payment orchestration layer?',a:'Payment orchestration is a middleware layer that routes payments to the best-performing processor, handles failover, and aggregates reporting across multiple providers.\n\nUse cases:\n- Route to Processor A for US, Processor B for EU (lower fees)\n- Failover: if Stripe is degraded, route to PayPal\n- Optimize authorization rates by selecting the best processor per card type\n- A/B test processors\n\nProviders: Spreedly, Primer.io, Gr4vy, Payrails.\n\nFor most startups: overkill. For enterprises processing $50M+: can save 0.1-0.3% on processing fees and improve auth rates 2-5%.\n\nBuilding your own: maintain a list of processors with weights/rules, implement failover logic, normalize error codes across processors.',followup:[{q:'What is an authorization rate?',a:'Authorization rate = successful charges / total charge attempts. Averages ~85-92% but varies by country, card type, and business model. Low rates indicate: incorrect billing descriptor (issuer blocks), high fraud scores, 3DS friction, BIN-level issuer restrictions. Improve by: enabling 3DS, using card account updater (updates expired cards automatically), retry declined transactions at optimal times (Stripe Smart Retries), use billing descriptor matching your business name.'},{q:'What is card account updater?',a:'Card Account Updater (via Visa Account Updater, Mastercard Automatic Billing Updater) automatically updates stored card numbers and expiry dates when issuers reissue cards. Stripe automatically participates when you have saved cards on file. This reduces involuntary subscription churn (cards declined because they expired without the customer updating details). Subscription businesses with large card-on-file bases see 1-3% churn reduction.'}]},
+{id:'pay45',q:'How do you implement revenue recognition and reporting?',a:'Revenue recognition is an accounting requirement (ASC 606/IFRS 15): recognize revenue when the service is delivered, not when the cash is received.\n\nStripe Revenue Recognition (product): automatically handles deferred revenue for subscriptions and one-time services. Generates journal entries compatible with GAAP.\n\nManual approach:\n- When subscription starts: debit Deferred Revenue (liability), credit Cash\n- Each month of service: debit Deferred Revenue, credit Revenue\n\nReporting with Stripe:\n```\n// Stripe Sigma (SQL) for custom reports\nSELECT date, sum(amount) / 100 AS revenue\nFROM charges\nWHERE status = \'succeeded\'\n  AND DATE(created) BETWEEN \'2024-01-01\' AND \'2024-12-31\'\nGROUP BY date\nORDER BY date;\n```',followup:[{q:'What is MRR and how do you calculate it from Stripe?',a:'MRR (Monthly Recurring Revenue) = sum of all active subscription amounts normalized to monthly. Annual plan ($120/year) contributes $10 MRR. Query Stripe subscriptions API: list all active subscriptions, sum their monthly amounts (normalize annual to monthly). Stripe Sigma SQL: SELECT SUM(plan_amount / (CASE plan_interval WHEN \'year\' THEN 12 ELSE 1 END)) AS mrr FROM subscriptions WHERE status = \'active\'. Tools: Baremetrics, ChartMogul, ProfitWell all pull from Stripe automatically.'},{q:'What is churn rate and how do you reduce it?',a:'Monthly churn = subscriptions canceled / active subscriptions at start of month. Healthy SaaS < 2%/month. Reduce voluntary churn: improve product value, offer pause instead of cancel, annual plan discounts, offboarding surveys to identify issues. Reduce involuntary churn (payment failures): smart retries, card updater, in-app notifications to update payment method, dunning emails. Involuntary churn is 20-40% of total churn and is addressable with automation.'}]},
+{id:'pay46',q:'How do you handle multi-currency pricing and tax globally?',a:'Global pricing strategy:\n\n1. Display price in user\'s currency (IP/Accept-Language detection)\n2. Lock in price on checkout (avoid currency fluctuation between browsing and payment)\n3. Use Stripe\'s multi-currency features:\n```\n// Create prices in multiple currencies\nconst priceUSD = await stripe.prices.create({ unit_amount: 999, currency: \'usd\', ... });\nconst priceEUR = await stripe.prices.create({ unit_amount: 899, currency: \'eur\', ... });\n\n// Present correct price to user\nconst price = userCurrency === \'eur\' ? priceEUR : priceUSD;\n```\n\n4. Tax: Stripe Tax auto-calculates:\n- US: state sales tax (nexus-based)\n- EU: VAT (reverse charge for B2B, standard for B2C)\n- UK, Australia, Canada: similar\n\n5. VAT invoices: Stripe Billing generates compliant VAT invoices with tax registration numbers.',followup:[{q:'What is economic nexus and why does it matter for US taxes?',a:'Economic nexus is a sales tax obligation triggered when you exceed a threshold in a state ($100k revenue or 200 transactions). Post-South Dakota v. Wayfair (2018), you must collect and remit sales tax in states where you have nexus — even without physical presence. Stripe Tax tracks your nexus automatically and applies the correct tax rate. Failure to collect sales tax creates liability for back taxes, interest, and penalties.'},{q:'What is B2B VAT reverse charge in the EU?',a:'In the EU, when a business sells to another business (B2B) in a different EU country, the buyer pays the VAT directly to their own government (reverse charge mechanism) instead of the seller collecting it. The seller issues an invoice with zero VAT and notes "Reverse Charge." The buyer reports the VAT via their own return. For B2C (selling to consumers), the seller collects VAT at the customer\'s country rate (OSS scheme). Stripe Tax handles this automatically.'}]}
+]
+};
+const CODE={
+1:[
+{id:'payc1_1',title:'Create a PaymentIntent',diff:'Easy',desc:'Server-side route to create a Stripe PaymentIntent for checkout.',code:`import Stripe from 'stripe';
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+app.post('/create-payment-intent', async (req, res) => {
+  const { amount, currency = 'usd', userId, orderId } = req.body;
+
+  const paymentIntent = await stripe.paymentIntents.create(
+    {
+      amount,  // in cents (e.g., 2000 = $20.00)
+      currency,
+      automatic_payment_methods: { enabled: true },
+      metadata: { userId, orderId }
+    },
+    { idempotencyKey: \`intent-\${orderId}\` }
+  );
+
+  res.json({ clientSecret: paymentIntent.client_secret });
+});
+
+// Frontend (React)
+const { clientSecret } = await fetch('/create-payment-intent', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ amount: 2000, userId: user.id, orderId })
+}).then(r => r.json());`,complexity:'O(1) — single Stripe API call'},
+{id:'payc1_2',title:'Stripe Payment Element (React)',diff:'Easy',desc:'Embed Stripe Payment Element in a React checkout form.',code:`import { loadStripe } from '@stripe/stripe-js';
+import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PK);
+
+function CheckoutForm({ orderId }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!stripe || !elements) return;
+    setLoading(true);
+    const { error } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {
+        return_url: \`\${window.location.origin}/order/\${orderId}/success\`
+      }
+    });
+    if (error) alert(error.message);
+    setLoading(false);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <PaymentElement />
+      <button disabled={!stripe || loading}>
+        {loading ? 'Processing...' : 'Pay Now'}
+      </button>
+    </form>
+  );
+}
+
+export function Checkout({ clientSecret, orderId }) {
+  return (
+    <Elements stripe={stripePromise} options={{ clientSecret }}>
+      <CheckoutForm orderId={orderId} />
+    </Elements>
+  );
+}`,complexity:'O(1) render + network call on submit'},
+{id:'payc1_3',title:'Issue a refund',diff:'Easy',desc:'Partial and full refund endpoints with reason codes.',code:`app.post('/refunds', async (req, res) => {
+  const { paymentIntentId, amount, reason } = req.body;
+  // reason: 'requested_by_customer' | 'duplicate' | 'fraudulent'
+
+  const refundParams = {
+    payment_intent: paymentIntentId,
+    reason: reason || 'requested_by_customer'
+  };
+  if (amount) refundParams.amount = amount; // partial refund
+
+  const refund = await stripe.refunds.create(refundParams);
+  // refund.status: 'pending' → 'succeeded' (via webhook charge.refunded)
+
+  await db.orders.update({
+    where: { stripePaymentIntentId: paymentIntentId },
+    data: {
+      status: amount ? 'partially_refunded' : 'refunded',
+      refundedAmount: amount || req.body.originalAmount
+    }
+  });
+
+  res.json({ refundId: refund.id, status: refund.status });
+});`,complexity:'O(1) — single API call + DB update'}
+],
+2:[
+{id:'payc2_1',title:'Webhook handler with idempotency',diff:'Medium',desc:'Production webhook handler that prevents duplicate processing.',code:`import express from 'express';
+import Stripe from 'stripe';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+app.post('/webhooks/stripe',
+  express.raw({ type: 'application/json' }),
+  async (req, res) => {
+    let event;
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body,
+        req.headers['stripe-signature'],
+        process.env.STRIPE_WEBHOOK_SECRET
+      );
+    } catch (err) {
+      return res.status(400).send('Webhook signature verification failed');
+    }
+
+    res.json({ received: true }); // Respond immediately
+
+    // Idempotency check
+    const processed = await db.webhookEvents.findUnique({
+      where: { stripeEventId: event.id }
+    });
+    if (processed) return console.log('Duplicate event, skipping:', event.id);
+
+    await db.webhookEvents.create({ data: { stripeEventId: event.id } });
+
+    switch (event.type) {
+      case 'payment_intent.succeeded':
+        await fulfillOrder(event.data.object);
+        break;
+      case 'payment_intent.payment_failed':
+        await notifyPaymentFailed(event.data.object);
+        break;
+      case 'invoice.payment_failed':
+        await handleSubscriptionFailed(event.data.object);
+        break;
+    }
+  }
+);`,complexity:'O(1) with idempotency guard'},
+{id:'payc2_2',title:'Create a subscription',diff:'Medium',desc:'Full subscription flow: customer → payment method → subscription.',code:`async function createSubscription(userId, priceId, paymentMethodId) {
+  const user = await db.users.findUnique({ where: { id: userId } });
+
+  // 1. Get or create Stripe customer
+  let customerId = user.stripeCustomerId;
+  if (!customerId) {
+    const customer = await stripe.customers.create({
+      email: user.email,
+      name: user.name,
+      metadata: { userId }
+    });
+    customerId = customer.id;
+    await db.users.update({
+      where: { id: userId },
+      data: { stripeCustomerId: customerId }
+    });
+  }
+
+  // 2. Attach payment method to customer
+  await stripe.paymentMethods.attach(paymentMethodId, { customer: customerId });
+  await stripe.customers.update(customerId, {
+    invoice_settings: { default_payment_method: paymentMethodId }
+  });
+
+  // 3. Create subscription
+  const subscription = await stripe.subscriptions.create({
+    customer: customerId,
+    items: [{ price: priceId }],
+    payment_behavior: 'default_incomplete',
+    expand: ['latest_invoice.payment_intent']
+  });
+
+  return {
+    subscriptionId: subscription.id,
+    clientSecret: subscription.latest_invoice?.payment_intent?.client_secret
+  };
+}`,complexity:'O(1) — 3 sequential Stripe calls'},
+{id:'payc2_3',title:'Customer portal session',diff:'Medium',desc:'Create a Stripe Billing Portal session for subscription self-management.',code:`app.post('/billing/portal', requireAuth, async (req, res) => {
+  const user = await db.users.findUnique({ where: { id: req.user.id } });
+
+  if (!user.stripeCustomerId) {
+    return res.status(400).json({ error: 'No active subscription' });
+  }
+
+  const session = await stripe.billingPortal.sessions.create({
+    customer: user.stripeCustomerId,
+    return_url: \`\${process.env.APP_URL}/account\`
+  });
+
+  res.json({ url: session.url });
+});
+
+// Frontend
+async function goToBillingPortal() {
+  const { url } = await fetch('/billing/portal', {
+    method: 'POST',
+    headers: { Authorization: \`Bearer \${token}\` }
+  }).then(r => r.json());
+  window.location.href = url;
+}`,complexity:'O(1) — single Stripe API call'}
+],
+3:[
+{id:'payc3_1',title:'Stripe Connect Express onboarding',diff:'Hard',desc:'Onboard a seller with Stripe Express and handle payouts.',code:`// 1. Create connected account and onboarding link
+app.post('/sellers/onboard', requireAuth, async (req, res) => {
+  const account = await stripe.accounts.create({
+    type: 'express',
+    country: 'US',
+    email: req.user.email,
+    capabilities: { card_payments: { requested: true }, transfers: { requested: true } }
+  });
+
+  await db.sellers.update({
+    where: { userId: req.user.id },
+    data: { stripeAccountId: account.id }
+  });
+
+  const link = await stripe.accountLinks.create({
+    account: account.id,
+    refresh_url: \`\${process.env.APP_URL}/seller/reauth\`,
+    return_url: \`\${process.env.APP_URL}/seller/onboarded\`,
+    type: 'account_onboarding'
+  });
+
+  res.json({ onboardingUrl: link.url });
+});
+
+// 2. Charge buyer, transfer to seller
+app.post('/marketplace/checkout', async (req, res) => {
+  const { sellerId, amount } = req.body;
+  const seller = await db.sellers.findUnique({ where: { id: sellerId } });
+
+  const pi = await stripe.paymentIntents.create({
+    amount,
+    currency: 'usd',
+    application_fee_amount: Math.round(amount * 0.1), // 10% platform fee
+    transfer_data: { destination: seller.stripeAccountId }
+  });
+
+  res.json({ clientSecret: pi.client_secret });
+});`,complexity:'O(1) per checkout'},
+{id:'payc3_2',title:'Radar fraud prevention rules',diff:'Hard',desc:'Block suspicious payments using Stripe Radar custom rules (config + handler).',code:`// Custom Stripe Radar rules (set in Dashboard → Radar → Rules):
+// Block: :risk_level: = 'highest'
+// Block: :ip_country: = 'XX' and :amount: > 10000
+// Review: :is_new_card: = true and :amount: > 50000
+
+// Handle review outcomes via webhook
+app.post('/webhooks/stripe', express.raw({ type: 'application/json' }), async (req, res) => {
+  const event = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET);
+  res.json({ received: true });
+
+  if (event.type === 'radar.early_fraud_warning.created') {
+    const efw = event.data.object;
+    await db.fraudAlerts.create({
+      data: {
+        chargeId: efw.charge,
+        fraudType: efw.fraud_type,
+        actionable: efw.actionable
+      }
+    });
+    if (efw.actionable) {
+      // Refund before dispute is filed
+      await stripe.refunds.create({ charge: efw.charge, reason: 'fraudulent' });
+      await notifyOpsTeam(\`EFW: refunded \${efw.charge}\`);
+    }
+  }
+
+  if (event.type === 'review.opened') {
+    // Payment is in review — don\'t fulfill order yet
+    await db.orders.update({
+      where: { stripePaymentIntentId: event.data.object.payment_intent },
+      data: { status: 'under_review' }
+    });
+  }
+});`,complexity:'O(1) per event'},
+{id:'payc3_3',title:'Metered subscription usage reporting',diff:'Hard',desc:'Report API usage to Stripe for metered billing.',code:`import cron from 'node-cron';
+import Stripe from 'stripe';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+// Get the subscription item ID for a user's metered plan
+async function getMeteredSubscriptionItem(userId) {
+  const user = await db.users.findUnique({ where: { id: userId } });
+  const sub = await stripe.subscriptions.retrieve(user.stripeSubscriptionId, {
+    expand: ['items.data.price']
+  });
+  return sub.items.data.find(i => i.price.recurring?.usage_type === 'metered')?.id;
+}
+
+// Report usage every hour
+cron.schedule('0 * * * *', async () => {
+  const hour = new Date();
+  hour.setMinutes(0, 0, 0);
+
+  const usages = await db.apiUsage.groupBy({
+    by: ['userId'],
+    where: { createdAt: { gte: new Date(hour.getTime() - 3600000), lt: hour } },
+    _sum: { calls: true }
+  });
+
+  for (const { userId, _sum: { calls } } of usages) {
+    const itemId = await getMeteredSubscriptionItem(userId);
+    if (!itemId) continue;
+    await stripe.subscriptionItems.createUsageRecord(itemId, {
+      quantity: calls,
+      timestamp: Math.floor(hour.getTime() / 1000),
+      action: 'increment'
+    });
+  }
+});`,complexity:'O(n) where n = active metered users'}
+],
+4:[
+{id:'payc4_1',title:'Atomic order + payment flow',diff:'Expert',desc:'Prevent double charges with idempotent DB-first pattern.',code:`import { randomUUID } from 'crypto';
+
+async function initiateCheckout(userId, cartItems) {
+  const idempotencyKey = randomUUID();
+  const total = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
+
+  // 1. Create order in DB FIRST (pending state)
+  const order = await db.orders.create({
+    data: {
+      userId,
+      items: cartItems,
+      total,
+      status: 'pending',
+      idempotencyKey
+    }
+  });
+
+  // 2. Create PaymentIntent tied to this order
+  const pi = await stripe.paymentIntents.create(
+    {
+      amount: total,
+      currency: 'usd',
+      metadata: { orderId: order.id, userId },
+      customer: await getOrCreateCustomer(userId)
+    },
+    { idempotencyKey: \`checkout-\${order.id}\` }
+  );
+
+  await db.orders.update({
+    where: { id: order.id },
+    data: { stripePaymentIntentId: pi.id }
+  });
+
+  return { orderId: order.id, clientSecret: pi.client_secret };
+}
+
+// Webhook: atomic state transition prevents double-fulfillment
+async function fulfillOrder(paymentIntent) {
+  const result = await db.orders.updateMany({
+    where: {
+      stripePaymentIntentId: paymentIntent.id,
+      status: 'pending' // only update if still pending
+    },
+    data: { status: 'paid', paidAt: new Date() }
+  });
+  if (result.count === 0) {
+    console.log('Order already fulfilled or not found:', paymentIntent.id);
+    return;
+  }
+  const order = await db.orders.findFirst({ where: { stripePaymentIntentId: paymentIntent.id } });
+  await sendOrderConfirmationEmail(order);
+  await updateInventory(order.items);
+}`,complexity:'O(1) with atomic state transitions'},
+{id:'payc4_2',title:'Subscription retry with dunning',diff:'Expert',desc:'Handle failed subscription renewals with retry logic and customer notification.',code:`// Webhook: invoice.payment_failed
+async function handleFailedInvoice(invoice) {
+  const customer = await stripe.customers.retrieve(invoice.customer);
+  const user = await db.users.findFirst({
+    where: { stripeCustomerId: invoice.customer }
+  });
+  if (!user) return;
+
+  const attempt = invoice.attempt_count; // 1, 2, 3, 4...
+
+  if (attempt === 1) {
+    // First failure: notify user
+    await emailService.send({
+      to: customer.email,
+      template: 'payment-failed',
+      data: {
+        name: user.name,
+        amount: invoice.amount_due / 100,
+        updateUrl: await createBillingPortalUrl(invoice.customer)
+      }
+    });
+  } else if (attempt === 3) {
+    // Third failure: downgrade to free plan but don't delete account
+    await db.users.update({
+      where: { id: user.id },
+      data: { plan: 'free', subscriptionStatus: 'past_due' }
+    });
+    await emailService.send({ to: customer.email, template: 'account-downgraded' });
+  } else if (attempt >= 4) {
+    // Final failure: cancel subscription
+    await stripe.subscriptions.cancel(invoice.subscription);
+    await db.users.update({
+      where: { id: user.id },
+      data: { plan: 'cancelled', stripeSubscriptionId: null }
+    });
+  }
+}
+
+// invoice.payment_succeeded (after retry succeeds)
+async function handleInvoicePaid(invoice) {
+  await db.users.update({
+    where: { stripeCustomerId: invoice.customer },
+    data: { plan: 'pro', subscriptionStatus: 'active' }
+  });
+}`,complexity:'O(1) per webhook event'},
+{id:'payc4_3',title:'Dispute evidence submission',diff:'Expert',desc:'Automatically gather and submit dispute evidence to Stripe.',code:`async function handleDispute(dispute) {
+  const pi = await stripe.paymentIntents.retrieve(dispute.payment_intent);
+  const orderId = pi.metadata.orderId;
+  const order = await db.orders.findUnique({ where: { id: orderId },
+    include: { user: true, items: true, shipments: true }
+  });
+  if (!order) return;
+
+  // Upload evidence files
+  const upload = async (content, name) => {
+    const buffer = Buffer.from(content);
+    const file = await stripe.files.create({
+      purpose: 'dispute_evidence',
+      file: { data: buffer, name, type: 'application/pdf' }
+    });
+    return file.id;
+  };
+
+  const receiptFileId = await upload(
+    await generateReceiptPDF(order), 'receipt.pdf'
+  );
+
+  const timeline = [
+    \`Order placed: \${order.createdAt.toISOString()}\`,
+    \`Payment confirmed: \${order.paidAt.toISOString()}\`,
+    order.shipments.map(s => \`Shipped \${s.trackingNumber}: \${s.shippedAt}\`).join('\\n'),
+    \`Customer agreed to ToS at checkout: \${order.tosAcceptedAt}\`
+  ].join('\\n');
+
+  await stripe.disputes.update(dispute.id, {
+    evidence: {
+      receipt: receiptFileId,
+      shipping_documentation: order.shipments[0]?.stripeFileId,
+      uncategorized_text: timeline,
+      customer_name: order.user.name,
+      customer_email_address: order.user.email
+    },
+    submit: true
+  });
+
+  console.log('Dispute evidence submitted for', dispute.id);
+}`,complexity:'O(1) per dispute'}
+]
+};
+const TRICKY={
+3:[
+{q:'You confirm a PaymentIntent on the backend but the customer\'s card isn\'t charged. Why might this happen?',a:'The PaymentIntent may require customer action (3DS). After confirmPayment or confirmCardPayment, check the returned status: "requires_action" means the customer must complete authentication. If you confirmed server-side without a 3D Secure flow, the charge is stuck. Solution: always use client-side confirmation (stripe.confirmPayment) so Stripe can handle 3DS interactively. For off-session charges, handle requires_action webhooks by notifying the customer to complete authentication.'},
+{q:'A user pays successfully, but no order is created in your database. What happened?',a:'The success page redirect ran but the webhook was delayed or failed. Never rely solely on the success page redirect for order fulfillment — the user might close the browser before it loads, or the redirect might fail. Fulfillment logic must run from the payment_intent.succeeded webhook. The redirect success page should only confirm that payment was initiated and poll the backend for order status. The webhook is the authoritative trigger for order creation.'},
+{q:'You\'re receiving Stripe webhook events in test mode but not in live mode. Why?',a:'Test and live mode webhooks are configured separately in Stripe Dashboard. Test mode webhooks (stripe listen --forward-to) only forward test events. Live mode requires a registered webhook endpoint in Dashboard → Developers → Webhooks → Live mode. Each endpoint has its own signing secret — make sure your production server uses the live mode webhook signing secret (whsec_live_...), not the test mode secret. Also check that your production server\'s /webhooks/stripe endpoint is accessible from Stripe\'s IP ranges.'}
+],
+4:[
+{q:'Your marketplace has sellers and buyers. A buyer disputes a charge, but the seller already received the payout. Who pays the dispute fee?',a:'In a destination charge (transfer_data.destination), the dispute is filed against the platform account (you). You pay the $15 dispute fee and lose the funds from your platform balance — not the connected account. The payout to the seller has already been made. You\'re responsible for recovering the funds from the seller if needed. This is why some marketplaces implement a reserve period (hold funds for 7-30 days before paying out) to cover potential disputes. Alternative: use direct charges (stripe.paymentIntents.create on the connected account) to shift dispute liability to the seller.'},
+{q:'You implement idempotency keys but still see duplicate orders. What could be wrong?',a:'Common causes: (1) The idempotency key changes between retries (e.g., using a UUID generated per request, not per operation). (2) The key doesn\'t match the endpoint — idempotency keys are endpoint-specific in Stripe. (3) The 24-hour expiry: Stripe\'s idempotency keys expire after 24 hours; a retry after expiry creates a new resource. (4) Your DB order creation doesn\'t have a unique constraint on idempotency_key — if the Stripe call succeeds twice (race condition), two orders are created. Always use a unique DB constraint as the final safety net.'},
+{q:'A subscription payment succeeds but the customer\'s access is not updated because your webhook handler timed out. How do you prevent this?',a:'Always respond 200 to Stripe immediately (within 30 seconds) BEFORE doing any processing. Move processing to an async job queue: on webhook receipt, enqueue a job (Bull, BullMQ, SQS) and return 200 to Stripe. The queue worker processes the event asynchronously with retry logic. This decouples webhook acknowledgment from processing time. Even if processing fails, Stripe won\'t retry (you\'ve acknowledged receipt), but your queue retries internally. Use the event ID as the job idempotency key.'}
+]
+};
+const DONE_KEY='payment_prep_done';
+const BK_KEY='payment_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){
+  curLv=lv;mode='qa';
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  renderQA(lv,'');renderStats();
+}
+function goCode(btn){mode='code';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderCode();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];
+  const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Beginner — Stripe Basics',2:'⚙️ Intermediate — 3DS, Webhooks & Subscriptions',3:'🔥 Advanced — Connect, PCI & Testing',4:'🏆 Expert — Architecture, Fraud & Operations'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderCode(){
+  const html=Object.entries(CODE).flatMap(([,items])=>items.map(it=>`<div class="code-card">
+    <div class="code-title">${it.title}<span class="code-diff">${it.diff}</span></div>
+    <div class="code-desc">${it.desc}</div>
+    <div class="code-block">${escHtml(it.code)}</div>
+    <div class="complexity">⏱ ${it.complexity}</div>
+  </div>`)).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Coding Challenges</h2>${html}`;
+}
+function renderTricky(){
+  const all=Object.entries(TRICKY).flatMap(([,items])=>items);
+  const html=all.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🎯 Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all Payment Gateway progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>

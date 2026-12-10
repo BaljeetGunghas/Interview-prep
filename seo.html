@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SEO Optimization Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f2;--sb:#4c0519;--acc:#f43f5e;--txt:#4c0519;--card:#fff;--brd:#fecdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:24px;font-weight:700;margin-bottom:4px}
+aside#sb .sub{font-size:12px;opacity:.5;margin-bottom:4px}
+.lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
+.lv-btn:hover,.lv-btn.act{background:var(--acc);border-color:var(--acc)}
+.sb-search{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px}
+.sb-search::placeholder{color:rgba(255,255,255,.4)}
+.sb-row{display:flex;gap:6px}
+.sb-btn{flex:1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:rgba(255,255,255,.6);font-family:'Patrick Hand',cursive;font-size:12px;padding:5px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.prog-wrap{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-label{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+.lv-label{font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+main{margin-left:260px;padding:32px 40px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:8px;margin-bottom:20px}
+.card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(0,0,0,.025)}
+.q-num{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);min-width:32px}
+.q-txt{flex:1;font-size:15px;line-height:1.4}
+.done-chk{cursor:pointer;width:17px;height:17px;accent-color:var(--acc)}
+.bk-btn{background:none;border:none;cursor:pointer;font-size:15px;opacity:.4}
+.bk-btn.on{opacity:1}
+.arrow{font-size:11px;opacity:.4;transition:transform .2s}
+.card.open .arrow{transform:rotate(90deg)}
+.card-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.card.open .card-body{display:block}
+.ans{font-size:14px;line-height:1.75;white-space:pre-wrap;margin-bottom:8px}
+.fu{background:#fff1f2;border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 8px 8px 0;margin-top:8px}
+.fu p{font-family:'Caveat',cursive;font-size:16px;color:var(--acc);margin-bottom:5px}
+.fu ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.fu li{font-size:13px;line-height:1.5}
+.code-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;padding:16px;box-shadow:1px 1px 0 var(--brd)}
+.code-title{font-family:'Caveat',cursive;font-size:20px;color:var(--acc);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.code-diff{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff;opacity:.8}
+.code-desc{font-size:13px;margin-bottom:10px;opacity:.7}
+.code-block{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:12px;font-family:monospace;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.complexity{font-size:12px;opacity:.6;margin-top:6px}
+.tricky-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:14px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.tricky-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.tricky-hd:hover{background:rgba(0,0,0,.025)}
+.tricky-body{display:none;padding:4px 16px 14px;border-top:1px dashed var(--brd)}
+.tricky-card.open .tricky-body{display:block}
+.tricky-card.open .arrow{transform:rotate(90deg)}
+.imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
+.done-card{opacity:.55}
+.done-card .card-hd{text-decoration:line-through}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🔍 SEO Optimization</h1>
+  <div class="sub">Meta · Schema · Core Web Vitals · Technical SEO</div>
+  <input class="sb-search" id="srch" placeholder="🔍 Search..." oninput="filterQ(this.value)">
+  <div class="lv-label">Levels</div>
+  <button class="lv-btn act" onclick="go(1,this)">🌱 Beginner</button>
+  <button class="lv-btn" onclick="go(2,this)">⚙️ Intermediate</button>
+  <button class="lv-btn" onclick="go(3,this)">🔥 Advanced</button>
+  <button class="lv-btn" onclick="go(4,this)">🏆 Expert</button>
+  <div class="lv-label">Sections</div>
+  <button class="lv-btn" onclick="goCode(this)">💻 Coding</button>
+  <button class="lv-btn" onclick="goTricky(this)">🎯 Tricky</button>
+  <div class="sb-row">
+    <button class="sb-btn" onclick="showBk()">🔖 Bookmarks</button>
+    <button class="sb-btn" onclick="resetProg()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp">0 / 32</div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const QA={
+1:[
+{id:'seo11',imp:true,q:'What is SEO and how do search engines work?',a:'SEO (Search Engine Optimization) is the practice of improving a website\'s visibility in organic (unpaid) search engine results.\n\nHow search engines work:\n1. Crawling: Googlebot follows links to discover pages. Sitemap.xml helps it find pages faster.\n2. Indexing: Discovered pages are analyzed and stored in Google\'s index (massive database).\n3. Ranking: When a user searches, Google\'s algorithm ranks indexed pages by relevance, quality, and authority.\n\nKey ranking factors:\n- Content relevance (keyword match, semantic relevance)\n- Page quality (E-E-A-T: Experience, Expertise, Authoritativeness, Trustworthiness)\n- Page experience (Core Web Vitals, mobile-friendliness, HTTPS)\n- Links (internal links, backlinks from authoritative sites)\n- User signals (click-through rate, dwell time)',followup:[{q:'What is the difference between organic and paid search results?',a:'Organic results are ranked by Google\'s algorithm — no payment needed. They are labeled with URLs below the title. Paid results (Google Ads) appear at the top/bottom with an "Ad" label; advertisers bid per click (PPC). SEO focuses on organic rankings. The two coexist on the same SERP. Organic clicks have higher trust but take longer to achieve; paid clicks are immediate but stop when you stop paying.'},{q:'What is Googlebot and can I block it?',a:'Googlebot is Google\'s web crawler. It fetches pages to index them. You can block it via robots.txt (User-agent: Googlebot Disallow: /private/), meta robots tag (<meta name="robots" content="noindex,nofollow">), or X-Robots-Tag HTTP header. Blocking crawling prevents indexing — useful for staging sites, admin pages, or duplicate content. Never block CSS/JS files needed to render your page; Googlebot renders JavaScript.'}]},
+{id:'seo12',imp:true,q:'What are the essential HTML meta tags for SEO?',a:'Critical meta tags:\n\n```html\n<!-- Title (most important on-page factor) -->\n<title>Primary Keyword — Brand Name | 50-60 chars</title>\n\n<!-- Meta description (affects CTR, not ranking directly) -->\n<meta name="description" content="Compelling summary of the page. Include the target keyword. Keep under 160 characters.">\n\n<!-- Robots (control crawling/indexing) -->\n<meta name="robots" content="index,follow"><!-- default -->\n<meta name="robots" content="noindex,nofollow"><!-- block this page -->\n\n<!-- Viewport (mobile-friendliness) -->\n<meta name="viewport" content="width=device-width, initial-scale=1">\n\n<!-- Canonical (prevent duplicate content) -->\n<link rel="canonical" href="https://example.com/the-page">\n\n<!-- hreflang (international) -->\n<link rel="alternate" hreflang="en-us" href="https://example.com/en/page">\n<link rel="alternate" hreflang="fr" href="https://example.com/fr/page">\n```',followup:[{q:'Does meta keywords still matter?',a:'No. Google officially stopped using the meta keywords tag in 2009. It is completely ignored for ranking. You can omit it entirely. Other search engines (Yandex) may still consider it slightly, but it\'s not worth maintaining. Focus on the title, meta description, and actual content instead.'},{q:'What is the optimal title tag length?',a:'50–60 characters. Google typically displays up to ~600px of the title (roughly 60 characters). Titles longer than 60 characters get truncated with "..." in SERPs, potentially hiding important information. Put the primary keyword near the front of the title. Format: Primary Keyword | Brand or Primary Keyword — Modifier | Brand. Avoid keyword stuffing (Keyword | Keyword | Keyword) — Google may rewrite the title.'}]},
+{id:'seo13',imp:true,q:'What is a canonical URL and why does it matter?',a:'A canonical URL tells search engines which version of a page is the "official" one when duplicate or similar content exists at multiple URLs.\n\nWhy duplicates happen:\n- www vs non-www: http://example.com vs https://www.example.com\n- Trailing slash: /page vs /page/\n- Query parameters: /page?ref=twitter vs /page\n- HTTP vs HTTPS\n- Multiple product URLs for the same item\n\nFix with canonical tag:\n```html\n<!-- On /page?ref=twitter, point to the canonical: -->\n<link rel="canonical" href="https://example.com/page">\n```\n\nSelf-referencing canonical: even a page without duplicates should have a canonical pointing to itself. Prevents Google from choosing an arbitrary canonical if URL variations are discovered.',followup:[{q:'What is the difference between canonical and 301 redirect?',a:'301 redirect: when you visit the old URL, the browser is sent to the new URL — only one URL is accessible. Use when you permanently move a page (old URL should be dead). Canonical: both URLs remain accessible but you tell Google which to index. Use when you must keep multiple URLs live (e.g., paginated results, filtered category pages). Canonical is a hint; Google may ignore it. 301 is authoritative — Google always follows redirects.'},{q:'How do you handle canonical for paginated content?',a:'For paginated series (/blog, /blog/page/2, /blog/page/3): do NOT set all pages to canonical to page 1 — Google needs to discover the paginated pages. Each page should have a self-referencing canonical. Optionally add rel="next" and rel="prev" links (now mostly unsupported but harmless). Ensure each page has unique content in meta description and H1. For very thin paginated pages (5 items/page), consider allowing fewer items per page or rel="noindex" on deep pages.'}]},
+{id:'seo14',q:'What is a robots.txt file?',a:'robots.txt is a plain text file at yoursite.com/robots.txt that instructs web crawlers which pages they may or may not crawl.\n\n```\nUser-agent: *         # applies to all crawlers\nDisallow: /admin/     # block admin section\nDisallow: /api/       # block API endpoints\nAllow: /api/docs/     # but allow this sub-path\nDisallow: /*.pdf$     # block all PDF files\n\nUser-agent: Googlebot\nDisallow: /staging/\n\nSitemap: https://example.com/sitemap.xml\n```\n\nKey rules:\n- Disallow: / blocks the entire site (careful!)\n- Empty Disallow: (or no Disallow) means allow everything\n- robots.txt controls crawling only — NOT indexing. A page can be indexed even if disallowed (from links). Use noindex meta tag to prevent indexing.\n- Crawlers can choose to ignore it, but Googlebot respects it.',followup:[{q:'What is the difference between blocking in robots.txt vs noindex?',a:'robots.txt Disallow: blocks the crawler from visiting the page. If the page has never been crawled, it won\'t be indexed. If it was indexed before you added Disallow, the old version may stay in the index. noindex meta tag: Googlebot visits the page, reads the noindex directive, and removes it from the index. For pages you want deindexed: use noindex (not robots.txt). For server resources you don\'t want crawled (admin, internal APIs): use robots.txt.'},{q:'Can I use robots.txt to hide sensitive data?',a:'No — robots.txt is public (anyone can read yourdomain.com/robots.txt). Do not list private paths there hoping to hide them. It actually advertises those paths to attackers. For genuinely sensitive areas: use authentication, server-side access controls, and do not rely on robots.txt for security. robots.txt is only for managing crawler bandwidth and avoiding duplicate content, not security.'}]},
+{id:'seo15',q:'What is an XML sitemap?',a:'A sitemap.xml tells search engines which URLs exist on your site and their relative importance/update frequency.\n\n```xml\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://example.com/</loc>\n    <lastmod>2024-01-15</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>https://example.com/blog/post-1</loc>\n    <lastmod>2024-01-10</lastmod>\n    <priority>0.8</priority>\n  </url>\n</urlset>\n```\n\nSubmit to Google Search Console: Sitemaps section. Reference in robots.txt:\n```\nSitemap: https://example.com/sitemap.xml\n```\n\nNote: changefreq and priority are hints, not commands. Google determines crawl priority based on many signals.',followup:[{q:'What is a sitemap index file?',a:'A sitemap index file is used when your site has more than 50,000 URLs or the sitemap would exceed 50MB. It references multiple individual sitemap files: <sitemapindex><sitemap><loc>https://example.com/sitemap-posts.xml</loc></sitemap><sitemap><loc>https://example.com/sitemap-pages.xml</loc></sitemap></sitemapindex>. Submit the sitemap index URL in Search Console. Next.js and WordPress generate these automatically for large sites.'},{q:'Do you need a sitemap for a small site?',a:'Not strictly required, but recommended. For a small site (< 20 pages) that is well-linked, Googlebot can discover all pages by crawling. The sitemap is especially valuable for: new sites with few backlinks (crawl discovery), large sites, pages with no internal links, media-rich sites (image/video sitemaps). Always generate one — it costs nothing and can only help.'}]},
+{id:'seo16',q:'What is heading tag hierarchy (H1-H6) and why does it matter?',a:'Heading tags create semantic structure that both search engines and screen readers use to understand content.\n\nBest practices:\n- One H1 per page: clearly states the page\'s primary topic, includes the main keyword\n- H2s: main sections of the page\n- H3-H6: sub-sections, further detail\n- Hierarchy must not skip levels (don\'t jump from H2 to H4)\n\n```html\n<!-- Good structure -->\n<h1>JavaScript Array Methods Guide</h1>\n  <h2>Transformation Methods</h2>\n    <h3>Array.map()</h3>\n    <h3>Array.filter()</h3>\n  <h2>Iteration Methods</h2>\n    <h3>Array.forEach()</h3>\n```\n\nSEO impact: H1 is a strong on-page signal. Keywords in headings carry more weight than in body text. Screen readers also use headings for navigation.',followup:[{q:'Can I have multiple H1 tags?',a:'Google has stated multiple H1s are fine technically. However, best practice is one H1 per page — the page title that clearly defines the topic. Multiple H1s cause confusion: which is the main topic? Screen readers and accessibility tools expect one H1. Some CMS automatically generate H1 from the page title; ensure the page has exactly one H1 and your article title is H2 if the page title is H1.'},{q:'Does keyword placement within headings affect ranking?',a:'Yes. Keywords in headings, especially H1 and H2, signal relevance to search engines. The closer to the start of the heading, the stronger the signal. Use natural language — avoid keyword stuffing. Example: "JavaScript Performance Optimization: 10 Techniques" is better than "Performance Optimization Performance Tips JavaScript Performance." Google uses semantic understanding and doesn\'t need exact keyword matches; synonyms and related terms also count.'}]},
+{id:'seo17',q:'What are Open Graph tags and why are they important?',a:'Open Graph (OG) tags control how your pages appear when shared on social media (Facebook, Twitter/X, LinkedIn, Slack).\n\n```html\n<!-- Open Graph (Facebook, LinkedIn, Slack) -->\n<meta property="og:title" content="Page Title for Social Sharing">\n<meta property="og:description" content="Description shown in social preview card.">\n<meta property="og:image" content="https://example.com/og-image.png">\n<meta property="og:url" content="https://example.com/the-page">\n<meta property="og:type" content="website"><!-- or article -->\n<meta property="og:site_name" content="Your Site Name">\n\n<!-- Twitter Card -->\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="Page Title">\n<meta name="twitter:description" content="Description">\n<meta name="twitter:image" content="https://example.com/og-image.png">\n```\n\nOG image: 1200×630px recommended (1.91:1 ratio). Twitter accepts 1200×600.',followup:[{q:'Do Open Graph tags affect Google rankings?',a:'Not directly — Google does not use OG tags as ranking signals. However, they affect sharing engagement: a page shared with a rich preview card gets more clicks on social media, which can drive traffic (indirect SEO benefit). OG tags also affect brand perception. Use them consistently. Next.js has a built-in Metadata API for OG tags: export const metadata = { openGraph: { title, description, images } }.'},{q:'How do you debug Open Graph tags?',a:'Use the platform\'s debugging tools: Facebook Sharing Debugger (developers.facebook.com/tools/debug), LinkedIn Post Inspector, Twitter Card Validator (cards-dev.twitter.com/validator). These show exactly how your page will appear and can force a re-scrape if the preview is stale (OG tags were cached from a previous version). Also check with curl -I -L url to see the tags in the raw HTML.'}]},
+{id:'seo18',q:'What is alt text for images?',a:'Alt text (alternative text) is an HTML attribute on images that:\n1. Describes the image to screen readers (accessibility)\n2. Displays if the image fails to load\n3. Helps search engines understand image content (Google Images indexing)\n\n```html\n<!-- Bad -->\n<img src="photo.jpg" alt="">\n<img src="photo.jpg" alt="image">\n<img src="photo.jpg" alt="photo of company product SKU-123 keyword keyword keyword">\n\n<!-- Good -->\n<img src="blue-hiking-boots.jpg" alt="Blue waterproof hiking boots with ankle support">\n\n<!-- Decorative images: empty alt (screen reader skips it) -->\n<img src="decorative-wave.svg" alt="">\n```\n\nSEO impact: images with descriptive alt text appear in Google Images searches. Include natural keywords where relevant. Avoid keyword stuffing in alt text.',followup:[{q:'What is image lazy loading and how does it affect SEO?',a:'Lazy loading delays loading off-screen images until the user scrolls near them (loading="lazy"). This improves LCP and page load speed — both Core Web Vitals affecting SEO. <img src="photo.jpg" loading="lazy" alt="...">. Do NOT lazy-load hero/above-the-fold images — they should load immediately (use loading="eager" or omit the attribute). Lazy loading is especially important for long-form content pages with many images.'},{q:'What are WebP and AVIF image formats?',a:'WebP: ~25-34% smaller than JPEG/PNG at equivalent quality. Supported by all modern browsers. AVIF: ~50% smaller than JPEG, even better than WebP. Newer format, now widely supported (Chrome 85+, Safari 16+). Use: <picture><source srcset="image.avif" type="image/avif"><source srcset="image.webp" type="image/webp"><img src="image.jpg" alt="..."></picture>. Next.js automatically converts to WebP/AVIF with its Image component. Smaller images → faster LCP → better SEO rankings.'}]}
+],
+2:[
+{id:'seo21',imp:true,q:'What are Core Web Vitals and how do they affect SEO?',a:'Core Web Vitals are Google\'s user experience metrics that directly affect search rankings (since 2021 Page Experience update).\n\n**LCP (Largest Contentful Paint)** — loading performance:\n- Measures: time to render the largest visible element (hero image, H1)\n- Good: < 2.5s | Needs improvement: 2.5-4s | Poor: > 4s\n- Fix: optimize hero image (preload, correct size, WebP), fast server response, CDN\n\n**INP (Interaction to Next Paint)** — interactivity (replaced FID in March 2024):\n- Measures: response latency for all interactions (click, tap, keyboard)\n- Good: < 200ms | Needs improvement: 200-500ms | Poor: > 500ms\n- Fix: reduce main thread blocking, avoid heavy JS on user events\n\n**CLS (Cumulative Layout Shift)** — visual stability:\n- Measures: unexpected layout shifts\n- Good: < 0.1 | Needs improvement: 0.1-0.25 | Poor: > 0.25\n- Fix: set width/height on images, avoid inserting content above existing content',followup:[{q:'How do you measure Core Web Vitals?',a:'Field data (real users): Google Search Console → Core Web Vitals report, Chrome User Experience Report (CrUX), PageSpeed Insights (Real-world data section). Lab data (synthetic): Lighthouse (Chrome DevTools, CLI, CI), PageSpeed Insights (lab data section), WebPageTest. Use field data as the source of truth — lab data reflects one visit, field data reflects all users. Install web-vitals npm package to report from your own analytics: import { getLCP, getINP, getCLS } from "web-vitals".'},{q:'What is the Page Experience signal?',a:'Page Experience is a Google ranking signal that combines: Core Web Vitals (LCP, INP, CLS) + HTTPS + mobile-friendliness + no intrusive interstitials (no popups covering content on mobile). Pages that pass all criteria get a "Page Experience" boost. It\'s a tiebreaker — a page with great content and poor CWV can still outrank an empty fast page. But at equal content quality, the faster page wins.'}]},
+{id:'seo22',imp:true,q:'What is structured data (Schema.org / JSON-LD)?',a:'Structured data is machine-readable markup that tells Google exactly what your page is about and can unlock rich results in SERPs (star ratings, FAQs, breadcrumbs, product prices, recipe cards).\n\nImplementation (JSON-LD, recommended by Google):\n```html\n<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "Noise-Cancelling Headphones",\n  "description": "Premium over-ear wireless headphones.",\n  "brand": { "@type": "Brand", "name": "SoundMax" },\n  "aggregateRating": {\n    "@type": "AggregateRating",\n    "ratingValue": "4.8",\n    "reviewCount": "234"\n  },\n  "offers": {\n    "@type": "Offer",\n    "price": "299.00",\n    "priceCurrency": "USD",\n    "availability": "https://schema.org/InStock"\n  }\n}\n</script>\n```\n\nCommon types: Article, Product, FAQPage, BreadcrumbList, Event, Person, Organization, Recipe.',followup:[{q:'What is JSON-LD vs Microdata vs RDFa?',a:'Three ways to add structured data. JSON-LD (JavaScript Object Notation for Linked Data): separate <script> block in <head>. Recommended by Google — easy to maintain, doesn\'t mix with HTML. Microdata: HTML attributes (itemscope, itemtype, itemprop) inline with content. Harder to maintain. RDFa: attribute-based, like Microdata. Both Microdata and RDFa tie structured data to specific HTML elements. JSON-LD is the modern standard — use it.'},{q:'Does structured data guarantee rich results?',a:'No. Structured data makes you eligible for rich results, not guaranteed. Google decides whether to show rich results based on: data quality (accurate, matches visible content), site trustworthiness, search query context. Test eligibility with Google\'s Rich Results Test (search.google.com/test/rich-results). Monitor in Search Console → Enhancements → check for errors (invalid structured data prevents rich results).'}]},
+{id:'seo23',imp:true,q:'What is SSR vs SSG for SEO?',a:'Rendering strategy significantly impacts SEO because Google must crawl and index your content.\n\n**SSR (Server-Side Rendering)**: HTML is generated per-request on the server.\n- Pro: fully rendered HTML for every request — Googlebot indexes immediately\n- Pro: always fresh content\n- Con: slower TTFB vs static\n- Good for: personalized pages, real-time data, auth-gated pages\n\n**SSG (Static Site Generation)**: HTML pre-built at build time.\n- Pro: fastest possible delivery (served from CDN edge)\n- Pro: Googlebot gets instant HTML\n- Con: content can be stale (must rebuild to update)\n- Good for: blogs, docs, marketing pages\n\n**CSR (Client-Side Rendering)**: React app, HTML is empty shell, JS renders content.\n- Bad for SEO: Googlebot must render JS, can be slow/incomplete\n- Google does render JS but it\'s a 2-pass process — indexing is delayed',followup:[{q:'Does Google crawl JavaScript?',a:'Yes, but with caveats. Googlebot renders JavaScript, but it\'s a two-wave process: wave 1 crawls the HTML, wave 2 (days later) renders JS. During wave 1, JS-rendered content is invisible. This delays indexing and can cause ranking issues. For important content (product descriptions, articles), ensure it\'s in the initial HTML. Use SSR or SSG for content that needs to be indexed promptly.'},{q:'What is ISR (Incremental Static Regeneration)?',a:'ISR is a Next.js feature combining SSG speed with fresh content. Pages are statically generated but can revalidate after a time period: export async function getStaticProps() { return { props: { data }, revalidate: 60 } } — this page regenerates every 60 seconds in the background. First request after the interval serves stale content and triggers regeneration; next request gets fresh content. Good SEO (fully rendered HTML) + good performance (CDN cached).'}]},
+{id:'seo24',q:'What is keyword research and how do you approach it?',a:'Keyword research identifies terms your target audience searches for so you can create content that matches their intent.\n\nProcess:\n1. Seed keywords: start with broad topics related to your business\n2. Keyword expansion: use tools to find related terms\n3. Analyze: search volume, keyword difficulty (KD), search intent\n4. Prioritize: balance volume vs competition (low KD + decent volume = opportunity)\n\nSearch intent types:\n- Informational: "how to center a div" → blog post, tutorial\n- Navigational: "React docs" → they want the React website\n- Commercial: "best JavaScript frameworks 2024" → comparison content\n- Transactional: "buy React course" → landing page, pricing\n\nFree tools: Google Keyword Planner, Google Search Console (discover what you already rank for), AnswerThePublic.\nPaid tools: Ahrefs, Semrush, Moz.',followup:[{q:'What is long-tail vs short-tail keywords?',a:'Short-tail: 1-2 words, high volume, high competition ("javascript"). Nearly impossible to rank for as a new site. Long-tail: 3+ words, lower volume, lower competition, higher conversion intent ("javascript array methods for beginners"). New sites should target long-tail keywords first — easier to rank, more specific traffic. As domain authority grows, tackle more competitive terms.'},{q:'What is search intent and why does it matter?',a:'Search intent is the goal behind a search query. If your content doesn\'t match the intent, it won\'t rank — even with perfect keywords. Example: "how to make sourdough bread" is informational intent — a product page selling sourdough starter won\'t rank for it. Create the right content type for the intent: informational → blog/tutorial, commercial → comparison → product page. Mismatch between content and intent is a common reason pages don\'t rank despite having the keywords.'}]},
+{id:'seo25',q:'What is link building and why do backlinks matter?',a:'Backlinks (links from other sites to yours) are one of the most powerful SEO ranking factors. They act as "votes of confidence" — the more authoritative the linking site, the stronger the signal.\n\nQuality matters more than quantity:\n- 1 link from NYTimes > 100 links from low-quality blogs\n- Relevance matters: a tech blog linking to your tech article is more valuable than a cooking site\n\nLink building strategies:\n- Create link-worthy content (original research, tools, comprehensive guides)\n- Guest posting on relevant sites\n- Digital PR (newsworthy content that earns press coverage)\n- Broken link building (find broken links on other sites, offer your content as replacement)\n- Reclaiming unlinked mentions\n\nBlack hat (avoid — leads to Google penalties):\n- Buying links\n- Private Blog Networks (PBNs)\n- Link schemes',followup:[{q:'What is Domain Authority (DA)?',a:'Domain Authority (DA) is a Moz metric (0-100) predicting a site\'s likelihood of ranking well, based primarily on its backlink profile. Similar metrics: Ahrefs Domain Rating (DR), Semrush Authority Score. These are third-party metrics — Google does not use DA/DR as a ranking signal. However, they correlate with ranking ability because backlinks are a real Google signal. Use DA/DR for competitive analysis and link prospecting, not as a direct ranking metric.'},{q:'What is a toxic backlink and how do you handle it?',a:'A toxic backlink comes from a spammy, low-quality, or penalized site. In bulk, they can harm your rankings (Penguin algorithm penalty). Check your backlink profile in Search Console, Ahrefs, or Semrush. For harmful links: first try to contact the site owner to remove them. If unsuccessful, use Google\'s Disavow Tool to tell Google to ignore specific links. The disavow tool is a last resort — overuse can hurt you. Modern Penguin (since 2016) is gentler and largely ignores bad links rather than penalizing for them.'}]},
+{id:'seo26',q:'What is technical SEO and what does a technical audit cover?',a:'Technical SEO ensures search engines can crawl, index, and render your site correctly.\n\nTechnical audit checklist:\n\n✅ Crawlability:\n- robots.txt not blocking important pages\n- XML sitemap present and submitted\n- No noindex on pages that should rank\n\n✅ Indexability:\n- Canonical tags correct (no duplicate content)\n- 301 redirects (not 302) for moved pages\n- No redirect chains (A→B→C → fix to A→C)\n\n✅ Performance:\n- Core Web Vitals passing (Search Console)\n- TTFB < 200ms\n- Compressed assets, images optimized\n\n✅ Mobile:\n- Mobile-friendly (Google Search Console → Mobile Usability)\n- Viewport meta tag present\n- Touch targets ≥ 48x48px\n\n✅ Security:\n- HTTPS everywhere\n- No mixed content (HTTP assets on HTTPS page)',followup:[{q:'What is crawl budget and why does it matter?',a:'Crawl budget is the number of pages Googlebot crawls on your site within a given timeframe. For large sites (100k+ pages), not all pages get crawled regularly. Optimize crawl budget by: blocking low-value URLs in robots.txt (pagination, filters, session IDs), fixing redirect chains, removing duplicate content, improving server response time. For small to medium sites (< 10k pages), crawl budget is rarely a concern — Googlebot will crawl everything.'},{q:'What is a redirect chain and how do you fix it?',a:'A redirect chain is a sequence of redirects: URL A → URL B → URL C → final destination. Each hop loses some link equity and slows page load. Fix: update all references to URL A to point directly to the final destination. Check with Screaming Frog or ahrefs Site Audit. In web apps: when deploying a new URL structure, ensure all old → new redirects are direct (no intermediate hops). Common cause: CMS URL changes where old redirects are never updated.'}]},
+{id:'seo27',q:'What is E-E-A-T and why does it matter?',a:'E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness — the factors Google uses to evaluate content quality. Used by human Search Quality Raters and influences algorithm training.\n\n**Experience**: firsthand experience with the topic (review written by someone who used the product)\n**Expertise**: demonstrated knowledge in the field (medical article by a licensed physician)\n**Authoritativeness**: recognition as an authority (cited by other experts, strong backlink profile)\n**Trustworthiness**: the most important factor — accurate info, transparent authorship, secure site, good reputation\n\nHow to improve E-E-A-T:\n- Display author bios with credentials and links to their profiles\n- Cite authoritative sources\n- Keep content updated with accurate dates\n- Get reviews on third-party sites\n- Secure Contact/About/Privacy pages\n- Respond to negative reviews professionally',followup:[{q:'What is YMYL content and why does Google apply higher standards to it?',a:'YMYL (Your Money or Your Life) content can directly impact people\'s health, finances, safety, or happiness: medical advice, financial guidance, legal content, news. Google applies higher E-E-A-T scrutiny to YMYL pages because incorrect information is especially harmful. If you operate in YMYL topics: use certified expert authors, cite medical/financial/legal sources, show credentials prominently, keep content up to date. These sites face stricter quality review during algorithm updates (Medic Update, etc.).'},{q:'Does Google really use human raters?',a:'Yes. Google employs tens of thousands of Search Quality Raters worldwide who evaluate search results using the Quality Rater Guidelines (publicly available). They don\'t directly change rankings — they provide training data to improve ML ranking algorithms. Their evaluations measure how well the algorithm aligns with quality signals. E-E-A-T is a core part of their rubric, so Google\'s algorithm effectively encodes these quality signals into ranking.'}]},
+{id:'seo28',q:'What is mobile-first indexing?',a:'Since 2019 (and mandatory for all new sites since 2021), Google uses the mobile version of your site for indexing and ranking. If your mobile version is worse than your desktop version, your rankings suffer.\n\nRequirements for mobile-first indexing:\n- Responsive design: same HTML served to all devices, CSS adapts layout\n- Same content on mobile and desktop (don\'t hide content on mobile)\n- Structured data must be on the mobile version\n- Meta tags identical on mobile\n- Images properly sized for mobile (use srcset)\n\nTest mobile-friendliness:\n- Google Search Console → Mobile Usability\n- Google Rich Results Test\n- Chrome DevTools → Toggle device toolbar\n\nMobile UX ranking factors:\n- Text readable without zooming\n- Touch targets ≥ 48×48px\n- No horizontal scrolling',followup:[{q:'What is responsive design vs adaptive design vs dynamic serving?',a:'Responsive: one HTML, CSS adapts via media queries (recommended by Google). Adaptive: different HTML templates served per device type (server detects device). Dynamic serving: same URL, server sends different HTML based on User-Agent. Google recommends responsive design — it\'s simplest and avoids content discrepancy issues. Dynamic serving is acceptable but requires correct Vary: User-Agent HTTP header.'},{q:'What is AMP (Accelerated Mobile Pages) and is it still relevant?',a:'AMP was Google\'s framework for ultra-fast mobile pages (stripped-down HTML, served from Google\'s cache). Google removed the AMP ranking boost in 2021 — it\'s no longer required for Top Stories. AMP is still used by some publishers for speed, but adoption has declined significantly. Modern alternatives (Core Web Vitals optimization + SSG/SSR) can achieve similar speed without AMP\'s restrictions. For new projects, focus on Core Web Vitals rather than AMP.'}]}
+],
+3:[
+{id:'seo31',imp:true,q:'How do you implement SEO in a Next.js application?',a:'Next.js has built-in SEO tooling through its Metadata API (App Router) and Head component (Pages Router).\n\nApp Router (Next.js 13+):\n```typescript\n// app/blog/[slug]/page.tsx\nimport type { Metadata } from "next";\n\nexport async function generateMetadata(\n  { params }: { params: { slug: string } }\n): Promise<Metadata> {\n  const post = await getPost(params.slug);\n  return {\n    title: `${post.title} | My Blog`,\n    description: post.excerpt,\n    openGraph: {\n      title: post.title,\n      description: post.excerpt,\n      images: [{ url: post.ogImage, width: 1200, height: 630 }],\n      type: "article",\n      publishedTime: post.publishedAt\n    },\n    alternates: {\n      canonical: `https://example.com/blog/${params.slug}`\n    }\n  };\n}\n```\n\nSitemap (app/sitemap.ts):\n```typescript\nexport default async function sitemap() {\n  const posts = await getAllPosts();\n  return posts.map(post => ({\n    url: `https://example.com/blog/${post.slug}`,\n    lastModified: post.updatedAt,\n    changeFrequency: "weekly" as const,\n    priority: 0.8\n  }));\n}\n```',followup:[{q:'How do you handle dynamic og:image in Next.js?',a:'Next.js supports dynamic OG images via the ImageResponse API (app/opengraph-image.tsx). You render a React component and it generates a PNG on-demand: import { ImageResponse } from "next/og"; export default function Image({ params }) { return new ImageResponse(<div style={{ background: "#f43f5e", fontSize: 72 }}>{params.title}</div>, { width: 1200, height: 630 }); }. The image is cached and served at /opengraph-image.png. No external service needed.'},{q:'What is the robots.ts file in Next.js App Router?',a:'Create app/robots.ts to generate a dynamic robots.txt: import { MetadataRoute } from "next"; export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] }, sitemap: "https://example.com/sitemap.xml" }; }. Next.js serves this at /robots.txt automatically. This keeps your robots.txt in version control and allows dynamic rules based on environment (block everything in staging).'}]},
+{id:'seo32',q:'What is hreflang and how do you implement it?',a:'hreflang tells Google which version of a page to show for which language/region, preventing duplicate content penalties for multi-language sites.\n\n```html\n<!-- In <head> of every language variant -->\n<link rel="alternate" hreflang="en" href="https://example.com/en/product">\n<link rel="alternate" hreflang="en-us" href="https://example.com/en-us/product">\n<link rel="alternate" hreflang="fr" href="https://example.com/fr/product">\n<link rel="alternate" hreflang="de" href="https://example.com/de/product">\n<!-- x-default: shown when no other hreflang matches -->\n<link rel="alternate" hreflang="x-default" href="https://example.com/product">\n```\n\nRules:\n- Each page must reference ALL language variants (including itself)\n- Must be bidirectional: if en links to fr, fr must link back to en\n- Use correct locale codes: "en-gb" not "en-uk"\n- Can also be in XML sitemap or HTTP headers',followup:[{q:'What is the x-default hreflang?',a:'x-default specifies the fallback page shown when the user\'s locale doesn\'t match any specific hreflang variant. Typically points to the homepage, a language selector page, or the English version. Example: a user in Japan visiting a site with only English and French — Google shows the x-default page. Without x-default, Google picks a language variant unpredictably.'},{q:'Can hreflang be implemented in the XML sitemap?',a:'Yes — the sitemap approach is useful when you can\'t modify page <head> tags (third-party CMS): <url><loc>https://example.com/en/page</loc><xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/page"/><xhtml:link rel="alternate" hreflang="fr" href="https://example.com/fr/page"/></url>. All language variants must still be listed in the same sitemap file. The <head> approach and sitemap approach can coexist but should not contradict each other.'}]},
+{id:'seo33',q:'What is a technical SEO audit workflow?',a:'Systematic SEO audit with tools:\n\n**Phase 1: Crawl the site**\nScreaming Frog (free up to 500 URLs) or Sitebulb:\n- Find broken links (404s), redirect chains, missing meta tags, duplicate titles\n\n**Phase 2: Check Search Console**\n- Coverage report: blocked URLs, noindex, 404s\n- Core Web Vitals: LCP/INP/CLS by page group\n- Performance: queries losing clicks/impressions\n\n**Phase 3: Check page speed**\nPageSpeed Insights on key pages:\n- Identify specific CWV issues\n- Fix render-blocking resources, image sizes\n\n**Phase 4: Backlink audit**\nAhrefs/Semrush:\n- Domain Rating, linking domains, toxic backlinks\n\n**Phase 5: Content audit**\n- Identify pages with thin content (< 300 words, low traffic)\n- Consolidate or improve them\n\n**Phase 6: Fix prioritization**\nHigh impact × low effort first: title tags, canonical, redirects.',followup:[{q:'What is Screaming Frog and what does it check?',a:'Screaming Frog SEO Spider is a desktop crawler that mimics Googlebot. It crawls your site and reports: broken internal/external links (404, 500), missing/duplicate/long/short meta titles and descriptions, missing alt text, redirect chains, canonical tags, noindex/nofollow pages, page depth (clicks from homepage), response times, hreflang errors. The free version crawls 500 URLs. Essential first tool for any technical audit.'},{q:'What is Google Search Console and what insights does it provide?',a:'Google Search Console (GSC) is a free Google tool for monitoring your site\'s search performance: search queries and impressions, clicks and average position, page indexing status, Core Web Vitals by URL group, mobile usability issues, structured data errors, manual actions (penalties), security issues, sitemap status. The URL Inspection tool shows how Googlebot sees any specific URL. Submit sitemaps here. GSC is the primary source of truth for SEO data.'}]},
+{id:'seo34',q:'How do you handle SEO for a Single Page Application (SPA)?',a:'SPAs have inherent SEO challenges because HTML is minimal — content is rendered by JavaScript.\n\nStrategies (best to worst for SEO):\n\n1. SSR the SPA (Next.js, Nuxt, Remix): server renders HTML. Best SEO, good UX.\n\n2. Static pre-rendering: generate HTML at build time for known routes.\n\n3. Dynamic rendering: serve pre-rendered HTML to crawlers, JS to users.\n```\n// Middleware: detect Googlebot, serve pre-rendered version\nif (req.headers['user-agent'].includes('Googlebot')) {\n  return fetch(`https://rendertron.example.com/render/${req.url}`);\n}\n```\nUsing Rendertron, Puppeteer, or a commercial service like Prerender.io.\n\n4. Pure client-side React (worst): Google can crawl it but indexing is delayed 2+ weeks. Acceptable for authenticated apps (login-required) since Google won\'t crawl them anyway.',followup:[{q:'What is dynamic rendering and is it risky?',a:'Dynamic rendering serves fully-rendered HTML to crawlers and JavaScript SPA to users. Google officially supports it as an interim solution. Risk: if crawler detection is imperfect, it could look like cloaking (serving different content to Google vs users — a black-hat penalty). Mitigate: use the same content in both versions, just different rendering. Dynamic rendering adds infra complexity; migration to SSR/SSG is preferable long-term.'},{q:'What is the History API and how does it affect SPA routing for SEO?',a:'SPAs use the History API (pushState) or hash routing (#/page) for navigation. Hash routing (#) is bad for SEO — Googlebot ignores the fragment, so /app#/about and /app are the same URL. Always use History API (clean URLs: /about). Each unique URL with meaningful content should have a canonical, title, and meta description. React Router and Vue Router use the History API by default; ensure your server handles all routes (wildcard redirect to index.html).'}]},
+{id:'seo35',q:'What is local SEO?',a:'Local SEO optimizes a business\'s online presence for local searches ("pizza near me", "dentist in Chicago").\n\nKey elements:\n\n1. Google Business Profile (GBP):\n- Claim and optimize your listing\n- Complete all fields: hours, photos, services\n- Respond to reviews\n- Post regular updates\n\n2. NAP Consistency (Name, Address, Phone):\n- Must be identical across all online directories\n- Include structured data: LocalBusiness schema\n\n3. Local citations: list in Yelp, TripAdvisor, industry directories\n\n4. Location pages: for multi-location businesses, a unique page per location with unique content\n\n5. Reviews: Google reviews are a ranking signal for local pack\n\n```html\n<script type="application/ld+json">\n{\n  "@type": "LocalBusiness",\n  "name": "Joe\'s Pizza",\n  "address": {\n    "@type": "PostalAddress",\n    "streetAddress": "123 Main St",\n    "addressLocality": "Chicago",\n    "addressRegion": "IL",\n    "postalCode": "60601"\n  },\n  "telephone": "+1-555-0100"\n}\n</script>\n```',followup:[{q:'What is the local pack?',a:'The local pack (also called the Map Pack or 3-Pack) is the block of 3 local businesses with a map shown at the top of local search results. Appearing in the local pack drives significant foot traffic and calls. Ranking factors: GBP completeness, review quantity and rating, proximity to searcher, website SEO, citation consistency. The local pack is separate from organic results — a business can appear in both.'},{q:'What is the Google Business Profile Q&A feature?',a:'GBP allows anyone to ask questions about your business publicly. You should monitor and answer these questions promptly. Unanswered questions can be answered by other users (inaccurately). Proactively seed common Q&As: add your own questions and answer them. This content can appear in Knowledge Panels and influences how potential customers perceive you.'}]},
+{id:'seo36',q:'What is content strategy for SEO?',a:'Content strategy aligns content creation with SEO goals to systematically build organic traffic.\n\n**Topic clusters** (pillar + cluster model):\n- Pillar page: comprehensive guide on a broad topic ("React.js Guide")\n- Cluster pages: in-depth articles on subtopics ("React Hooks Tutorial", "React State Management")\n- Internal links: cluster pages link back to the pillar, pillar links to clusters\n- Signals topical authority to Google\n\n**Content calendar**:\n- Target keywords with intent alignment\n- Mix: beginner (high volume), intermediate, expert (low volume, high intent)\n\n**Content freshness**:\n- Update old content annually (especially dates, stats)\n- Use `<meta name="dateModified">` and schema dateModified\n\n**Content depth**:\n- Satisfy search intent completely\n- Cover subtopics your competitors cover (use Ahrefs Content Gap)',followup:[{q:'What is content cannibalization?',a:'Content cannibalization is when multiple pages on your site compete for the same keyword. Google doesn\'t know which to rank, so both rank poorly. Example: "/javascript-tips" and "/best-javascript-tips" both targeting "javascript tips." Fix: merge the weaker page into the stronger one (301 redirect), or differentiate them by targeting different intents. Use Google Search Console → Performance → group by URL to find pages sharing the same query.'},{q:'What is the skyscraper technique?',a:'The skyscraper technique (coined by Brian Dean): (1) Find link-worthy content in your niche that has many backlinks, (2) Create something significantly better (more comprehensive, updated, better designed, more examples), (3) Reach out to sites that link to the original, telling them about your improved version. The logic: if they linked to the original, they may link to something better. High success rate when done correctly. Requires genuine improvement, not just copying.'}]}
+],
+4:[
+{id:'seo41',imp:true,q:'How do you use Google Search Console data to improve rankings?',a:'GSC is the most direct data source for SEO decisions.\n\n**Find quick wins (clicks × position):**\n```\nSearch Console → Performance → Queries\nFilter: position 4-20 (page 1 bottom + page 2)\n→ These get low CTR. Improving content = big traffic lift.\n```\n\n**Diagnose CTR issues:**\n```\nHigh impressions + low CTR → fix title/description\nCompare your CTR to benchmark: position 1 ≈ 28%, position 5 ≈ 7%\n```\n\n**Coverage report triage:**\n- "Excluded" > "Crawled - currently not indexed": quality issue\n- "Excluded" > "Duplicate without user-selected canonical": canonical problem\n- "Error" > "Redirect error": broken redirects\n\n**Core Web Vitals report:**\n- Shows which URL groups fail LCP/INP/CLS\n- Group by template type (product page, blog post)\n\n**URL Inspection tool:**\n- See last crawl date, indexing status\n- Request re-indexing after fixes',followup:[{q:'What is "Crawled - currently not indexed" and how do you fix it?',a:'"Crawled - currently not indexed" means Googlebot visited the page but chose not to index it, usually because: (1) thin content (low word count, duplicate of other pages), (2) content quality too low, (3) page blocked by noindex somewhere, (4) canonical pointing elsewhere. Fix: improve content depth and uniqueness, check for accidental noindex, verify canonical, ensure the page has original value. Also check: is the page linked internally? Pages with no internal links are low-value signals to Google.'},{q:'How do you track SEO performance over time?',a:'Build an SEO dashboard combining: Google Search Console API (clicks, impressions, position per URL), Google Analytics 4 (organic traffic, conversions from organic), Ahrefs/Semrush (keyword rankings over time, backlink growth, Domain Rating trend). Key KPIs: organic clicks (month-over-month), keyword rankings distribution (top 3, 4-10, 11-20), indexed page count, backlinks growth, Core Web Vitals pass rate. Report weekly/monthly. Correlate algorithm update dates with traffic changes.'}]},
+{id:'seo42',q:'What are Google algorithm updates and how do you recover from a penalty?',a:'Google releases major and minor algorithm updates regularly. Major named updates:\n\n**Core Updates** (every few months): broad quality reassessments. Sites with weak E-E-A-T lose rankings. Recovery: genuinely improve content quality, E-E-A-T signals, user experience.\n\n**Helpful Content System**: rewards content made for people, not search engines. Signals: author expertise, original research, complete answers, good UX.\n\n**Spam Policies** (Penguin ancestor): penalizes link spam, cloaking, hidden text, keyword stuffing.\n\n**HCU (Helpful Content Update)** 2022-2023: demoted "search-engine first" content that lacked depth or personal experience.\n\nRecovery steps:\n1. Check GSC for Manual Action (direct penalty) — if yes, fix the issue, file reconsideration request\n2. If algorithmic: correlate traffic drop date with known update dates\n3. Identify affected pages\n4. Improve content quality, E-E-A-T, UX\n5. Recovery can take weeks to months (happens at next algorithm refresh)',followup:[{q:'What is a manual action vs algorithmic penalty?',a:'Manual action: a Google reviewer found a policy violation and manually demoted/removed your site. Visible in GSC → Manual actions. Must submit a reconsideration request after fixing the issue. Examples: spammy links, thin content, cloaking, hacked site. Algorithmic: the algorithm changed and your site was affected — no human involved. No reconsideration request available. Recovery comes at the next algorithm refresh after you improve your site. Most penalties are algorithmic.'},{q:'What are the most common reasons for a traffic drop?',a:'Check in order: (1) Google algorithm update (check algoroo.com/google-grump for update dates), (2) Technical issue (accidentally noindexed, robots.txt blocking, SSL error), (3) Site migration issue (changed URLs without redirects), (4) Competitor improvement, (5) Seasonality (compare YoY not MoM for seasonal businesses), (6) SERP layout change (featured snippet took your click). GSC search type filter and URL Inspection tool are your first tools.'}]},
+{id:'seo43',q:'What is the difference between featured snippets, Knowledge Panels, and People Also Ask?',a:'SERP features beyond blue links:\n\n**Featured Snippet (Position 0):**\nBox at top of results showing the answer directly. Types: paragraph (definition/explanation), list (steps/ranked items), table.\nOptimize: answer the exact question in 40-60 words, use H2/H3 for the question, follow with the direct answer. Use FAQ schema.\n\n**Knowledge Panel:**\nShows on the right side for entities (companies, people, places). Powered by Google\'s Knowledge Graph and structured data. Control via Schema.org Organization/Person markup.\n\n**People Also Ask (PAA):**\nExpandable questions related to the search. Each PAA answer links to a page. Optimize: add FAQ sections that answer PAA questions, use FAQPage schema.\n\n**Rich Snippets:**\nEnhanced results (star ratings, prices, dates). Require structured data (Product, Review, Event schemas).',followup:[{q:'Does winning a featured snippet always increase clicks?',a:'Not always. Studies show featured snippets sometimes reduce clicks (the user gets the answer without clicking — "zero-click search"). For informational queries with simple answers, featured snippets may increase impressions but reduce CTR. However, they increase brand visibility and trust. For complex topics, featured snippet position increases clicks by satisfying curiosity and prompting deeper reading. Test: measure CTR before/after gaining a featured snippet.'},{q:'How do you lose a featured snippet?',a:'Featured snippets can be lost to competitors with better-formatted answers, Google algorithm changes, your content changes (accidentally removing the targeted answer), or the query no longer showing a snippet format. Monitor featured snippets in GSC (queries where your position is "0") and with Ahrefs/Semrush. Refresh the content regularly. If you lost a snippet: check if a competitor now has it and analyze their format; often, reformatting your answer (adding a definition paragraph or ordered list) recovers it.'}]},
+{id:'seo44',q:'How do you implement a programmatic SEO strategy?',a:'Programmatic SEO generates thousands of pages targeting long-tail keywords at scale, using templates + data.\n\nExamples:\n- Zapier: "[App] integrations" × thousands of apps\n- Nomad List: "Best places to live for digital nomads in [City]"\n- Wise: "[Currency] to [Currency] exchange rate"\n\nImplementation with Next.js:\n```typescript\n// Generate static paths for every city × category combination\nexport async function generateStaticParams() {\n  const cities = await getCities(); // 500 cities\n  return cities.map(city => ({ slug: city.slug }));\n}\n\n// Each page gets unique title, description, H1, structured data\nexport async function generateMetadata({ params }) {\n  const city = await getCity(params.slug);\n  return {\n    title: `Best Coffee Shops in ${city.name} (${new Date().getFullYear()})`,\n    description: `Find the top-rated coffee shops in ${city.name}. Reviews, hours, and directions.`\n  };\n}\n```\n\nRisks: thin content at scale = Google quality penalty. Ensure each page has unique, valuable data.',followup:[{q:'What is the risk of programmatic SEO?',a:'Google\'s Helpful Content Update (2023) specifically targeted mass-generated pages with little original value. If the generated pages are just templates with minimal unique data, Google may: (1) choose not to index most of them, (2) apply a site-wide quality demotion. Mitigation: each page must have genuinely unique and useful data (reviews, pricing, local data), not just "<keyword> in <location>" text. The best programmatic SEO combines templates with rich unique data per entity.'},{q:'What is SEO A/B testing?',a:'SEO A/B testing measures the impact of on-page changes on rankings and traffic. Unlike CRO A/B testing (split traffic), SEO testing splits pages by time or by similar page groups. Tools: SearchPilot, Distilled ODN (now Reddico), or manual analysis. Example: change title tags on 50% of similar pages, observe traffic change after 2-3 Google crawl cycles. Challenges: Google updates and seasonality as confounds; use control groups to isolate the effect of your change.'}]},
+{id:'seo45',q:'How do you prevent and fix crawl errors and indexation issues?',a:'Systematic approach:\n\n**Prevent during development:**\n```javascript\n// Block staging/dev environments\n// In robots.txt (deployed to staging):\n// User-agent: *\n// Disallow: /\n\n// Or in Next.js for staging:\nexport const metadata = {\n  robots: process.env.VERCEL_ENV !== \'production\' \n    ? \'noindex,nofollow\' \n    : \'index,follow\'\n};\n```\n\n**Common issues and fixes:**\n- 404s: set up 301 redirects for deleted pages or return appropriate content\n- Soft 404s: pages returning 200 with "not found" content — return 404 HTTP status\n- Redirect loops: A→B→A — fix destination to end the chain\n- noindex on important pages: audit your templates for accidental noindex\n- Blocked CSS/JS: allow Googlebot to access resources it needs to render the page\n\n**Monitor:**\nSearch Console → Coverage → check weekly\nSet up GSC email alerts for coverage issues.',followup:[{q:'What is a soft 404?',a:'A soft 404 is a page that returns a 200 HTTP status code but displays "page not found" or similar error content. Example: /products/deleted-product returns 200 with "this product is no longer available." Googlebot sees a live page, wastes crawl budget, and may index a useless page. Fix: return a proper 404 (or 410 for permanently deleted) status code. 410 (Gone) is processed slightly faster by Googlebot than 404 for removal from index.'},{q:'What is the index bloat problem?',a:'Index bloat is when thousands of low-quality pages get indexed (paginated results, faceted navigation, URL parameters), diluting your site\'s overall quality score. Signals: index count >> actual quality pages, many URLs in Search Console Coverage report with "Crawled - currently not indexed." Fix: use canonical tags on filtered/parameterized URLs, noindex on thin pages, consolidate near-duplicate pages, use rel=nofollow on low-value internal links (pagination). Smaller, higher-quality index > larger low-quality index.'}]},
+{id:'seo46',q:'What is an SEO content audit and how do you conduct one?',a:'A content audit evaluates every indexed page to decide: keep, improve, consolidate, or delete.\n\n**Step 1: Export all pages**\n- Google Search Console → Pages → export\n- Or crawl with Screaming Frog\n\n**Step 2: Collect metrics per page**\n- Organic traffic (12 months), impressions, avg position (GSC)\n- Backlinks to the page (Ahrefs)\n- Last updated date\n- Word count\n\n**Step 3: Categorize each page**\n- Keep & improve: has traffic, could rank better\n- Consolidate: similar to another page (merge + 301)\n- Noindex/delete: no traffic, no links, no value\n- Quick wins: impressions but low CTR (fix title/description)\n\n**Step 4: Prioritize fixes**\nHigh impact first: pages with 100+ impressions/month but no traffic.\n\n**Rule of thumb**: if a page has had < 10 organic clicks in 12 months AND has no valuable backlinks, consider noindex or deletion.',followup:[{q:'What is the page importance when deciding what to delete?',a:'Before deleting a page: check if it has backlinks (Ahrefs) — if yes, don\'t delete, improve or redirect. Check if it\'s linked internally. Check if removing it would create orphan pages. If you decide to delete: redirect to the most relevant live page (301). If no relevant page exists, redirect to a category or the homepage as a last resort. Noindexing is safer than deleting — the page stays accessible to users but exits the index.'},{q:'How often should you audit content?',a:'Full audit: annually. Quarterly check: pages losing traffic (position declining in GSC). Monthly review: new content performance (pages published in last 3 months — are they getting indexed? any early rankings?). Ongoing monitoring: GSC alerts for coverage issues. The 80/20 rule applies: 20% of your pages generate 80% of organic traffic. Focus audit energy on those pages plus the 20% with the most improvement potential (high impressions, low position).'}]}
+]
+};
+const CODE={
+1:[
+{id:'seoc1_1',title:'HTML SEO meta tags template',diff:'Easy',desc:'Complete set of SEO meta tags for a web page.',code:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>Primary Keyword — Brand Name</title>
+  <meta name="description" content="Compelling page description including target keyword. Keep under 160 characters.">
+  <link rel="canonical" href="https://example.com/page-url">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph (social sharing) -->
+  <meta property="og:title" content="Page Title for Social">
+  <meta property="og:description" content="Social sharing description.">
+  <meta property="og:image" content="https://example.com/og-image.png">
+  <meta property="og:url" content="https://example.com/page-url">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Brand Name">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Page Title">
+  <meta name="twitter:description" content="Twitter description.">
+  <meta name="twitter:image" content="https://example.com/og-image.png">
+
+  <!-- Hreflang (if multi-language) -->
+  <link rel="alternate" hreflang="en" href="https://example.com/en/page">
+  <link rel="alternate" hreflang="fr" href="https://example.com/fr/page">
+  <link rel="alternate" hreflang="x-default" href="https://example.com/page">
+</head>`,complexity:'Static markup — no runtime cost'},
+{id:'seoc1_2',title:'JSON-LD structured data examples',diff:'Easy',desc:'Common Schema.org types: Article, Product, FAQPage, BreadcrumbList.',code:`<!-- Article schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Optimize Core Web Vitals",
+  "author": { "@type": "Person", "name": "Jane Smith", "url": "https://example.com/author/jane" },
+  "datePublished": "2024-01-15",
+  "dateModified": "2024-06-01",
+  "image": "https://example.com/images/cwv-guide.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Example Blog",
+    "logo": { "@type": "ImageObject", "url": "https://example.com/logo.png" }
+  }
+}
+</script>
+
+<!-- FAQPage schema (unlocks FAQ rich results) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is LCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LCP (Largest Contentful Paint) measures the render time of the largest visible element."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- BreadcrumbList schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://example.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Article Title" }
+  ]
+}
+</script>`,complexity:'Static markup — no runtime cost'},
+{id:'seoc1_3',title:'XML sitemap generation (Node.js)',diff:'Easy',desc:'Generate a sitemap.xml from a list of routes.',code:`import { SitemapStream, streamToPromise } from 'sitemap';
+import { createGzip } from 'zlib';
+
+export async function generateSitemap(routes) {
+  const smStream = new SitemapStream({ hostname: 'https://example.com' });
+  const pipeline = smStream.pipe(createGzip());
+
+  routes.forEach(route => {
+    smStream.write({
+      url: route.path,
+      changefreq: route.changefreq || 'weekly',
+      priority: route.priority || 0.7,
+      lastmod: route.lastmod || new Date().toISOString()
+    });
+  });
+
+  smStream.end();
+  return streamToPromise(pipeline);
+}
+
+// Express route
+app.get('/sitemap.xml', async (req, res) => {
+  res.header('Content-Type', 'application/xml');
+  res.header('Content-Encoding', 'gzip');
+  const routes = await fetchAllRoutes(); // from DB or static list
+  const sitemap = await generateSitemap(routes);
+  res.send(sitemap);
+});`,complexity:'O(n) where n = number of routes'}
+],
+2:[
+{id:'seoc2_1',title:'Next.js dynamic metadata (App Router)',diff:'Medium',desc:'Dynamic SEO metadata per page with generateMetadata.',code:`// app/blog/[slug]/page.tsx
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+interface Props { params: { slug: string } }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await getPostBySlug(params.slug);
+  if (!post) return { title: 'Not Found' };
+
+  const ogImageUrl = new URL('/api/og', 'https://example.com');
+  ogImageUrl.searchParams.set('title', post.title);
+
+  return {
+    title: \`\${post.title} | My Blog\`,
+    description: post.excerpt,
+    keywords: post.tags,
+    authors: [{ name: post.author.name, url: \`/authors/\${post.author.slug}\` }],
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [{ url: ogImageUrl.toString(), width: 1200, height: 630 }],
+      type: 'article',
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: [post.author.name]
+    },
+    twitter: { card: 'summary_large_image' },
+    alternates: {
+      canonical: \`https://example.com/blog/\${params.slug}\`
+    }
+  };
+}
+
+export default async function BlogPost({ params }: Props) {
+  const post = await getPostBySlug(params.slug);
+  if (!post) notFound();
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <div dangerouslySetInnerHTML={{ __html: post.content }} />
+    </article>
+  );
+}`,complexity:'O(1) — single DB query per request'},
+{id:'seoc2_2',title:'Core Web Vitals monitoring',diff:'Medium',desc:'Track LCP, INP, CLS with the web-vitals library and send to analytics.',code:`// utils/vitals.ts
+import { getLCP, getINP, getCLS, getFID, getFCP, getTTFB } from 'web-vitals';
+
+type Metric = { name: string; value: number; rating: 'good' | 'needs-improvement' | 'poor' };
+
+function sendToAnalytics({ name, value, rating }: Metric) {
+  // Send to Google Analytics 4
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', name, {
+      event_category: 'Web Vitals',
+      value: Math.round(name === 'CLS' ? value * 1000 : value),
+      event_label: rating,
+      non_interaction: true
+    });
+  }
+  // Or send to your own backend
+  fetch('/api/vitals', {
+    method: 'POST',
+    body: JSON.stringify({ name, value, rating, url: window.location.pathname }),
+    keepalive: true  // survives page unload
+  });
+}
+
+export function reportWebVitals() {
+  getLCP(sendToAnalytics);
+  getINP(sendToAnalytics);
+  getCLS(sendToAnalytics);
+  getFCP(sendToAnalytics);
+  getTTFB(sendToAnalytics);
+}
+
+// In Next.js: app/layout.tsx
+// 'use client';
+// import { useEffect } from 'react';
+// import { reportWebVitals } from '@/utils/vitals';
+// export default function RootLayout({ children }) {
+//   useEffect(() => { reportWebVitals(); }, []);
+//   return <html><body>{children}</body></html>;
+// }`,complexity:'O(1) — event-driven, runs once per page load'},
+{id:'seoc2_3',title:'robots.txt and sitemap (Next.js App Router)',diff:'Medium',desc:'Dynamic robots.txt and sitemap.ts files in Next.js.',code:`// app/robots.ts
+import { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://example.com';
+  const isProduction = process.env.VERCEL_ENV === 'production';
+
+  return {
+    rules: isProduction
+      ? [
+          { userAgent: '*', allow: '/', disallow: ['/admin/', '/api/', '/_next/'] },
+          { userAgent: 'GPTBot', disallow: '/' }  // block AI crawlers if desired
+        ]
+      : { userAgent: '*', disallow: '/' },  // block everything on staging
+    sitemap: \`\${baseUrl}/sitemap.xml\`
+  };
+}
+
+// app/sitemap.ts
+import { MetadataRoute } from 'next';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = 'https://example.com';
+  const posts = await getAllPosts();  // fetch from DB/CMS
+
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
+    { url: \`\${baseUrl}/about\`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: \`\${baseUrl}/blog\`, changeFrequency: 'weekly', priority: 0.8 }
+  ];
+
+  const blogPages: MetadataRoute.Sitemap = posts.map(post => ({
+    url: \`\${baseUrl}/blog/\${post.slug}\`,
+    lastModified: post.updatedAt,
+    changeFrequency: 'weekly',
+    priority: 0.7
+  }));
+
+  return [...staticPages, ...blogPages];
+}`,complexity:'O(n) where n = number of posts'}
+],
+3:[
+{id:'seoc3_1',title:'Dynamic OG Image generation (Next.js)',diff:'Hard',desc:'Generate open graph images on-demand using Next.js ImageResponse.',code:`// app/api/og/route.tsx
+import { ImageResponse } from 'next/og';
+
+export const runtime = 'edge';
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const title = searchParams.get('title') || 'My Website';
+  const category = searchParams.get('category') || 'Blog';
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          justifyContent: 'flex-end',
+          padding: 60
+        }}
+      >
+        <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 24, marginBottom: 16 }}>
+          {category}
+        </div>
+        <div style={{ color: 'white', fontSize: 56, fontWeight: 700, lineHeight: 1.2 }}>
+          {title}
+        </div>
+        <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 20, marginTop: 24 }}>
+          example.com
+        </div>
+      </div>
+    ),
+    { width: 1200, height: 630 }
+  );
+}
+
+// Use in generateMetadata:
+// openGraph: { images: [\`/api/og?title=\${encodeURIComponent(post.title)}&category=Blog\`] }`,complexity:'O(1) — edge rendering, CDN cached'},
+{id:'seoc3_2',title:'Structured data with TypeScript types',diff:'Hard',desc:'Type-safe structured data generation for products and articles.',code:`// lib/structured-data.ts
+type StructuredDataProduct = {
+  name: string;
+  description: string;
+  price: number;
+  currency: string;
+  ratingValue?: number;
+  reviewCount?: number;
+  availability: 'InStock' | 'OutOfStock' | 'PreOrder';
+  image: string;
+};
+
+export function productSchema(product: StructuredDataProduct) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    image: product.image,
+    ...(product.ratingValue && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.ratingValue,
+        reviewCount: product.reviewCount
+      }
+    }),
+    offers: {
+      '@type': 'Offer',
+      price: product.price,
+      priceCurrency: product.currency,
+      availability: \`https://schema.org/\${product.availability}\`
+    }
+  };
+}
+
+// In page component:
+// <script type="application/ld+json"
+//   dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(product)) }}
+// />`,complexity:'O(1) — pure function'},
+{id:'seoc3_3',title:'Programmatic SEO page generation',diff:'Hard',desc:'Generate thousands of location-based pages with Next.js App Router.',code:`// app/[city]/[category]/page.tsx
+import { notFound } from 'next/navigation';
+
+// Generate all city × category combinations at build time
+export async function generateStaticParams() {
+  const [cities, categories] = await Promise.all([getCities(), getCategories()]);
+  return cities.flatMap(city =>
+    categories.map(cat => ({ city: city.slug, category: cat.slug }))
+  );
+}
+
+export async function generateMetadata({ params }) {
+  const data = await getData(params.city, params.category);
+  if (!data) return { title: 'Not Found' };
+  return {
+    title: \`Best \${data.categoryName} in \${data.cityName} (\${new Date().getFullYear()})\`,
+    description: \`Discover the top-rated \${data.categoryName} in \${data.cityName}. \${data.listingCount} options with reviews, hours, and directions.\`,
+    alternates: { canonical: \`https://example.com/\${params.city}/\${params.category}\` }
+  };
+}
+
+export default async function LocationCategoryPage({ params }) {
+  const data = await getData(params.city, params.category);
+  if (!data || data.listings.length === 0) notFound();
+  return (
+    <main>
+      <h1>Best {data.categoryName} in {data.cityName}</h1>
+      <p>Showing {data.listings.length} results</p>
+      {data.listings.map(l => <ListingCard key={l.id} listing={l} />)}
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessListSchema(data)) }} />
+    </main>
+  );
+}`,complexity:'O(n) build time where n = pages generated'}
+],
+4:[
+{id:'seoc4_1',title:'SEO health check script',diff:'Expert',desc:'Node.js script to audit key SEO signals across your pages.',code:`// scripts/seo-audit.ts
+import fetch from 'node-fetch';
+import * as cheerio from 'cheerio';
+
+interface PageAudit {
+  url: string; title?: string; titleLen?: number; description?: string;
+  descLen?: number; h1Count: number; canonical?: string; ogImage?: string;
+  hasJsonLd: boolean; imagesMissingAlt: number; statusCode: number;
+}
+
+async function auditPage(url: string): Promise<PageAudit> {
+  const res = await fetch(url, { headers: { 'User-Agent': 'SEO-Audit-Bot/1.0' } });
+  const html = await res.text();
+  const $ = cheerio.load(html);
+
+  const title = $('title').text().trim();
+  const description = $('meta[name="description"]').attr('content') || '';
+  const canonical = $('link[rel="canonical"]').attr('href');
+  const ogImage = $('meta[property="og:image"]').attr('content');
+  const hasJsonLd = $('script[type="application/ld+json"]').length > 0;
+  const h1Count = $('h1').length;
+  const imagesMissingAlt = $('img:not([alt])').length;
+
+  const issues = [];
+  if (!title) issues.push('Missing title');
+  else if (title.length > 60) issues.push(\`Title too long (\${title.length} chars)\`);
+  if (!description) issues.push('Missing meta description');
+  if (h1Count !== 1) issues.push(\`H1 count: \${h1Count} (expected 1)\`);
+  if (!canonical) issues.push('Missing canonical tag');
+  if (imagesMissingAlt > 0) issues.push(\`\${imagesMissingAlt} images missing alt text\`);
+
+  if (issues.length) console.warn(\`\\n⚠️  \${url}\`);
+  issues.forEach(i => console.warn(\`   · \${i}\`));
+
+  return { url, title, titleLen: title.length, description, descLen: description.length,
+    h1Count, canonical, ogImage, hasJsonLd, imagesMissingAlt, statusCode: res.status };
+}
+
+async function auditSite(urls: string[]) {
+  console.log(\`Auditing \${urls.length} pages...\`);
+  const results = await Promise.allSettled(urls.map(auditPage));
+  const audits = results.filter(r => r.status === 'fulfilled').map(r => (r as any).value);
+  console.log(\`\\nAudit complete. \${audits.length} pages checked.\`);
+  return audits;
+}
+
+auditSite(['https://example.com', 'https://example.com/blog', 'https://example.com/about']);`,complexity:'O(n) where n = pages audited, runs in parallel'},
+{id:'seoc4_2',title:'Google Search Console API integration',diff:'Expert',desc:'Fetch search performance data from GSC API programmatically.',code:`// scripts/gsc-report.ts
+import { google } from 'googleapis';
+
+async function getSearchConsoleData(siteUrl: string, startDate: string, endDate: string) {
+  const auth = new google.auth.GoogleAuth({
+    keyFile: './service-account.json',
+    scopes: ['https://www.googleapis.com/auth/webmasters.readonly']
+  });
+
+  const webmasters = google.webmasters({ version: 'v3', auth });
+
+  // Get top performing queries
+  const { data } = await webmasters.searchanalytics.query({
+    siteUrl,
+    requestBody: {
+      startDate,
+      endDate,
+      dimensions: ['query', 'page'],
+      rowLimit: 100,
+      dimensionFilterGroups: [{
+        filters: [{ dimension: 'page', operator: 'contains', expression: '/blog/' }]
+      }]
+    }
+  });
+
+  const rows = data.rows || [];
+
+  // Find quick wins: high impressions, low CTR, position 4-20
+  const quickWins = rows.filter(row =>
+    (row.impressions || 0) > 100 &&
+    (row.ctr || 0) < 0.05 &&
+    (row.position || 99) >= 4 &&
+    (row.position || 99) <= 20
+  );
+
+  console.log('\\nQuick Win Opportunities:');
+  quickWins.forEach(row => {
+    console.log(\`  \${row.keys?.[0]?.padEnd(50)} | pos: \${row.position?.toFixed(1)} | \${row.impressions} impressions | CTR: \${((row.ctr || 0) * 100).toFixed(1)}%\`);
+  });
+
+  return { all: rows, quickWins };
+}
+
+getSearchConsoleData('https://example.com/', '2024-01-01', '2024-12-31');`,complexity:'O(1) API call + O(n) filtering'},
+{id:'seoc4_3',title:'Canonical redirect middleware',diff:'Expert',desc:'Express middleware to enforce canonical URLs and prevent duplicate content.',code:`// middleware/canonical.ts
+import { Request, Response, NextFunction } from 'express';
+
+interface CanonicalOptions {
+  domain: string;
+  protocol?: 'https';
+  trailingSlash?: 'remove' | 'add' | 'ignore';
+  lowercase?: boolean;
+}
+
+export function canonicalMiddleware(opts: CanonicalOptions) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const { domain, protocol = 'https', trailingSlash = 'remove', lowercase = true } = opts;
+    let shouldRedirect = false;
+    let url = req.originalUrl;
+
+    // Enforce HTTPS
+    if (req.headers['x-forwarded-proto'] !== protocol) shouldRedirect = true;
+
+    // Enforce domain (www vs non-www)
+    if (req.hostname !== domain) shouldRedirect = true;
+
+    // Enforce lowercase path
+    if (lowercase && url !== url.toLowerCase()) {
+      url = url.toLowerCase();
+      shouldRedirect = true;
+    }
+
+    // Trailing slash normalization (ignore query string)
+    const [path, query] = url.split('?');
+    if (trailingSlash === 'remove' && path !== '/' && path.endsWith('/')) {
+      url = path.slice(0, -1) + (query ? '?' + query : '');
+      shouldRedirect = true;
+    }
+
+    if (shouldRedirect) {
+      const canonical = \`\${protocol}://\${domain}\${url}\`;
+      return res.redirect(301, canonical);
+    }
+
+    next();
+  };
+}
+
+// app.use(canonicalMiddleware({ domain: 'example.com', trailingSlash: 'remove' }));`,complexity:'O(1) per request'}
+]
+};
+const TRICKY={
+3:[
+{q:'You have a page ranking on page 2 with 1,000 impressions/month but 0 clicks. What do you do?',a:'This is a classic SEO quick win. The page ranks (Google shows it) but the title/description isn\'t compelling enough to click. Steps: (1) Check what exact query triggers impressions in Search Console → Queries for that URL. (2) Ensure the title includes the query and is compelling (add a year, a number, a benefit). (3) Rewrite the meta description to match what the searcher wants. (4) Check if the page content actually satisfies the query — if not, improve the content to move from page 2 to page 1 (position 10 → position 1-3 is the biggest CTR jump). Position 11 gets ~0% CTR; position 1 gets ~28%.'},
+{q:'Googlebot is indexing your /checkout page. How do you stop it?',a:'Use noindex on the page itself, not robots.txt. If you block /checkout in robots.txt, Googlebot won\'t crawl it, but it may still appear in the index (from links). Using noindex meta tag: <meta name="robots" content="noindex,nofollow"> — Googlebot visits the page, reads the directive, and removes/never adds it to the index. For extra security, also add robots.txt Disallow + noindex. Additionally, use canonical if the checkout URL has parameters (/checkout?step=1 → canonical to /checkout).'},
+{q:'You migrate from HTTP to HTTPS but traffic drops 30% the following week. What happened?',a:'The 301 redirects may not have been implemented for all URLs. Common causes: (1) Not all HTTP URLs redirect to HTTPS (some return 200 on HTTP still), (2) Internal links still pointing to HTTP versions, (3) Sitemap still listing HTTP URLs, (4) Search Console still set up for HTTP property (add HTTPS as a separate property), (5) Redirect chains (HTTP → HTTPS → canonical — 3 hops). Checks: audit all pages with Screaming Frog for HTTP links, verify sitemap has HTTPS URLs, check GSC for coverage errors, check backlinks and update where possible.'}
+],
+4:[
+{q:'You notice a page has great content and backlinks but doesn\'t rank. The keyword is competitive. What would you check?',a:'Systematic ranking diagnosis: (1) Search intent mismatch — does your page type (blog post) match what\'s ranking (product pages)? If top 10 results are all e-commerce, a blog post won\'t rank. (2) Crawl/indexing issue — URL Inspection Tool to verify it\'s indexed. (3) Canonical pointing elsewhere — accidentally canonicalized away from the page. (4) Domain authority vs competition — your DA might be too low for this keyword. (5) Page quality signals — user signals (high bounce rate, low dwell time) indicate poor content fit. (6) Google Sandbox — new sites often don\'t rank for competitive terms for 3-6 months regardless of quality. (7) Manual action — check GSC.'},
+{q:'Your e-commerce site has 50,000 product pages with filter combinations (/products?color=red&size=large) creating millions of URL variations. How do you handle SEO?',a:'This is the faceted navigation problem. Without handling, you create: millions of near-duplicate pages wasting crawl budget, internal link dilution, duplicate content signals. Solutions: (1) canonical tag: all filtered URLs canonical to the base category page (/products?color=red&size=large → canonical to /products/shirts). (2) robots.txt Disallow for parameter URLs: Disallow: /*?color= (but risky if some params are SEO-valuable). (3) Meta robots noindex on parameter pages (they\'re still crawled but not indexed). (4) URL structure redesign: for high-SEO-value filters (color, brand), create clean URLs (/products/red-shirts) instead of parameters. Best combo: clean URLs for the top-value filter combinations + noindex on the rest.'},
+{q:'Your site was hit by a Google core update and lost 40% of traffic overnight. The pages that dropped have strong backlinks and good content. How do you recover?',a:'Core updates don\'t penalize — they re-evaluate content quality. If your content has strong backlinks but dropped, Google\'s perception of quality changed. First: confirm it\'s a core update (algoroo.com to correlate the date). Then: (1) Read the official Helpful Content guidance — do your pages match what Google now rewards? (2) Compare your content to what now ranks for your target queries — what do they have that you don\'t? (3) E-E-A-T audit: add author expertise signals, citations, update dates. (4) UX audit: Core Web Vitals, ad density, pop-up intrusiveness. (5) Content audit: thin/shallow pages can drag down the whole domain — improve or noindex them. (6) Wait — recovery typically comes at the NEXT core update (months away), not immediately.'}
+]
+};
+const DONE_KEY='seo_prep_done';
+const BK_KEY='seo_prep_bkd';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let bkd=JSON.parse(localStorage.getItem(BK_KEY)||'[]');
+let curLv=1,mode='qa';
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+function saveBk(){localStorage.setItem(BK_KEY,JSON.stringify(bkd));}
+function renderStats(){
+  const total=Object.values(QA).flat().length;
+  const pct=total?Math.round(done.length/total*100):0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=done.length+' / '+total;
+}
+function go(lv,btn){
+  curLv=lv;mode='qa';
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  renderQA(lv,'');renderStats();
+}
+function goCode(btn){mode='code';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderCode();}
+function goTricky(btn){mode='tricky';document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('act'));if(btn)btn.classList.add('act');renderTricky();}
+function renderQA(lv,filter){
+  const items=QA[lv]||[];
+  const f=(filter||'').toLowerCase();
+  const labels={1:'🌱 Beginner — SEO Fundamentals',2:'⚙️ Intermediate — Core Web Vitals & Technical',3:'🔥 Advanced — SSR, Next.js & Link Building',4:'🏆 Expert — GSC, Audits & Algorithm Recovery'};
+  const cards=items.filter(it=>!f||it.q.toLowerCase().includes(f)).map((it,i)=>{
+    const isDone=done.includes(it.id),isBk=bkd.includes(it.id);
+    const fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span>
+        <span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn${isBk?' on':''}" id="bk-${it.id}" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">${labels[lv]}</h2>${cards||'<p style="opacity:.5">No results.</p>'}`;
+}
+function renderCode(){
+  const html=Object.entries(CODE).flatMap(([,items])=>items.map(it=>`<div class="code-card">
+    <div class="code-title">${it.title}<span class="code-diff">${it.diff}</span></div>
+    <div class="code-desc">${it.desc}</div>
+    <div class="code-block">${escHtml(it.code)}</div>
+    <div class="complexity">⏱ ${it.complexity}</div>
+  </div>`)).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">💻 Coding Challenges</h2>${html}`;
+}
+function renderTricky(){
+  const all=Object.entries(TRICKY).flatMap(([,items])=>items);
+  const html=all.map((it,i)=>`<div class="tricky-card" id="tc-${i}">
+    <div class="tricky-hd" onclick="toggleT(${i})"><span class="q-num">${i+1}</span><span style="flex:1;font-size:15px">${it.q}</span><span class="arrow">▶</span></div>
+    <div class="tricky-body"><div style="font-size:14px;line-height:1.75">${it.a}</div></div>
+  </div>`).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🎯 Tricky Questions</h2>${html}`;
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleQ(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+function toggleT(i){document.getElementById('tc-'+i)?.classList.toggle('open');}
+function toggleDone(id){
+  const idx=done.indexOf(id);if(idx>-1)done.splice(idx,1);else done.push(id);saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));renderStats();
+}
+function toggleBk(id){
+  const idx=bkd.indexOf(id);if(idx>-1)bkd.splice(idx,1);else bkd.push(id);saveBk();
+  document.getElementById('bk-'+id)?.classList.toggle('on',bkd.includes(id));
+}
+function filterQ(val){if(mode==='qa')renderQA(curLv,val);}
+function showBk(){
+  const all=Object.values(QA).flat().filter(it=>bkd.includes(it.id));
+  const cards=all.map((it,i)=>{
+    const isDone=done.includes(it.id),fuHtml=it.followup?`<div class="fu"><p>🔁 Follow-ups:</p><ul>${it.followup.map(f=>`<li><strong>${f.q}</strong> — ${f.a}</li>`).join('')}</ul></div>`:'';
+    return `<div class="card${isDone?' done-card':''}" id="card-${it.id}">
+      <div class="card-hd" onclick="toggleQ('${it.id}')">
+        <span class="q-num">${i+1}</span><span class="q-txt${it.imp?' imp':''}">${it.q}</span>
+        <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+        <button class="bk-btn on" onclick="event.stopPropagation();toggleBk('${it.id}')">🔖</button>
+        <span class="arrow">▶</span>
+      </div><div class="card-body"><div class="ans">${it.a}</div>${fuHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('cont').innerHTML=`<h2 class="sh">🔖 Bookmarks (${all.length})</h2>${cards||'<p style="opacity:.5">No bookmarks yet.</p>'}`;
+}
+function resetProg(){
+  if(!confirm('Reset all SEO Optimization progress?'))return;
+  done=[];bkd=[];saveDone();saveBk();
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('done-card','open'));
+  document.querySelectorAll('.done-chk').forEach(c=>c.checked=false);
+  document.querySelectorAll('.bk-btn').forEach(b=>b.classList.remove('on'));
+  renderStats();
+}
+(function init(){renderStats();go(1,document.querySelector('.lv-btn'));})();
+</script>
+</body>
+</html>
