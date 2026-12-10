@@ -34,6 +34,7 @@ Handwritten-style notebook design with 4-level learning system, interactive Q&A,
 | 🎭 Anam AI Avatars | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/anam.html) |
 | 🤖 Chatbots | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/chatbots.html) |
 | 📊 Skill Assessment | L1 → L4 | 30 | 12 | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/skill-assessment.html) |
+| 🛠️ Dev Tools | 8 tools | 60 | — | [Open →](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Interview-prep/blob/main/devtools.html) |
 
 ---
 
