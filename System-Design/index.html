@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>System Design Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ff;--sb:#3b0764;--acc:#7c3aed;--txt:#3b0764;--card:#fff;--brd:#ddd6fe}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:16px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;z-index:100}
+aside#sb h1{font-family:'Caveat',cursive;font-size:21px;font-weight:700;margin-bottom:2px}
+aside#sb .sub{font-size:11px;opacity:.45;margin-bottom:6px}
+.g-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:13px;padding:7px 10px;text-align:left;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;transition:all .2s}
+.g-btn:hover,.g-btn.act{background:var(--acc);border-color:var(--acc)}
+.g-cnt{font-size:11px;background:rgba(255,255,255,.15);padding:1px 7px;border-radius:10px;flex-shrink:0}
+.sb-lbl{font-size:10px;opacity:.4;text-transform:uppercase;letter-spacing:.5px;margin-top:5px;padding-left:2px}
+.sb-srch{width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-family:'Patrick Hand',cursive;font-size:13px;margin-bottom:2px}
+.sb-srch::placeholder{color:rgba(255,255,255,.4)}
+.prog-wrap{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.prog-lbl{font-size:12px;opacity:.6;margin-bottom:4px}
+.prog-bar{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .3s}
+.prog-pct{font-size:11px;opacity:.5;text-align:right;margin-top:2px}
+main{margin-left:260px;padding:28px 36px;min-height:100vh}
+h2.sh{font-family:'Caveat',cursive;font-size:28px;color:var(--acc);border-bottom:2px dashed var(--brd);padding-bottom:6px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2.sh .sh-cnt{font-size:14px;background:var(--acc);color:#fff;padding:2px 10px;border-radius:12px;font-family:'Patrick Hand',cursive}
+.sd-card{background:var(--card);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:1px 1px 0 var(--brd)}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none;transition:background .15s}
+.card-hd:hover{background:rgba(124,58,237,.04)}
+.card-title{flex:1;font-size:15px;font-weight:500}
+.badge{font-size:11px;padding:2px 9px;border-radius:10px;font-weight:600;white-space:nowrap}
+.Easy{background:#dcfce7;color:#166534}
+.Medium{background:#fef3c7;color:#92400e}
+.Hard{background:#fee2e2;color:#991b1b}
+.tag-pill{font-size:11px;padding:2px 8px;border-radius:10px;background:#ede9fe;color:#6d28d9;white-space:nowrap}
+.done-chk{cursor:pointer;width:16px;height:16px;accent-color:var(--acc);flex-shrink:0}
+.arr{font-size:11px;opacity:.4;transition:transform .2s;margin-left:2px;flex-shrink:0}
+.sd-card.open .arr{transform:rotate(90deg)}
+.card-body{display:none;border-top:1px dashed var(--brd);padding:14px 16px}
+.sd-card.open .card-body{display:block}
+.card-desc{font-size:13.5px;line-height:1.65;margin-bottom:12px;opacity:.8}
+.tog-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tog-btn{font-family:'Patrick Hand',cursive;font-size:12.5px;padding:4px 11px;border-radius:16px;border:1.5px solid var(--brd);background:transparent;cursor:pointer;transition:all .2s;color:var(--txt)}
+.b-clarify.on,.b-clarify:hover{background:#fef9c3;border-color:#ca8a04;color:#854d0e}
+.b-estimate.on,.b-estimate:hover{background:#dbeafe;border-color:#3b82f6;color:#1e40af}
+.b-hld.on,.b-hld:hover{background:#dcfce7;border-color:#22c55e;color:#166534}
+.b-deepdive.on,.b-deepdive:hover{background:#ffedd5;border-color:#f97316;color:#9a3412}
+.b-tradeoffs.on,.b-tradeoffs:hover{background:#fce7f3;border-color:#ec4899;color:#9d174d}
+.b-what.on,.b-what:hover{background:#ede9fe;border-color:#7c3aed;color:#4c1d95}
+.b-keypoints.on,.b-keypoints:hover{background:#cffafe;border-color:#06b6d4;color:#164e63}
+.b-tips.on,.b-tips:hover{background:#fef9c3;border-color:#ca8a04;color:#854d0e}
+.b-steps.on,.b-steps:hover{background:#ede9fe;border-color:#7c3aed;color:#4c1d95}
+.b-mistakes.on,.b-mistakes:hover{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.sect{display:none;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.sect.vis{display:block}
+.sect-hd{padding:7px 12px;font-family:'Caveat',cursive;font-size:17px}
+.s-clarify .sect-hd{background:#fef9c3;color:#854d0e}
+.s-estimate .sect-hd{background:#dbeafe;color:#1e40af}
+.s-hld .sect-hd{background:#dcfce7;color:#166534}
+.s-deepdive .sect-hd{background:#ffedd5;color:#9a3412}
+.s-tradeoffs .sect-hd{background:#fce7f3;color:#9d174d}
+.s-what .sect-hd{background:#ede9fe;color:#4c1d95}
+.s-keypoints .sect-hd{background:#cffafe;color:#164e63}
+.s-tips .sect-hd{background:#fef9c3;color:#854d0e}
+.s-steps .sect-hd{background:#ede9fe;color:#4c1d95}
+.s-mistakes .sect-hd{background:#fee2e2;color:#991b1b}
+.sect-body{padding:10px 14px;background:#f8fafc;border:1px solid var(--brd);border-top:none;border-radius:0 0 6px 6px}
+.sect-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.sect-body li{font-size:13.5px;line-height:1.6;padding-left:16px;position:relative}
+.sect-body li::before{content:'›';position:absolute;left:0;color:var(--acc);font-weight:700}
+.sect-body li strong{color:var(--txt)}
+.code-block{background:#1e293b;color:#e2e8f0;padding:10px 14px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.65;border-radius:6px;white-space:pre-wrap;margin-top:8px}
+.done-card .card-title{text-decoration:line-through;opacity:.6}
+</style>
+</head>
+<body>
+<aside id="sb">
+  <h1>🏗️ System Design</h1>
+  <div class="sub">Framework · Concepts · Classic Designs</div>
+  <input class="sb-srch" id="srch" placeholder="🔍 Search..." oninput="onSearch(this.value)">
+  <div class="sb-lbl">Sections</div>
+  <div id="gbns"></div>
+  <div class="prog-wrap">
+    <div class="prog-lbl">Progress</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-pct" id="pp"></div>
+  </div>
+</aside>
+<main id="main"><div id="cont"></div></main>
+<script>
+const GROUPS=[
+{k:'framework',n:'🎯 SD Framework',items:[
+{id:'f1',t:'How to Approach Any System Design Question',tag:'Must Read',diff:null,
+desc:`A repeatable framework for the 45-60 minute system design interview. Following a structured approach signals seniority more than knowing every detail.`,
+sects:[
+{n:'📋 The 4-Step Framework',type:'steps',items:[
+`Step 1 — Clarify (5 min): Ask questions, nail scope, agree on 3-4 core features only`,
+`Step 2 — Estimate (5 min): DAU, QPS, storage, bandwidth — rough numbers only`,
+`Step 3 — High-Level Design (20 min): Draw components, APIs, data flow — no code`,
+`Step 4 — Deep Dive (15 min): Pick 2-3 hard components, go deep into bottlenecks`,
+`Reserve 5 min: discuss trade-offs, what you would do differently at larger scale`,
+`Always start drawing, never stay silent — interviewers evaluate communication, not just answers`
+]},
+{n:'🤔 Clarifying Questions Template',type:'clarify',items:[
+`Who are the users? (consumers, businesses, internal tool)`,
+`What is the expected scale? (DAU, MAU, peak concurrent users)`,
+`What are the top 3 features? (do not design everything)`,
+`Read-heavy or write-heavy? This drives the architecture significantly`,
+`Consistency vs availability? (can users see slightly stale data, or must it be exact?)`,
+`Any latency SLA? (p99 < 200ms? Real-time requirements?)`,
+`Global or single region? (affects CDN, replication, compliance)`
+]},
+{n:'📊 Back-of-Envelope Estimation Template',type:'estimate',items:[
+`QPS = DAU × requests_per_user_per_day ÷ 86,400 seconds`,
+`Peak QPS = average QPS × 2 to 3 (assume 2-3x spike)`,
+`Storage per day = records_per_day × average_record_size_bytes`,
+`Bandwidth read = QPS × average_response_size_bytes`,
+`Rule of thumb: 1M DAU × 10 req/day ≈ 116 avg QPS, 350 peak QPS`,
+`1 million seconds ≈ 11.5 days | 1 KB × 1M = 1 GB | 1 KB × 1B = 1 TB`
+]},
+{n:'🏗️ Standard Architecture Layers',type:'hld',items:[
+`Client → DNS → CDN (static) → Load Balancer → API Gateway → App Servers`,
+`App Servers → Cache (Redis) → Primary DB + Read Replicas`,
+`App Servers → Message Queue (Kafka) → Async Workers → DB / Storage`,
+`Object Storage (S3) for files, images, videos — served via CDN`,
+`Search Service (Elasticsearch) if full-text search is needed`,
+`Monitoring + Alerting (Prometheus, Grafana) — mention this, it signals production mindset`
+]},
+{n:'⚠️ Common Interview Mistakes',type:'mistakes',items:[
+`Diving into code immediately — always clarify first, draw the boxes`,
+`Designing for toy scale — always assume millions of users unless told otherwise`,
+`Ignoring failure scenarios — mention fault tolerance, retries, circuit breakers`,
+`Not discussing trade-offs — there is no perfect design, always explain the why`,
+`Over-engineering — YAGNI: start simple, scale only where the bottleneck is`,
+`Going too deep too early — first draw the whole picture, then zoom in on one component`,
+`Silence — narrate every decision, interviewers evaluate thinking not just answers`
+]}
+]}
+]},
+{k:'concepts',n:'⚙️ Core Concepts',items:[
+{id:'c1',t:'Horizontal vs Vertical Scaling',tag:'Scalability',diff:null,
+desc:`Understanding when to scale up (bigger machine) vs scale out (more machines) is fundamental to every system design answer.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`Vertical scaling: replace server with a bigger one — more CPU, RAM, faster disk`,
+`Horizontal scaling: add more servers and distribute load across them`,
+`Vertical has hard hardware limits; horizontal is theoretically unlimited`,
+`Stateless app servers are the key enabler of horizontal scaling`,
+`Database is usually the first vertical bottleneck — scales differently than app layer`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`Stateless design: store session data in Redis, not in-memory on the server`,
+`Auto-scaling groups (AWS ASG): spin up/down servers based on CPU or QPS metric`,
+`Load balancer sits in front of horizontal app servers to distribute traffic`,
+`Sticky sessions (IP hash) can break horizontal scaling — prefer shared session store`,
+`Database horizontal scaling requires sharding — much more complex than app server scaling`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Always assume horizontal scaling is the goal for large-scale systems`,
+`When asked "how do you scale?" — mention stateless app servers first`,
+`Database scaling is a deeper topic — lead into sharding/replication from here`,
+`Mention cost: vertical is simpler but expensive; horizontal is cheaper per unit`
+]}
+]},
+{id:'c2',t:'Database Scaling: Sharding & Replication',tag:'Database',diff:null,
+desc:`Databases are almost always the first bottleneck in a growing system. Sharding and replication are the two primary techniques.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`Replication: copy data to multiple nodes — 1 primary (writes) + N replicas (reads)`,
+`Sharding: split data horizontally across multiple database servers by a shard key`,
+`Read replicas scale reads; sharding scales writes — both can be combined`,
+`Replication lag: replicas may serve slightly stale data (eventual consistency)`,
+`Each shard is an independent DB — cross-shard queries are expensive or impossible`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`Shard key choice is critical — bad key causes hot shards (uneven load)`,
+`User ID as shard key is common (e.g., user_id % num_shards)`,
+`Geographic sharding: route users to nearest data center shard`,
+`Consistent hashing: add/remove shards without full rehash`,
+`MySQL Router / Vitess / Citus: tools that manage sharding transparently`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Start with read replicas for read-heavy systems (Twitter, YouTube)`,
+`Mention sharding when writes need to scale (WhatsApp messages, Uber locations)`,
+`Always discuss shard key selection and hot-spot avoidance`,
+`Cross-shard joins: avoid them in schema design — denormalize where needed`
+]}
+]},
+{id:'c3',t:'Caching Strategies',tag:'Performance',diff:null,
+desc:`Caching is the single most effective way to reduce database load and latency. Know all 4 write strategies and common eviction policies.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`Cache sits between application and database — returns data without hitting DB`,
+`Cache hit: data found in cache (fast) | Cache miss: go to DB, populate cache`,
+`Redis (in-memory key-value) and CDN (edge servers for static assets)`,
+`LRU (Least Recently Used) is the most common eviction policy`,
+`TTL (Time-To-Live): automatic expiry to prevent stale data`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`Cache-aside (lazy loading): app checks cache → miss → fetch from DB → write to cache`,
+`Write-through: write to cache AND DB simultaneously — consistent, slower writes`,
+`Write-back (lazy write): write to cache → async flush to DB — faster writes, risk of data loss`,
+`Write-around: write to DB only, cache on first read — good for data written once`,
+`Cache stampede: many requests hit DB simultaneously on cache expiry — use locking or jitter`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`LRU Cache is a frequent coding question too (use Map + doubly linked list)`,
+`Cache invalidation is "one of the two hard problems in CS" — mention this`,
+`CDN for static files (images, JS, CSS) — greatly reduces origin server load`,
+`Mention TTL + cache-aside as the safest default strategy for most systems`
+]}
+]},
+{id:'c4',t:'Load Balancing',tag:'Availability',diff:null,
+desc:`Load balancers distribute traffic across servers, provide health checks, and are essential for high availability.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`Distributes incoming requests across a pool of servers`,
+`Performs health checks — removes unhealthy servers from rotation automatically`,
+`Provides a single entry point — clients never talk to app servers directly`,
+`L4 (transport layer): routes by IP/port — fast, simple, no content inspection`,
+`L7 (application layer): routes by URL path, headers, cookies — smart, flexible`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`Round Robin: requests go to each server in turn — best for identical server capacity`,
+`Least Connections: send to server with fewest active connections — better for variable load`,
+`IP Hash: same client IP always routes to same server (sticky sessions)`,
+`AWS ALB = L7 (path-based routing), NLB = L4 (high-performance TCP)`,
+`Load balancer itself can be single point of failure — deploy in HA pairs (active-passive)`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Always put a load balancer in your HLD diagram — it signals production awareness`,
+`Mention health checks — LB automatically removes failed servers`,
+`For WebSocket/long-lived connections: IP hash or sticky sessions needed`,
+`API Gateway extends LB with auth, rate limiting, SSL termination, routing`
+]}
+]},
+{id:'c5',t:'CAP Theorem',tag:'Distributed Systems',diff:null,
+desc:`CAP Theorem defines the fundamental trade-off in distributed systems — a must-know concept for every system design interview.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`A distributed system can guarantee at most 2 of: Consistency, Availability, Partition Tolerance`,
+`Consistency (C): every read returns the most recent write`,
+`Availability (A): every request gets a response (may be stale)`,
+`Partition Tolerance (P): system works even if network partitions occur`,
+`Partition tolerance is mandatory — networks do fail, so the real choice is CP or AP`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`CP systems: bank transfers, inventory, ticket booking — correctness over availability`,
+`AP systems: social media feeds, DNS, shopping cart — availability over strict consistency`,
+`Eventual consistency: AP systems sync up "eventually" — often acceptable for social apps`,
+`PACELC extends CAP: even without partition, tradeoff between latency and consistency`,
+`Strong consistency is expensive — requires synchronous replication and distributed locks`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Always ask: "do we need strong consistency, or is eventual consistency acceptable?"`,
+`Social media feed, user profiles, timelines: AP (eventual consistency) is fine`,
+`Payments, inventory, seat booking: CP (strong consistency) is required`,
+`Mention this when choosing DB: Cassandra/DynamoDB = AP, PostgreSQL/MySQL = CP`
+]}
+]},
+{id:'c6',t:'Consistent Hashing',tag:'Distributed Systems',diff:null,
+desc:`Consistent hashing solves the problem of redistributing keys when adding/removing nodes — used in Redis Cluster, Cassandra, and CDNs.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`A ring (0 to 2^32 - 1) on which both servers and keys are placed by hash value`,
+`Each key is "owned" by the nearest server clockwise on the ring`,
+`Adding/removing a server only affects its immediate neighbors — O(k/n) keys remapped`,
+`Traditional hashing (key % n): adding a server remaps almost all keys — catastrophic`,
+`Virtual nodes: each physical server maps to multiple ring positions for even distribution`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`k = total keys, n = total servers: consistent hashing remaps only k/n keys on change`,
+`Virtual nodes: assign 100-200 virtual nodes per physical server — smooths out distribution`,
+`Used in: Redis Cluster, Amazon DynamoDB, Cassandra, Memcached, Akamai CDN`,
+`Replication: each key is stored on N consecutive clockwise servers for fault tolerance`,
+`Hot spots: virtual nodes plus weighted assignment handles servers of different capacity`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Mention consistent hashing whenever asked "how do you scale the cache or database?"`,
+`Key property: only K/n keys remapped when adding/removing the N+1th server`,
+`Virtual nodes solve the uneven distribution problem of basic consistent hashing`,
+`Draw the ring — it makes the concept immediately clear to the interviewer`
+]}
+]},
+{id:'c7',t:'Message Queues & Event-Driven Design',tag:'Async',diff:null,
+desc:`Message queues decouple producers from consumers, handle traffic spikes, and enable retry on failure — fundamental to scalable async architectures.`,
+sects:[
+{n:'📖 What Is It',type:'what',items:[
+`Producers write messages to a queue/topic; consumers read and process independently`,
+`Decouples services: producer doesn't need to know about consumers or wait for them`,
+`Kafka: high-throughput, durable event streaming (millions of events/sec), replayed`,
+`RabbitMQ: traditional task queue, routing rules, good for job processing`,
+`AWS SQS: managed queue, at-least-once delivery, good default for most use cases`
+]},
+{n:'🔑 Key Points',type:'keypoints',items:[
+`At-least-once delivery: message may be delivered more than once — consumers must be idempotent`,
+`Exactly-once: harder and more expensive — Kafka supports with transactions`,
+`Consumer groups: multiple consumers reading from same topic in parallel (Kafka partitions)`,
+`Dead letter queue (DLQ): messages that failed N times are moved here for investigation`,
+`Backpressure: queue fills up if consumers are slow — monitor queue depth as a key metric`
+]},
+{n:'💡 Interview Tips',type:'tips',items:[
+`Use message queues for: notifications, email, video transcoding, order processing, analytics`,
+`Mention Kafka for high-throughput event streaming; SQS/RabbitMQ for simpler task queues`,
+`Always mention idempotency when discussing at-least-once delivery — it is the key concern`,
+`Queue depth spike = consumer bottleneck — add more consumer instances to scale`
+]}
+]}
+]},
+{k:'designs',n:'🏗️ System Designs',items:[
+{id:'sd1',t:'Design URL Shortener (TinyURL)',tag:'Web Scale',diff:'Easy',
+desc:`A classic warm-up problem. Tests your understanding of hashing, database design, caching, and redirection. Perfect to practice the full framework.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Expected scale? (DAU, how many URLs shortened per day?)`,
+`URL expiry? Custom aliases? Analytics (click tracking)?`,
+`Read-heavy or write-heavy? (typically 10:1 reads to writes)`,
+`Does the same long URL always get the same short URL?`,
+`Any rate limiting? (prevent abuse)`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`Write: 100M URLs/day = ~1,160 QPS writes`,
+`Read: 10:1 ratio → ~11,600 QPS redirects`,
+`Storage: 100 bytes/record × 100M/day × 365 × 5 years = ~18 TB`,
+`Bandwidth: 11,600 QPS × 200 bytes avg = ~2.3 MB/s read bandwidth`,
+`Cache: top 20% of URLs serve 80% of traffic — cache the hot ones in Redis`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Write path: Client → Load Balancer → App Server → ID Generator → Database`,
+`Read path: Client → Load Balancer → App Server → Redis Cache → DB (miss only)`,
+`Redirect: return HTTP 301 (permanent, cached by browser) or 302 (tracks analytics)`,
+`Database: single table (shortCode → longURL, createdAt, expiresAt, userId)`,
+`Object storage not needed — pure metadata, no files`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`Short code generation: hash long URL with MD5/SHA256, take first 7 Base62 chars`,
+`Base62 (a-z A-Z 0-9): 62^7 = ~3.5 trillion unique codes — enough for years`,
+`Alternative: global Snowflake ID → encode to Base62 — avoids hash collisions entirely`,
+`Collision handling: if code exists, append +1 to hash input and retry`,
+`Redis cache: cache shortCode → longURL with TTL; evict with LRU`,
+`Custom aliases: allow user to pick 7-char string; check uniqueness in DB first`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`SQL vs NoSQL: NoSQL (DynamoDB) better at scale — no joins, writes scale horizontally`,
+`301 vs 302: 301 reduces server load; 302 required if you need accurate analytics`,
+`Hash vs ID: hash is deterministic (same URL = same code); ID needs lookup to dedup`,
+`Single DB vs sharded: start with single, shard by shortCode hash when write QPS demands it`
+]}
+]},
+{id:'sd2',t:'Design a Rate Limiter',tag:'API',diff:'Medium',
+desc:`Rate limiting protects APIs from abuse and DDoS. Tests understanding of Redis, algorithms, and distributed coordination.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Client-side, server-side, or API Gateway level?`,
+`Per user, per IP, per API key, or global?`,
+`Hard reject (429) or soft queue/delay?`,
+`Rules: requests per second? per minute? per hour?`,
+`Distributed system (multiple app servers) or single node?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`Rate limiter itself is checked on every API request — must be very low latency`,
+`Rules storage is tiny — a few KB per rule set in Redis`,
+`Counter storage: 1 key per user per time window in Redis — scales easily`,
+`Target: rate limiter overhead < 2ms per request`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Client → API Gateway → Rate Limiter Middleware → Backend Service`,
+`Rules stored in Redis (shared state across all app servers)`,
+`Rate limiter checks Redis on each request — INCR + EXPIRE atomic operation`,
+`Return HTTP 429 Too Many Requests with Retry-After header on exceeded limit`,
+`Response headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset`
+]},
+{n:'🔧 Deep Dive — Algorithms',type:'deepdive',items:[
+`Token Bucket: bucket holds max N tokens, refills at fixed rate. Each request consumes 1. Allows controlled bursts`,
+`Fixed Window Counter: count requests in fixed time window (e.g., per minute). Simple but boundary spike issue (double rate at window edge)`,
+`Sliding Window Log: store timestamps of all requests in sorted set, count within window. Accurate but memory-heavy`,
+`Sliding Window Counter: combine two adjacent fixed windows weighted by overlap. Best practical balance`,
+`Redis implementation: INCR counter key, SET expiry on first increment. Atomic with Lua script or pipeline`,
+`Distributed: Redis shared across all app servers ensures consistent counting — single source of truth`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Fixed window is simplest — vulnerable to 2× spike at window boundary`,
+`Token bucket allows short bursts — good for APIs with bursty but bounded traffic`,
+`Sliding window is most accurate but most memory-intensive`,
+`Redis single point of failure: use Redis Cluster or Sentinel for HA`,
+`In-memory local rate limit: faster, but inconsistent across multiple servers — only for single-node`
+]}
+]},
+{id:'sd3',t:'Design Twitter / X (Post & Timeline)',tag:'Social Media',diff:'Medium',
+desc:`Tests fan-out strategy, caching at scale, and handling celebrity users differently. Classic trade-off between read and write performance.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Core features: post tweet, follow users, home timeline, search?`,
+`Expected scale? (~300M DAU, ~500M tweets/day)`,
+`Read-heavy or write-heavy? (mostly reads: timeline views >> tweet posts)`,
+`Media support? (images, video → needs separate storage)`,
+`Trending topics? Real-time notifications?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`Writes: 300M DAU × 1 tweet/day = ~3,500 QPS tweets written`,
+`Reads: 300M DAU × 100 timeline reads/day = ~350,000 QPS reads`,
+`Very read-heavy: ~100:1 read-to-write ratio`,
+`Storage: 300 bytes/tweet × 500M tweets/day = ~150 GB/day text storage`,
+`Media: images + video stored in S3, served via CDN — terabytes per day`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Write path: Tweet Service → DB → Message Queue (Kafka) → Fan-out Service → Redis timelines`,
+`Read path: Client → API Gateway → Timeline Service → Redis (pre-computed) → DB (miss)`,
+`User Service: user data, follow graph (store in graph DB or adjacency list)`,
+`Media: CDN + S3 for images/video, referenced in tweet record by URL`,
+`Search: Elasticsearch indexes tweet text for full-text search`
+]},
+{n:'🔧 Deep Dive — Fan-out',type:'deepdive',items:[
+`Fan-out on write: when tweet is posted, push to all followers' timeline caches immediately. Fast reads, expensive writes`,
+`Fan-out on read: build timeline at request time by fetching followed users' tweets and merging. Slow reads, cheap writes`,
+`Hybrid approach: fan-out on write for regular users, fan-out on read for celebrities (>1M followers)`,
+`Timeline cache: Redis Sorted Set — tweet ID as score (Snowflake ID encodes timestamp)`,
+`Snowflake ID: 64-bit ID with timestamp + datacenter + sequence — globally unique, time-sortable`,
+`Follow graph: stored in adjacency list in DB; hot follow lists cached in Redis`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Fan-out on write: fast reads but write amplification (1 tweet → millions of cache writes for celebrities)`,
+`Fan-out on read: simple writes but slow reads for users following many accounts`,
+`Hybrid solves celebrity problem — define threshold (e.g., > 1M followers = fan-out on read)`,
+`AP over CP: eventual consistency for timelines is fine — missing a tweet for 1s is acceptable`,
+`Denormalize for read performance: store author info in timeline cache to avoid joins`
+]}
+]},
+{id:'sd4',t:'Design WhatsApp / Chat System',tag:'Real-time',diff:'Medium',
+desc:`Tests real-time communication (WebSocket), message persistence, and handling online/offline delivery. One of the most common system design questions.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`1-on-1 chat only or group chat too? Max group size?`,
+`Online presence indicator? Message receipts (sent/delivered/read)?`,
+`Media messages? (images, voice, video)`,
+`Expected scale? (~2B users, ~100B messages/day)`,
+`End-to-end encryption? Message retention policy?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`100B messages/day = ~1.16M QPS message writes`,
+`Average text message: ~20 bytes → 100B × 20 = ~2 TB/day text`,
+`Media: 10% messages with images (~200 KB avg) = enormous — needs object storage`,
+`Active users: assume 10% online at peak = 200M concurrent WS connections`,
+`Each WebSocket connection held by one chat server — need connection routing (consistent hash)`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`WebSocket connection: each user maintains persistent WS to their assigned chat server`,
+`Message flow: Sender WS Server → Message Queue (Kafka) → Receiver WS Server → Client`,
+`Offline delivery: if receiver offline, store message in DB; push via APNs/FCM when back online`,
+`Message DB: Cassandra — optimized for time-series writes, partition key = conversation ID`,
+`Presence service: tracks online/offline status in Redis (key = userID, value = serverID + timestamp)`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`WebSocket vs HTTP polling: WS is bidirectional and persistent — essential for real-time chat`,
+`Message ordering: Snowflake IDs ensure ordering within a conversation`,
+`Group chat fan-out: message → fetch group member list → enqueue delivery for each online member`,
+`Read receipts: "delivered" = server received, "read" = client sent acknowledgment`,
+`Connection routing: user always connects to same server (consistent hashing on userID); servers keep WS state`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Cassandra vs MySQL: Cassandra for massive write scale, MySQL simpler for smaller deployments`,
+`WS server is stateful — cannot easily horizontal scale without sticky routing`,
+`At-least-once delivery: use message ID dedup on client to handle duplicate deliveries`,
+`Media storage: never store in DB — use S3 + CDN, store only URL reference in message record`,
+`End-to-end encryption: keys stored client-side only — server cannot read messages (Signal Protocol)`
+]}
+]},
+{id:'sd5',t:'Design YouTube / Video Streaming',tag:'Media',diff:'Medium',
+desc:`Tests large-scale storage, CDN architecture, async video processing pipelines, and adaptive streaming.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Upload + streaming, or streaming playback only?`,
+`Multiple resolutions? Adaptive bitrate streaming?`,
+`Live streaming in scope?`,
+`Expected scale? (~2B users, 500 hours uploaded/minute)`,
+`Comments, recommendations, search in scope?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`Uploads: 500 hours/min = ~8.3 hours/sec of raw video`,
+`1 hour raw video ≈ 1 GB → 8.3 GB/sec inbound upload bandwidth`,
+`Storage after encoding (4 resolutions): ~6-8× raw size per video`,
+`Views: 1B views/day = ~11,600 QPS video requests — almost all served from CDN`,
+`CDN is essential: cannot serve 1B views from origin servers`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Upload path: Client → Upload Service → Raw storage (S3) → Kafka → Transcoding workers → Processed S3 → CDN`,
+`View path: Client → CDN edge node → S3 (only on cache miss)`,
+`Metadata DB: MySQL/PostgreSQL for video titles, descriptions, view counts`,
+`Search: Elasticsearch for full-text video search`,
+`Recommendation: separate ML service, pre-computed daily, served from Redis`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`Transcoding pipeline: convert raw video to H.264/H.265, generate 360p/720p/1080p/4K variants`,
+`Adaptive Bitrate Streaming (HLS/DASH): split video into 2-4s segments; client auto-switches quality based on bandwidth`,
+`CDN: video chunks cached at edge servers closest to viewer — reduces latency and origin load dramatically`,
+`Resumable uploads: chunked upload with byte-range headers — client resumes on network failure`,
+`Video deduplication: hash video fingerprint to detect re-uploads and save storage`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Transcoding is CPU-intensive — always async via message queue (never synchronous)`,
+`CDN cost is high but unavoidable at YouTube scale — cannot serve PB of video from origin`,
+`Pre-generate thumbnail at upload time — cheaper than on-demand generation`,
+`View count consistency: eventual consistency OK (slight delay acceptable), use Redis counter + periodic DB flush`,
+`Storage tiering: recent/popular videos on hot storage (SSD-backed CDN); old videos on cold storage (Glacier)`
+]}
+]},
+{id:'sd6',t:'Design Uber / Ride Sharing',tag:'Geo / Real-time',diff:'Hard',
+desc:`Tests geospatial indexing, real-time location tracking, matching algorithms, and state machines. One of the most complex system design questions.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Core features: request ride, match driver, real-time GPS tracking, payment?`,
+`Expected scale? (~25M rides/day, 5M active drivers globally)`,
+`How often do drivers update location? (every 4-5 seconds is standard)`,
+`Surge pricing in scope? Driver matching algorithm complexity?`,
+`Global multi-region or single country?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`Rides: 25M/day = ~290 QPS completed rides`,
+`Driver location updates: 5M drivers × 1 update/4s = ~1.25M QPS location writes — dominant load`,
+`Rider requests: much lower — hundreds of QPS peak`,
+`Very write-heavy for location service`,
+`Redis Geo can handle millions of location updates per second — good fit`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Location Service: receives driver GPS pings → stores in Redis Geo`,
+`Matching Service: on ride request → GEORADIUS query → find nearby drivers → score and assign`,
+`Trip Service: manages ride state machine (requested → matched → arrived → in-ride → completed)`,
+`Notification Service: WebSocket push to driver app + push notification to rider`,
+`Payment Service: processes charge on trip completion (async, strong consistency required)`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`Geospatial indexing: divide Earth into grid cells using Google S2 library or Geohash`,
+`Redis GEO commands: GEOADD (store location), GEORADIUS (find drivers within X km) — O(N+log M)`,
+`Matching algorithm: score drivers by proximity + driver rating + estimated arrival time (ETA)`,
+`WebSocket for real-time tracking during active ride — persistent low-latency connection`,
+`Surge pricing: measure supply/demand ratio per S2 cell in real time, apply multiplier`,
+`Driver location TTL: expire drivers from Redis if no update in 30 seconds (offline/offline)`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Location update frequency: 4s = balance between freshness and 1.25M QPS write load`,
+`AP for location/matching: eventual consistency OK (driver position 4s stale is acceptable)`,
+`CP for payments: must be strongly consistent — idempotent payment API, never charge twice`,
+`Redis vs PostGIS: Redis for real-time sub-second lookups; PostGIS for historical analytics`,
+`Eventual consistency for driver supply map: slight staleness in pricing/availability OK`
+]}
+]},
+{id:'sd7',t:'Design a Notification System',tag:'Async',diff:'Medium',
+desc:`Tests multi-channel delivery, rate limiting, user preferences, retry logic, and async pipeline design.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`Channels in scope: push (iOS/Android), SMS, email, in-app?`,
+`Real-time (OTP) or batch (marketing) or both?`,
+`User preferences: opt-out, quiet hours, per-channel settings?`,
+`Volume: how many notifications per day? (~10M-100M)`,
+`Priority tiers: critical (OTP) vs informational vs marketing?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`10M push/day = ~116 QPS push notifications`,
+`1M SMS/day = ~12 QPS SMS`,
+`5M emails/day = ~58 QPS emails`,
+`Marketing blasts: 10× peak — queue must absorb spikes`,
+`Delivery status storage: 1 record per notification sent — can be hundreds of GB/day`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Producer services (order service, auth service) → Notification Service`,
+`Notification Service → Message Queue (Kafka per channel) → Channel Workers`,
+`Push Worker → APNs (iOS) / FCM (Android)`,
+`SMS Worker → Twilio / AWS SNS`,
+`Email Worker → SendGrid / AWS SES`,
+`Preference DB: check opt-out and quiet hours before enqueueing`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`User preference check: cache in Redis (opt-out lists, quiet hours) — check before every send`,
+`Idempotency: generate unique notification ID, store in cache — prevent duplicate sends on retry`,
+`Retry with exponential backoff: 1s → 2s → 4s → 8s → dead letter queue after 5 failures`,
+`Priority queues: separate Kafka topics for critical (OTP), informational, and marketing`,
+`Template engine: parameterized templates per channel — "{name} your order #{id} is shipped"`,
+`Delivery tracking: write status (sent, delivered, failed) to DB for analytics and debugging`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Push over SMS: cheaper, no guarantee (device offline → delayed); SMS for critical (OTP)`,
+`Async via Kafka: decouples spikes from downstream providers — marketing blast buffered`,
+`At-least-once delivery: consumer must be idempotent (check notification ID before sending)`,
+`External provider limits: Twilio/FCM have rate limits — throttle outbound workers accordingly`,
+`Fan-out broadcast: for 10M+ push to all users, batch and parallelize across many workers`
+]}
+]},
+{id:'sd8',t:'Design a Key-Value Store (Redis-like)',tag:'Infrastructure',diff:'Medium',
+desc:`Tests distributed systems fundamentals: consistent hashing, replication, consistency, and fault tolerance. Asked at FAANG for Staff+ roles.`,
+sects:[
+{n:'🤔 Clarifying Questions',type:'clarify',items:[
+`In-memory only or persistent (survives restart)?`,
+`Single node or distributed (multiple nodes)?`,
+`Operations: get, put, delete, TTL expiry, pub-sub?`,
+`Consistency requirement: strong or eventual?`,
+`Scale: how many keys? How large are values? Expected QPS?`
+]},
+{n:'📊 Capacity Estimation',type:'estimate',items:[
+`In-memory: bounded by RAM — typical Redis node handles 50-100 GB`,
+`Target: < 1ms p99 latency for get/put`,
+`Distributed: 1 TB data → ~10-20 Redis nodes`,
+`Write-ahead log: adds ~20% storage overhead for persistence`
+]},
+{n:'🏗️ High Level Design',type:'hld',items:[
+`Client → Coordinator → Consistent Hash Ring → Data Node`,
+`Each data node: in-memory HashMap + Write-Ahead Log (WAL) for durability`,
+`Coordinator: routes requests, tracks ring membership, handles node failures`,
+`Gossip protocol: nodes discover each other and propagate ring changes`,
+`Replication: each key stored on N consecutive clockwise nodes (default N=3)`
+]},
+{n:'🔧 Deep Dive',type:'deepdive',items:[
+`Data partitioning: consistent hashing with virtual nodes (150-200 per physical node)`,
+`Write path: (1) write to WAL for durability, (2) update in-memory HashMap`,
+`Persistence: WAL for crash recovery; periodic snapshots (RDB) for fast restart`,
+`Replication: synchronous to 1 replica (strong), async to remaining (AP)`,
+`TTL: lazy expiry (check on get) + background sweep every 100ms for active expiry`,
+`Single-threaded event loop (like Redis): avoids lock contention, still achieves millions of QPS`
+]},
+{n:'⚖️ Trade-offs',type:'tradeoffs',items:[
+`Write-ahead log: durability at cost of write latency (~1-2ms extra)`,
+`Single-threaded vs multi-threaded: single-thread avoids locks and is simpler; multi-thread for multi-core`,
+`AP design (like Redis): availability and partition tolerance over strong consistency`,
+`In-memory vs disk: in-memory is 100-1000× faster; disk-backed for data sets larger than RAM`,
+`Replication factor N: N=3 is standard — tolerates 2 node failures with no data loss`
+]}
+]}
+]}
+];
+
+const DONE_KEY='sd_done';
+let done=JSON.parse(localStorage.getItem(DONE_KEY)||'[]');
+let curKey='framework';
+
+function saveDone(){localStorage.setItem(DONE_KEY,JSON.stringify(done));}
+
+function escH(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderBtns(){
+  document.getElementById('gbns').innerHTML=GROUPS.map(g=>
+    `<button class="g-btn${g.k===curKey?' act':''}" data-key="${g.k}" onclick="showGroup('${g.k}',this)">
+      <span>${g.n}</span><span class="g-cnt">${g.items.length}</span>
+    </button>`
+  ).join('');
+}
+
+function showGroup(key,btn){
+  curKey=key;
+  document.querySelectorAll('.g-btn').forEach(b=>b.classList.toggle('act',b.dataset.key===key));
+  renderItems(key,'');
+  updateProg();
+}
+
+function renderItems(key,filter){
+  const grp=GROUPS.find(g=>g.k===key);
+  if(!grp) return;
+  const f=filter.toLowerCase();
+  const items=f?grp.items.filter(it=>it.t.toLowerCase().includes(f)||it.desc.toLowerCase().includes(f)):grp.items;
+  document.getElementById('cont').innerHTML=
+    `<h2 class="sh">${grp.n}<span class="sh-cnt">${items.length} items</span></h2>`+
+    items.map((it,i)=>makeCard(it,i+1)).join('');
+}
+
+function makeCard(it,num){
+  const isDone=done.includes(it.id);
+  const badges=(it.diff?`<span class="badge ${it.diff}">${it.diff}</span>`:'')+
+    (it.tag?`<span class="tag-pill">${it.tag}</span>`:'');
+  const sectBtns=it.sects.map((s,i)=>
+    `<button class="tog-btn b-${s.type}" id="tbtn-${it.id}-${i}" onclick="toggleSect('${it.id}',${i})">${s.n}</button>`
+  ).join('');
+  const sectBlocks=it.sects.map((s,i)=>
+    `<div class="sect s-${s.type}" id="s-${it.id}-${i}">
+      <div class="sect-hd">${s.n}</div>
+      <div class="sect-body"><ul>${s.items.map(p=>`<li>${escH(p)}</li>`).join('')}</ul></div>
+    </div>`
+  ).join('');
+  return `<div class="sd-card${isDone?' done-card':''}" id="card-${it.id}">
+  <div class="card-hd" onclick="toggleCard('${it.id}')">
+    <span style="font-family:'Caveat',cursive;font-size:19px;color:var(--acc);min-width:26px;flex-shrink:0">${num}</span>
+    <span class="card-title">${it.t}</span>
+    ${badges}
+    <input type="checkbox" class="done-chk"${isDone?' checked':''} onclick="event.stopPropagation();toggleDone('${it.id}')">
+    <span class="arr">▶</span>
+  </div>
+  <div class="card-body">
+    <p class="card-desc">${it.desc}</p>
+    <div class="tog-row">${sectBtns}</div>
+    ${sectBlocks}
+  </div>
+</div>`;
+}
+
+function toggleCard(id){document.getElementById('card-'+id)?.classList.toggle('open');}
+
+function toggleSect(id,idx){
+  const el=document.getElementById('s-'+id+'-'+idx);
+  const btn=document.getElementById('tbtn-'+id+'-'+idx);
+  el?.classList.toggle('vis');
+  btn?.classList.toggle('on');
+}
+
+function toggleDone(id){
+  const idx=done.indexOf(id);
+  if(idx>-1) done.splice(idx,1); else done.push(id);
+  saveDone();
+  document.getElementById('card-'+id)?.classList.toggle('done-card',done.includes(id));
+  updateProg();
+}
+
+function updateProg(){
+  const grp=GROUPS.find(g=>g.k===curKey);
+  if(!grp) return;
+  const grpDone=grp.items.filter(it=>done.includes(it.id)).length;
+  const total=grp.items.length;
+  document.getElementById('pf').style.width=(total?Math.round(grpDone/total*100):0)+'%';
+  document.getElementById('pp').textContent=grpDone+' / '+total;
+}
+
+function onSearch(val){renderItems(curKey,val);}
+
+(function init(){
+  renderBtns();
+  renderItems(GROUPS[0].k,'');
+  updateProg();
+})();
+</script>
+</body>
+</html>
