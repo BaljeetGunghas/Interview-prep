@@ -58,6 +58,8 @@ h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom
 .imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
 .done-card{opacity:.55}
 .done-card .card-hd{text-decoration:line-through}
+@media(max-width:768px){aside#sb{transform:translateX(-260px);transition:transform .3s}aside#sb.open{transform:translateX(0)}main{margin-left:0!important}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--sb);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -83,6 +85,7 @@ h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom
     <div class="prog-pct" id="pp">0 / 32</div>
   </div>
 </aside>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
 <main id="main"><div id="cont"></div></main>
 <script>
 const QA={
