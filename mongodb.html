@@ -9,7 +9,7 @@
 :root{--bg:#ecfdf5;--sb:#022c22;--acc:#10b981;--txt:#1a2e1f;--card:#fff;--brd:#a7f3d0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
-aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;z-index:100;transition:transform .3s}
 aside#sb h1{font-family:'Caveat',cursive;font-size:26px;font-weight:700;line-height:1.2}
 aside#sb .back{color:#ccc;text-decoration:none;font-size:14px;display:block;margin-bottom:4px}
 aside#sb .back:hover{color:#fff}
@@ -49,6 +49,9 @@ h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border
 .tab:hover,.tab.act{background:var(--acc);border-color:var(--acc);color:#000}
 .done-card{opacity:.6}
 .done-card .card-hd{text-decoration:line-through}
+@media(max-width:768px){aside#sb{transform:translateX(-260px)}aside#sb.open{transform:translateX(0)}main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--sb);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+@media print{aside#sb,#mob{display:none!important}main{margin-left:0}}
 </style>
 </head>
 <body>
@@ -67,6 +70,7 @@ h2.sec-title{font-family:'Caveat',cursive;font-size:32px;color:var(--acc);border
   </div>
 </aside>
 <main id="main"><div id="cont"></div></main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
 <script>
 const QA={
 1:[

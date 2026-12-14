@@ -9,7 +9,7 @@
 :root{--bg:#f0f9ff;--sb:#0c4a6e;--acc:#0ea5e9;--txt:#0c4a6e;--card:#fff;--brd:#bae6fd}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font-family:'Patrick Hand',cursive;font-size:16px}
-aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100}
+aside#sb{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--sb);color:#fff;padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;z-index:100;transition:transform .3s}
 aside#sb h1{font-family:'Caveat',cursive;font-size:24px;font-weight:700;margin-bottom:4px}
 aside#sb .sub{font-size:12px;opacity:.5;margin-bottom:4px}
 .lv-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;font-family:'Patrick Hand',cursive;font-size:14px;padding:7px 12px;text-align:left;cursor:pointer;width:100%;transition:all .2s}
@@ -59,6 +59,9 @@ h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom
 .imp::after{content:'★';color:var(--acc);margin-left:6px;font-size:13px}
 .done-card{opacity:.55}
 .done-card .card-hd{text-decoration:line-through}
+@media(max-width:768px){aside#sb{transform:translateX(-260px)}aside#sb.open{transform:translateX(0)}main{margin-left:0}#mob{display:flex!important}#cont{padding:16px 16px 60px}}
+#mob{display:none;position:fixed;bottom:20px;left:20px;z-index:300;background:var(--sb);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+@media print{aside#sb,#mob{display:none!important}main{margin-left:0}}
 </style>
 </head>
 <body>
@@ -85,6 +88,7 @@ h2.sh{font-family:'Caveat',cursive;font-size:30px;color:var(--acc);border-bottom
   </div>
 </aside>
 <main id="main"><div id="cont"></div></main>
+<button id="mob" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
 <script>
 const QA={
 1:[
