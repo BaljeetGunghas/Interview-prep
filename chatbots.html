@@ -1930,7 +1930,7 @@ class ProactiveMessageGenerator:
                 f"Track it here: {event.data.get(\\'tracking_url\\', \\'N/A\\')}"
             ),
             TriggerType.PAYMENT_FAILED: (
-                f"Your payment for ${event.data.get(\\'amount\\')} failed. "
+                f"Your payment for \${event.data.get(\\'amount\\')} failed. "
                 f"Please update your payment method to avoid service interruption."
             ),
             TriggerType.APPOINTMENT_REMINDER: (
@@ -1940,7 +1940,7 @@ class ProactiveMessageGenerator:
             TriggerType.REENGAGEMENT: None,  # LLM-generated
             TriggerType.PRICE_ALERT: (
                 f"Price alert: {event.data.get(\\'product\\')} is now "
-                f"${event.data.get(\\'new_price\\')} (was ${event.data.get(\\'old_price\\')}). "
+                f"\${event.data.get(\\'new_price\\')} (was \${event.data.get(\\'old_price\\')}). "
                 f"Limited stock!"
             ),
         }

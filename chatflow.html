@@ -160,7 +160,7 @@ const QA={
        {q:'How do you distinguish an LLM provider rate limit error from a Flowise bug?',a:'Check the error message — Flowise propagates the upstream provider error message in the 500 response body, so you will see "RateLimitError" or similar.'}
      ]},
     {id:'cf2_8',imp:false,q:'How do you embed a Flowise chatbot on a website?',
-     a:'Flowise provides a ready-made web component you embed with two lines:\n\n<script type="module" src="https://{your-flowise-host}/web.js"></script>\n<flowise-fullchatbot\n  chatflowid="{chatflowId}"\n  apihost="https://{your-flowise-host}"\n></flowise-fullchatbot>\n\nOr as a floating chat bubble:\n<flowise-chatbot chatflowid="..." apihost="..."></flowise-chatbot>\n\nThe widget accepts a "theme" attribute for color and avatar customization, a "chatflowConfig" attribute to pass overrideConfig values, and an "observersConfig" for event callbacks. For security, proxy the Flowise host behind your own domain and handle authentication server-side.',
+     a:'Flowise provides a ready-made web component you embed with two lines:\n\n<script type="module" src="https://{your-flowise-host}/web.js"><\/script>\n<flowise-fullchatbot\n  chatflowid="{chatflowId}"\n  apihost="https://{your-flowise-host}"\n></flowise-fullchatbot>\n\nOr as a floating chat bubble:\n<flowise-chatbot chatflowid="..." apihost="..."></flowise-chatbot>\n\nThe widget accepts a "theme" attribute for color and avatar customization, a "chatflowConfig" attribute to pass overrideConfig values, and an "observersConfig" for event callbacks. For security, proxy the Flowise host behind your own domain and handle authentication server-side.',
      followup:[
        {q:'Can the embed widget be used without exposing the Flowise host?',a:'Yes — point the apihost at your own backend proxy that adds the API key and forwards to Flowise.'}
      ]}
@@ -438,7 +438,7 @@ askAboutPDF('./report.pdf', 'What are the key findings?')
   <!-- Load the Flowise web component from your Flowise host -->
   <script type="module"
     src="https://your-flowise-host.com/web.js">
-  </script>
+  <\/script>
 </head>
 <body>
   <h1>Welcome to My App</h1>
